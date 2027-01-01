@@ -49,6 +49,14 @@ LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="1
 pages, search = [], []
 plain = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r'<span class="m">.*?</span>|<div class="dm".*?</div>|<span class="(?:rc|cal|src|no)".*?</span>|<a class="seq.*?</a>', " ", h, flags=re.S)))).strip()
 
+GREEK = dict(mu="\u03bc", alpha="\u03b1", beta="\u03b2", omega="\u03c9", rho="\u03c1", eta="\u03b7", nu="\u03bd", Delta="\u0394", epsilon="\u03b5", varepsilon="\u03b5", times="\u00d7", Lambda="\u039b", lambda_="\u03bb", gamma="\u03b3", theta="\u03b8")
+def flat(h):
+    """a heading with its symbols as plain text"""
+    def sym(m):
+        t = re.sub(r"\\(?:mathrm|text|mathit)\b|\\[,;! ]", "", m[1]); t = re.sub(r"\\([A-Za-z]+)", lambda g: GREEK.get(g[1], g[1]), t)
+        return re.sub(r"[\\{}$_]", "", t)
+    return plain(re.sub(r'<span class="m">(.*?)</span>', sym, h))
+
 def page(path, title, body, desc, here="", script="", math=False, robots=""):
     up = "../" * path.count("/"); body = body.replace("{UP}", up); desc = re.sub(r"\s+", " ", desc)[:300]
     nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t}</a>' for h, t in [("book.html", "Book"), ("sheets.html", "Sheets"), ("benchmarks.html", "Benchmarks"), ("sources.html", "Sources"), ("limits.html", "Limits")])
@@ -154,8 +162,8 @@ for k, c in enumerate(CH):
     first = plain(re.search(r"<p>(.*?)</p>", body, re.S)[1]) if "<p>" in body else c["title"]
     page("book/" + c["url"], html.unescape(re.sub("<[^>]+>", "", c["title"])), b, first, "book.html", math=True)
     if c["n"] == "A": body = c["body"]
-    cuts = [(m.start(), m[1], plain(re.sub(r"<small>.*?</small>", "", m[2]))) for m in re.finditer(r'<h[23] id="([^"]+)">(.*?)</h[23]>', body, re.S)]
-    seg = [(0, "", "")] + cuts; ti = plain(c["title"])
+    cuts = [(m.start(), m[1], flat(re.sub(r"<small>.*?</small>", "", m[2]))) for m in re.finditer(r'<h[23] id="([^"]+)">(.*?)</h[23]>', body, re.S)]
+    seg = [(0, "", "")] + cuts; ti = flat(c["title"])
     for j, (at, a, h) in enumerate(seg):
         x = plain(re.sub(r"^<h[23].*?</h[23]>", "", body[at: seg[j+1][0] if j + 1 < len(seg) else None], flags=re.S))
         if len(x) > 40: search.append(dict(t=h or ti, k=f"{cname(c)}: {ti}" if h else cname(c), u=f'book/{c["url"]}' + (f"#{a}" if a else ""), x=x))

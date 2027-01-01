@@ -361,6 +361,35 @@
   },
   {
    "sheets": [
+    "S07"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "Ball bearings lose a thrust load that is typed as negative",
+   "text": "S07 decides whether the thrust on a ball bearing counts by comparing it with the radial load, sign included. A thrust in the negative direction fails that test every time and is left out completely. The bearing life then reads too long.",
+   "until": "Type the axial load on a ball bearing as a positive number, whichever way it points.",
+   "equations": [
+    "S07.1"
+   ],
+   "chapters": [
+    "5"
+   ],
+   "book": {}
+  },
+  {
+   "sheets": [
+    "S22",
+    "S05"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "Housing deflection is scaled by face width twice",
+   "text": "S22 gives the housing deflection across the real face width of the gear. S05 expects it across a width of 25 mm and scales it again. The misalignment from the housing is then too small on gears narrower than 25 mm, which is the unsafe side, and too large on wider ones.",
+   "until": "Before typing the S22 deflection into S05, multiply it by 25 and divide by the face width in mm.",
+   "equations": [],
+   "chapters": [],
+   "book": {}
+  },
+  {
+   "sheets": [
     "S19"
    ],
    "status": "Under review",

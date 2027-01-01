@@ -181,7 +181,7 @@ purpose, short = {}, {}
 def spectable(body, n):
     m = re.search(rf"(?m)^## {n} [^\n]*\n(.*?)(?=^## )", body, re.S); L = [l for l in (m[1] if m else "").split("\n") if l.strip().startswith("|")]
     return [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", l.strip().strip("|"))] for l in L if not re.fullmatch(r"[|\s:-]+", l.strip())]
-subs = lambda h: "".join(x if x.startswith("<") else re.sub(r"([A-Za-z\u0370-\u03ff\u0394]{1,3}[\u0300-\u036f\u20d0-\u20ff]?)_((?:[A-Za-z0-9\u0370-\u03ff]+|,(?=[A-Za-z0-9\u0370-\u03ff]))+)(?![_\w(])", r"\1<sub>\2</sub>", x) for x in re.split(r"(<code>.*?</code>|<[^>]+>)", h))      # F_t becomes F with a subscript
+subs = lambda h: "".join(x if x.startswith("<") else re.sub(r"([A-Za-z\u0370-\u03ff\u0394]{1,3}[\u0300-\u036f\u20d0-\u20ff]?)_((?:k\+1|[A-Za-z0-9\u0370-\u03ff]+|,(?=[A-Za-z0-9\u0370-\u03ff]))+)(?![_\w(])", r"\1<sub>\2</sub>", x) for x in re.split(r"(<code>.*?</code>|<[^>]+>)", h))      # F_t becomes F with a subscript
 def iotable(r, want):
     if len(r) < 2: return ""
     ix = [k for k, h in enumerate(r[0]) if h in want]; h = [r[0][k] for k in ix]

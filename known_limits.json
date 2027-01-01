@@ -23,6 +23,21 @@
   {
    "sheets": [
     "S04",
+    "S05"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "A flexible shaft or housing does not lower the gear rating",
+   "text": "S05 adds up the misalignment of a gear pair from the bending of the shafts, the housing and the bearings. S04 does not use that total. It finds the face load factor K_Hβ from its own simple shaft estimate and the manufacturing error. A gear pair on a flexible shaft or in a flexible housing therefore gets a safety factor that reads too high.",
+   "until": "Compare K_Hβ in S04 with the value from S05, and do not rely on the rating where the S05 value is higher. In Python you can pass the S05 misalignment to S04 as F_bx.",
+   "equations": [],
+   "chapters": [
+    "4"
+   ],
+   "book": {}
+  },
+  {
+   "sheets": [
+    "S04",
     "S08",
     "S03"
    ],

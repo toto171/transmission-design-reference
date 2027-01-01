@@ -1,0 +1,5 @@
+# S07: known faults and open questions
+
+Found after version 1.0 was released by checking sheets against their sources. Confirmed faults are being fixed for version 1.1. The ones marked under review are not yet settled.
+
+**S14, S07 and S04: planet loads read too low.** Confirmed in v1.0, fix coming in v1.1. The sheet's load-sharing factors are lower than the published ones for gears of moderate quality. The corrected planet loads are 5 to 23 % higher for 3 to 7 planets. Three planets are affected too: by 5 % with a floating member and 23 % without. S07 then overstates planet bearing life, which falls to between 0.85 and 0.50 times the value shown. S04 stresses for planet gears loaded from S14 read low as well. This is the unsafe direction. **Type your own factor in the S14 calibration table. The corrected values are 1.05 for 3 planets, 1.25 for 4, 1.35 for 5, 1.43 for 6 and 1.50 for 7 with a floating member, and 1.23 for 3 and 1.32 for 4 without one. For more than 5 planets, type the value in the row for 5.**

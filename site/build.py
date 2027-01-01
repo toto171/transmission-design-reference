@@ -88,7 +88,7 @@ def bar(c):
     lab = ", ".join(f"{c[k]} {t}" for k, _, t in ST if c[k])
     return f'<div class="bar" role="img" aria-label="{lab}" title="{lab}">' + "".join(f'<i class="{k2}" style="flex:{c[k]}"></i>' for k, k2, _ in ST if c[k]) + "</div>"
 key = '<ul class="key">' + "".join(f'<li><i class="{c}"></i><b class="num">{T[k]}</b>{t}</li>' for k, c, t in ST) + "</ul>"
-limit = lambda x: f'<div class="limit"><h3>{e(" and ".join(x["sheets"]))}: {e(x["title"])}</h3><p class="small">{e(x["status"])}</p><p>{e(x["text"])}</p><p><b>{e(x["until"])}</b></p></div>'
+limit = lambda x: f'<div class="limit"><h3>{e(", ".join(x["sheets"][:-1]) + " and " * (len(x["sheets"]) > 1) + x["sheets"][-1])}: {e(x["title"])}</h3><p class="small">{e(x["status"])}</p><p>{e(x["text"])}</p><p><b>{e(x["until"])}</b></p></div>'
 def checktable(cs, sheet=False):
     h = (["Sheet"] if sheet else []) + ["Check", "Ours", "Compared with", "Tolerance", "Result", "Note"]
     nm = {"PASS": "Pass", "FAIL": "Miss", "NOT_RUN": "Not run", "INFO": "Info"}; o = []

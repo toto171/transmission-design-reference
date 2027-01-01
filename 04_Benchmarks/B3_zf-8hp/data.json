@@ -1,0 +1,1007 @@
+{
+  "code": "B3",
+  "name": "ZF 8HP (8HP45 / 8HP70 / 8HP90 and later generations)",
+  "variants": [
+    "8HP45",
+    "8HP50",
+    "8HP51",
+    "8HP55",
+    "8HP65",
+    "8HP70",
+    "8HP75",
+    "8HP76",
+    "8HP90",
+    "8HP95"
+  ],
+  "type": "8-speed torque-converter automatic, longitudinal",
+  "pack_version": "0.1",
+  "built_utc": "2026-10-31T09:00:00Z",
+  "values": {
+    "variants_named_in_sources": {
+      "value": [
+        "8HP45 (via 845RE)",
+        "8HP50",
+        "8HP70"
+      ],
+      "unit": "-",
+      "source": "B3-S01,B3-S02",
+      "confidence": "High",
+      "note": "Only these designations appear in retrieved primary documents. 8HP51/76/90/95 and the gen2/3 sub-variants are not named in any retrieved open primary document."
+    },
+    "supplier_plant": {
+      "value": "ZF Friedrichshafen AG; plant Saarbrucken (DE); Gray Court SC (USA) builds the 4th-gen electrified units since 2025",
+      "unit": "-",
+      "source": "B3-S04",
+      "confidence": "High",
+      "note": "Plants stated for generation 4 only. Plant of Gen1-3 and the Chrysler-built units (845RE) not stated in retrieved primary docs."
+    },
+    "production_start_gen1_3": {
+      "value": null,
+      "unit": "year",
+      "source": "",
+      "confidence": "",
+      "note": "Start years of 8HP generations 1-3 not stated in retrieved primary documents (ICCT uses a 2010/2011 cost year)."
+    },
+    "production_start_gen4": {
+      "value": 2022,
+      "unit": "year",
+      "source": "B3-S04",
+      "confidence": "High",
+      "note": "Industrialisation began April 2022 at Saarbrucken (outside requested Gen1-3 scope)."
+    },
+    "ratios_8HP70_icct": {
+      "value": [
+        4.696,
+        3.13,
+        2.104,
+        1.667,
+        1.285,
+        1.0,
+        0.839,
+        0.667
+      ],
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "FEV/ICCT Table E-11 item 8; table says data per SAE 2006-01-0847 (paywalled). Labelled 8HP70."
+    },
+    "reverse_ratio_8HP70_icct": {
+      "value": 3.3,
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Sign dropped in source (magnitude)."
+    },
+    "ratios_845RE_8HP45_epa": {
+      "value": [
+        4.71,
+        3.14,
+        2.1,
+        1.67,
+        1.29,
+        1.0,
+        0.84,
+        0.67
+      ],
+      "unit": "-",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "EPA Table 1, MY2014 Dodge Charger SXT, 845RE; 2 decimals as printed. 845RE called a clone of the 8HP45 in the paper text."
+    },
+    "reverse_ratio_845RE": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "EPA Table 1 does not list reverse."
+    },
+    "ratios_patent_example": {
+      "value": [
+        4.7,
+        3.133,
+        2.143,
+        1.7,
+        1.298,
+        1.0,
+        0.839,
+        0.667
+      ],
+      "unit": "-",
+      "source": "B3-S05",
+      "confidence": "Medium-high",
+      "note": "US 7,789,792 Fig. 2 example embodiment of the basic gearset family; not a production calibration (differs from ICCT/EPA 2nd, 3rd, 4th, 5th ratios)."
+    },
+    "reverse_ratio_patent_example": {
+      "value": 3.28,
+      "unit": "-",
+      "source": "B3-S05",
+      "confidence": "Medium-high",
+      "note": "Fig. 2 prints -3.280."
+    },
+    "ratios_gen2_8HP50_gen3_8HP76": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "Not in retrieved open primary documents. ZF brochure (zf_pkw_getriebebroschuere2017) listed by Wikipedia returned HTTP 403 from this environment; see pack_report leads."
+    },
+    "spread_8HP70_icct_derived": {
+      "value": 7.04,
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Derived: i1/i8 = 4.696/0.667. ZF page B3-S03 states total spread 7.0 for 8HP70."
+    },
+    "spread_845RE_epa_derived": {
+      "value": 7.03,
+      "unit": "-",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "Derived: 4.71/0.67 (rounded inputs)."
+    },
+    "spread_patent_example_derived": {
+      "value": 7.05,
+      "unit": "-",
+      "source": "B3-S05",
+      "confidence": "Medium-high",
+      "note": "Derived: 4.700/0.667; patent prints total 7.05."
+    },
+    "spread_stated_by_zf": {
+      "value": 7.0,
+      "unit": "-",
+      "source": "B3-S03",
+      "confidence": "High",
+      "note": "\"a total spread of 7.0\" for 8HP (8HP70)."
+    },
+    "steps_8HP70_icct_derived": {
+      "value": [
+        1.5,
+        1.488,
+        1.262,
+        1.297,
+        1.285,
+        1.192,
+        1.258
+      ],
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Derived: step_k = i_k / i_(k+1)."
+    },
+    "steps_845RE_epa_derived": {
+      "value": [
+        1.5,
+        1.495,
+        1.257,
+        1.295,
+        1.29,
+        1.19,
+        1.254
+      ],
+      "unit": "-",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "Derived from 2-decimal ratios."
+    },
+    "steps_patent_example_derived": {
+      "value": [
+        1.5,
+        1.462,
+        1.261,
+        1.31,
+        1.298,
+        1.192,
+        1.258
+      ],
+      "unit": "-",
+      "source": "B3-S05",
+      "confidence": "Medium-high",
+      "note": "Derived; matches patent step column 1.500/1.462/1.260/1.309/1.298/1.192/1.258 to rounding."
+    },
+    "final_drive_ratios_observed": {
+      "value": {
+        "2014 Dodge Charger 3.6 RWD": 2.65,
+        "2014 Chrysler 300 AWD 3.6 (2016 list)": 3.07,
+        "2014 BMW 740Li/750i/760Li": "3.08 / 2.81 / 2.81",
+        "ICCT reference case (Final I)": 2.81
+      },
+      "unit": "-",
+      "source": "B3-S02,B3-S08,B3-S09,B3-S01",
+      "confidence": "High",
+      "note": "Axle ratios of vehicles in EPA test lists; not the full catalogue of available final drives. ICCT Table E-11 lists Final I 2.810."
+    },
+    "planetary_sets": {
+      "value": 4,
+      "unit": "-",
+      "source": "B3-S01,B3-S03,B3-S05",
+      "confidence": "High",
+      "note": "Four planetary gearsets; \"5 shift elements for 4 gear sets\" (ZF)."
+    },
+    "shift_elements": {
+      "value": {
+        "clutches": 3,
+        "brakes": 2,
+        "total": 5,
+        "open_elements_per_gear": 2
+      },
+      "unit": "-",
+      "source": "B3-S03,B3-S05",
+      "confidence": "High",
+      "note": "ZF: 3 multidisk clutches and 2 brakes; only two open per gear. Patent: three of five engaged in every gear."
+    },
+    "engagement_table_patent": {
+      "value": {
+        "columns": [
+          "A (brake)",
+          "B (brake)",
+          "C (clutch)",
+          "D (clutch)",
+          "E (clutch)"
+        ],
+        "rows": {
+          "1": "ABC",
+          "2": "ABE",
+          "3": "BCE",
+          "4": "BDE",
+          "5": "BCD",
+          "6": "CDE",
+          "7": "ACD",
+          "8": "ADE",
+          "R": "ABD"
+        },
+        "note_letters": "Element letters as printed in US 7,789,792 Fig. 2, which may differ from ZF service-literature lettering."
+      },
+      "unit": "-",
+      "source": "B3-S05",
+      "confidence": "Medium-high",
+      "note": "Read from Fig. 2: 1:ABC 2:ABE 3:BCE 4:BDE 5:BCD 6:CDE 7:ACD 8:ADE R:ABD. Checked in code: adjacent forward gears share two engaged elements (sequential shifts change one element). Patent says sixth gear is preferably direct."
+    },
+    "stationary_ratios_example": {
+      "value": {
+        "RS1": -2.1,
+        "RS2": -1.6,
+        "RS3": -3.7,
+        "RS4": -2.0
+      },
+      "unit": "-",
+      "source": "B3-S06",
+      "confidence": "Medium-high",
+      "note": "\"typical\" example stationary ratios in DE 10 2005 002 337 for the exemplary ratio set (patent numbering of RS1-RS4). US 7,682,282 (variant) quotes -2.00,+2.00,-3.70,-2.00 and -2.00,+1.60,-3.70,-2.00 (B3-S07)."
+    },
+    "planetary_tooth_counts": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents; ZF SAE 2009-01-0510 (B3-S10, paywalled) is the expected source."
+    },
+    "max_input_torque_8HP70": {
+      "value": 700,
+      "unit": "Nm",
+      "source": "B3-S01",
+      "confidence": "Medium",
+      "note": "FEV/ICCT print 516 lb-ft (\"maximum output torque rating\"/\"maximum torque capacity\"). 516 lb-ft x 1.35582 = 699.6 Nm (derived). Label says output; 700 Nm is the widely quoted 8HP70 input rating, so the label is probably loose. No ZF document retrieved states 700 Nm."
+    },
+    "torque_range_family": {
+      "value": [
+        220,
+        1000
+      ],
+      "unit": "Nm",
+      "source": "B3-S03",
+      "confidence": "High",
+      "note": "ZF: \"torque range of 220 to 1,000 Newton meters\". Page also says modular kit 220-1000 Nm; applies to whole current 8HP family."
+    },
+    "max_input_torque_other_variants": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "Per-variant ratings for 8HP45/50/51/55/65/75/76/90/95 not stated in retrieved open primary documents. Wikipedia tables list values but is not a source of record (leads in pack_report)."
+    },
+    "max_input_torque_test_range": {
+      "value": 250,
+      "unit": "Nm",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "Upper input torque of the EPA stand-alone efficiency map for the 845RE (a test limit, not a rating)."
+    },
+    "max_input_speed": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "max_vehicle_mass_GVW": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "mass_8HP70_with_oil": {
+      "value": 87,
+      "unit": "kg",
+      "source": "B3-S03",
+      "confidence": "High",
+      "note": "ZF: \"It now weighs 87 kg with a mid-size 8HP70 transmission including oil\"."
+    },
+    "mass_8HP70_icct_with_ATF": {
+      "value": 88.9,
+      "unit": "kg",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "196 lb x 0.45359 = 88.9 kg (derived). Torque converter inclusion not stated. 6HP28 comparator: 203 lb = 92.1 kg."
+    },
+    "torque_density_8HP70_derived": {
+      "value": 8.05,
+      "unit": "Nm/kg",
+      "source": "B3-S01,B3-S03",
+      "confidence": "Medium",
+      "note": "Derived: 700 Nm / 87 kg. Torque is the derived 699.6 Nm from B3-S01."
+    },
+    "mass_other_variants": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "length": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "ZF says dimensions equal 6HP; no number."
+    },
+    "centre_distance": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "Coaxial planetary design: no layshaft centre distance applies."
+    },
+    "housing_material": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "actuation": {
+      "value": "Electro-hydraulic (mechatronic unit with 1 on/off solenoid + 7 pressure-regulating solenoids per ICCT hardware matrix)",
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Fig. E-3 lists Solenoid Valve On/Off and Solenoid Valve 1-7 Pressure Reg. for the 8-speed."
+    },
+    "launch_device": {
+      "value": "Hydrodynamic torque converter with lock-up clutch, flex plate input",
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Table E-11 items 6-7."
+    },
+    "pump": {
+      "value": "Parallel-axis vane-cell pump",
+      "unit": "-",
+      "source": "B3-S03",
+      "confidence": "High",
+      "note": "Displacement and speed ratio not given."
+    },
+    "pump_displacement": {
+      "value": null,
+      "unit": "cm3/rev",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "line_pressure_range": {
+      "value": null,
+      "unit": "bar",
+      "source": "",
+      "confidence": "",
+      "note": "EPA recorded main-line pressure by gear/speed/load (B3-S02 text) but the paper gives no numbers."
+    },
+    "friction_material": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "one_way_clutch_count": {
+      "value": 1,
+      "unit": "-",
+      "source": "B3-S01",
+      "confidence": "Low",
+      "note": "ICCT Table E-11 lists \"3 Disc Clutches, 2 Disc Brakes, and 1 Sprag\". CONFLICT: ZF page and patent show 5 shift elements and no sprag; ICCT row also mislabels 8HP70 as FWD. Treat as an ICCT error pending a ZF cutaway."
+    },
+    "fluid_specification": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "Owner/service manuals not retrieved (OEM sites blocked or not locatable within this session)."
+    },
+    "fill_quantity": {
+      "value": null,
+      "unit": "L",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "service_interval": {
+      "value": null,
+      "unit": "km",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "cooler": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "peak_efficiency_845RE": {
+      "value": ">95% in all eight gears (torque converter locked); generally >90% above 60-70 Nm input torque",
+      "unit": "-",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "Stand-alone test rig, 100 C oil, 1000-2500 rpm average; maps in paper figures 1-2 and appendix (graphs only, no tabulated data)."
+    },
+    "efficiency_test_conditions": {
+      "value": {
+        "input_speed_rpm": [
+          1000,
+          4000
+        ],
+        "max_input_torque_Nm": 250,
+        "oil_temperatures_C": [
+          35,
+          60,
+          100
+        ],
+        "gears": "all 8",
+        "converter": "locked"
+      },
+      "unit": "-",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "Body text says 35/60/100 C; appendix caption says 25/60/100 C (internal conflict in source)."
+    },
+    "dyno_fuel_consumption_8spd_vs_5spd_charger": {
+      "value": {
+        "FTP_pct": -5.9,
+        "HWFET_pct": -7.7,
+        "US06_pct": -6.0,
+        "combined_pct": -6.5
+      },
+      "unit": "%",
+      "source": "B3-S02",
+      "confidence": "High",
+      "note": "Unadjusted fuel consumption, 845RE vs NAG1 five-speed, same 3.6 V6, axle 2.65, ETW 4250 lb, 6 tests each."
+    },
+    "zf_gen2_gen3_benefit_estimates": {
+      "value": {
+        "8HP50_vs_8HP45_total_pct": -3.0,
+        "8HP50_spread_and_drag_pct": -1.8,
+        "gen3_additional_pct": -1.4
+      },
+      "unit": "%",
+      "source": "B3-S02",
+      "confidence": "Medium-high",
+      "note": "ZF estimates quoted by EPA from SAE 2015-01-1087 (paywalled, B3-S12). Fuel consumption reductions."
+    },
+    "zf_claimed_consumption_benefit": {
+      "value": 3,
+      "unit": "%",
+      "source": "B3-S03",
+      "confidence": "High",
+      "note": "\"optimized 8HP ensures 3% less average consumption and CO2\" in upper and middle class vehicles (page does not state the baseline)."
+    },
+    "icct_net_benefit_vs_6HP": {
+      "value": 6,
+      "unit": "%",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "FEV text: \"net 6% overall fuel economy improvement relative to its predecessor\"."
+    },
+    "shift_times": {
+      "value": null,
+      "unit": "s",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "nvh_durability_claims": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "teardown_cost_direct_vs_6HP28": {
+      "value": 52,
+      "unit": "EUR (2010/11)",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Net incremental direct manufacturing cost 8HP70 vs 6HP28, Table E-12 (revised report; case 0803/1006). Segment: VW Touareg large SUV."
+    },
+    "teardown_cost_subsystems": {
+      "value": {
+        "external_component": 0,
+        "case": 0,
+        "geartrain": 49,
+        "internal_clutch": -7,
+        "launch_clutch": 0,
+        "oil_pump_filter": 0,
+        "mechanical_controls": 0,
+        "electrical_controls": 10,
+        "park_mechanism": 0,
+        "misc": 0
+      },
+      "unit": "EUR (2010/11)",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Table E-12 column 3; sums to 52. Geartrain +49 reflects 4 planetary sets vs 1 simple + 1 Ravigneaux; electrical +10 = 1 extra pressure-regulating solenoid and TCU differences."
+    },
+    "teardown_cost_total_with_indirect": {
+      "value": {
+        "2012": 73,
+        "2016": 67,
+        "2020": 58,
+        "2025": 54
+      },
+      "unit": "EUR",
+      "source": "B3-S01",
+      "confidence": "Medium-high",
+      "note": "Table 14 / E-14 net incremental total cost (direct + indirect, with learning) for the 8-speed vs 6-speed AT."
+    },
+    "bill_of_materials_part_count": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "FEV report gives subsystem cost deltas only, no part-by-part BOM or part count for the 8HP70. The EPA-420-R-11-xxx 8HP45 teardown named in the request was not found; see pack_report."
+    },
+    "torque_converter_data": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "K-factor, stall torque ratio, diameter not published in retrieved documents. EPA measured converter efficiency and inertia for the ALPHA model (B3-S02) but the paper gives no numbers."
+    },
+    "design_observations": {
+      "value": [
+        "Four planetary gearsets, three clutches, two brakes; two elements open in every gear (low drag) [B3-S03,B3-S05]",
+        "Sequential shifts change one element only; no group shifts [B3-S05]",
+        "Sixth gear direct; 8th gear 0.667 overdrive [B3-S01,B3-S05]",
+        "Same installation dimensions as 6HP and lower mass (87 kg vs 6HP28 92.1 kg per ICCT lb values) [B3-S01,B3-S03]",
+        "Torque converter with lock-up; Gen2/3 add earlier lock-up, wider spread, lower drag torque, lower pump loss [B3-S02]"
+      ],
+      "unit": "-",
+      "source": "B3-S01,B3-S02,B3-S03,B3-S05",
+      "confidence": "Medium-high",
+      "note": "Field issues from official recalls/TSBs not collected."
+    },
+    "engine_3p6_pentastar_peak": {
+      "value": {
+        "torque_Nm": 353,
+        "torque_lbft": 260,
+        "torque_rpm": 4800,
+        "power_kW": 218,
+        "power_bhp": 292,
+        "power_rpm": 6350,
+        "with_Super_Track_Pack_RWD_GT_AWD": {
+          "torque_Nm": 358,
+          "power_kW": 224
+        }
+      },
+      "unit": "mixed",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "2018 Charger sheet, 3.6 L Pentastar (SAE net). Same peak ratings are the EPA rated 292 hp for the pack reference car 2014 Charger SXT (B3-S02/S08); torque was null in the pack (applications engine_torque_Nm). Full-load curve is not published in the sheet: only the peak points, so a six-point curve cannot be given."
+    },
+    "engine_3p6_full_load_curve": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public: Stellantis sheet gives peak torque/power points only; no dyno-independent numeric curve found."
+    },
+    "engine_3p6_n_max": {
+      "value": 6400,
+      "unit": "rpm",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "\"Max. Engine Speed 6,400 rpm (electronically limited)\" for the 3.6 L. n_idle is not printed (null)."
+    },
+    "engine_3p6_n_idle": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in the documents read."
+    },
+    "engine_5p7_hemi_peak": {
+      "value": {
+        "torque_Nm": 536,
+        "torque_lbft": 395,
+        "torque_rpm": 4200,
+        "power_kW": 276,
+        "power_bhp": 370,
+        "power_rpm": 5250,
+        "n_max_rpm": 5800
+      },
+      "unit": "mixed",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "2018 Charger R/T 5.7 HEMI (8HP70 car), SAE net. \"Max. Engine Speed 5,800 rpm (electronically limited)\" is printed as is (it is lower than the 6.4 L/6.2 L engines, plausible for the 5.7 but not cross-checked). EPA rates the Challenger 5.7 test vehicle at 372 hp (B3-S09 list) vs 370 bhp here."
+    },
+    "gear_ratios_845RE_stellantis_2018": {
+      "value": {
+        "ratios": [
+          4.71,
+          3.14,
+          2.1,
+          1.67,
+          1.29,
+          1.0,
+          0.84,
+          0.67
+        ],
+        "reverse": 3.3,
+        "final_drive_SXT_RWD": 2.62,
+        "final_drive_GT_AWD_and_SXT_with_Super_Track_Pack": 3.07,
+        "overall_top_gear_SXT_RWD": 1.78
+      },
+      "unit": "-",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "Maker table for 845RE. Matches pack ratios_845RE_8HP45_epa (EPA, 2 dp). CONFLICT on final drive: Stellantis prints 2.62 for the SXT RWD; the EPA test-car list (pack final_drive_ratios_observed, B3-S08/S09 and the MY2016-2023 lists) prints 2.65 for the same car (test vehicle L2LDD7713). Both kept. The sheet is internally inconsistent: its overall top gear 1.78 equals 0.67 x 2.65 (1.776), whereas 0.67 x 2.62 = 1.755; the 8HP70 R/T line prints 1.75 with 2.62."
+    },
+    "gear_ratios_8HP70_stellantis_2018": {
+      "value": {
+        "ratios": [
+          4.71,
+          3.14,
+          2.1,
+          1.67,
+          1.29,
+          1.0,
+          0.84,
+          0.67
+        ],
+        "reverse": 3.32,
+        "final_drive_R_T_Daytona": 2.62,
+        "final_drive_Scat_Pack_SRT392": 3.09,
+        "overall_top_gear_R_T": 1.75,
+        "overall_top_gear_Scat_Pack": 2.07
+      },
+      "unit": "-",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "Maker table for the 8HP70 in the 5.7 R/T and 6.4 Scat Pack. EPA lists the 5.7 Challenger test vehicle L5LAD7673 at axle 3.08 (different car; Challenger). Reverse 3.32 here vs 3.30 for the 845RE."
+    },
+    "reference_car_charger_sxt_rwd_2018": {
+      "value": {
+        "kerb_mass_kg": 1823,
+        "kerb_mass_lb": 4020,
+        "weight_distribution_front_rear_pct": [
+          52,
+          48
+        ],
+        "wheelbase_mm": 3052,
+        "Cd": 0.304,
+        "frontal_area_m2": 2.39,
+        "CdA_m2_derived": 0.727,
+        "tyre": "P215/65R17 BSW all-season touring (Michelin Energy Saver)",
+        "wheel": "17 x 7.0",
+        "revs_per_km_maker": 465,
+        "revs_per_mile_maker": 748
+      },
+      "unit": "mixed",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "2018 SXT RWD (3.6 L, 845RE). Pack reference car is the 2014 SXT (tyre P215/65R17 from the EPA/ownership data, unchanged here); the 2018 maker sheet is the nearest maker document, so mass/Cd are for MY2018. CdA derived = 0.304 x 2.39. Continental data book gives 2172 mm = 460 rev/km for 215/65R17 vs the maker 465 rev/km (-1 %)."
+    },
+    "tyre_options_charger_2018_revs_per_km": {
+      "value": {
+        "P215/65R17": 465,
+        "235/55R18": 463,
+        "P235/55R19": 447,
+        "P245/45R20": 451,
+        "275/40ZR20": 448
+      },
+      "unit": "rev/km",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "Maker \"Revs per mile (km)\" values from the sheet (748/745/719/725/721 per mile)."
+    },
+    "gvw_charger_challenger": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public in the documents read (2018 Stellantis sheet gives curb weights and a 1000-lb tow rating only; GVWR is on the door label)."
+    },
+    "kerb_mass_charger_by_variant_2018": {
+      "value": {
+        "SXT/SXT Plus RWD": 1823,
+        "GT/GT Plus AWD": 1920,
+        "R/T and Daytona (5.7)": 1937,
+        "R/T Scat Pack": 1991,
+        "SRT 392": 2000,
+        "SRT Hellcat": 2057
+      },
+      "unit": "kg",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "Maker curb weights as printed."
+    },
+    "epa_road_load_charger_3p6_rwd_845RE": {
+      "value": {
+        "MY2014 list (B3-S08)": {
+          "model_year": 2014,
+          "represented_model": "Charger",
+          "test_vehicle_id": "L2LDD7713",
+          "ETW_lb": 4250.0,
+          "ETW_kg_derived": 1928.0,
+          "axle_ratio_epa": 2.65,
+          "N_V_epa": 22.0,
+          "rated_hp_epa": 292.0,
+          "A_lbf": 45.21,
+          "B_lbf_per_mph": -0.0311,
+          "C_lbf_per_mph2": 0.02009,
+          "SI_derived": {
+            "A_N": 201.1,
+            "B_N_per_ms": -0.309,
+            "C_N_per_ms2": 0.4472
+          },
+          "test_numbers": [
+            "CCRX10016334",
+            "CCRX10016335",
+            "CCRX10016400",
+            "CCRX10016401"
+          ],
+          "test_procedures": [
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE",
+            "HWFE",
+            "Federal fuel 2-day exhaust (w/can load)"
+          ],
+          "file_rows": [
+            1170,
+            1171,
+            1172,
+            1173
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2016-07/14tstcar.csv"
+        },
+        "MY2016 list (B3-S09)": {
+          "model_year": 2016,
+          "represented_model": "Charger",
+          "test_vehicle_id": "L2LDD7713",
+          "ETW_lb": 4250.0,
+          "ETW_kg_derived": 1928.0,
+          "axle_ratio_epa": 2.65,
+          "N_V_epa": 22.0,
+          "rated_hp_epa": 292.0,
+          "A_lbf": 45.21,
+          "B_lbf_per_mph": -0.0311,
+          "C_lbf_per_mph2": 0.02009,
+          "SI_derived": {
+            "A_N": 201.1,
+            "B_N_per_ms": -0.309,
+            "C_N_per_ms2": 0.4472
+          },
+          "test_numbers": [
+            "CCRX10016334",
+            "CCRX10016335",
+            "CCRX10016400",
+            "CCRX10016401"
+          ],
+          "test_procedures": [
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE",
+            "HWFE",
+            "Federal fuel 2-day exhaust (w/can load)"
+          ],
+          "file_rows": [
+            984,
+            985,
+            986,
+            987
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2016-07/16tstcar.csv"
+        },
+        "MY2023 list (B3-S16)": {
+          "model_year": 2023,
+          "represented_model": "Charger",
+          "test_vehicle_id": "L2LDD7713",
+          "ETW_lb": 4250.0,
+          "ETW_kg_derived": 1928.0,
+          "axle_ratio_epa": 2.65,
+          "N_V_epa": 22.0,
+          "rated_hp_epa": 292.0,
+          "A_lbf": 45.21,
+          "B_lbf_per_mph": -0.0311,
+          "C_lbf_per_mph2": 0.02009,
+          "SI_derived": {
+            "A_N": 201.1,
+            "B_N_per_ms": -0.309,
+            "C_N_per_ms2": 0.4472
+          },
+          "test_numbers": [
+            "CCRX10016334",
+            "CCRX10016335"
+          ],
+          "test_procedures": [
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE"
+          ],
+          "file_rows": [
+            526,
+            527
+          ],
+          "source_file": "https://www.epa.gov/system/files/documents/2024-05/23-testcar-2024-05-17_0.xlsx"
+        }
+      },
+      "unit": "lbf, lbf/mph, lbf/mph**2",
+      "source": "B3-S08,B3-S09,B3-S16",
+      "confidence": "High",
+      "note": "EPA Target Coef A/B/C for test vehicle L2LDD7713 (the 2014 SXT RWD reference car): identical in the MY2014, MY2016 and MY2023 lists (and MY2017-2022 - checked in the combined data). B is negative as printed. ETW 4250 lb, EPA axle 2.65 (maker 2.62). Rows are the 2-day exhaust/HWFE rows; no Cold CO row for this car. SI conversion derived, see sibling keys in B1 for the formula."
+    },
+    "epa_road_load_challenger_5p7_8HP70": {
+      "value": {
+        "MY2016 list (B3-S09)": {
+          "model_year": 2016,
+          "represented_model": "Challenger",
+          "test_vehicle_id": "L5LAD7673",
+          "ETW_lb": 4500.0,
+          "ETW_kg_derived": 2041.0,
+          "axle_ratio_epa": 3.08,
+          "N_V_epa": 25.0,
+          "rated_hp_epa": 372.0,
+          "A_lbf": 51.21,
+          "B_lbf_per_mph": -0.1346,
+          "C_lbf_per_mph2": 0.02663,
+          "SI_derived": {
+            "A_N": 227.79,
+            "B_N_per_ms": -1.339,
+            "C_N_per_ms2": 0.5927
+          },
+          "test_numbers": [
+            "FCRX10032126",
+            "FCRX10032127",
+            "FCRX10032128"
+          ],
+          "test_procedures": [
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE",
+            "HWFE"
+          ],
+          "file_rows": [
+            967,
+            968,
+            969
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2016-07/16tstcar.csv"
+        }
+      },
+      "unit": "lbf, lbf/mph, lbf/mph**2",
+      "source": "B3-S09,B3-S16",
+      "confidence": "High",
+      "note": "Test vehicle L5LAD7673 (Challenger 5.7, 8-speed, RWD, ETW 4500, axle 3.08, rated 372 hp); unchanged through MY2023 (B3-S16 rows 491-496). ZF 8HP70 behind a 5.7 HEMI per the 2018 Stellantis sheet; Chrysler 300 AWD 3.6 and Charger AWD rows are in the extract library/epa_test_car_list_reference_vehicles_MY2016-2023.csv."
+    },
+    "cd_charger_8HP45_ref": {
+      "value": 0.304,
+      "unit": "-",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "SXT/GT/R/T Cd 0.304; Scat Pack/Daytona/SRT 0.335. See reference_car_charger_sxt_rwd_2018 for frontal area."
+    },
+    "first_gear_speed_at_n_max_derived_charger_sxt": {
+      "value": 66.2,
+      "unit": "km/h",
+      "source": "B3-S15,B3-S02",
+      "confidence": "Low",
+      "note": "DERIVED, not published: v = n x C / (i1 x i_fd) x 0.06 with n = 6400 rpm, C = 1/465 km (maker revs per km for P215/65R17) = 2.151 m, i1 = 4.71, i_fd = 2.65 (EPA; with maker 2.62 the result is 1.1 % higher). Torque-converter slip, tyre growth not included."
+    },
+    "topup_2026-10-31_new_keys": {
+      "value": [
+        "cd_charger_8HP45_ref",
+        "engine_3p6_full_load_curve",
+        "engine_3p6_n_idle",
+        "engine_3p6_n_max",
+        "engine_3p6_pentastar_peak",
+        "engine_5p7_hemi_peak",
+        "epa_road_load_challenger_5p7_8HP70",
+        "epa_road_load_charger_3p6_rwd_845RE",
+        "first_gear_speed_at_n_max_derived_charger_sxt",
+        "gear_ratios_845RE_stellantis_2018",
+        "gear_ratios_8HP70_stellantis_2018",
+        "gvw_charger_challenger",
+        "kerb_mass_charger_by_variant_2018",
+        "reference_car_charger_sxt_rwd_2018",
+        "topup_2026-10-31_new_keys",
+        "tyre_options_charger_2018_revs_per_km"
+      ],
+      "unit": "-",
+      "source": "B3-S15",
+      "confidence": "High",
+      "note": "Added 2026-10-31 by data-gathering top-up (BACKLOG 21). Existing values untouched; this list names the new leaves."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "2014 Dodge Charger SXT 3.6 L V6 (RWD) with 845RE",
+      "engine": "3.6 L V6 24-valve VVT",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 292,
+      "rated_power_kW": 218.0,
+      "axle_ratio": 2.65,
+      "etw_lb": 4250,
+      "etw_kg": 1928,
+      "kerb_mass_kg": null,
+      "tyre": "P215/65R17",
+      "nv_ratio_epa": 22,
+      "drive": "RWD",
+      "source": "B3-S02,B3-S08",
+      "note": "Torque null: not in EPA list or paper. Power is EPA \"rated horsepower\" field (SAE net as certified). ETW is a test weight, not kerb mass."
+    },
+    {
+      "vehicle": "2014 Chrysler 300 AWD 3.6 L V6 (2016 list row)",
+      "engine": "3.6 L V6, code FA-200",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 292,
+      "rated_power_kW": 218,
+      "axle_ratio": 3.07,
+      "etw_lb": 4500,
+      "etw_kg": 2041,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 36.6,
+      "drive": "AWD",
+      "source": "B3-S09,B3-S01",
+      "note": "Chrysler 300 named as an 8HP70 application in ICCT Table E-11. N/V 36.6 is EPA data for the AWD row (axle/transfer layout affects it). MY2016 row."
+    },
+    {
+      "vehicle": "2014 BMW 760Li 6.0 L V12 (RWD)",
+      "engine": "6.0 L V12 N74T",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 535,
+      "rated_power_kW": 399,
+      "axle_ratio": 2.81,
+      "etw_lb": 5250,
+      "etw_kg": 2381,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 23.4,
+      "drive": "RWD",
+      "source": "B3-S08,B3-S01",
+      "note": "BMW 7 Series named as 8HP70 application in ICCT; EPA lists 8 gears. 2008 launch car; MY2014 row used."
+    },
+    {
+      "vehicle": "2014 BMW 750i 4.4 L V8 twin-turbo (RWD)",
+      "engine": "4.4 L V8 N63T",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 448,
+      "rated_power_kW": 334,
+      "axle_ratio": 2.81,
+      "etw_lb": 4750,
+      "etw_kg": 2155,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 23.6,
+      "drive": "RWD",
+      "source": "B3-S08,B3-S01",
+      "note": "As above."
+    }
+  ],
+  "sources_file": "sources.csv"
+}

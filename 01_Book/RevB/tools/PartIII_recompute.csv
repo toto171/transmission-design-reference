@@ -1,0 +1,142 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,inputs
+III-8.01a,8.3,Honda 6MT step 1-2,,1.68111,,rc,L05-016 Table 1
+III-8.01b,8.3,Honda 6MT step 2-3,,1.43438,,rc,L05-016 Table 1
+III-8.01c,8.3,Honda 6MT step 3-4,,1.23624,,rc,L05-016 Table 1
+III-8.01d,8.3,Honda 6MT step 4-5,,1.23564,,rc,L05-016 Table 1
+III-8.01e,8.3,Honda 6MT step 5-6,,1.17331,,rc,L05-016 Table 1
+III-8.02,8.3,Honda 6MT spread,,4.32187,,rc,
+III-8.03,8.3,Honda 6MT overall 1st / 6th,,13.4917,,rc,6th 3.122
+III-8.04a,8.3,B2 Type R step 1-2,1.714,1.71395,-0.0000,S01,B2 pack
+III-8.04b,8.3,B2 Type R step 2-3,1.383,1.38326,+0.0002,S01,B2 pack
+III-8.04c,8.3,B2 Type R step 3-4,1.359,1.35911,+0.0001,S01,B2 pack
+III-8.04d,8.3,B2 Type R step 4-5,1.235,1.23491,-0.0001,S01,B2 pack
+III-8.04e,8.3,B2 Type R step 5-6,1.241,1.24114,+0.0001,S01,B2 pack
+III-8.05,8.3,B2 spread,4.939,4.93869,-0.0001,S01,
+III-8.06,8.3,B2 overall 1st / 6th,14.902,14.9024,+0.0000,S01,6th 3.017 (pack 3.017)
+III-8.07a,8.3,B1 TR-6060 (Camaro SS) step 1-2,1.494,1.49438,+0.0003,S01,B1 pack
+III-8.07b,8.3,B1 TR-6060 (Camaro SS) step 2-3,1.369,1.36923,+0.0002,S01,B1 pack
+III-8.07c,8.3,B1 TR-6060 (Camaro SS) step 3-4,1.3,1.3,+0.0000,S01,B1 pack
+III-8.07d,8.3,B1 TR-6060 (Camaro SS) step 4-5,1.351,1.35135,+0.0003,S01,B1 pack
+III-8.07e,8.3,B1 TR-6060 (Camaro SS) step 5-6,1.48,1.48,+0.0000,S01,B1 pack
+III-8.08,8.3,B1 spread,5.32,5.32,+0.0000,S01,"overall 1st 9.92, 6th 1.86"
+III-8.09a,8 erratum,Arslan printed step 1-2,,1.76585,,rc,4-5 step < 1
+III-8.09b,8 erratum,Arslan printed step 2-3,,1.72269,,rc,4-5 step < 1
+III-8.09c,8 erratum,Arslan printed step 3-4,,1.46914,,rc,4-5 step < 1
+III-8.09d,8 erratum,Arslan printed step 4-5,,0.898004,,rc,4-5 step < 1
+III-8.09e,8 erratum,Arslan printed step 5-6,,1.27042,,rc,4-5 step < 1
+III-8.10,8 erratum,Arslan steps with 4th/5th swapped,,1.11358,,rc,"1.766, 1.723, 1.319, 1.114, 1.141"
+III-8.11a,8 erratum,"S09.2 dw at 3000 rpm, 3.62->2.05 [rad/s]",,136.251,,rc,printed 4th/5th give a negative step
+III-8.11b,8 erratum,"S09.2 dw at 3000 rpm, 2.05->1.19 [rad/s]",,131.794,,rc,printed 4th/5th give a negative step
+III-8.11c,8 erratum,"S09.2 dw at 3000 rpm, 0.81->0.902 [rad/s]",,-35.6823,,rc,printed 4th/5th give a negative step
+III-8.12,8.6,"Arslan test/sim mean ratio, upshifts",,0.867632,,rc,L06-065 Tables 4-5
+III-8.13,8.6,"Arslan test/sim mean ratio, downshifts",,0.820667,,rc,worst 6-5: 0.600
+III-8.14,WE 8.1,Singh hand force 1.81 kgf [N],17.75,17.7561,+0.0003,rc,L06-005 p.14 (printed truncated)
+III-8.15,WE 8.1,overall lever ratio 9 x 22.5/12,,16.875,,rc,
+III-8.16,WE 8.1,fork force 1st [N] from printed 17.75,299.53,299.531,+0.0000,rc,
+III-8.17,WE 8.1,fork force 2nd [N] from printed 24.42,412.08,412.088,+0.0000,rc,printed truncated
+III-8.18,WE 8.1,knob force for 299.53 N at eta 0.8 [N],,22.1874,,S09,"S09.6, CAL_S09_eta_link-type value"
+III-8.19,8.4 conflict,8 N friction share of 30 N / 100 N knob force,,0.266667,,rc,0.080 at 100 N; L11-090 Table 2.4
+III-8.20,8.6,Dylla variant 2/1 max static force,,1.50288,,rc,L06-070 Table 6-9; ratio x1.167
+III-8.21,8.6,Dylla stop compliance 2/1,,0.5,,rc,ratio-squared law would give 0.734
+III-8.22,8.7,Novak set drag fall 25 C -> 80 C,,0.577778,,rc,L11-045 p.93-94
+III-8.23,8.7,Stockmeier drag fall 25 C -> 75 C,,0.432432,,rc,L11-043 p.100-101
+III-8.24,8.7,"drag needed by J theta'' >= T_d, 4.26e-4 kg m2 at 600 rad/s2 [N m]",,0.2556,,rc,L11-092 eq.16 with L11-092 Table 5 J and L11-042 excitation (mixed sources)
+III-9.01,WE 9.1,speed difference at the 2nd gear [rpm],1071.4,1071.43,+0.0000,S09,guide s.8; L05-009 cone geometry
+III-9.02,WE 9.1,speed difference [rad/s],112.2,112.2,-0.0000,S09,
+III-9.03,WE 9.1,J_red = J_in i2^2 [kg m2],0.032,0.032,+0.0000,S09,S09.1
+III-9.04,WE 9.1,cone torque for 0.25 s [N m],14.36,14.3616,+0.0001,S09,S09.5 drag neglected
+III-9.05,WE 9.1,"sleeve force, single cone [N]",518.6,518.551,-0.0001,S09,S09.3 inverted
+III-9.06,WE 9.1,cone normal force [N],3973,3972.77,-0.0001,S09,
+III-9.07,WE 9.1,"sleeve force, double cone [N]",268,267.986,-0.0001,S09,L05-009 DK73 diameters
+III-9.08,WE 9.1,"S_b nominal (mu_z 0.10, beta_ch 120)",1.46,1.46117,+0.0008,S09,S09.4; T_c and T_z per newton of sleeve force
+III-9.09,WE 9.1,"mu_lock at mu_z 0.05, 120 deg",0.0777,0.0777282,+0.0004,S09,margin over mu_min 0.08: 1.029
+III-9.09b,WE 9.1,"blocking margin mu_min/mu_lock at mu_z 0.05, 120 deg",1.03,1.02923,-0.0007,S09,mu_min 0.08
+III-9.10,WE 9.1,"mu_lock at mu_z 0.05, 125 deg",0.0696,0.0695506,-0.0007,S09,margin 1.150; nominal S_b 1.650
+III-9.11,WE 9.1,"mu_lock double cone, 120 deg, mu_z 0.05",0.04,0.0401697,+0.0042,S09,margin 1.992
+III-9.11b,WE 9.1,"blocking margin, double cone, 120 deg, mu_z 0.05",1.99,1.99155,+0.0008,S09,mu_min 0.08
+III-9.12a,9.6,beta_ch for blocking margin 1.0 at mu_z 0.05,118.7,118.649,-0.0004,S09,
+III-9.12b,9.6,beta_ch for blocking margin 1.1 at mu_z 0.05,123.1,123.033,-0.0005,S09,
+III-9.12c,9.6,beta_ch for blocking margin 1.2 at mu_z 0.05,126.9,126.813,-0.0007,S09,
+III-9.13,WE 9.1,cone area [mm2],1817,1817.1,+0.0001,S09,
+III-9.14,WE 9.1,E_s drag neglected [J],201.4,201.42,+0.0001,S09,
+III-9.15,WE 9.1,e = E_s/A [J/mm2],0.1108,0.110847,+0.0004,S09,
+III-9.16,WE 9.1,q = E_s/(A t_s) [W/mm2],0.443,0.44339,+0.0009,S09,
+III-9.17,WE 9.1,mean cone pressure [N/mm2],2.19,2.18633,-0.0017,S09,
+III-9.18,WE 9.1,max sliding speed [m/s],4.11,4.1146,+0.0011,S09,peak specific power 0.900 W/mm2
+III-9.19,WE 9.1,input-side kinetic energy lost [J],739,738.542,-0.0006,S09,the rest goes to the output
+III-9.20,WE 9.1,T_c at 519 N [N m],,14.374,,S09,
+III-9.21,WE 9.1,upshift t_s with 2 N m drag at 519 N [s],0.219,0.219274,+0.0013,S09,S09.5 upper sign
+III-9.22,WE 9.1,upshift E_s exact [J],177,176.818,-0.0010,S09,first-order 173.4; old (1+Td/Tc) 229.4
+III-9.23,WE 9.1,3->2 speed difference [rad/s],78.5,78.5398,+0.0005,S09,
+III-9.24,WE 9.1,3->2 t_s at 519 N [s],0.203,0.203109,+0.0005,S09,S09.5 lower sign
+III-9.25,WE 9.1,3->2 E_s exact [J],115,114.648,-0.0031,S09,first-order 112.4; old (1-Td/Tc) 85.0; drag-free 98.7
+III-9.26,WE 9.1,"old-form error, upshift",,0.29764,,rc,
+III-9.27,WE 9.1,"old-form error, downshift",,-0.25892,,rc,
+III-9.28,WE 9.1,"sleeve force for 0.25 s with drag, upshift [N]",446,446.337,+0.0008,S09,S09 step 6
+III-9.29,WE 9.1,"sleeve force for 0.25 s with drag, 3->2 [N]",435,435.199,+0.0005,S09,
+III-9.30,WE 9.1,"cold 3->2 t_s at 519 N, drag x6 [s]",,1.05866,,S09,CAL_S09_T_drag cold x6
+III-9.31,WE 9.1,cold 3->2 sleeve force for 0.25 s [N],,796.267,,S09,cold upshift needs 85 N
+III-9.32a,9.5,1/sin and tan at 6 deg,,9.56677,,rc,tan 0.1051
+III-9.32b,9.5,1/sin and tan at 6.5 deg,,8.83367,,rc,tan 0.1139
+III-9.32c,9.5,1/sin and tan at 7 deg,,8.20551,,rc,tan 0.1228
+III-9.32d,9.5,1/sin and tan at 7.5 deg,,7.6613,,rc,tan 0.1317
+III-9.32e,9.5,1/sin and tan at 12 deg,,4.80973,,rc,tan 0.2126
+III-9.33,9.5,axial travel per 0.1 mm radial wear at 7.5 deg [mm],,0.76613,,rc,geometry
+III-9.34,9.5,"sum of mean diameters double/single, triple/single",1.94,1.93499,-0.0026,rc,2.788; L05-009 Table 1
+III-9.35a,9.6 conflict,S09 7(c) S_b at mu_z 0.06,,1.17637,,S09,"alpha 6.5, beta_ch 110, mu_c 0.09, d_z/d_c 1.1"
+III-9.35b,9.6 conflict,S09 7(c) S_b at mu_z 0.1,,1.28849,,S09,"alpha 6.5, beta_ch 110, mu_c 0.09, d_z/d_c 1.1"
+III-9.35c,9.6 conflict,S09 7(c) S_b at mu_z 0.12,,1.35035,,S09,"alpha 6.5, beta_ch 110, mu_c 0.09, d_z/d_c 1.1"
+III-9.36,9.8 conflict,guide e vs ZF 0.09 J/mm2,,0.231638,,rc,q 0.443 vs 0.45 W/mm2: 0.985
+III-9.37,9 erratum,Bedmar fork force 35 x 0.6 x 7 [N],147,147,+0.0000,rc,"L06-001 p.33 'efficiency 0,6 %'"
+III-9.38,9.7,L06-063 SC-74 analytic t at alpha 6.0 [s],0.595,0.59873,+0.0063,rc,alpha for 0.595 s: 5.96 deg; test 0.69 s
+III-9.39,9 erratum,L06-063 analytic vs test error,0.12,0.137681,+0.1473,rc,DC-170 printed 14 %; MBD 0.029 printed 1.8 %
+III-9.40,9 erratum,Stockinger carbon c_p unit,,1500,,rc,printed kJ/(kg K); steel 540 shows J/(kg K)
+III-10.01,WE 10.1,Gopinath inner radius [mm],87.08,87.0831,+0.0000,S11,"L09-073 ex.1, uniform wear"
+III-10.02,WE 10.1,clamp load at r_i 87 mm [N],10390.28,10386.1,-0.0004,S11,S11.1
+III-10.03,WE 10.1,capacity check 2 x mu F r_m [N m],550,550.464,+0.0008,S11,
+III-10.03b,WE 10.1,"optimum d_i/d_o for max torque, uniform wear",0.577,0.57735,+0.0006,rc,L09-073
+III-10.04a,10.1 conflict,uniform-pressure / uniform-wear r_m at D_i/D_o 0.5,,1.03704,,rc,S11.1 pitfall says 3-5 %
+III-10.04b,10.1 conflict,uniform-pressure / uniform-wear r_m at D_i/D_o 0.6,,1.02083,,rc,S11.1 pitfall says 3-5 %
+III-10.04c,10.1 conflict,uniform-pressure / uniform-wear r_m at D_i/D_o 0.65,,1.015,,rc,S11.1 pitfall says 3-5 %
+III-10.04d,10.1 conflict,uniform-pressure / uniform-wear r_m at D_i/D_o 0.85,,1.00219,,rc,S11.1 pitfall says 3-5 %
+III-10.05,10 erratum,Rupnar clamp mass with printed 112.72 mm [kg],526,535.903,+0.0188,rc,with 114.7407 mm: 526.5 kg
+III-10.06,10 erratum,"Faidh-Allah capacity from p_max, uniform wear [N m]",840,608.34,-0.2758,rc,uniform pressure 946.3; p for 840 N m: 0.352 MPa
+III-10.07,10.4,facing share of heat sqrt(K rho c) ratio,,0.0659377,,rc,"L06-013 eq.6, Table 1"
+III-10.08,10.5,10 mm3/MJ in mm3/kWh,,36,,rc,
+III-10.09,WE 10.3,Bergqvist total wear volume [mm3],12308.1,12308.1,+0.0000,rc,"L06-051 Tables 3.3-3.4, eps 10 mm3/MJ"
+III-10.10,WE 10.3,axial wear with a_fm 0.86 [mm],2.15,2.24967,+0.0464,rc,with a_fm 0.90: 2.150 mm
+III-10.11,WE 10.3,first row E = M w dt/2 [kJ],4.44,4.44445,+0.0010,rc,
+III-10.12,WE 10.4,Bourgois damped |lambda_1| [rad/s],58.6291,58.6291,+0.0000,S11,9.331 Hz; L06-008 Table 3.5
+III-10.13,WE 10.4,Bourgois damped |lambda_2| [rad/s],243.437,243.437,+0.0000,S11,38.744 Hz
+III-10.14,WE 10.4,"S11.5 two-inertia f_res for the same DMF, gearbox side free [Hz]",,33.5528,,S11,neutral mode only
+III-10.15,10.7,S11 acceptance example f_res [Hz],19.5,19.4924,-0.0004,S11,"J1 0.1, J2 0.05, k 500"
+III-10.16,10.7,2nd-order excitation at 700 rpm [Hz],,23.3333,,rc,/sqrt2 = 16.50 Hz
+III-10.17,10.7,"k for f_res = f_exc/sqrt2 at J1 0.1, J2 0.05 [N m/rad]",,358.23,,S11,6.25 N m/deg
+III-10.17b,10.7,same in N m/deg,6.25,6.25229,+0.0004,S11,
+III-10.18,10.7,f_res range for k 5-15 N m/deg at the same inertias [Hz],,14.7546,,S11,to 25.6 Hz
+III-10.18b,10.7,"f_res at k 15 N m/deg, same inertias [Hz]",25.6,25.5557,-0.0017,S11,upper end of III-10.18
+III-10.19,10.7,"TR at 23.3 Hz for f_res 19.5 Hz, undamped / zeta 0.1",,2.308,,S11,zeta 0.1: 2.08
+III-10.19b,10.7,"TR at 23.3 Hz for f_res 19.5 Hz, zeta 0.1",2.1,2.07716,-0.0109,S11,
+III-10.20,WE 10.2,"load torque at the clutch, 20 % at 2400 kg [N m]",,174.78,,S11,"B1 pack; CAL_S01_f0_f1, CAL_S01_eta_dl"
+III-10.21,WE 10.2,clutch torque for 0.5 m/s2 [N m],,222.367,,S11,0.36 of 617 N m
+III-10.22,WE 10.2,reflected vehicle inertia [kg m2],,3.25946,,S11,
+III-10.23,WE 10.2,slip time [s],,14.3457,,S11,
+III-10.24,WE 10.2,launch energy 1/2 T_c w t [kJ],,334.056,,S11,S11.4 closed form
+III-10.25,WE 10.2,"launch energy, 0.01 s integration [kJ]",,334.289,,S11,slip 14.35 s
+III-10.26,WE 10.2,SPEC closed form with + T_load w t/2 over the sources' form,,1.786,,rc,S11.4 as printed in S11 step 4
+III-10.27,WE 10.2,"adiabatic plate rise, half the energy, 2.5 kg steel [K]",,139.19,,S11,CAL_S11_energy_split 0.5; c 480 J/(kg K) L06-013
+III-8.40,WE 8.1,loss-free knob force 299.53/16.875 [N],,17.7499,,S09,"S09.6 with eta 1, F_fric 0"
+III-8.41,WE 8.1,knob force eta 0.8 + F_fric 5 N (CAL_S09_F_fric) [N],,27.1874,,S09,S09.6 v0.3
+III-8.42,WE 8.1,knob force eta 0.8 + F_fric 8 N (L11-090 target) [N],,30.1874,,S09,
+III-8.43,WE 8.1,ratios to loss-free (5 N; 8 N),,1.53169,,S09,8 N: 1.701
+III-8.43b,WE 8.1,"ratio to loss-free, F_fric 8 N",,1.70071,,S09,L11-090 target
+III-9.50,9.1,"axial travel per 0.1 mm radial wear, 0.1/tan 7.5 deg [mm]",,0.759575,,rc,S09 step 8 uses tan alpha; III-9.33 is wear normal to the face
+III-9.51,9.6,3->2 drag-free energy [J],,98.696,,S09,beside 115 J with drag
+III-9.52-120,WE 9.1,"blocking margin at mu_z 0.06 (CAL_S09_mu_z min), 120 deg",,1.05501,,S09,S09.4
+III-9.52-125,WE 9.1,"blocking margin at mu_z 0.06 (CAL_S09_mu_z min), 125 deg",,1.18118,,S09,S09.4
+III-9.53,WE 9.1,beta_ch for margin 1.0 at mu_z 0.06,,117.506,,S09,
+III-9.54,WE 9.1,p_c / 3 N/mm2,,0.728776,,S09,"CAL_S09_p_perm, L05-001 p.6"
+III-9.55,WE 9.1,v_s / 5 m/s,,0.82292,,S09,
+III-9.56,WE 9.1,PV = p_c v_s [N/(mm s)],,8995.87,,S09,/15000 = 0.600
+III-9.57,9.7,L06-080 local/nominal pressure factor (9.6; 10.4 at 4.0),,2.4,,rc,2.60
+III-10.40,WE 10.2,"exposed area for convection to remove 1 % of 334.1 kJ in 14.35 s at 40 W/m2K, mean rise 69.6 K [m2]",,0.0836287,,rc,CAL_S11_h_conv 40 W/m2K

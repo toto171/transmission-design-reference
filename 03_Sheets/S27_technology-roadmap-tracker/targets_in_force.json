@@ -1,0 +1,1739 @@
+{
+ "register": "S27",
+ "version": "0.1.0",
+ "years": [
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035
+ ],
+ "year_convention": "calendar year; India: fiscal year starting in that year",
+ "markets": {
+  "China": {
+   "2024": {
+    "market": "China",
+    "year": 2024,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2024 (held rows run 2021 to 2023)"
+   },
+   "2025": {
+    "market": "China",
+    "year": 2025,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2025 (held rows run 2021 to 2023)"
+   },
+   "2026": {
+    "market": "China",
+    "year": 2026,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2026 (held rows run 2021 to 2023)"
+   },
+   "2027": {
+    "market": "China",
+    "year": 2027,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2027 (held rows run 2021 to 2023)"
+   },
+   "2028": {
+    "market": "China",
+    "year": 2028,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2028 (held rows run 2021 to 2023)"
+   },
+   "2029": {
+    "market": "China",
+    "year": 2029,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2029 (held rows run 2021 to 2023)"
+   },
+   "2030": {
+    "market": "China",
+    "year": 2030,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2030 (held rows run 2021 to 2023)"
+   },
+   "2031": {
+    "market": "China",
+    "year": 2031,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2031 (held rows run 2021 to 2023)"
+   },
+   "2032": {
+    "market": "China",
+    "year": 2032,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2032 (held rows run 2021 to 2023)"
+   },
+   "2033": {
+    "market": "China",
+    "year": 2033,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2033 (held rows run 2021 to 2023)"
+   },
+   "2034": {
+    "market": "China",
+    "year": 2034,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2034 (held rows run 2021 to 2023)"
+   },
+   "2035": {
+    "market": "China",
+    "year": 2035,
+    "in_force": false,
+    "gap": "GAP-16: no target row for China covers 2035 (held rows run 2021 to 2023)"
+   }
+  },
+  "EU": {
+   "2024": {
+    "market": "EU",
+    "year": 2024,
+    "in_force": true,
+    "target_id": "TGT-EU-001",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "2021 fleet target, about 110 g CO2/km WLTP baseline (ICCT, pending final verification)",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13: no EU gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13: UN R51 / Regulation (EU) 540/2014 not held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13: UN R101 / R85 not held"
+    },
+    "caveats": [
+     "gradeability_rule: GAP-13: no EU gradeability rule held",
+     "noise_rule: GAP-13: UN R51 / Regulation (EU) 540/2014 not held",
+     "ev_test_standards: GAP-13: UN R101 / R85 not held"
+    ]
+   },
+   "2025": {
+    "market": "EU",
+    "year": 2025,
+    "in_force": true,
+    "target_id": "TGT-EU-002",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "15 % below the 2021 target (about 93 g/km per ICCT)",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 9"
+      },
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2026": {
+    "market": "EU",
+    "year": 2026,
+    "in_force": true,
+    "target_id": "TGT-EU-002",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "15 % below the 2021 target (about 93 g/km per ICCT)",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 9"
+      },
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2027": {
+    "market": "EU",
+    "year": 2027,
+    "in_force": true,
+    "target_id": "TGT-EU-002",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "15 % below the 2021 target (about 93 g/km per ICCT)",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 9"
+      },
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2028": {
+    "market": "EU",
+    "year": 2028,
+    "in_force": true,
+    "target_id": "TGT-EU-002",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "15 % below the 2021 target (about 93 g/km per ICCT)",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 9"
+      },
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2029": {
+    "market": "EU",
+    "year": 2029,
+    "in_force": true,
+    "target_id": "TGT-EU-002",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "15 % below the 2021 target (about 93 g/km per ICCT)",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 9"
+      },
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2030": {
+    "market": "EU",
+    "year": 2030,
+    "in_force": true,
+    "target_id": "TGT-EU-003",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "55 % below the 2021 baseline (about 49 g/km per ICCT); supersedes the 37.5 % of Regulation 2019/631",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-09: regulation text not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-09: regulation text not held",
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2031": {
+    "market": "EU",
+    "year": 2031,
+    "in_force": true,
+    "target_id": "TGT-EU-003",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "55 % below the 2021 baseline (about 49 g/km per ICCT); supersedes the 37.5 % of Regulation 2019/631",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-09: regulation text not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-09: regulation text not held",
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2032": {
+    "market": "EU",
+    "year": 2032,
+    "in_force": true,
+    "target_id": "TGT-EU-003",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "55 % below the 2021 baseline (about 49 g/km per ICCT); supersedes the 37.5 % of Regulation 2019/631",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-09: regulation text not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-09: regulation text not held",
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2033": {
+    "market": "EU",
+    "year": 2033,
+    "in_force": true,
+    "target_id": "TGT-EU-003",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "55 % below the 2021 baseline (about 49 g/km per ICCT); supersedes the 37.5 % of Regulation 2019/631",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-09: regulation text not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-09: regulation text not held",
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2034": {
+    "market": "EU",
+    "year": 2034,
+    "in_force": true,
+    "target_id": "TGT-EU-003",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "55 % below the 2021 baseline (about 49 g/km per ICCT); supersedes the 37.5 % of Regulation 2019/631",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-09: regulation text not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-09: regulation text not held",
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   },
+   "2035": {
+    "market": "EU",
+    "year": 2035,
+    "in_force": true,
+    "target_id": "TGT-EU-004",
+    "cycle": {
+     "value": "WLTP",
+     "sources": [
+      {
+       "id": "L12-069",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "100 % reduction (zero tailpipe CO2) for new cars and vans; e-fuel exception unresolved at the date of the source",
+     "sources": [
+      {
+       "id": "L12-053",
+       "loc": "pdf p. 3"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-09"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-13"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-09",
+     "gradeability_rule: GAP-13",
+     "noise_rule: GAP-13",
+     "ev_test_standards: GAP-13"
+    ]
+   }
+  },
+  "India": {
+   "2024": {
+    "market": "India",
+    "year": 2024,
+    "in_force": true,
+    "target_id": "TGT-IN-001",
+    "cycle": {
+     "value": "MIDC",
+     "sources": [
+      {
+       "id": "L13-001",
+       "loc": "pdf p. 92"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": null,
+     "gap": "GAP-07: standards in force before FY2027-28 not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-07: standards in force before FY2027-28 not held",
+     "noise_rule: GAP-08"
+    ]
+   },
+   "2025": {
+    "market": "India",
+    "year": 2025,
+    "in_force": true,
+    "target_id": "TGT-IN-001",
+    "cycle": {
+     "value": "MIDC",
+     "sources": [
+      {
+       "id": "L13-001",
+       "loc": "pdf p. 92"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": null,
+     "gap": "GAP-07: standards in force before FY2027-28 not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-07: standards in force before FY2027-28 not held",
+     "noise_rule: GAP-08"
+    ]
+   },
+   "2026": {
+    "market": "India",
+    "year": 2026,
+    "in_force": true,
+    "target_id": "TGT-IN-001",
+    "cycle": {
+     "value": "MIDC",
+     "sources": [
+      {
+       "id": "L13-001",
+       "loc": "pdf p. 92"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": null,
+     "gap": "GAP-07: standards in force before FY2027-28 not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-07: standards in force before FY2027-28 not held",
+     "noise_rule: GAP-08"
+    ]
+   },
+   "2027": {
+    "market": "India",
+    "year": 2027,
+    "in_force": true,
+    "target_id": "TGT-IN-002",
+    "cycle": {
+     "value": "MIDC for the standard; WLTP declared alongside; conversion factor to be notified",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 3, p. 8"
+      }
+     ],
+     "status": "draft"
+    },
+    "fuel_co2_metric": {
+     "value": "petrol-equivalent l/100 km = a x (W - b) + c, per FY (REG-IN-002 table_1_1); fuel-consumption-reducing technology credit capped at 9.0 g CO2/km",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 4"
+      }
+     ],
+     "status": "draft",
+     "note": "GAP-06: final notified Oct 2026, text not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-06: final notified Oct 2026, text not held",
+     "noise_rule: GAP-08",
+     "draft instrument: the value may change at final notification"
+    ],
+    "fuel_co2_coefficients": {
+     "a": 0.00158,
+     "b": 1229,
+     "c": 3.996,
+     "fy": "FY2027-28",
+     "units": "a in l/100 km per kg, b in kg, c in l/100 km"
+    }
+   },
+   "2028": {
+    "market": "India",
+    "year": 2028,
+    "in_force": true,
+    "target_id": "TGT-IN-002",
+    "cycle": {
+     "value": "MIDC for the standard; WLTP declared alongside; conversion factor to be notified",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 3, p. 8"
+      }
+     ],
+     "status": "draft"
+    },
+    "fuel_co2_metric": {
+     "value": "petrol-equivalent l/100 km = a x (W - b) + c, per FY (REG-IN-002 table_1_1); fuel-consumption-reducing technology credit capped at 9.0 g CO2/km",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 4"
+      }
+     ],
+     "status": "draft",
+     "note": "GAP-06: final notified Oct 2026, text not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-06: final notified Oct 2026, text not held",
+     "noise_rule: GAP-08",
+     "draft instrument: the value may change at final notification"
+    ],
+    "fuel_co2_coefficients": {
+     "a": 0.00152,
+     "b": 1229,
+     "c": 3.86,
+     "fy": "FY2028-29",
+     "units": "a in l/100 km per kg, b in kg, c in l/100 km"
+    }
+   },
+   "2029": {
+    "market": "India",
+    "year": 2029,
+    "in_force": true,
+    "target_id": "TGT-IN-002",
+    "cycle": {
+     "value": "MIDC for the standard; WLTP declared alongside; conversion factor to be notified",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 3, p. 8"
+      }
+     ],
+     "status": "draft"
+    },
+    "fuel_co2_metric": {
+     "value": "petrol-equivalent l/100 km = a x (W - b) + c, per FY (REG-IN-002 table_1_1); fuel-consumption-reducing technology credit capped at 9.0 g CO2/km",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 4"
+      }
+     ],
+     "status": "draft",
+     "note": "GAP-06: final notified Oct 2026, text not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-06: final notified Oct 2026, text not held",
+     "noise_rule: GAP-08",
+     "draft instrument: the value may change at final notification"
+    ],
+    "fuel_co2_coefficients": {
+     "a": 0.00148,
+     "b": 1229,
+     "c": 3.7585,
+     "fy": "FY2029-30",
+     "units": "a in l/100 km per kg, b in kg, c in l/100 km"
+    }
+   },
+   "2030": {
+    "market": "India",
+    "year": 2030,
+    "in_force": true,
+    "target_id": "TGT-IN-002",
+    "cycle": {
+     "value": "MIDC for the standard; WLTP declared alongside; conversion factor to be notified",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 3, p. 8"
+      }
+     ],
+     "status": "draft"
+    },
+    "fuel_co2_metric": {
+     "value": "petrol-equivalent l/100 km = a x (W - b) + c, per FY (REG-IN-002 table_1_1); fuel-consumption-reducing technology credit capped at 9.0 g CO2/km",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 4"
+      }
+     ],
+     "status": "draft",
+     "note": "GAP-06: final notified Oct 2026, text not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-06: final notified Oct 2026, text not held",
+     "noise_rule: GAP-08",
+     "draft instrument: the value may change at final notification"
+    ],
+    "fuel_co2_coefficients": {
+     "a": 0.00139,
+     "b": 1229,
+     "c": 3.5313,
+     "fy": "FY2030-31",
+     "units": "a in l/100 km per kg, b in kg, c in l/100 km"
+    }
+   },
+   "2031": {
+    "market": "India",
+    "year": 2031,
+    "in_force": true,
+    "target_id": "TGT-IN-002",
+    "cycle": {
+     "value": "MIDC for the standard; WLTP declared alongside; conversion factor to be notified",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 3, p. 8"
+      }
+     ],
+     "status": "draft"
+    },
+    "fuel_co2_metric": {
+     "value": "petrol-equivalent l/100 km = a x (W - b) + c, per FY (REG-IN-002 table_1_1); fuel-consumption-reducing technology credit capped at 9.0 g CO2/km",
+     "sources": [
+      {
+       "id": "L13-020",
+       "loc": "pdf p. 4"
+      }
+     ],
+     "status": "draft",
+     "note": "GAP-06: final notified Oct 2026, text not held"
+    },
+    "gradeability_rule": {
+     "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+     "sources": [
+      {
+       "id": "L13-004",
+       "loc": "pdf p. 7"
+      }
+     ],
+     "status": "final"
+    },
+    "noise_rule": {
+     "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+     "sources": [
+      {
+       "id": "L13-016",
+       "loc": "pdf p. 11"
+      },
+      {
+       "id": "L13-019",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-08"
+    },
+    "ev_test_standards": {
+     "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+     "sources": [
+      {
+       "id": "L13-007",
+       "loc": ""
+      },
+      {
+       "id": "L13-008",
+       "loc": ""
+      },
+      {
+       "id": "L13-009",
+       "loc": ""
+      },
+      {
+       "id": "L13-010",
+       "loc": ""
+      }
+     ],
+     "status": "final"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-06: final notified Oct 2026, text not held",
+     "noise_rule: GAP-08",
+     "draft instrument: the value may change at final notification"
+    ],
+    "fuel_co2_coefficients": {
+     "a": 0.00131,
+     "b": 1229,
+     "c": 3.3273,
+     "fy": "FY2031-32",
+     "units": "a in l/100 km per kg, b in kg, c in l/100 km"
+    }
+   },
+   "2032": {
+    "market": "India",
+    "year": 2032,
+    "in_force": false,
+    "gap": "GAP-16: no target row for India covers 2032 (held rows run 2019 to 2031)"
+   },
+   "2033": {
+    "market": "India",
+    "year": 2033,
+    "in_force": false,
+    "gap": "GAP-16: no target row for India covers 2033 (held rows run 2019 to 2031)"
+   },
+   "2034": {
+    "market": "India",
+    "year": 2034,
+    "in_force": false,
+    "gap": "GAP-16: no target row for India covers 2034 (held rows run 2019 to 2031)"
+   },
+   "2035": {
+    "market": "India",
+    "year": 2035,
+    "in_force": false,
+    "gap": "GAP-16: no target row for India covers 2035 (held rows run 2019 to 2031)"
+   }
+  },
+  "US": {
+   "2024": {
+    "market": "US",
+    "year": 2024,
+    "in_force": true,
+    "target_id": "TGT-US-001",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway (CAFE weights 55 % / 45 %); 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "NHTSA CAFE: standards rising 8 % per year MY2024-2025, 10 % for MY2026 (about 49 mpg fleet in MY2026)",
+     "sources": [
+      {
+       "id": "L12-015",
+       "loc": "pdf p. 1"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2025": {
+    "market": "US",
+    "year": 2025,
+    "in_force": true,
+    "target_id": "TGT-US-001",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway (CAFE weights 55 % / 45 %); 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "NHTSA CAFE: standards rising 8 % per year MY2024-2025, 10 % for MY2026 (about 49 mpg fleet in MY2026)",
+     "sources": [
+      {
+       "id": "L12-015",
+       "loc": "pdf p. 1"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2026": {
+    "market": "US",
+    "year": 2026,
+    "in_force": true,
+    "target_id": "TGT-US-001",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway (CAFE weights 55 % / 45 %); 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "NHTSA CAFE: standards rising 8 % per year MY2024-2025, 10 % for MY2026 (about 49 mpg fleet in MY2026)",
+     "sources": [
+      {
+       "id": "L12-015",
+       "loc": "pdf p. 1"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2027": {
+    "market": "US",
+    "year": 2027,
+    "in_force": true,
+    "target_id": "TGT-US-002",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+     "sources": [
+      {
+       "id": "L12-014",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10: later status not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10: later status not held",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2028": {
+    "market": "US",
+    "year": 2028,
+    "in_force": true,
+    "target_id": "TGT-US-002",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+     "sources": [
+      {
+       "id": "L12-014",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10: later status not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10: later status not held",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2029": {
+    "market": "US",
+    "year": 2029,
+    "in_force": true,
+    "target_id": "TGT-US-002",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+     "sources": [
+      {
+       "id": "L12-014",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10: later status not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10: later status not held",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2030": {
+    "market": "US",
+    "year": 2030,
+    "in_force": true,
+    "target_id": "TGT-US-002",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+     "sources": [
+      {
+       "id": "L12-014",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10: later status not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10: later status not held",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2031": {
+    "market": "US",
+    "year": 2031,
+    "in_force": true,
+    "target_id": "TGT-US-002",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+     "sources": [
+      {
+       "id": "L12-014",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10: later status not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10: later status not held",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2032": {
+    "market": "US",
+    "year": 2032,
+    "in_force": true,
+    "target_id": "TGT-US-002",
+    "cycle": {
+     "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+     "sources": [
+      {
+       "id": "L12-012",
+       "loc": "pdf p. 9"
+      }
+     ],
+     "status": "final"
+    },
+    "fuel_co2_metric": {
+     "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+     "sources": [
+      {
+       "id": "L12-014",
+       "loc": "pdf p. 2"
+      }
+     ],
+     "status": "final",
+     "note": "GAP-10: later status not held"
+    },
+    "gradeability_rule": {
+     "value": null,
+     "gap": "GAP-14: no US gradeability rule held"
+    },
+    "noise_rule": {
+     "value": null,
+     "gap": "GAP-14: no US noise rule held"
+    },
+    "ev_test_standards": {
+     "value": null,
+     "gap": "GAP-14: no US EV test standard held"
+    },
+    "caveats": [
+     "fuel_co2_metric: GAP-10: later status not held",
+     "gradeability_rule: GAP-14: no US gradeability rule held",
+     "noise_rule: GAP-14: no US noise rule held",
+     "ev_test_standards: GAP-14: no US EV test standard held"
+    ]
+   },
+   "2033": {
+    "market": "US",
+    "year": 2033,
+    "in_force": false,
+    "gap": "GAP-16: no target row for US covers 2033 (held rows run 2024 to 2032)"
+   },
+   "2034": {
+    "market": "US",
+    "year": 2034,
+    "in_force": false,
+    "gap": "GAP-16: no target row for US covers 2034 (held rows run 2024 to 2032)"
+   },
+   "2035": {
+    "market": "US",
+    "year": 2035,
+    "in_force": false,
+    "gap": "GAP-16: no target row for US covers 2035 (held rows run 2024 to 2032)"
+   }
+  }
+ }
+}

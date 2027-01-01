@@ -1,0 +1,774 @@
+{
+ "sheet": "S04",
+ "runs": [
+  {
+   "benchmark": "B1",
+   "application": "TR-6060 plausibility (SPEC §7 b)",
+   "inputs": {},
+   "outputs": {},
+   "checks": [
+    {
+     "name": "B1/B2 most-loaded pair S_H, S_F at the S02 default spectrum in 1.0-1.6 (outside 0.8-2.0 logged)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: needs the S03 geometry from public tooth counts; none are held for B1/B2 (BACKLOG 67)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "Runs when a pack holds counted teeth.",
+   "sheet": "S04",
+   "sheet_version": "0.2.2",
+   "run_date": "2026-11-02"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-009 set 1 (ISO 6336:2006), every factor from first principles",
+   "inputs": {
+    "source": "L07-009 appendix example 1, ISO 6336 2006 Rating pp. 1-6 (Gear Rating Suite print-out)",
+    "values": {
+     "z1": 29,
+     "z2": 151,
+     "mn": 5.0,
+     "alpha_n": 20.0,
+     "beta": 18.0,
+     "b_in": 6.25,
+     "n1": 18744.8,
+     "Ft_lbf": 11179.1,
+     "K_A": 1.4,
+     "S_Hmin": 1.2,
+     "S_Fmin": 1.4,
+     "sigma_Hlim": 1250.0,
+     "sigma_Flim": 420.0,
+     "Q": 6,
+     "nu40": 32.0,
+     "Ra_flank_uin": 32.0,
+     "Ra_root_uin": 64.0,
+     "haP0": 1.4,
+     "rhoa0": 0.3936,
+     "thinning": 0.06,
+     "N1": 197050000000.0,
+     "N2": 37843000000.0,
+     "F_bx_printed": 7.2653
+    }
+   },
+   "outputs": {
+    "alpha_wt_deg": 20.941896047026923,
+    "eps_alpha": 1.6404961649411252,
+    "eps_beta": 3.123030466790004,
+    "eps_gamma": 4.763526631731129,
+    "da1_in": 6.396142618683027,
+    "db1_in": 5.605940747430406,
+    "df1_in": 5.418810208217022,
+    "df2_in": 30.670462050159664,
+    "Z_H": 2.3944208353173955,
+    "Z_E": 189.81170043756651,
+    "Z_eps": 0.7807507143707353,
+    "Z_beta": 1.0254083207377767,
+    "Z_L": 0.9224030340060616,
+    "Z_R": 0.9833150139380892,
+    "Z_v": 1.0690404688832116,
+    "Y_F1": 1.5012360323777538,
+    "Y_F2": 1.2643249798486713,
+    "Y_S1": 1.797658485548122,
+    "Y_S2": 2.14282596136608,
+    "Y_eps": 0.668628934014892,
+    "Y_beta": 0.85,
+    "Y_dT1": 0.9615829544517285,
+    "Y_dT2": 0.9989256221425072,
+    "Y_dT_st1": 0.9595316971096244,
+    "Y_dT_st2": 1.028565192273216,
+    "Y_RT1": 0.9947920411043158,
+    "Y_RT2": 0.9947920411043158,
+    "K_v": 1.1625395960934222,
+    "m_red": 0.07414292948865625,
+    "c_prime": 12.559442140963531,
+    "c_ga": 18.592648034778854,
+    "N": 3.5947746769491298,
+    "K_Hb": 1.0957166175355613,
+    "K_Fb": 1.0879573652911627,
+    "K_Ha": 1.138188679620041,
+    "K_Fa": 1.138188679620041,
+    "f_sh0": 0.024936296349297372,
+    "F_bx": 7.2653,
+    "F_by": 6.175505,
+    "c_gb": 15.803750829562025,
+    "sigma_H0": 569.4287524692149,
+    "sigma_H1": 811.2664988300553,
+    "sigma_H2": 811.2664988300553,
+    "sigma_F01": 143.7092137863862,
+    "sigma_F02": 144.2693458469655,
+    "sigma_F1": 289.6319988114716,
+    "sigma_F2": 290.7608907177701,
+    "sigma_HP1": 811.0601412992486,
+    "sigma_HP2": 837.0016246758629,
+    "sigma_FP1": 459.5706893721,
+    "sigma_FP2": 493.4639361596545,
+    "S_H1": 1.1996947624025827,
+    "S_H2": 1.2380665922474365,
+    "S_F1": 2.2214360559647406,
+    "S_F2": 2.376005620694346,
+    "agma_I": 0.2363453238890384,
+    "agma_Lmin_in": 10.549987770884604
+   },
+   "checks": [
+    {
+     "name": "alpha_wt_deg within 1 %",
+     "ours": 20.941896047026923,
+     "public": 20.9419,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "eps_alpha within 1 %",
+     "ours": 1.6404961649411252,
+     "public": 1.6405,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "eps_beta within 1 %",
+     "ours": 3.123030466790004,
+     "public": 3.123,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "eps_gamma within 1 %",
+     "ours": 4.763526631731129,
+     "public": 4.7635,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "da1_in within 1 %",
+     "ours": 6.396142618683027,
+     "public": 6.3961,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "db1_in within 1 %",
+     "ours": 5.605940747430406,
+     "public": 5.6059,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "df1_in within 1 %",
+     "ours": 5.418810208217022,
+     "public": 5.4188,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "df2_in within 1 %",
+     "ours": 30.670462050159664,
+     "public": 30.67,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_H within 1 %",
+     "ours": 2.3944208353173955,
+     "public": 2.3944,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_E within 1 %",
+     "ours": 189.81170043756651,
+     "public": 189.812,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_eps within 1 %",
+     "ours": 0.7807507143707353,
+     "public": 0.7808,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_beta within 1 %",
+     "ours": 1.0254083207377767,
+     "public": 1.0254,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_L within 1 %",
+     "ours": 0.9224030340060616,
+     "public": 0.9224,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_R within 1 %",
+     "ours": 0.9833150139380892,
+     "public": 0.9833,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Z_v within 1 %",
+     "ours": 1.0690404688832116,
+     "public": 1.069,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_F1 within 1 %",
+     "ours": 1.5012360323777538,
+     "public": 1.5013,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_F2 within 1 %",
+     "ours": 1.2643249798486713,
+     "public": 1.2643,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_S1 within 1 %",
+     "ours": 1.797658485548122,
+     "public": 1.7976,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_S2 within 1 %",
+     "ours": 2.14282596136608,
+     "public": 2.1428,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_eps within 1 %",
+     "ours": 0.668628934014892,
+     "public": 0.6686,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_beta within 1 %",
+     "ours": 0.85,
+     "public": 0.85,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_dT1 within 1 %",
+     "ours": 0.9615829544517285,
+     "public": 0.9616,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_dT2 within 1 %",
+     "ours": 0.9989256221425072,
+     "public": 0.9989,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_dT_st1 within 1 %",
+     "ours": 0.9595316971096244,
+     "public": 0.9595,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_dT_st2 within 1 %",
+     "ours": 1.028565192273216,
+     "public": 1.0286,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_RT1 within 1 %",
+     "ours": 0.9947920411043158,
+     "public": 0.9948,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Y_RT2 within 1 %",
+     "ours": 0.9947920411043158,
+     "public": 0.9948,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "K_v within 1 %",
+     "ours": 1.1625395960934222,
+     "public": 1.1665,
+     "deviation": -0.0034,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "f_pb = larger f_pt cos alpha_t, f_fa larger, ISO 1328-1:1995 grade 6 unrounded (the print-out does not show its deviations)"
+    },
+    {
+     "name": "m_red within 1 %",
+     "ours": 0.07414292948865625,
+     "public": 0.0741,
+     "deviation": 0.0006,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "c_prime within 1 %",
+     "ours": 12.559442140963531,
+     "public": 12.6634,
+     "deviation": -0.0082,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "q' from L07-084 with the generating shifts x_E = -0.0824 (tooth thinning 0.06 m_n); with x = 0: +1.3 %"
+    },
+    {
+     "name": "c_ga within 1 %",
+     "ours": 18.592648034778854,
+     "public": 18.7465,
+     "deviation": -0.0082,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "N within 1 %",
+     "ours": 3.5947746769491298,
+     "public": 3.58,
+     "deviation": 0.0041,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "K_Hb within 1 %",
+     "ours": 1.0957166175355613,
+     "public": 1.0962,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "from the printed F_bx (y_beta, c_gamma_beta and F_m/b computed)"
+    },
+    {
+     "name": "K_Fb within 1 %",
+     "ours": 1.0879573652911627,
+     "public": 1.0884,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "K_Ha within 1 %",
+     "ours": 1.138188679620041,
+     "public": 1.1332,
+     "deviation": 0.0044,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "ruling §118: f_pb in K_Ha = max(f_pb, f_fa) (ISO 6336-1:2006 §8.3.4), F_tH = F_t K_A K_v K_Hb; v0.2.0 gave 1.082 (-4.6 %)"
+    },
+    {
+     "name": "K_Fa within 1 %",
+     "ours": 1.138188679620041,
+     "public": 1.1332,
+     "deviation": 0.0044,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "f_sh0 within 1 %",
+     "ours": 0.024936296349297372,
+     "public": 0.0249,
+     "deviation": 0.0015,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_bx within 1 %",
+     "ours": 7.2653,
+     "public": 7.2653,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_by within 1 %",
+     "ours": 6.175505,
+     "public": 6.1755,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "from the printed F_bx 7.2653 with y_beta = 0.15 F_bx (NT); the print's F_bx convention is not shown"
+    },
+    {
+     "name": "c_gb within 1 %",
+     "ours": 15.803750829562025,
+     "public": 15.9345,
+     "deviation": -0.0082,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_H0 within 1 %",
+     "ours": 569.4287524692149,
+     "public": 569.43,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_H1 within 1 %",
+     "ours": 811.2664988300553,
+     "public": 811.06,
+     "deviation": 0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_H2 within 1 %",
+     "ours": 811.2664988300553,
+     "public": 811.06,
+     "deviation": 0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_F01 within 1 %",
+     "ours": 143.7092137863862,
+     "public": 143.712,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_F02 within 1 %",
+     "ours": 144.2693458469655,
+     "public": 144.271,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_F1 within 1 %",
+     "ours": 289.6319988114716,
+     "public": 289.48,
+     "deviation": 0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_F2 within 1 %",
+     "ours": 290.7608907177701,
+     "public": 290.605,
+     "deviation": 0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_HP1 within 1 %",
+     "ours": 811.0601412992486,
+     "public": 811.06,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_HP2 within 1 %",
+     "ours": 837.0016246758629,
+     "public": 837.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_FP1 within 1 %",
+     "ours": 459.5706893721,
+     "public": 459.57,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_FP2 within 1 %",
+     "ours": 493.4639361596545,
+     "public": 493.46,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_H1 within 1 %",
+     "ours": 1.1996947624025827,
+     "public": 1.2,
+     "deviation": -0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_H2 within 1 %",
+     "ours": 1.2380665922474365,
+     "public": 1.2384,
+     "deviation": -0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_F1 within 1 %",
+     "ours": 2.2214360559647406,
+     "public": 2.2226,
+     "deviation": -0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_F2 within 1 %",
+     "ours": 2.376005620694346,
+     "public": 2.3773,
+     "deviation": -0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "agma_I within 1 %",
+     "ours": 0.2363453238890384,
+     "public": 0.2363,
+     "deviation": 0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "agma_Lmin_in within 1 %",
+     "ours": 10.549987770884604,
+     "public": 10.55,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "notes": "Run with iso_edition '2006' (the print-out's edition; ruling §118). Geometry, all Z and Y factors, stiffness, reduced mass, resonance ratio, K_v, K_Hb (from the printed F_bx), K_Fb, K_Ha with max(f_pb, f_fa) (ruling §118), permissible stresses (NT life lines with the 0.85-at-1e10 decline) and the AGMA I factor are compared at 1 %.",
+   "sheet": "S04",
+   "sheet_version": "0.2.2",
+   "run_date": "2026-11-02"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-009 set 1 (ISO 6336:2006), stresses and safeties with the printed load factors",
+   "inputs": {
+    "source": "L07-009 appendix example 1, ISO 6336 2006 Rating pp. 1-6 (Gear Rating Suite print-out)"
+   },
+   "outputs": {
+    "sigma_H1": 811.0431555839962,
+    "sigma_H2": 811.0431555839962,
+    "sigma_F1": 289.4626216595027,
+    "sigma_F2": 290.5908533884149,
+    "sigma_HP1": 811.0601412992486,
+    "sigma_HP2": 837.0016246758629,
+    "sigma_FP1": 459.5706893721,
+    "sigma_FP2": 493.4639361596545,
+    "S_H1": 1.2000251316568824,
+    "S_H2": 1.23840752825022,
+    "S_F1": 2.222735914683228,
+    "S_F2": 2.377395924778473
+   },
+   "checks": [
+    {
+     "name": "sigma_H1 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 811.0431555839962,
+     "public": 811.06,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_H2 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 811.0431555839962,
+     "public": 811.06,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_F1 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 289.4626216595027,
+     "public": 289.48,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_F2 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 290.5908533884149,
+     "public": 290.605,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_HP1 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 811.0601412992486,
+     "public": 811.06,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_HP2 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 837.0016246758629,
+     "public": 837.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_FP1 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 459.5706893721,
+     "public": 459.57,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "sigma_FP2 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 493.4639361596545,
+     "public": 493.46,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_H1 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 1.2000251316568824,
+     "public": 1.2,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_H2 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 1.23840752825022,
+     "public": 1.2384,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_F1 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 2.222735914683228,
+     "public": 2.2226,
+     "deviation": 0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_F2 within 1 % (printed K_v, K_Hb, K_Fb, K_Ha, K_Fa)",
+     "ours": 2.377395924778473,
+     "public": 2.3773,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "notes": "Checks the S04.1/S04.2 chain and the permissible-stress lines independently of the K_Ha question.",
+   "sheet": "S04",
+   "sheet_version": "0.2.2",
+   "run_date": "2026-11-02"
+  }
+ ]
+}

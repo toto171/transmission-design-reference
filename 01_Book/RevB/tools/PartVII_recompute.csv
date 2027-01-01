@@ -1,0 +1,414 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+VII-22.01,22.1 WE1,r_dyn of 235/45R18 from 2040 mm [mm],,324.676,,S01,"S01 step 1, r = C/(2 pi)"
+VII-22.02,22.1 WE1,r_dyn of 235/35R20 from 2050 mm [mm],,326.268,,S01,S01 step 1
+VII-22.03,22.1 WE1,SR+ ETW 3875 lb [kg],,1757.67,,rc,B9-S08
+VII-22.04,22.1 WE1,GVWR 5400 lb [kg],,2449.4,,rc,L12-019 slide 23
+VII-22.05,22.1 WE1,"road speed at 18 100 rpm, i 9.04, 18 in [km/h]",,245.071,,S17,S17.1 upper bound solved for v
+VII-22.06,22.1 WE1,same on 20 in tyres [km/h],,246.272,,S17,S17.1
+VII-22.07,22.1 WE1,N/V with 9.04 on 2040 mm [rpm/mph],,118.86,,rc,vs EPA 116.1 (B9-S08)
+VII-22.08,22.1 WE1,deviation from EPA N/V 116.1,,0.023773,,rc,
+VII-22.09,22.1 WE1,"T_m,pk eta = 3669/9.04 [Nm]",,405.863,,rc,L12-019 slide 11
+VII-22.10,22.1 WE1,"i_min, 30 % at GVWR with T_m,pk eta 405.9 Nm",,5.70753,,S17,S17.1 lower bound
+VII-22.11,22.1 WE1,max grade at GVWR with 3669 Nm at the axle [%],,52.0099,,S17,S17.1 inverted
+VII-22.12,22.1 WE1,"static traction cap at ETW, mu 0.9, xi 0.5",,6.20712,,S17,S17 step 1 traction form
+VII-22.13,22.1 WE1,tractive force from 3669 Nm [N],,11300.5,,S17,S01.3
+VII-22.14,22.1 WE1,static rear traction limit [N],,7759.24,,S17,S01 step 5 static form
+VII-22.15,22.1 WE1,ratio of the two,,1.45639,,rc,
+VII-22.16,22.1 WE1,h/L that would close the gap by load transfer,,0.348191,,rc,S01.5a solved for h/L
+VII-22.17,22.1 WE1,"road speed at 4200 rpm, i 9.04, 18 in [km/h]",,56.8673,,S17,B9-S11 n_base > 4200 (front motor)
+VII-22.18,22.1 WE1,road load at 245 km/h from EPA coefficients [N],,1792.39,,rc,B9-S08
+VII-22.19,22.1 WE1,"tractive force at 245 km/h from 176 kW, eta 0.96 [N]",,2481.96,,rc,B9-S12
+VII-22.20,22.1 WE1,road load at 120 km/h [N],,529.702,,rc,B9-S08
+VII-22.21,22.1 WE1,road-load power at 120 km/h [kW],,17.6567,,rc,
+VII-22.22,22.1 WE1,"motor speed at 120 km/h, 9.04, 18 in [rpm]",,8862.75,,S17,S01.3 speed relation
+VII-22.23,22.1 WE1,motor torque at 120 km/h before gear loss [Nm],,19.0245,,rc,
+VII-22.24,22.1 WE1,that as a share of 416 Nm,,0.045732,,rc,
+VII-22.25,22.1 cf,416 x 9.04 [Nm],,3760.64,,rc,
+VII-22.26,22.1 cf,3669 / (416 x 9.04),,0.975632,,rc,L12-019 slide 11
+VII-22.27,22.1 cf,"radius implied by 262 km/h at 18 447 rpm, 9.0363 [mm]",,340.435,,rc,B9-S19
+VII-22.28,22.1 cf,excess over the 235/45R18 radius,,0.0485383,,rc,
+VII-22.29,22.1 tab,LEAF 10 400/7.93 [rpm],,1311.48,,rc,L10-006 p.10
+VII-22.30,22.1 tab,ORNL 'Tesla' 15 000/8.275 [rpm],,1812.69,,rc,L10-006 Table 1 p.20
+VII-22.31,22.1 tab,Model 3 18 100/9.04 [rpm],,2002.21,,rc,
+VII-22.32,22.1 tab,Robinette 13 500/8.0 [rpm],,1687.5,,rc,L04-051 p.1172
+VII-22.33,22.1 tab,AAM 30 000/22.93 [rpm],1308,1308.33,+0.0003,rc,L12-019 slide 23 prints 1308
+VII-22.34,22.1,AAM tyre radius from 785 rev/mi [m],0.326,0.326287,+0.0009,rc,prints 0.326
+VII-22.35,22.1,"AAM top speed, 30 000 rpm, 22.93 [km/h]",160.9,160.934,+0.0002,rc,prints 160.9
+VII-22.36,22.1,AAM design B 192 x 22.93 [Nm],,4402.56,,rc,prints 4359 at the axle
+VII-22.37,22.1,"AAM implied efficiency, design B 4359/(192 x 22.93)",,0.990106,,rc,
+VII-22.38,22.1,"AAM implied efficiency, design A 3269/(144 x 22.93)",,0.99003,,rc,
+VII-22.39,22.1,"Robinette case: road speed at 13 500 rpm, i 8.0 [km/h]",,205.738,,S17,S17.1; L04-051 p.1172
+VII-22.40,22.1,"Robinette case: i_min for 12 %, 1628 kg, 375 Nm, eta 0.96",,1.85182,,S17,S17.1
+VII-22.41,22.1,Robinette case: road speed at base speed 5250 rpm [km/h],,80.0093,,S17,
+VII-22.42,22.2 WE2,first stage 81/31,,2.6129,,rc,B9-S19 (Low)
+VII-22.43,22.2 WE2,second stage 83/24,,3.45833,,rc,B9-S19 (Low)
+VII-22.44,22.2 WE2,overall from teeth,,9.03629,,rc,
+VII-22.45,22.2 WE2,deviation from EPA 9.04,,-0.000410363,,rc,
+VII-22.46,22.2,Marano stage 1 53/23,,2.30435,,rc,L09-026 p.61
+VII-22.47,22.2,Marano stage 2 89/23,,3.86957,,rc,
+VII-22.48,22.2,Marano overall,,8.91682,,rc,
+VII-22.49,22.2,Ueberbacher planetary 1 + 121/29,5.17,5.17241,+0.0005,rc,prints 5.17
+VII-22.50,22.2,Ueberbacher helical 90/29,3.1,3.10345,+0.0011,rc,prints 3.1
+VII-22.51,22.2 err,Ueberbacher overall from teeth,16.03,16.0523,+0.0014,rc,prints 16.03
+VII-22.52,22.2 err,product of the rounded stage ratios 5.17 x 3.10,,16.027,,rc,
+VII-22.53,22.2,Ueberbacher assembly (29 + 121)/3,,50,,rc,
+VII-22.54,22.2,Ueberbacher i_0 = -121/29,,-4.17241,,rc,
+VII-22.55,22.3 WE3,"d of a 31-tooth pinion, m_n 1.0, beta 25 deg [mm]",,34.2047,,S17,S03 geometry
+VII-22.56,22.3 WE3,"d of a 31-tooth pinion, m_n 1.5, beta 25 deg [mm]",,51.3071,,S17,S03 geometry
+VII-22.57,22.3 WE3,"v_t of that pinion at 18 100 rpm, m_n 1.0 [m/s]",,32.4163,,S17,S17.2
+VII-22.58,22.3 WE3,"v_t of that pinion at 18 100 rpm, m_n 1.5 [m/s]",,48.6244,,S17,S17.2
+VII-22.59,22.3,Ueberbacher carrier speed at 16 000 rpm [rpm],,3093.33,,rc,
+VII-22.60,22.3,"Ueberbacher sun-planet v_t, carrier frame [m/s]",,27.0276,,rc,S17.2 with n_s - n_c
+VII-22.61,22.3,Ueberbacher planet speed relative to carrier [rpm],,8136.81,,rc,
+VII-22.62,22.3 WE3,first-stage mesh order,,31,,S17,S17 step 4
+VII-22.63,22.3 WE3,second-stage mesh order 24 x 31/81,,9.18519,,S17,
+VII-22.64,22.3 WE3,first-stage mesh frequency at 18 100 rpm [Hz],,9351.67,,S17,S21.1
+VII-22.65,22.3 WE3,second-stage mesh frequency at 18 100 rpm [Hz],,2770.86,,S17,S21.1
+VII-22.66,22.3 WE3,separation of order 31 from motor order 30,,0.0333333,,S17,multiples of 2p = 6 (L09-026 Table 5)
+VII-22.67,22.3 WE3,2 x stage-2 order,,18.3704,,S17,
+VII-22.68,22.3 WE3,4 x stage-2 order,,36.7407,,S17,
+VII-22.69,22.3 WE3,6 x stage-2 order,,55.1111,,S17,
+VII-22.70,22.3 WE3,separation of 2k x stage-2 order from 18k (and 6 x from slot order 54),,0.0205761,,S17,"same for k = 1, 2, 3"
+VII-22.71,22.3,Marano stage-2 order 23 x 23/53,9.98,9.98113,+0.0001,rc,prints 9.98
+VII-22.72,22.3,Marano separation of EM order 24 from mesh order 23,,0.0434783,,rc,
+VII-22.73,22.3,Marano 3 x 9.981 against 30,,-0.00188679,,rc,
+VII-22.74,22.3,Ueberbacher planetary mesh order on the input shaft,,23.3933,,rc,S21.1 planetary form
+VII-22.75,22.3,CAL_S17_T_design_NVH 0.3 x 416 [Nm],,124.8,,S17,CAL_S17_T_design_NVH
+VII-22.76,22.4,rating torque 1.2 x 416 [Nm],,499.2,,S17,CAL_S17_overload
+VII-22.77,22.5,axle torque to hold GVWR on 30 % [Nm],,2241.75,,S17,S17 step 8; rolling resistance ignored
+VII-22.78,22.5,  at the intermediate shaft (/ 83/24) [Nm],,648.216,,S17,
+VII-22.79,22.5,  at the motor shaft (/ 9.0363) [Nm],,248.083,,S17,
+VII-22.80,22.5,axle torque to hold GVWR on 10 % [Nm],,776.28,,S17,S17 step 8; rolling resistance ignored
+VII-22.81,22.5,  at the intermediate shaft (/ 83/24) [Nm],,224.466,,S17,
+VII-22.82,22.5,  at the motor shaft (/ 9.0363) [Nm],,85.9069,,S17,
+VII-22.83,22.5,park-gear teeth for <= 150 mm rollback on the differential,,13.6,,rc,one free pitch; 150 mm from L10-080 p.1
+VII-22.84,22.5,park-gear teeth for <= 150 mm rollback on the intermediate shaft,,3.93253,,rc,one free pitch; 150 mm from L10-080 p.1
+VII-22.85,22.5,park-gear teeth for <= 150 mm rollback on the motor shaft,,1.50504,,rc,one free pitch; 150 mm from L10-080 p.1
+VII-22.86,22.5 err,Blomqvist: 20 000/(60 x 25) x 1.95 x 3.6 [km/h],90,93.6,+0.0400,rc,printed ~90
+VII-22.87,22.5 err,Blomqvist printed form 20 000/60 x 25 x 1.95 x 3.6 [km/h],,58500,,rc,
+VII-22.88,22.6,Narita WLTC spread 92.94 - 92.22 [points],0.72,0.72,-0.0000,rc,L10-054 p.7 prints 0.72
+VII-22.89,22.6,"Narita loss reduction A to C, relative",,0.092545,,rc,
+VII-22.90,22.6,Narita coil-heating delay 98 - 85 [s],13,13,+0.0000,rc,prints 13
+VII-22.91,22.6 err,Narita Sample C conductivity 146 mW/(m K) in W/(m K),,0.146,,rc,L10-054 Table 4
+VII-22.92,22.6 err,EC-140 0.16 W/(m K) over Narita's printed 146,,0.00109589,,rc,L10-008 p.102
+VII-22.93,22.7,Hengst SST MSM: eta_tm x eta_EM,,0.829294,,rc,"L02-038 Tables 2, 3"
+VII-22.94,22.7,Hengst SST MSM: gearbox share of the gearbox + EM loss,,0.221466,,rc,
+VII-22.95,22.7,Hengst SST 3D SM: eta_tm x eta_EM,,0.745848,,rc,"L02-038 Tables 2, 3"
+VII-22.96,22.7,Hengst SST 3D SM: gearbox share of the gearbox + EM loss,,0.252416,,rc,
+VII-22.97,22.7,Hengst SST gearbox efficiency MSM - 3D SM [points],,3.56,,rc,
+VII-22.98,22.7,"AAM laminations: M15 - M800-50A, average [points]",,4.02,,rc,L10-073 p.255
+VII-22.99,22.7,"AAM laminations: Hyperco 50 - M15, average [points]",,0.95,,rc,
+VII-22.100,22.8,Model 3: axle torque per mass [Nm/kg],,40.3187,,S26,S26.1
+VII-22.101,22.8,Model 3: power per mass [kW/kg],,2.31868,,rc,S26 lists no power metric
+VII-22.102,22.8,Model 3: power per EDU volume [kW/L],,5.58201,,rc,
+VII-22.103,22.8,Model 3: power per motor-inverter volume [kW/L],,11.2234,,rc,slide 11 prints this row
+VII-22.104,22.8,I-PACE: axle torque per mass [Nm/kg],,33.6831,,S26,S26.1
+VII-22.105,22.8,I-PACE: power per mass [kW/kg],,1.57388,,rc,S26 lists no power metric
+VII-22.106,22.8,I-PACE: power per EDU volume [kW/L],,4.77273,,rc,
+VII-22.107,22.8,I-PACE: power per motor-inverter volume [kW/L],,8.59649,,rc,slide 11 prints this row
+VII-22.108,22.8,AAM Gen 5: axle torque per mass [Nm/kg],,43.75,,S26,S26.1
+VII-22.109,22.8,AAM Gen 5: power per mass [kW/kg],,2.15278,,rc,S26 lists no power metric
+VII-22.110,22.8,AAM Gen 5: power per EDU volume [kW/L],,6.65236,,rc,
+VII-22.111,22.8,AAM Gen 5: power per motor-inverter volume [kW/L],,13.1356,,rc,slide 11 prints this row
+VII-22.112,22.8,AAM DOE target: axle torque per mass [Nm/kg],,51.8889,,S26,S26.1
+VII-22.113,22.8,AAM DOE target: power per mass [kW/kg],,2.85714,,rc,S26 lists no power metric
+VII-22.114,22.8,AAM DOE target: power per EDU volume [kW/L],,8.33333,,rc,
+VII-22.115,22.8,AAM DOE target: power per motor-inverter volume [kW/L],,17.8218,,rc,slide 11 prints this row
+VII-22.116,22.8,Model 3 torque density on the motor basis 416/91 [Nm/kg],,4.57143,,S26,S26.1
+VII-22.117,22.8,Model 3 EDU volume outside the motor-inverter estimate,,0.502646,,rc,
+VII-22.118,22.8,Robinette best ETDU 8 kW/kg over Model 3 power per mass,,3.45024,,rc,L04-051 p.1174
+VII-22.119,22.8,UBS 2017: drive module + inverter per kW [$/kW],,12.6467,,rc,L12-070 Table 3 p.5
+VII-22.120,22.8,UBS 2025: drive module + inverter per kW [$/kW],,10.6867,,rc,
+VII-22.121,22.8,DOE target at $6.50/kW for the 180 kW target unit [$],,1170,,rc,L12-019 slide 11
+VII-22.122,22.1 WE1,wheelbase that h = 0.5 m (CAL_S01_h_cg) would need for that h/L [m],,1.43599,,rc,
+VII-22.123,22.3 WE3,largest pinion diameter for 35 m/s at 18 100 rpm [mm],,36.931,,S17,S17.2 with CAL_S17_vt_limit
+VII-22.124,22.3 WE3,largest m_n for 31 teeth at beta 25 deg [mm],,1.0797,,S17,
+VII-22.125,22.1 cf,i_max from 262 km/h at 18 100 rpm on 235/45R18,,8.45588,,S17,S17.1 upper bound with mixed pack values
+VII-22.126,22.1 WE1,i_max with 245 km/h at 18 100 rpm (equals 9.04 by construction),,9.04,,S17,
+VII-22.127,22.3 WE3,separation of order 31 from motor order 36,,0.138889,,S17,
+VII-22.128,22.1 WE1,9.04 over the gradeability lower bound,,1.58387,,rc,
+VII-22.129,22.1,Robinette case: i_max for 200 km/h at 13 500 rpm,,8.22953,,S17,S17.1 upper bound
+VII-22.130,22.1 WE1,grade angle of 30 % [deg],,16.6992,,rc,
+VII-22.131,22.1 cf,"416 x 0.96 x 9.04 over 3669, minus 1",,-0.0160222,,rc,
+VII-22.132,22.8,axle-basis over motor-basis torque 3669/416,,8.81971,,rc,
+VII-22.133,22.6,Montonen oil 169 mm2/s over Narita 11.8 mm2/s at 40 C,,14.322,,rc,L10-031 Table 5; L10-054 Table 4
+VII-22.134,22.3,Narita counter gear 32 m/s over the FZG A10/16.6R 16.6 m/s,,1.92771,,rc,L10-054 p.5
+VII-22.135,22.2,Ayers Camry planet speed over needle rating 17 900/17 000,,1.05294,,rc,L10-006 p.6
+VII-22.136,22.2,Ayers LEAF motor speed over 6207 rating 10 400/11 000,,0.945455,,rc,L10-006 p.10
+VII-22.137,22.7,"Hengst SST to C3 TST EM efficiency gain, MSM [points]",,3.05,,rc,L02-038 Table 3
+VII-22.138,22.7,"Hengst SST to C3 TST gearbox efficiency change, MSM [points]",,-0.25,,rc,L02-038 Table 2
+VII-23.01,tspwhy,"Ruan 2018 B-class combined-cycle saving, two-speed vs single [%]",16.4,16.4,+0.0000,rc,L03-090 Table 5 p.273: 11.0 -> 9.2 kWh/100 km
+VII-23.02,tspwhy,Ruan 2018 E-class combined-cycle saving [%],9.6,9.6,+0.0000,rc,L03-090 Table 6 p.273: 17.8 -> 16.1 kWh/100 km
+VII-23.03,tspwhy,Ruan 2018 B-class single-speed (overall 8) top speed at 6250 rpm [km/h],,88.9,,rc,L03-090 Table 3 p.271 (6250 rpm); eq.(7) p.271 and Table 4 p.272 (2 x 4); Table 1 p.270 (0.302 m)
+VII-23.04,tspwhy,Ruan 2018 B-class two-speed top speed in high gear (overall 4) [km/h],,177.9,,rc,"L03-090 Table 4 p.272 (1 x 4); Tables 1, 3"
+VII-23.05,tspwhy,Huang 2020 WLTP saving [%],4.41,4.41,+0.0000,rc,L01-038 Table 3 p.10: 13.83 -> 13.22 kWh/100 km
+VII-23.06,tspwhy,Huang 2020 NEDC saving [%],4.66,4.66,+0.0000,rc,L01-038 Table 3 p.10: 12.23 -> 11.66
+VII-23.07,tspwhy,"Abrahamsson 2019 WLTP saving, optimal control [%]",4.0,4,+0.0000,rc,L10-063 Table 4.4 p.52: 0.1486 -> 0.1426 kWh/km
+VII-23.08,tspwhy,Abrahamsson 2019 US06 saving [%],4.8,4.8,+0.0000,rc,L10-063 Table 4.4 p.52
+VII-23.09,tspwhy,Abrahamsson 2019 EPA75 saving [%],3.0,3,+0.0000,rc,L10-063 Table 4.4 p.52
+VII-23.10,tspwhy,"Hengst 2022 SST product eta_tm*eta_EM (MSM, WLTC)",,0.8293,,rc,L02-038 Table 2 p.397 (95.64) x Table 3 p.398 (86.71)
+VII-23.11,tspwhy,Hengst 2022 C3 TST product (MSM),,0.8562,,rc,L02-038 Tables 2-3: 95.39 x 89.76
+VII-23.12,tspwhy,Hengst 2022 C2 TST product (MSM),,0.847,,rc,L02-038 Tables 2-3: 94.31 x 89.81
+VII-23.13,tspwhy,"Hengst 2022 C3 gain over SST, MSM [%]",,3.2,,rc,rows .10/.11
+VII-23.14,tspwhy,"Hengst 2022 C2 gain over SST, MSM [%]",,2.1,,rc,rows .10/.12
+VII-23.15,tspwhy,Lacock 2023 energy reduction with the five-speed MT [%],,10.7,,rc,L04-054 Table 1 p.12: 0.75 -> 0.67 kWh/km
+VII-23.16,tspwhy,Rosenberger 2025 simulated WLTC penalty of 37.49 kg [%],1.29,1.28,-0.0078,rc,L04-058 p.20: 17.94 -> 18.17 kWh/100 km
+VII-23.17,tspwhy,Rosenberger 2025 two-speed minus ID.3 single-speed mass [kg],37.49,37.49,+0.0000,rc,L04-058 Table 3 p.20
+VII-23.18,tspwhy,Taycan planetary + shift elements mass [kg],,13.05,,rc,"L04-058 Table 3 p.20: ring 2.50, carrier 3.70, sun 0.90, planets 1.05, MPC 2.70, dog 2.20"
+VII-23.19,tspwhy,housing + differential mass difference [kg],,22.7,,rc,L04-058 Table 3 p.20
+VII-23.20,tspwhy,Rosenberger 70 km/h constant-speed step 1st -> 2nd [%],26,26,+0.0000,rc,L04-058 p.18: 15.0 -> 11.1 kWh/100 km
+VII-23.21,tspwhy,Rosenberger mean of the two ratios,11.86,11.86,+0.0000,rc,L04-058 Table A1 p.29; text p.21 prints 11.86
+VII-23.22,tspratio,"Taycan single-ratio speed bound, S17.1 upper [-]",,8.54,,S17,"r 0.368 m, n_m,max 16000 rpm (L10-017 Fig.2 p.4), v_max 260 km/h (B10-S02)"
+VII-23.23,tspratio,Taycan motor speed at 260 km/h in 2nd [rpm],,15290,,S17,"row .32, r 0.368"
+VII-23.24,tspratio,Taycan road speed at 16000 rpm in 1st [km/h],,142.6,,S17,row .30
+VII-23.25,tspratio,Taycan rear motor base speed P/T [rpm],,5792,,S17,"370 kW, 610 Nm (L10-017 Fig.2 p.4, modelled from public data)"
+VII-23.26,tspratio,"n_m,max / n_base [-]",,2.76,,S17,row .25
+VII-23.27a,tspratio,equal-axle-torque upshift speed phi*n_base [rpm],10700,11050,+0.0327,S17,"rows .25, .35; L10-017 p.21 prints 10700 (read from its Fig.4)"
+VII-23.27b,tspratio,road speed at 10700 rpm in 1st [km/h],97,95.4,-0.0165,rc,L10-017 p.21 prints roughly 97 kph
+VII-23.27c,tspratio,axle torque in 2nd at 610 Nm [Nm],4977,4977,+0.0000,S17,L10-017 p.21 prints 4977 Nm
+VII-23.28a,tspratio,ratio step Huang 2020 11.07/7.09,,1.561,,rc,tab:tspstudies sources
+VII-23.28b,tspratio,ratio step Hengst 2022 11.6/6.8,,1.706,,rc,tab:tspstudies sources
+VII-23.28c,tspratio,ratio step Abrahamsson 2019 14.5/7,,2.071,,rc,tab:tspstudies sources
+VII-23.28d,tspratio,ratio step Abrahamsson 2019 18/9,,2,,rc,tab:tspstudies sources
+VII-23.28e,tspratio,ratio step Ruan 2018 B 11/4,,2.75,,rc,tab:tspstudies sources
+VII-23.28f,tspratio,ratio step Ruan 2018 E 12/5,,2.4,,rc,tab:tspstudies sources
+VII-23.28g,tspratio,ratio step Jeong 2023 9.98/6.2,,1.61,,rc,tab:tspstudies sources
+VII-23.28h,tspratio,ratio step Ahssan 2020 8.24/4.9352,,1.67,,rc,tab:tspstudies sources
+VII-23.28i,tspratio,ratio step Amine 2026 12.0/6.5,,1.846,,rc,tab:tspstudies sources
+VII-23.29,tspratio,road speed where the motor reaches base speed in 2nd [km/h],,98.5,,S17,"rows .25, .32"
+VII-23.30,tsptaycan,first-gear ratio i_1 = i_2 z_r/(z_r - z_s),15.56,15.564,+0.0003,S17,L10-017 Fig.3 p.5 / Fig.5 p.6 tooth counts; Fig.2 p.4 prints 15.56
+VII-23.31,tsptaycan,input stage 82/29,,2.8276,,S17,L10-017 Fig.5 p.6
+VII-23.32,tsptaycan,second-gear ratio i_2 = (82/29)(101/35),8.16,8.16,+0.0000,S17,L10-017 Fig.5 p.6; Fig.2 p.4 prints 8.16
+VII-23.33,tsptaycan,final drive 101/35,,2.8857,,S17,L10-017 Fig.5 p.6
+VII-23.34,tsptaycan,basic ratio i_0 = +z_r/z_s (double-star),,2.102,,S14,"S14.1; z_r 103, z_s 49"
+VII-23.35,tsptaycan,planetary step phi = z_r/(z_r - z_s),,1.9074,,S14,"S14.1, sun held"
+VII-23.36,tsptaycan,i_1 vs pack 15 [%],,3.8,,rc,pack B10 ratio_rear_first_gear 15
+VII-23.37,tsptaycan,i_2 vs pack 8 [%],,2,,rc,pack B10 ratio_rear_second_gear 8
+VII-23.38,tsptaycan,step vs pack 1.875 [%],,1.7,,rc,pack B10 1.875
+VII-23.39,tsptaycan,pack-derived rear motor torque 12000 Nm / 15.56 [Nm],,771,,rc,"B10-S01 'almost 12,000 Nm'; i_1 15.56"
+VII-23.40,tsptaycan,rear axle torque 610 x 15.56 [Nm],,9492,,rc,L10-017 Fig.2 p.4
+VII-23.41,tsptaycan,front axle torque 360 x 8.05 [Nm],,2898,,rc,L10-017 Fig.2 p.4
+VII-23.42,tsptaycan,sum front + rear [Nm],,12390,,rc,"rows .40, .41"
+VII-23.43,tsptaycan,Rosenberger first ratio implied by 14000 rpm at 120 km/h,,15.25,,rc,L04-058 p.10 and Table A1 p.29 (346.8 mm)
+VII-23.44,tsptaycan,Rosenberger second ratio implied by 14000 rpm at 230 km/h,,7.96,,rc,L04-058 p.10
+VII-23.45,tsptaycan,Rosenberger implied step 230/120,,1.917,,rc,L04-058 p.10
+VII-23.46,tsptaycan,C1 torque in 2nd at 610 Nm motor = T_m i_in [Nm],,1725,,S12,"S12.1 demand; L10-017 Fig.2 p.4, Fig.5 p.6"
+VII-23.47,tsptaycan,C1 demand 1725 Nm above the 1600 Nm modelled ceiling [%],,7.8,,rc,L10-017 p.12 (near 1600 Nm)
+VII-23.48,tsptaycan,"C1 mean radius, uniform pressure [mm]",,101.05,,S12,L10-017 p.8 radii 104.8/97.2 mm
+VII-23.49,tsptaycan,"C1 clamp load for 1600 Nm, mu 0.22, 12 faces [kN]",,6,,S12,S12.1; L10-017 p.8
+VII-23.50,tsptaycan,same at CAL_S12_mu_d hot minimum 0.10 [kN],,13.2,,S12,"S12.1; S12 Sec.6 (paper 0.12, hot min 0.10)"
+VII-23.51,tsptaycan,inertia reflected to the motor: motor + input pinion + gear/carrier [kg m2],,0.1379,,S12,"S09.1 form; L10-017 Fig.5 p.6 (lumped I1 0.13025, I3 0.0614)"
+VII-23.52,tsptaycan,motor speed after upshift at 13900 [rpm],,7287,,S12,S12.9
+VII-23.53,tsptaycan,motor speed change at 13900 [rad/s],,692.5,,S12,S12.9
+VII-23.54,tsptaycan,"C1 slip speed at start, 10700 [rad/s]",,188.5,,S12,carrier minus ring
+VII-23.55,tsptaycan,"C1 slip speed at start, 13900 [rad/s]",,244.9,,S12,
+VII-23.56,tsptaycan,"C1 slip speed at start, 15300 [rad/s]",,269.6,,S12,
+VII-23.59,tsptaycan,"motor-only speed change at -280 Nm, 13900 rpm [s]",,0.34,,S12,"S12.9 with T_c = 0, T_e,red = -280 Nm (L10-017 p.19)"
+VII-23.60,tsptaycan,rotor-side kinetic energy released by the upshift at 13900 [kJ],,106,,rc,"rows .51, .53"
+VII-23.61,tspquality,"Taycan unloaded up/down hysteresis, Normal [km/h]",,21,,rc,L04-058 p.10
+VII-23.62,tspquality,"ratio implied by 8800 rpm at 75 km/h (Normal, unloaded upshift)",,15.34,,rc,"L04-058 p.10, r 346.8 mm"
+VII-23.63,tspratio,Taycan S17.1 lower (grade) bound at 30 % grade [-],,4.32,,S17,"m 2359 kg, F0 228 N as f_0 m g, r 0.368 m, 610 Nm (L10-017 Fig.2 p.4); eta 0.96 CAL_S01_eta_dl; 30 % grade assumed"
+VII-23.64,tspwhy,Hengst 3D SM: C3 gain over SST [%],,2.1,,rc,L02-038 Tables 2-3 (3D SM)
+VII-23.65,tspwhy,Hengst 3D SM: C2 gain over SST [%],,-0.06,,rc,L02-038 Tables 2-3 (3D SM)
+VII-23.66,tspwhy,Rosenberger WLTC: mass penalty minus ratio gain [%],,1,,rc,L04-058 p.20 (17.94 -> 18.17) and p.22 (+0.30 %)
+VII-23.67,tsptaycan,front + rear axle torque x 0.96 [Nm],,11894,,rc,row .42 x CAL_S01_eta_dl 0.96
+VII-23.68,tsptaycan,C1 capacity 1600 Nm referred to the motor [Nm],,566,,S12,row .31
+VII-23.70,tspratio,Ruan B-class motor speed range n_max/n_base,,2.5,,rc,L03-090 Table 3 p.271
+VII-23.71,tspratio,Ruan E-class motor speed range,,3,,rc,L03-090 Table 3 p.271
+VII-23.72,tspratio,Taycan road speed at base speed in 1st [km/h],,51.6,,S17,"rows .25, .30"
+VII-23.73,tspwhy,"Ruan assumed efficiency, one-speed minus two-speed [points]",,0.07,,rc,L03-090 Table 2 p.270
+VII-23.74a,tsptaycan,"motor peak torque at 10700 rpm, 370 kW envelope [Nm]",,330,,S17,P/omega above base speed; L10-017 Fig.2 p.4
+VII-23.75a,tsptaycan,C1 torque = T_m i_in at 10700 rpm [Nm],,934,,S12,row .31
+VII-23.76a,tsptaycan,"C1 energy, slip over TP 0.15 s + IP, 10700 rpm [kJ]",21,22,+0.0476,rc,"1/2 T_C1 dw (t_tp + t_ip), linear torque ramp in TP; L10-017 Table 1 p.26 prints"
+VII-23.74b,tsptaycan,"motor peak torque at 13900 rpm, 370 kW envelope [Nm]",,254,,S17,P/omega above base speed; L10-017 Fig.2 p.4
+VII-23.75b,tsptaycan,C1 torque = T_m i_in at 13900 rpm [Nm],,719,,S12,row .31
+VII-23.76b,tsptaycan,"C1 energy, slip over TP 0.15 s + IP, 13900 rpm [kJ]",31,27.3,-0.1194,rc,"1/2 T_C1 dw (t_tp + t_ip), linear torque ramp in TP; L10-017 Table 1 p.26 prints"
+VII-23.74c,tsptaycan,"motor peak torque at 15300 rpm, 370 kW envelope [Nm]",,231,,S17,P/omega above base speed; L10-017 Fig.2 p.4
+VII-23.75c,tsptaycan,C1 torque = T_m i_in at 15300 rpm [Nm],,653,,S12,row .31
+VII-23.76c,tsptaycan,"C1 energy, slip over TP 0.15 s + IP, 15300 rpm [kJ]",34,31.7,-0.0676,rc,"1/2 T_C1 dw (t_tp + t_ip), linear torque ramp in TP; L10-017 Table 1 p.26 prints"
+VII-23.77,tspratio,"S17 step-1 traction cap on useful i, mu 0.9, xi 0.51, static [-]",,6.68,,S17,"CAL_S01_mu_max 0.9; xi 0.51 (L10-017 Fig.2 p.4, 49/51); m 2359; r 0.368; 610 Nm; eta 0.96"
+VII-23.78,tspratio,same at mu 1.225 (L10-017 p.13 tuned value) [-],,9.09,,rc,L10-017 p.13 mu 1.225
+VII-23.79,tspratio,"rear axle torque at the static traction cap, mu 0.9 [Nm]",,3909,,S17,as .77
+VII-23.80,tspratio,constant-power speed range with two ratios (n_max/n_base x phi),,5.27,,S17,"rows .26, .35"
+VII-23.81,tspshift,"motor torque needed at end of the torque phase for constant output, 330 Nm start [Nm]",,629,,rc,L10-075 eq.(1) p.9 with i = phi; row .74a
+VII-23.82,tsptaycan,"sun (B1) reaction in 1st at 610 Nm motor, T_c/(i_0 - 1) [Nm]",,1565,,S14,"S14.1 statics, double-star: T_s : T_r : T_c = 1 : -i_0 : (i_0 - 1)"
+VII-23.83,tsperr,Ruan 2018 B-class speed bound 5.1 -> implied v_max [km/h],,139.5,,rc,"L03-090 eq.(5) p.271, Tables 1, 3"
+VII-23.84,tspquality,Rosenberger: motor speed after an upshift at 14000 rpm [rpm],,7342,,rc,"L04-058 pp.10-11, Table A1 p.29"
+VII-23.85,tspquality,"Rosenberger base speed P/T, 280 kW 335 Nm [rpm]",,7982,,rc,"L04-058 p.11 (335 Nm to 8000 rpm), Table A1 p.29 (280 kW)"
+VII-23.86,tsperr,"Jeong 2023 i_1 from Table 1 teeth, eq.(4)",9.98,9.98,+0.0000,rc,"L04-046 Table 1 p.6, eq.(4) p.7"
+VII-23.87,tsperr,Jeong 2023 i_2 eq.(5),6.2,6.2,+0.0000,rc,L04-046 eq.(5) p.7
+VII-23.88,tsperr,Jeong 2023 planetary step (z_r+z_s)/z_r,,1.61,,rc,L04-046 Table 1 p.6
+VII-23.89,tsperr,Jeong 2023 measured step 997.76/619.61,1.61,1.61,+0.0000,rc,L04-046 Table 4 p.12
+VII-23.90,tsperr,Jeong 2023 product of Table 2 stage values 1.64 x 2.76 x 4.53,,20.5,,rc,L04-046 Table 2 p.8
+VII-23.91,tsperr,Jeong 2023 output stage 51/29,,1.759,,rc,L04-046 Table 1 p.6
+VII-23.92,tsperr,Jeong 2023 final stage 67/19,,3.526,,rc,L04-046 Table 1 p.6
+VII-23.95,tspwhy,Rosenberger HWFET: ratio gain minus WLTC-sized mass penalty [%],,1.8,,rc,"L04-058 p.22 (+3.11 %), p.20 (1.28 %, WLTC)"
+VII-23.96,tsperr,Jeong 2023 Table 9 first-gear efficiency from printed T and n [%],94.13,53.1,-0.4359,rc,L04-046 Table 9 p.16; text prints 94.13 %
+VII-23.97,tsperr,Jeong 2023 Table 9 'second' row speed ratio 1996.2/199.9,,9.99,,rc,L04-046 Table 9 p.16; the second gear is 6.2 (Table 4 p.12)
+VII-23.98,tspratio,road speed where 1st-gear axle torque at 370 kW falls to 6800 Nm [km/h],,72,,rc,370 kW (L10-017 Fig.2); TL RWD about 6800 Nm read from L10-017 Fig.4c p.5; losses ignored
+VII-23.99,tsptaycan,double-star assembly: z_r - z_s,,54,,S14,S14.3 (z_r - z_s)/n_p integer; 54 = 2 x 3^3
+VII-23.100,tsptaycan,C1 capacity at the same clamp with mu 0.10 [Nm],,727,,S12,S12.1 with the clamp of row .49 and CAL_S12_mu_d hot minimum 0.10
+VII-23.101,tsptaycan,C1 capacity at mu 0.10 / demand 1725 Nm,,0.42,,S12,"rows .46, .100; CAL_S12_S_T_rule asks 1.3"
+VII-23.102,tsperr,"Huang 2020 fixed ratio 9: speed at 12000 rpm, r 0.35 m [km/h]",,175.9,,rc,"L01-038 Table 2 p.5 (12000 rpm, 0.35 m, 220 km/h), Table 3 p.10 (i 9)"
+VII-23.103,tspshift,Chapter 9 synchroniser example slip energy [J] (row III-9.14),,201,,S09,ch09 sec:syncexample
+VII-23.105,tspquality,Brauer 2025 overlapping-shift phases summed 0.6 + 0.1 + 0.3 + 0.1 [s],,1.1,,rc,L10-047 p.18
+VII-23.106,tspwhy,Eaton two-speed with downsized motor: motor loss cut vs energy saving [ratio],,5,,rc,"L04-060 p.86 (motor loss -45 %, energy -9 %)"
+VII-23.108a,tsptaycan,"S12.9 t_ip, T_c,ip = T_m(n) at the motor, T_e,red = -280 Nm, 10700 rpm [s]",0.1,0.12,+0.2000,S12,"rows .51, .74; L10-017 p.19 (-280 Nm); Table 1 p.26 prints"
+VII-23.111a,tsptaycan,"S12.8 as written (inertia phase only), 10700 rpm [kJ]",21,8.8,-0.5810,S12,1/2 T_C1 dw t_ip with the printed t_ip; L10-017 Table 1 p.26 prints
+VII-23.108b,tsptaycan,"S12.9 t_ip, T_c,ip = T_m(n) at the motor, T_e,red = -280 Nm, 13900 rpm [s]",0.16,0.179,+0.1187,S12,"rows .51, .74; L10-017 p.19 (-280 Nm); Table 1 p.26 prints"
+VII-23.111b,tsptaycan,"S12.8 as written (inertia phase only), 13900 rpm [kJ]",31,14.1,-0.5452,S12,1/2 T_C1 dw t_ip with the printed t_ip; L10-017 Table 1 p.26 prints
+VII-23.108c,tsptaycan,"S12.9 t_ip, T_c,ip = T_m(n) at the motor, T_e,red = -280 Nm, 15300 rpm [s]",0.21,0.206,-0.0190,S12,"rows .51, .74; L10-017 p.19 (-280 Nm); Table 1 p.26 prints"
+VII-23.111c,tsptaycan,"S12.8 as written (inertia phase only), 15300 rpm [kJ]",34,18.5,-0.4559,S12,1/2 T_C1 dw t_ip with the printed t_ip; L10-017 Table 1 p.26 prints
+VII-23.112,tspfill,"depth of the torque-phase hole at constant motor power, 1 - 1/phi [-]",,0.476,,S17,row .35; wheel torque falls by the step when the load moves to the high gear at unchanged motor speed
+VII-23.113,tspfill,"rear axle torque before the upshift at 10700 rpm, 330 Nm x i_1 [Nm]",,5139,,S17,"rows .30, .74a"
+VII-23.114,tspfill,"rear axle torque with the load on C1 at 10700 rpm, 330 Nm x i_2 [Nm]",,2694,,S17,"rows .32, .74a"
+VII-23.115,tspfill,hole the front axle must fill [Nm],,2445,,rc,"rows .113, .114"
+VII-23.116,tspfill,"rear axle torque after the inertia phase, 610 Nm x i_2 at 5610 rpm [Nm]",,4977,,S17,"10700/phi = 5610 rpm < base speed 5792 rpm; rows .25, .32"
+VII-23.117,tspfill,motor speed after a 10700 rpm upshift [rpm],,5610,,S12,S12.9
+VII-23.118,tspshift,"S09.5 friction energy to synchronise the motor side, 13900 rpm upshift [kJ]",,33.1,,S09,"S09.5 E = 1/2 J_red dw^2; rows .51, .53"
+VII-23.104,tspshift,ratio of row .118 to the ch9 synchroniser example (201 J),,160,,rc,"rows .103, .118"
+VII-23.119,tsptaycan,road speed at 16000 rpm in 2nd [km/h],,272,,S17,rows .32
+VII-23.121,tspwhy,"Rosenberger HWFET: compromise vs two-speed, referred to the two-speed [%]",,3.21,,rc,L04-058 Table 4 p.22
+VII-23.122,tspwhy,Rosenberger HWFET: same referred to the compromise gear (as printed) [%],3.11,3.11,+0.0000,rc,L04-058 Table 4 p.22; p.22 prints +3.11
+VII-23.123,tspwhy,"Rosenberger WLTC: compromise vs two-speed, referred to the two-speed [%]",0.3,0.31,+0.0333,rc,L04-058 Table 4 p.22; prints +0.30
+VII-23.124,tsptaycan,"C1 friction area, 12 faces [mm2]",,57900,,S12,"L10-017 p.8 radii, six dual-sided plates"
+VII-23.125a,tsptaycan,"C1 specific energy, printed energy / area, 10700 rpm [J/mm2]",,0.36,,rc,L10-017 Table 1 p.26; row .124
+VII-23.126a,tsptaycan,"C1 mean specific power over TP+IP, 10700 rpm [W/mm2]",,1.45,,rc,L10-017 Table 1 p.26; row .124
+VII-23.125b,tsptaycan,"C1 specific energy, printed energy / area, 13900 rpm [J/mm2]",,0.54,,rc,L10-017 Table 1 p.26; row .124
+VII-23.126b,tsptaycan,"C1 mean specific power over TP+IP, 13900 rpm [W/mm2]",,1.73,,rc,L10-017 Table 1 p.26; row .124
+VII-23.125c,tsptaycan,"C1 specific energy, printed energy / area, 15300 rpm [J/mm2]",,0.59,,rc,L10-017 Table 1 p.26; row .124
+VII-23.126c,tsptaycan,"C1 mean specific power over TP+IP, 15300 rpm [W/mm2]",,1.63,,rc,L10-017 Table 1 p.26; row .124
+VII-23.127,tsperr,Rosenberger: motor power at 7342 rpm on the 335 Nm line [kW],,258,,rc,L04-058 p.11; row .84
+VII-23.128,tsperr,Rosenberger: road speed at which 2nd gear reaches the 8000 rpm base speed [km/h],,130.8,,rc,L04-058 pp.10-11; Table A1 p.29
+VII-23.129,tsptaycan,"ring torque in 1st (output of the set) at 610 Nm, -i_0 T_s [Nm]",,3290,,S14,S14.1 statics; equals carrier torque x phi
+VII-23.93,tsperr,front reducer from L10-017 Fig.3 teeth (98/46)(1 + 150/53),8.05,8.16,+0.0137,rc,L10-017 Fig.3 p.5 (teeth read from the figure image); Fig.2 p.4 prints 8.05
+VII-23.130,tsptaycan,"S17.1 speed bound at 14000 rpm, 260 km/h, r 0.368 [-]",,7.47,,rc,"L04-058 p.10 (14000 rpm, RWD car limited to 230 km/h); L10-017 p.17 (16000 rpm per Porsche)"
+VII-24.01,24.2 tab,"P2 installed EM power / ICE power, C segment",,0.8,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.02,24.2 tab,"P2 installed EM power / ICE power, E segment",,0.622222,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.03,24.2 tab,"P1P4 installed EM power / ICE power, C segment",,1.25,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.04,24.2 tab,"P1P4 installed EM power / ICE power, E segment",,0.733333,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.05,24.2 tab,"SP-DHT installed EM power / ICE power, C segment",,2.7,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.06,24.2 tab,"SP-DHT installed EM power / ICE power, E segment",,2.57778,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.07,24.2 tab,"PS-DHT installed EM power / ICE power, C segment",,1.9,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.08,24.2 tab,"PS-DHT installed EM power / ICE power, E segment",,1.95556,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.09,24.2 tab,"PS-DHT+4 installed EM power / ICE power, C segment",,0.8,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.10,24.2 tab,"PS-DHT+4 installed EM power / ICE power, E segment",,0.755556,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.11,24.2 tab,"MM-DHT-2 installed EM power / ICE power, C segment",,1.2,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.12,24.2 tab,"MM-DHT-2 installed EM power / ICE power, E segment",,1.2,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.13,24.2 tab,"MM-DHT-3 installed EM power / ICE power, C segment",,0.8,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.14,24.2 tab,"MM-DHT-3 installed EM power / ICE power, E segment",,0.666667,,rc,L04-050 Fig. 10 p.112; Table 5 p.107
+VII-24.15,24.2,"PS-DHT EM2 / PS-DHT+4 EM2 (lower bounds, C segment)",,3.25,,rc,L04-050 Table 7 p.116
+VII-24.16,24.2,"series-parallel generator EM1 / ICE power, C segment",,1.1,,rc,L04-050 Table 7 p.116; Table 5 p.107
+VII-24.17,24.3,"Accord engine to axle, clutch closed (65/19)(49/61)",2.748,2.74806,+0.0000,rc,L10-038 p.30 prints 2.748; L10-071 p.17 'about 2.75'
+VII-24.18,24.3,Accord motor to axle (65/19)(49/20),8.38,8.38158,+0.0002,rc,L10-038 p.30; L10-071 p.17 print 8.38
+VII-24.19,24.3,Accord generator to engine 66/34,1.94,1.94118,+0.0006,rc,"L10-038 p.30, L10-071 p.17 print 1.94"
+VII-24.20,24.3 erratum,motor to axle with the report's '39' driven gear (65/39)(49/20),,4.08333,,rc,L10-071 p.17 text
+VII-24.21,24.3,axle rpm per mph from 14 000 rpm motor at 128 mph,13.0,13.0495,+0.0038,rc,L10-071 p.17 'about 13 times'
+VII-24.22,24.3,implied rolling radius [m] (not printed in the chapter),,0.327134,,rc,from VII-24.21
+VII-24.23,24.3 erratum,"road speed at 2000 rpm engine, clutch closed [mph]",66.0,55.7714,-0.1550,rc,L10-071 p.17 and L10-038 p.30 print 66
+VII-24.24,24.3,same in km/h,,89.7554,,rc,
+VII-24.25,24.3,"road speed at 4000 rpm engine, clutch closed [mph]",112.0,111.543,-0.0041,rc,L10-071 p.17 prints 112
+VII-24.26,24.3,same in km/h,,179.511,,rc,
+VII-24.27,24.3,motor speed at 60 mph [rpm],6536.0,6562.5,+0.0041,rc,L10-038 p.30 prints 6536; L10-071 p.17 'about 6500'
+VII-24.28,24.3,128 mph in km/h,,205.996,,rc,L10-071 p.17
+VII-24.29,24.3,series path at the two machines' best points 0.94^2,,0.8836,,rc,L10-038 p.17 (>94 % motor+inverter); generator assumed equal
+VII-24.30,24.3,Accord motor / engine power 124/105,,1.18095,,rc,L10-071 p.16
+VII-24.31,24.6 WE,kG1 = (k1+1)/k1 kf,6.235,6.23542,+0.0001,S14,L10-018 eq. 16 p.8; Table 3 prints 6.235
+VII-24.32,24.6 WE,kG2 = k2/(k2+1) kf,2.961,2.96111,+0.0000,S14,L10-018 eq. 34 p.11; Table 3 prints 2.961
+VII-24.33,24.6 WE,step between the two fixed engine ratios kG1/kG2,,2.10577,,S14,
+VII-24.34,24.6 WE,wheel speed at 160 km/h [rpm],1130.0,1128.76,-0.0011,S01,S01.3 kinematics; Table 2 p.14 prints 1130
+VII-24.35,24.6 WE,engine speed in PH2 at 160 km/h [rpm],3340.0,3342.38,+0.0007,S14,eq. 37; Table 4 p.16 prints 3340
+VII-24.36,24.6 WE,MG1 speed in PH2 at 160 km/h [rpm],7100.0,7096.13,-0.0005,S14,eq. 20; Table 4 prints 7100
+VII-24.37,24.6 WE,MG1 speed in EV at 105 km/h [rpm],8870.0,8868.23,-0.0002,S14,eq. 2 p.5; Table 4 prints 8870
+VII-24.38,24.6 WE,MG2 speed in EV at 105 km/h [rpm] (magnitude),7900.0,7896.37,-0.0005,S14,eq. 3 p.5; Table 4 prints 7900
+VII-24.39,24.6 WE,EV speed at which MG1 reaches 10 000 rpm [km/h],,118.4,,S14,eq. 2; Table 3 limit
+VII-24.40,24.6 WE,"engine torque at the wheel, 1st, lossless [N m]",,1646.15,,S14,eq. 13 p.7
+VII-24.41,24.6 WE,"engine torque at the wheel, 1st, x 0.95 [N m]",1560.0,1563.84,+0.0025,rc,Table 4 p.16 prints about 1560
+VII-24.42,24.6 WE,"engine torque at the wheel, 2nd, lossless [N m]",,781.733,,S14,eq. 33 p.11
+VII-24.43,24.6 WE,"engine torque at the wheel, 2nd, x 0.95 [N m]",740.0,742.647,+0.0036,rc,Table 4 prints about 740
+VII-24.44,24.6 WE,"EV2 wheel torque, both machines, lossless [N m]",,4021.28,,S14,eq. 8 p.6
+VII-24.45,24.6 WE,EV2 wheel torque x 0.95 [N m],3820.0,3820.22,+0.0001,rc,Table 4 prints about 3820
+VII-24.46,24.6 WE,"eCVT1 wheel torque, engine + MG2, lossless [N m]",,3991.35,,S14,eq. 13 p.7
+VII-24.47,24.6 WE,eCVT1 wheel torque x 0.95 [N m],3790.0,3791.78,+0.0005,rc,Table 4 prints about 3790
+VII-24.48,24.6 WE,MG1 reaction torque T_ice/k1 [N m],,137.5,,S14,"eqs. 11, 42 pp.6, 13; selected 140"
+VII-24.49,24.6 WE,"MG2 torque needed by eq. 40 for 3600 N m, lossless [N m]",,183.288,,rc,eq. 40 p.13; no sheet sizes DHT machines (spec item)
+VII-24.50,24.6 WE,MG2 power by eq. 41 [kW],,65.1283,,rc,eq. 41 p.13
+VII-24.51,24.6 WE,MG1 power by eq. 45 [kW],,63.0137,,rc,eq. 45 p.13
+VII-24.52,24.6 WE,MG2 torque if the engine had no mechanical path at launch [N m],,337.711,,rc,book comparison
+VII-24.53,24.6 WE,reduction of MG2 torque bought by the engine's first-gear path,,0.457264,,rc,
+VII-24.54,24.6 WE,wheel torque for 35 % grade at 2357 kg [N m],,2933.59,,S01,"S01.2 at v = 0, Table 2"
+VII-24.55,24.6,2010 Prius engine-to-differential ratio at the mechanical point,,2.36004,,rc,L10-001 Table 2.6 p.42; = VI-21.95
+VII-24.56,24.6,2010 Prius MG2 to differential,,8.61497,,rc,L10-001 Table 2.6; = VI-21.94
+VII-24.57,24.7,Fusion eCVT: electric motor & controls / transmission system,,0.723028,,rc,L12-003 Table D-5 p.81; text p.79 'more than 70 %'
+VII-24.58,24.7,Fusion eCVT: AT clutches and controls deleted [USD],,571.93,,rc,"L12-003 Table D-5 p.82 (internal clutch, mechanical and electrical controls, TCM)"
+VII-24.59,24.7,power-split machine cost / P2 machine cost (ICCT Table 8),,2.24896,,rc,L04-006 Table 8 p.25
+VII-24.60,24.7,110 kW of machine at 20 USD/kW [USD],,2200,,rc,L02-006 Table 5.2 p.31; L04-050 Fig. 10
+VII-24.61,24.6 WE,output member C1/R2 speed at 105 km/h [rpm],,3037.07,,S14,"kf x wheel speed, Tables 2-3"
+VII-24.62,24.6 WE,engine speed at MP1 at 105 km/h [rpm],,4618.87,,S14,eq. 18 p.8
+VII-24.63,24.6 WE,"MG2 speed after the change to eCVT2 at MP1, 105 km/h [rpm]",,8731.56,,S14,eq. 21 p.9
+VII-24.64,24.6 WE,"MG2 speed swing across the change, (k2+1) n_e at MP1 [rpm]",,16627.9,,S14,"eqs. 3, 21"
+VII-24.65,24.2,"PS-DHT -> PS-DHT+4 machine power cut, E segment",,0.613636,,rc,L04-050 Fig. 10 p.112
+VII-24.66,24.2,"MM-DHT 2 PGS -> 3 PGS machine power cut, C segment",,0.333333,,rc,L04-050 Fig. 10 p.112
+VII-24.67,24.2,"MM-DHT 2 PGS -> 3 PGS machine power cut, E segment",,0.444444,,rc,L04-050 Fig. 10 p.112
+VII-24.68,24.2 erratum,PS-DHT C -> D increase (paper: approx. 21 %),0.21,0.210526,+0.0025,rc,L04-050 p.113
+VII-24.69,24.2 erratum,SP-DHT C -> D increase (paper: approx. 29.6 %),0.296,0.296296,+0.0010,rc,L04-050 p.113
+VII-24.70,24.2 erratum,MM-DHT 2 PGS C -> D increase (paper: approx. 16.7 %),0.167,0.166667,-0.0020,rc,L04-050 p.114
+VII-24.71,24.3,"Accord parallel path, two external meshes at 0.985",,0.970225,,rc,CAL_S14_eta_mesh default 0.985 external; L10-071 p.17 gear path
+VII-24.72,24.3,Accord vs 2007 Camry transaxle mass (not printed in the chapter),,0.0509259,,rc,L10-071 p.16
+VII-24.73,24.6 WE,EV speed at which MG2 reaches 10 000 rpm [km/h],,132.972,,S14,eq. 3; Table 3 limit
+VII-24.74,24.6 WE,grade torque / engine first-gear torque at the wheel (x 0.95),,1.87589,,rc,
+VII-24.75,24.7,"Ravigneaux + underdrive gear train and a 5-element clutch pack, Upendra's prices [USD]",,422,,rc,L02-006 Table 5.2 p.31
+VII-24.76,24.6,2010 Prius installed machine power / engine power (42+60)/73,,1.39726,,rc,L10-001 Table 2.1 p.6; p.3
+VII-24.77,24.6 WE,Chen two-mode installed machine power / engine power (65+70)/110,,1.22727,,rc,L10-018 Table 3 p.15
+VII-24.78,24.7,"PS-DHT machine power saved by the 4-speed, C segment [kW]",,110,,rc,L04-050 Fig. 10 p.112
+VII-24.80,24.4,on/off states of five shift elements 2^5,,32,,rc,L04-050 Table 4 p.107 uses 11
+VII-24.81,24.3,Accord generator / motor stator stack length 3.762/6.17,,0.609724,,rc,L10-071 p.18; L10-038 p.10
+VII-24.82,24.6 WE,MG2 to wheel k2 kf (not printed in the chapter),,10.66,,S14,"L10-018 eq. 3 p.5, Table 3"
+VII-24.83,24.6 WE,MG2 torque by eq. 40 with the 0.95 mechanical efficiency [N m],,201.062,,rc,eq. 40 p.13 with Table 3 efficiency; chosen 220 N m
+VII-25.01,25.1,LEAF motor bearing utilisation 10 400/11 000,0.945,0.945455,+0.0005,rc,"L10-006 p.10: 6207-like bearing, 11 000 rpm oil rating, motor max 10 400 rpm"
+VII-25.02,25.1,Camry motor bearing over-speed 14 000/12 000 - 1,0.17,0.166667,-0.0196,rc,"L10-006 p.5: interpolated rating 12 000 rpm, motor 14 000 rpm"
+VII-25.03,25.1,Camry planet needle over-speed 17 900/17 000 - 1,0.05,0.0529412,+0.0588,rc,"L10-006 p.6: planet 17 900 rpm, needle rated 17 000 rpm on oil"
+VII-25.04,25.2,"6210 cage slip at Dpw n = 31.5e4, low/high constant [m/s]",7.2,7.245,+0.0062,rc,L07-053 p.248 eq.(1) and Table 1 (printed Ve = 7.5); high constant gives 7.72
+VII-25.05,25.2,"cage slip at n dm = 2.1e6, low constant [m/s]",48,48.3,+0.0062,rc,L07-053 p.248; high constant gives 51.45 (book prints 48 to 51)
+VII-25.06,25.2,6207 n dm at catalogue oil limit 11 000 rpm [1e6 mm/min],0.59,0.5885,-0.0025,rc,"L07-054 p.B-24: 6207 35x72x17, 9 800 grease / 11 000 oil"
+VII-25.07,25.2,6207 steel-ball centrifugal force at 18 100 rpm [N],84,83.5405,-0.0055,rc,"L07-053 pp.250-251 Fc = KB n^2, KB = 25.5e-8 N for 6207; n from pack B9"
+VII-25.08,25.2,"same with Si3N4 ball, density 3.1/7.8 (3.3/7.8 gives 35.3) [N]",33,33.202,+0.0061,rc,L07-053 p.213 Table 1 densities 3.1-3.3 vs 7.8 g/cm3
+VII-25.09,25.2 WE,"largest dm at 18 100 rpm, 1.8e6 [mm]",99,99.4475,+0.0045,rc,S07 step 8 limit; pack B9
+VII-25.10,25.2 WE,"largest dm at 18 100 rpm, 2.1e6 [mm]",116,116.022,+0.0002,rc,S07 step 8 limit; pack B9
+VII-25.11,25.2 WE,"largest dm at 16 000 rpm, 1.8e6 (2.1e6 gives 131) [mm]",113,112.5,-0.0044,rc,"S07 step 8; Taycan 16 000 rpm L10-017 p.17, L04-051 p.1184"
+VII-25.38,25.2 WE,6207 n dm at 18 100 rpm [1e6 mm/min],0.968,0.96835,+0.0004,S07,S07 step 8 (S17.2)
+VII-25.39,25.2 WE,"6207 n/n_lim at 18 100 rpm, oil limit 11 000",1.65,1.64545,-0.0028,S07,S07 step 8; L07-054 p.B-24
+VII-25.12,25.2 WE,"6207 cage slip at 18 100 rpm, low constant [m/s]",22,22.2721,+0.0124,rc,eq. (25.1); high constant gives 23.7 (book prints 22 to 24)
+VII-25.40,25.2 WE,countershaft speed at 18 100 rpm [rpm],6927,6927.16,+0.0000,S17,S17 step 3; pack B9 31/81
+VII-25.13,25.2 WE,largest taper bore on the countershaft at 0.5e6 DN [mm],72,72.1796,+0.0025,rc,"L05-075 p.1 (DN on the bore, ruling 109e)"
+VII-25.14,25.3,apparent current density 3.85 A / 8.5 mm2 [A/mm2],0.45,0.452941,+0.0065,rc,L10-028 p.6 (printed 0.45)
+VII-25.15,25.3,"life ratio ceramic/steel balls, >200 h / 19.6 h (lower bound)",10,10.2041,+0.0204,rc,L10-098 p.69 Table 6
+VII-25.16,25.4,Oil A conductivity 7.25e-8 S/m in pS/m,72500,72500,+0.0000,rc,"L10-053 p.7 Table 1; Oil B 5.61e-8 -> 56100, Oil C 3.31e-9 -> 3310"
+VII-25.17,25.4,Oil B nu100 change fresh to aged [%],-23.9,-23.8988,-0.0001,rc,L10-053 p.7 Table 1 (printed -23.9)
+VII-25.18,25.4,WLTC efficiency spread C - A [points],0.72,0.72,-0.0000,rc,L10-054 p.7 (printed 0.72)
+VII-25.19,25.4,stator heat-transfer coefficient 1200/(0.2*20) [W/m2K],300,300,+0.0000,rc,L10-031 p.69115 (printed 300)
+VII-25.30,25.4,thermal conductivity ratio Group IV / Group I - 1,0.34,0.33945,-0.0016,rc,L10-054 p.7 Table 4 (146 vs 109 at 40 C)
+VII-25.20,25.5,"jet pressure at 150 m/s, metric eq.(9) [N/cm2]",987,986.842,-0.0002,rc,L05-095 pdf p.12 eq.(9); paper prints approx. 1014
+VII-25.36,25.5,"jet pressure at 500 ft/s, English eq.(9) [psi -> N/cm2]",1020,1019.94,-0.0001,rc,L05-095 pdf p.12: 500^2/169 = 1479 psi (printed 1480)
+VII-25.21,25.5,jet pressure at 32 m/s [N/cm2],45,44.9123,-0.0019,rc,eq.(25.2); 32 m/s from L10-054 p.5
+VII-25.41,25.6,B9 first-stage mesh frequency at 18 100 rpm [Hz],9352,9351.67,-0.0000,S21,S21.1; pack B9
+VII-25.42,25.6,B9 first-stage mesh frequency at 10 000 rpm [Hz],5167,5166.67,-0.0001,S21,S21.1; pack B9
+VII-25.34,25.6,"S21 premium TE target / held EDU target, 1.0/0.4",2.5,2.5,+0.0000,rc,S21 CAL_S21_TE_target; L10-024 pp.7-8
+VII-25.35,25.6,"S05 / S17 design-torque fractions, 0.6/0.3",2,2,+0.0000,rc,"CAL_S05_T_design, CAL_S17_T_design_NVH"
+VII-25.22,25.7,"Marano first mesh 23 vs motor order 24, separation [%]",4.3,4.34783,+0.0111,rc,L09-026 p.61
+VII-25.23,25.7,"Marano 3 x 9.98 vs order 30, separation [%]",0.2,0.2,-0.0000,rc,L09-026 p.61
+VII-25.24,25.7,Ueberbacher mesh order 5.6 vs motor order 6 [%],7.1,7.14286,+0.0060,rc,"L10-024 pp.14, 16"
+VII-25.25,25.7,"Ueberbacher sideband orders H*29/150, H=117 (others 23.20, 23.39, 23.78, 24.36)",22.62,22.62,+0.0000,rc,L10-024 p.9 Table 4 prints 22.63/23.21/23.4/23.79/24.37
+VII-25.43,25.7 WE,B9 second-stage order referred to motor,9.185,9.18519,+0.0000,S21,S21.1; pack B9
+VII-25.44,25.7 WE,B9 second-stage 2nd harmonic,18.37,18.3704,+0.0000,S21,S21.1; pack B9
+VII-25.45,25.7 WE,B9 second-stage 3rd harmonic,27.56,27.5556,-0.0002,S21,S21.1; pack B9
+VII-25.46,25.7 WE,B9 second-stage 4th harmonic,36.74,36.7407,+0.0000,S21,S21.1; pack B9
+VII-25.47,25.7 WE,B9 second-stage mesh frequency at 18 100 rpm [Hz],2771,2770.86,-0.0000,S21,S21.1; pack B9
+VII-25.26,25.7 WE,order 31 vs motor order 30 [%],3.3,3.33333,+0.0101,rc,pack B9 (3 pole pairs)
+VII-25.27,25.7 WE,2*O2 vs 18 [%] (4*O2 vs 36 identical),2.1,2.05761,-0.0202,rc,pack B9
+VII-25.28,25.7 WE,3*O2 vs 30 [%],8.1,8.14815,+0.0059,rc,pack B9
+VII-25.29,25.7 WE,slot order 54 vs 2*31 = 62 [%],13,12.9032,-0.0074,rc,pack B9 (54 slots)
+VII-25.31,25.2 conflict,"S07 / S17 steel-ball n dm limits, 1.8e6/1.0e6",1.8,1.8,+0.0000,rc,S07 step 8; CAL_S17_ndm_limit
+VII-25.32,25.2 WE,6207 margin to 1.8e6 at 18 100 rpm,1.86,1.85883,-0.0006,rc,S07 step 8
+VII-25.33,25.3 conflict,ratio of upper capacitive-current bounds 200/10,20,20,+0.0000,rc,L10-052 p.8 (5-10 mA); L10-019 p.9 (5-200 mA)
+VII-25.37,25.1,"Taycan rear machine speed at 260 km/h, i = 8, r = 0.368 m [rpm]",15000,14992.9,-0.0005,rc,"pack B10 (B10-S05, B10-S01); L04-051 p.1184 Table 4 rolling radius"

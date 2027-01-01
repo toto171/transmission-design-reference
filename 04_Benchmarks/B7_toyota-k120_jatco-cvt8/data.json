@@ -1,0 +1,457 @@
+{
+ "code": "B7",
+ "name": "Toyota Direct Shift-CVT (K120) and Jatco CVT8 (JF016E/JF017E)",
+ "variants": [
+  "Toyota Direct Shift-CVT (K120)",
+  "Jatco CVT8 JF016E (steel belt)",
+  "Jatco CVT8 JF017E (chain belt)"
+ ],
+ "type": "belt CVTs, transverse FWD (Toyota with launch gear; Jatco with torque converter and auxiliary planetary reverse)",
+ "pack_version": "0.1",
+ "built_utc": "2026-10-31T06:38:29Z",
+ "values": {
+  "k120_designation": {
+   "value": "Toyota Direct Shift-CVT (internal code K120 per task brief)",
+   "unit": "-",
+   "source": "B7-S01; B7-S02",
+   "confidence": "Medium",
+   "note": "Toyota pages name it 'Direct Shift-CVT' and do not print 'K120'; the code is from the brief."
+  },
+  "k120_supplier": {
+   "value": "Toyota Motor Corporation (manufacturing company not stated in the retrieved pages)",
+   "unit": "-",
+   "source": "B7-S02",
+   "confidence": "Medium",
+   "note": "Toyota announces it as Toyota's own development; manufacturer of the unit not stated"
+  },
+  "k120_type": {
+   "value": "belt CVT with a launch gear: gear drive when starting from a stop, belt drive for higher ratios, gear-to-belt changeover controlled with AT-derived shift control",
+   "unit": "-",
+   "source": "B7-S02; B7-S01",
+   "confidence": "High",
+   "note": "First passenger-car CVT with a launch gear (Toyota claim as of Feb 2018)"
+  },
+  "k120_ratio_spread": {
+   "value": 7.5,
+   "unit": "-",
+   "source": "B7-S02",
+   "confidence": "High",
+   "note": "Toyota release: 'class-leading gear ratio range of 7.5 for the 2.0-liter class'. The task brief gives 7.68: NOT confirmed by any retrieved Toyota document - see conflicts."
+  },
+  "k120_ratio_spread_gain": {
+   "value": 15,
+   "unit": "percent",
+   "source": "B7-S01",
+   "confidence": "High",
+   "note": "'increase ratio spread by 15% without performance deterioration' by adopting launch gears"
+  },
+  "k120_belt_angle": {
+   "value": 9,
+   "unit": "deg",
+   "source": "B7-S01",
+   "confidence": "High",
+   "note": "Page: 'reduction of the belt angle from 11 degrees to 9 degrees'. 11 deg is the previous belt; the new K120 belt is 9 deg. The task brief's 11 deg refers to the old belt."
+  },
+  "k120_shift_speed_gain": {
+   "value": 20,
+   "unit": "percent",
+   "source": "B7-S01",
+   "confidence": "High",
+   "note": "narrow belt angle plus smaller pulleys"
+  },
+  "k120_pulley_inertia_reduction": {
+   "value": 40,
+   "unit": "percent",
+   "source": "B7-S01",
+   "confidence": "High",
+   "note": "pulley downsizing, enabled by lower belt load"
+  },
+  "k120_fuel_economy_gain": {
+   "value": 6,
+   "unit": "percent",
+   "source": "B7-S01",
+   "confidence": "High",
+   "note": "'improved by six percent over the existing transmission system'"
+  },
+  "k120_launch_gear_ratio": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved Toyota pages (SAE/JSAE papers not retrieved)"
+  },
+  "k120_ratio_range_ends": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents"
+  },
+  "k120_final_drive": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents (owner's manual not retrieved)"
+  },
+  "k120_torque_capacity": {
+   "value": null,
+   "unit": "Nm",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents"
+  },
+  "k120_mass": {
+   "value": null,
+   "unit": "kg",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents"
+  },
+  "k120_belt_type_maker": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public; belt type is a metal V-belt by implication ('belt angle') but maker not stated"
+  },
+  "k120_pulley_centre_distance": {
+   "value": null,
+   "unit": "mm",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "k120_pulley_size": {
+   "value": null,
+   "unit": "mm",
+   "source": "",
+   "confidence": "",
+   "note": "not public (only 'pulley diameters reduced', inertia -40%)"
+  },
+  "k120_clamping_force_control": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "k120_fluid": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents (Toyota CVT Fluid FE expected per brief; owner's manual not retrieved)"
+  },
+  "k120_efficiency": {
+   "value": {
+    "fuel_economy_gain_percent": 6,
+    "belt_efficiency": "improved at low ratios by gear drive (no figure published)"
+   },
+   "unit": "mixed",
+   "source": "B7-S01",
+   "confidence": "Medium",
+   "note": "Manufacturer claim only; no measured map"
+  },
+  "jf016e_designation": {
+   "value": [
+    "Jatco CVT8 JF016E (steel belt, 250 Nm)",
+    "Jatco CVT8 JF017E (chain belt, 380 Nm)"
+   ],
+   "unit": "-",
+   "source": "B7-S03; B7-S04",
+   "confidence": "High",
+   "note": "CVT for 2.0-3.5 L FWD vehicles; also CVT8 HYBRID (1 motor, 2 clutches)"
+  },
+  "jf016e_supplier": {
+   "value": "JATCO Ltd, Fuji City, Shizuoka (head office); CVTs also built in China, Thailand and Mexico",
+   "unit": "-",
+   "source": "B7-S04",
+   "confidence": "Medium",
+   "note": "Which plant builds the JF016E: not stated"
+  },
+  "jf016e_pulley_ratio_range": {
+   "value": [
+    2.631,
+    0.378
+   ],
+   "unit": "-",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": "'Pulley ratios 2.631 - 0.378' in every JF016E table (Rogue, Duster, Outlander, Serena, Destinator)"
+  },
+  "jf016e_ratio_coverage": {
+   "value": 7.0,
+   "unit": "-",
+   "source": "B7-S05; B7-S03",
+   "confidence": "High",
+   "note": "Printed 7.0 (2.0-2.5 L class). Derived 2.631/0.378 = 6.960."
+  },
+  "jf016e_ratio_coverage_previous_cvt": {
+   "value": 6.0,
+   "unit": "-",
+   "source": "B7-S03; B7-S04",
+   "confidence": "High",
+   "note": "Jatco conventional CVT"
+  },
+  "jf016e_reverse_ratio": {
+   "value": 0.745,
+   "unit": "-",
+   "source": "B7-S05; B7-S06",
+   "confidence": "High",
+   "note": "'Reverse gear ratio 0.745' (Rogue, Outlander, Serena); this is the reverse reduction of the forward/reverse planetary, not a pulley ratio"
+  },
+  "jf016e_final_gear_ratio": {
+   "value": {
+    "Nissan Rogue (MY2021)": 5.694,
+    "Mitsubishi Outlander": 5.694,
+    "Renault Duster 4WD": 5.694,
+    "Nissan Serena (Dec 2022)": 5.385,
+    "Mitsubishi Destinator (2025)": 6.386
+   },
+   "unit": "-",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": "Application-specific; tables print 'Final gear ratio'."
+  },
+  "jf016e_overall_ratio_derived": {
+   "value": {
+    "Rogue/Outlander/Duster final 5.694: low (2.631 x 5.694)": 14.98,
+    "same: high (0.378 x 5.694)": 2.152,
+    "Serena 5.385: low": 14.17,
+    "Serena 5.385: high": 2.036,
+    "Destinator 6.386: low": 16.8,
+    "Destinator 6.386: high": 2.414
+   },
+   "unit": "-",
+   "source": "derived from B7-S05; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": "DERIVED: pulley ratio x printed final gear ratio; does not include the torque-converter ratio."
+  },
+  "jf016e_torque_capacity": {
+   "value": 250,
+   "unit": "Nm",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08; B7-S04",
+   "confidence": "High",
+   "note": "All JF016E tables; variator note: 'the variator of the JF016E, with a torque capacity of 250 Nm, uses a steel belt'"
+  },
+  "jf017e_torque_capacity": {
+   "value": 380,
+   "unit": "Nm",
+   "source": "B7-S04",
+   "confidence": "High",
+   "note": "'JF017E, with a large torque capacity of 380 Nm, uses a chain belt'; CVT8 was developed to cover up to 380 Nm"
+  },
+  "jf016e_torque_converter_diameter": {
+   "value": {
+    "Rogue": 236,
+    "Outlander": 236,
+    "Serena": 236,
+    "Destinator": 236,
+    "Duster": 235
+   },
+   "unit": "mm",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": ""
+  },
+  "jf016e_mass_wet": {
+   "value": {
+    "Rogue 2WD": 94.0,
+    "Rogue 4WD": 94.8,
+    "Outlander 2WD": 94.0,
+    "Outlander 4WD": 94.8,
+    "Duster 4WD": 95.2,
+    "Serena 2WD": 95.1,
+    "Serena 4WD": 95.6,
+    "Destinator": 93.2
+   },
+   "unit": "kg",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": "'Weight (wet)' as printed by Jatco; includes torque converter and fluid by implication of 'wet' (not defined in the tables)"
+  },
+  "jf016e_overall_length": {
+   "value": {
+    "Rogue": 362.3,
+    "Outlander": 362.3,
+    "Serena": 358.8,
+    "Duster 4WD": 375.2,
+    "Destinator": 372.2
+   },
+   "unit": "mm",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": "'Overall length' as printed; application-specific housing/converter"
+  },
+  "jf016e_pulley_centre_distance": {
+   "value": 173,
+   "unit": "mm",
+   "source": "B7-S07",
+   "confidence": "Medium-high",
+   "note": "Jatco technical journal (CVT-X article): 'the distance between the pulley shafts ... 173 mm for the CVT8'. CVT-X: 210 mm first estimate, 180 mm final."
+  },
+  "jf016e_belt_type": {
+   "value": "steel belt, narrow-pulley design with reshaped belt elements (JF016E); chain belt (JF017E)",
+   "unit": "-",
+   "source": "B7-S04",
+   "confidence": "High",
+   "note": "Jatco says it adopted a newly developed belt that transmits torque efficiently on a small wrap diameter; the belt maker is not named"
+  },
+  "jf016e_belt_maker": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents"
+  },
+  "jf016e_clamping_force_control": {
+   "value": "hydraulic pressure control of each pulley by a control valve; new control valve with two-tier layout (three-tier before), spool valves reduced from 12 to 8, reduced leakage permitting a small-discharge oil pump; shift-by-wire selector on later applications",
+   "unit": "-",
+   "source": "B7-S04; B7-S06; B7-S05",
+   "confidence": "Medium-high",
+   "note": "Control logic, pressure levels and sensor concept not published. The Rogue table's 'Control system: Electric' refers to the electric (shift-by-wire) selector, not to clamping."
+  },
+  "jf016e_pump": {
+   "value": "miniaturised oil pump (small discharge, enabled by lower control-valve leakage)",
+   "unit": "-",
+   "source": "B7-S03; B7-S04",
+   "confidence": "Medium",
+   "note": "Displacement not published"
+  },
+  "jf016e_friction_reduction": {
+   "value": 40,
+   "unit": "percent",
+   "source": "B7-S03",
+   "confidence": "Medium",
+   "note": "Approx. 40% CVT friction reduction vs a conventional Jatco CVT of the same class, in-house measurement (2.0-2.5 L class)"
+  },
+  "jf016e_fluid": {
+   "value": "newly developed low-viscosity oil (name not stated)",
+   "unit": "-",
+   "source": "B7-S03",
+   "confidence": "Medium",
+   "note": "Nissan NS-3 per the brief: not confirmed by a retrieved document; quantity not public"
+  },
+  "jf016e_efficiency": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public; no measured map (ANL D3 not reachable, B7-S09). For the CVT-X (not CVT8) Jatco claims >90% transmission efficiency and 30% lower mechanical losses (B7-S07)"
+  },
+  "jf016e_production_applications": {
+   "value": {
+    "Nissan Rogue (new generation)": "released North America Oct 2020 for MY2021 (PR25 engine)",
+    "Nissan Serena": "released Japan Dec 2022 (MR20 engine)",
+    "Mitsubishi Destinator": "Indonesia from Jul 2025 (1.5 L turbo)",
+    "Renault Duster": "in JTR21",
+    "Mitsubishi Outlander": "in JTR21"
+   },
+   "unit": "-",
+   "source": "B7-S05; B7-S06; B7-S07; B7-S08",
+   "confidence": "High",
+   "note": "JF016E start-of-production year: not stated in retrieved documents"
+  },
+  "cvt8_family_hybrid": {
+   "value": "CVT8 HYBRID: torque converter replaced by a donut-shaped motor with a dry multi-plate engine clutch (Clutch 1) inside; the forward/reverse clutch (Clutch 2) is re-used as the launch clutch",
+   "unit": "-",
+   "source": "B7-S04",
+   "confidence": "High",
+   "note": "Jointly developed with Nissan"
+  },
+  "teardown_cost": {
+   "value": null,
+   "unit": "USD",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents; EPA/FEV CVT teardown report not located"
+  },
+  "part_count": {
+   "value": {
+    "CVT8 components reviewed": "about 300 of about 500"
+   },
+   "unit": "-",
+   "source": "B7-S03",
+   "confidence": "Medium",
+   "note": "Jatco: 'reviewed approximately 300 CVT components out of a total of approximately 500' - indicates ~500 components"
+  },
+  "bosch_pushbelt_eindhoven_efficiency": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not retrieved: no Bosch/Eindhoven document located (search budget exhausted)"
+  }
+ },
+ "applications": [
+  {
+   "vehicle": "Nissan Rogue (new generation, MY2021)",
+   "engine": "PR25 (displacement not stated in the Jatco text)",
+   "engine_torque_Nm": null,
+   "kerb_mass_kg": null,
+   "tyres_front_rear": null,
+   "final_drive_ratio": 5.694,
+   "transmission": "Jatco CVT8 JF016E",
+   "source": "B7-S05",
+   "note": "engine torque not printed in the Jatco source"
+  },
+  {
+   "vehicle": "Nissan Serena (Dec 2022)",
+   "engine": "MR20 (2.0 l)",
+   "engine_torque_Nm": null,
+   "kerb_mass_kg": null,
+   "tyres_front_rear": null,
+   "final_drive_ratio": 5.385,
+   "transmission": "Jatco CVT8 JF016E",
+   "source": "B7-S07",
+   "note": "engine torque not printed in the Jatco source"
+  },
+  {
+   "vehicle": "Mitsubishi Destinator (Indonesia, Jul 2025)",
+   "engine": "1.5 l turbo",
+   "engine_torque_Nm": null,
+   "kerb_mass_kg": null,
+   "tyres_front_rear": null,
+   "final_drive_ratio": 6.386,
+   "transmission": "Jatco CVT8 JF016E",
+   "source": "B7-S08",
+   "note": "engine torque not printed in the Jatco source"
+  },
+  {
+   "vehicle": "Renault Duster (4WD)",
+   "engine": "not stated",
+   "engine_torque_Nm": null,
+   "kerb_mass_kg": null,
+   "tyres_front_rear": null,
+   "final_drive_ratio": 5.694,
+   "transmission": "Jatco CVT8 JF016E",
+   "source": "B7-S06",
+   "note": ""
+  },
+  {
+   "vehicle": "Mitsubishi Outlander",
+   "engine": "not stated",
+   "engine_torque_Nm": null,
+   "kerb_mass_kg": null,
+   "tyres_front_rear": null,
+   "final_drive_ratio": 5.694,
+   "transmission": "Jatco CVT8 JF016E",
+   "source": "B7-S06",
+   "note": ""
+  },
+  {
+   "vehicle": "2.0 l Dynamic Force engine + Direct Shift-CVT combination (vehicle not named in the source)",
+   "engine": "2.0 l Dynamic Force direct-injection 4-cyl",
+   "engine_torque_Nm": null,
+   "kerb_mass_kg": null,
+   "tyres_front_rear": null,
+   "final_drive_ratio": null,
+   "transmission": "Toyota Direct Shift-CVT",
+   "source": "B7-S02",
+   "note": "Toyota release pairs the new 2.0 l engine with the CVT; vehicle data (e.g. Corolla) not retrieved"
+  }
+ ],
+ "sources_file": "sources.csv",
+ "status": "JF016E well covered; K120 only qualitative (no spec table found)"
+}

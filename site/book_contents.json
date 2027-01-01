@@ -1,0 +1,286 @@
+{
+ "pages": 560,
+ "parts": [
+  {
+   "part": "I",
+   "title": "Foundations",
+   "chapters": [
+    {
+     "n": "1",
+     "title": "What a transmission is for",
+     "page": 33
+    },
+    {
+     "n": "2",
+     "title": "Friction, film and traction",
+     "page": 49
+    },
+    {
+     "n": "3",
+     "title": "Gears, bearings, synchronisers and noise",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "part": "II",
+   "title": "Component design for life",
+   "chapters": [
+    {
+     "n": "4",
+     "title": "Gear rating and micro-geometry",
+     "page": 91
+    },
+    {
+     "n": "5",
+     "title": "Shafts, splines and bearings",
+     "page": 99
+    },
+    {
+     "n": "6",
+     "title": "Housings, joints, fits and tolerance stacks",
+     "page": 107
+    },
+    {
+     "n": "7",
+     "title": "Materials and heat treatment",
+     "page": 115
+    }
+   ]
+  },
+  {
+   "part": "III",
+   "title": "Manual and automated manual gearboxes",
+   "chapters": [
+    {
+     "n": "8",
+     "title": "Layouts and the shift system",
+     "page": 123
+    },
+    {
+     "n": "9",
+     "title": "Synchronisers",
+     "page": 129
+    },
+    {
+     "n": "10",
+     "title": "Dry clutch, dual-mass flywheel and AMT",
+     "page": 137
+    }
+   ]
+  },
+  {
+   "part": "IV",
+   "title": "Torque-converter automatics",
+   "chapters": [
+    {
+     "n": "11",
+     "title": "The torque converter",
+     "page": 147
+    },
+    {
+     "n": "12",
+     "title": "Lock-up, dampers and shudder",
+     "page": 159
+    },
+    {
+     "n": "13",
+     "title": "Planetary gearsets",
+     "page": 173
+    },
+    {
+     "n": "14",
+     "title": "Hydraulic control and the clutch-to-clutch shift",
+     "page": 189
+    }
+   ]
+  },
+  {
+   "part": "V",
+   "title": "Dual-clutch transmissions",
+   "chapters": [
+    {
+     "n": "15",
+     "title": "The dual-clutch architecture",
+     "page": 209
+    },
+    {
+     "n": "16",
+     "title": "The wet clutch",
+     "page": 221
+    },
+    {
+     "n": "17",
+     "title": "Controlling the dual-clutch shift",
+     "page": 233
+    }
+   ]
+  },
+  {
+   "part": "VI",
+   "title": "Continuously variable transmissions",
+   "chapters": [
+    {
+     "n": "18",
+     "title": "The pushbelt and chain variator",
+     "page": 251
+    },
+    {
+     "n": "19",
+     "title": "Controlling the variator",
+     "page": 271
+    },
+    {
+     "n": "20",
+     "title": "The traction drive and the toroidal variator",
+     "page": 289
+    },
+    {
+     "n": "21",
+     "title": "The power-split eCVT",
+     "page": 311
+    }
+   ]
+  },
+  {
+   "part": "VII",
+   "title": "Electrified drives",
+   "chapters": [
+    {
+     "n": "22",
+     "title": "The EV reducer and the e-axle",
+     "page": 327
+    },
+    {
+     "n": "23",
+     "title": "Two-speed EV transmissions",
+     "page": 341
+    },
+    {
+     "n": "24",
+     "title": "Dedicated hybrid transmissions",
+     "page": 357
+    },
+    {
+     "n": "25",
+     "title": "High-speed bearings, lubrication and NVH of electric drives",
+     "page": 373
+    }
+   ]
+  },
+  {
+   "part": "VIII",
+   "title": "Driveline",
+   "chapters": [
+    {
+     "n": "26",
+     "title": "Final drives",
+     "page": 391
+    },
+    {
+     "n": "27",
+     "title": "Differentials and limited-slip devices",
+     "page": 399
+    },
+    {
+     "n": "28",
+     "title": "AWD couplings",
+     "page": 407
+    },
+    {
+     "n": "29",
+     "title": "Transfer cases and portal axles",
+     "page": 417
+    }
+   ]
+  },
+  {
+   "part": "IX",
+   "title": "Racing and drag transmissions",
+   "chapters": [
+    {
+     "n": "30",
+     "title": "Dog clutches and sequential gearboxes",
+     "page": 423
+    },
+    {
+     "n": "31",
+     "title": "Seamless shift",
+     "page": 431
+    },
+    {
+     "n": "32",
+     "title": "Racing clutches",
+     "page": 437
+    },
+    {
+     "n": "33",
+     "title": "Drag automatics and stackable planetaries",
+     "page": 443
+    }
+   ]
+  },
+  {
+   "part": "X",
+   "title": "Development and synthesis",
+   "chapters": [
+    {
+     "n": "34",
+     "title": "From duty cycle to validation plan",
+     "page": 449
+    },
+    {
+     "n": "35",
+     "title": "Weight, cost and the benchmark band",
+     "page": 455
+    },
+    {
+     "n": "36",
+     "title": "The architectures compared, and what electrification does to each",
+     "page": 459
+    }
+   ]
+  },
+  {
+   "part": "XI",
+   "title": "Reference",
+   "chapters": [
+    {
+     "n": "A",
+     "title": "Notation",
+     "page": 467
+    },
+    {
+     "n": "B",
+     "title": "Formula reference",
+     "page": 527
+    },
+    {
+     "n": "C",
+     "title": "Errata and conflicts",
+     "page": 531
+    },
+    {
+     "n": "D",
+     "title": "The library",
+     "page": 537
+    },
+    {
+     "n": "E",
+     "title": "Verified numbers",
+     "page": 553
+    },
+    {
+     "n": "F",
+     "title": "Sheet index",
+     "page": 555
+    },
+    {
+     "n": "G",
+     "title": "Indian regulation",
+     "page": 557
+    }
+   ]
+  }
+ ]
+}

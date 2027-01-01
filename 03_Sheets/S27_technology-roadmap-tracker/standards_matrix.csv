@@ -1,0 +1,94 @@
+sheet,standard,edition_implemented,edition_current,status,edition_source
+(S27 list),AIS-003,see REG-IN-004,,catalogue_not_checked,S27 SPEC section 5 step 2; L13 manifest
+(S27 list),AIS-039,see REG-IN-006,,catalogue_not_checked,S27 SPEC section 5 step 2; L13 manifest
+(S27 list),AIS-053,see REG-IN-007,,catalogue_not_checked,S27 SPEC section 5 step 2; L13 manifest
+(S27 list),AIS-137,see REG-IN-001,,catalogue_not_checked,S27 SPEC section 5 step 2; L13 manifest
+(S27 list),ISO 1328-1,2013,,catalogue_not_checked,S27 SPEC section 5 step 2
+(S27 list),ISO 286-2,2010,,catalogue_not_checked,S27 SPEC section 5 step 2
+(S27 list),ISO/TS 6336-21,2022,,catalogue_not_checked,S27 SPEC section 5 step 2
+(S27 list),VDI 2230-1,2015,,catalogue_not_checked,S27 SPEC section 5 step 2
+S01,ISO 21771,,,edition_unstated,edition not stated in the SPEC
+S01,SAE J2263,,,edition_unstated,edition not stated in the SPEC
+S01,SAE J2807,,,edition_unstated,edition not stated in the SPEC
+S02,ASTM E1049,,,edition_unstated,edition not stated in the SPEC
+S02,GTR 15,,,edition_unstated,edition not stated in the SPEC
+S02,ISO 21771,,,edition_unstated,edition not stated in the SPEC
+S02,ISO 281,2007,,catalogue_not_checked,S27 SPEC section 5 step 2
+S02,ISO 6336-6,2019,,catalogue_not_checked,S02 SPEC
+S03,DIN 3960,,,edition_unstated,edition not stated in the SPEC
+S03,DIN 3992,,,edition_unstated,edition not stated in the SPEC
+S03,ISO 1328,,,edition_unstated,edition not stated in the SPEC
+S03,ISO 21771,,,edition_unstated,edition not stated in the SPEC
+S03,ISO 54,,,edition_unstated,edition not stated in the SPEC
+S03,ISO 6336-2,2019,,catalogue_not_checked,S03 SPEC
+S03,ISO 6336-6,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,AGMA 2101,,,edition_unstated,edition not stated in the SPEC
+S04,API GL-4,,,edition_unstated,"edition not stated in the SPEC (service category, not an edition)"
+S04,DIN 3990,,,edition_unstated,edition not stated in the SPEC
+S04,ISO 1328,,,edition_unstated,edition not stated in the SPEC
+S04,ISO 14179-2,,,edition_unstated,edition not stated in the SPEC
+S04,ISO 6336,,,edition_unstated,edition not stated in the SPEC
+S04,ISO 6336-1,"2019 (default) / 2006 (iso_edition switch, benchmark L07-009)",,catalogue_not_checked,S04 SPEC
+S04,ISO 6336-2,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,ISO 6336-3,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,ISO 6336-5,2016,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,ISO 6336-6,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,ISO/TS 6336-20,2022,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,ISO/TS 6336-22,2018,,catalogue_not_checked,S27 SPEC section 5 step 2
+S04,ISO/TS 6336-4,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S05,ISO 1328,,,edition_unstated,edition not stated in the SPEC
+S05,ISO 6336-1,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S06,DIN 5466,,,edition_unstated,edition not stated in the SPEC
+S06,DIN 5480,,,edition_unstated,edition not stated in the SPEC
+S06,DIN 6892,,,edition_unstated,edition not stated in the SPEC
+S06,DIN 7190,2017,,catalogue_not_checked,S06 SPEC
+S06,DIN 743,2012,,catalogue_not_checked,S27 SPEC section 5 step 2
+S06,DIN 743-1,,,edition_unstated,edition not stated in the SPEC
+S06,DIN 743-2,,,edition_unstated,edition not stated in the SPEC
+S06,DIN 743-3,,,edition_unstated,edition not stated in the SPEC
+S07,ISO 281,2007,,catalogue_not_checked,S07 SPEC
+S07,ISO 4406,,,edition_unstated,edition not stated in the SPEC
+S07,ISO/TS 16281,2008,,catalogue_not_checked,S07 SPEC
+S08,AGMA 2003,,,edition_unstated,edition not stated in the SPEC
+S08,AGMA 2003-C10,,,edition_unstated,edition not stated in the SPEC
+S08,AGMA 2005,,,edition_unstated,edition not stated in the SPEC
+S08,API GL-5,,,edition_unstated,"edition not stated in the SPEC (service category, not an edition)"
+S08,ISO 10300,2023,,catalogue_not_checked,S27 SPEC section 5 step 2
+S08,ISO 10300-1,,,edition_unstated,edition not stated in the SPEC
+S08,ISO 23509,2016,,catalogue_not_checked,S27 SPEC section 5 step 2
+S08,ISO 6336-5,2016,,catalogue_not_checked,S27 SPEC section 5 step 2
+S08,VDI 2230,,,edition_unstated,edition not stated in the SPEC
+S11,SAE J2487,,,edition_unstated,edition not stated in the SPEC
+S12,JASO M349,,,edition_unstated,edition not stated in the SPEC
+S13,SAE J643,,,edition_unstated,edition not stated in the SPEC
+S14,ISO 6336-1,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S17,FMVSS 114,,,edition_unstated,edition not stated in the SPEC
+S17,ISO 6336-6,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S18,API GL-4,,,edition_unstated,"edition not stated in the SPEC (service category, not an edition)"
+S18,ISO/TR 14179-1,,,edition_unstated,edition not stated in the SPEC
+S18,ISO/TR 14179-2,,,edition_unstated,edition not stated in the SPEC
+S19,API GL-4,,,edition_unstated,"edition not stated in the SPEC (service category, not an edition)"
+S19,ISO/TS 6336-20,2022,,catalogue_not_checked,S27 SPEC section 5 step 2
+S20,AGMA 925,,,edition_unstated,edition not stated in the SPEC
+S20,API GL-4,,,edition_unstated,"edition not stated in the SPEC (service category, not an edition)"
+S20,API GL-5,,,edition_unstated,"edition not stated in the SPEC (service category, not an edition)"
+S20,ASTM D130,,,edition_unstated,edition not stated in the SPEC
+S20,ASTM D341,,,edition_unstated,edition not stated in the SPEC
+S20,ISO 4406,,,edition_unstated,edition not stated in the SPEC
+S20,ISO/TS 6336-22,2018,,catalogue_not_checked,S27 SPEC section 5 step 2
+S20,SAE J306,,,edition_unstated,edition not stated in the SPEC
+S22,VDI 2230,2015,,catalogue_not_checked,S22 SPEC
+S23,DIN 3967,,,edition_unstated,edition not stated in the SPEC
+S23,ISO 1328,,,edition_unstated,edition not stated in the SPEC
+S23,ISO 286,,,edition_unstated,edition not stated in the SPEC
+S23,ISO 286-1,2010,,catalogue_not_checked,S27 SPEC section 5 step 2
+S23,ISO 492,,,edition_unstated,edition not stated in the SPEC
+S24,AGMA 923,,,edition_unstated,edition not stated in the SPEC
+S24,ISO 1328,,,edition_unstated,edition not stated in the SPEC
+S24,ISO 6336-5,2016,,catalogue_not_checked,S27 SPEC section 5 step 2
+S24,ISO/TS 6336-4,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S25,AIAG-VDA FMEA handbook,,,edition_unstated,"edition not stated in the SPEC; C11-002 lists the 1st edition, 2019 (cited, not held)"
+S25,ISO 6336-6,2019,,catalogue_not_checked,S27 SPEC section 5 step 2
+S25,MIL-HDBK-338B,B,,catalogue_not_checked,S25 SPEC designation (revision letter); L11-003 manifest 1998
+S25,MIL-STD-1629A,A,,catalogue_not_checked,S25 SPEC designation (revision letter); L11-026 manifest 1980
+S25,SAE J1739,,,edition_unstated,edition not stated in the SPEC

@@ -1,0 +1,508 @@
+status,file,line,nth,sheet,printed,row,sheet_value,dev_pct,rounding,source,json,replacement,reason
+remainder,ch01_what-a-transmission-is-for.tex,177,1,S01,"71\,km/h",,,,,,,,"no S01 row with this value; row II-5.40 carries it under sheet ""S07"" (not a S01 result)"
+patch,ch01_what-a-transmission-is-for.tex,341,1,S01,3.74,I-1.04,3.73984,0.0043,,tools/PartI_recompute.csv I-1.04,,"3.74\,\rc{I-1.04}",
+patch,ch01_what-a-transmission-is-for.tex,342,1,S01,1.16,I-1.05,1.15785,0.1857,,tools/PartI_recompute.csv I-1.05,,"1.16\,\rc{I-1.05}",
+patch,ch01_what-a-transmission-is-for.tex,345,1,S01,1278\unit{N},I-1.06,1278.08,-0.0063,,tools/PartI_recompute.csv I-1.06,,"1278\unit{N}\,\rc{I-1.06}",
+patch,ch01_what-a-transmission-is-for.tex,346,1,S01,162\unit{N},I-1.07,161.865,0.0834,,tools/PartI_recompute.csv I-1.07,,"162\unit{N}\,\rc{I-1.07}",
+patch,ch01_what-a-transmission-is-for.tex,346,2,S01,1440\unit{N},I-1.08,1439.95,0.0035,,tools/PartI_recompute.csv I-1.08,,"1440\unit{N}\,\rc{I-1.08}",
+patch,ch01_what-a-transmission-is-for.tex,347,1,S01,"461\unit{N\,m}",I-1.09,460.784,0.0469,,tools/PartI_recompute.csv I-1.09,,"461\unit{N\,m}\,\rc{I-1.09}",
+patch,ch01_what-a-transmission-is-for.tex,348,1,S01,2.48,I-1.10,2.47733,0.1078,,tools/PartI_recompute.csv I-1.10,,"2.48\,\rc{I-1.10}",
+patch,ch01_what-a-transmission-is-for.tex,348,2,S01,0.77,I-1.11,0.766976,0.3943,,tools/PartI_recompute.csv I-1.11,,"0.77\,\rc{I-1.11}",
+remainder,ch01_what-a-transmission-is-for.tex,362,1,S01,16.70^\circ,,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+remainder,ch01_what-a-transmission-is-for.tex,363,1,S01,4383\unit{N},,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+patch,ch01_what-a-transmission-is-for.tex,364,1,S01,"1403\unit{N\,m}",I-T1.1-HD-7,1.40278,0.0157,,tools/PartI_recompute.csv I-T1.1-HD-7,,"1403\unit{N\,m}\,\rc{I-T1.1-HD-7}",
+remainder,ch01_what-a-transmission-is-for.tex,364,2,S01,7.54,,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+remainder,ch01_what-a-transmission-is-for.tex,365,1,S01,2.33,,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+patch,ch01_what-a-transmission-is-for.tex,369,1,S01,8210\unit{N},I-1.17,8210.97,-0.0118,,tools/PartI_recompute.csv I-1.17,,"8210\unit{N}\,\rc{I-1.17}",
+patch,ch01_what-a-transmission-is-for.tex,370,1,S01,"2627\unit{N\,m}",I-1.18,2627.51,-0.0194,,tools/PartI_recompute.csv I-1.18,,"2627\unit{N\,m}\,\rc{I-1.18}",
+patch,ch01_what-a-transmission-is-for.tex,371,1,S01,14.1,I-1.19,14.1264,-0.1869,,tools/PartI_recompute.csv I-1.19,,"14.1\,\rc{I-1.19}",
+patch,ch01_what-a-transmission-is-for.tex,371,2,S01,4.37,I-1.20,4.3735,-0.0800,,tools/PartI_recompute.csv I-1.20,,"4.37\,\rc{I-1.20}",
+patch,ch01_what-a-transmission-is-for.tex,405,1,S01,2.632,I-1.21,2.63241,-0.0156,,tools/PartI_recompute.csv I-1.21,,"2.632\,\rc{I-1.21}",
+patch,ch01_what-a-transmission-is-for.tex,405,2,S01,1.759,I-1.22,1.75907,-0.0040,,tools/PartI_recompute.csv I-1.22,,"1.759\,\rc{I-1.22}",
+patch,ch02_friction-film-and-traction.tex,117,1,S20,3.6 \times 10^9,I-2.02,3.58491e+09,0.4209,,tools/PartI_recompute.csv I-2.02,,"3.6 \times 10^9\,\rc{I-2.02}",
+patch,ch02_friction-film-and-traction.tex,159,1,S20,0.6093,I-2.03,0.609306,-0.0010,,tools/PartI_recompute.csv I-2.03,,"0.6093\,\rc{I-2.03}",
+remainder,ch02_friction-film-and-traction.tex,166,1,S20,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch02_friction-film-and-traction.tex,180,1,S20,"2.689 \times 10^{8}\unit{Pa\,s}",I-2.04,2.68868e+08,0.0119,,tools/PartI_recompute.csv I-2.04,,"2.689 \times 10^{8}\unit{Pa\,s}\,\rc{I-2.04}",
+patch,ch02_friction-film-and-traction.tex,181,1,S20,"1.139 \times 10^{5}\unit{Pa\,s}",I-2.05,113889,0.0097,,tools/PartI_recompute.csv I-2.05,,"1.139 \times 10^{5}\unit{Pa\,s}\,\rc{I-2.05}",
+remainder,ch02_friction-film-and-traction.tex,190,1,S20,$10^{10.6}$,,,,,,,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+patch,ch02_friction-film-and-traction.tex,335,1,S20,2.2747 \times 10^{11}\unit{Pa},I-2.08,2.27473e+11,-0.0013,,tools/PartI_recompute.csv I-2.08,,"2.2747 \times 10^{11}\unit{Pa}\,\rc{I-2.08}",
+patch,ch02_friction-film-and-traction.tex,356,1,S20,"0.017\,10\unit{m}",I-2.09,0.017101,-0.0058,,tools/PartI_recompute.csv I-2.09,,"0.017\,10\unit{m}\,\rc{I-2.09}",
+patch,ch02_friction-film-and-traction.tex,357,1,S20,"0.025\,65\unit{m}",I-2.10,0.0256515,-0.0058,,tools/PartI_recompute.csv I-2.10,,"0.025\,65\unit{m}\,\rc{I-2.10}",
+patch,ch02_friction-film-and-traction.tex,358,1,S20,"0.010\,261\unit{m}",I-2.11,0.0102606,0.0039,,tools/PartI_recompute.csv I-2.11,,"0.010\,261\unit{m}\,\rc{I-2.11}",
+patch,ch02_friction-film-and-traction.tex,362,1,S20,0.4151\unit{mm},I-2.12,0.415086,0.0034,,tools/PartI_recompute.csv I-2.12,,"0.4151\unit{mm}\,\rc{I-2.12}",
+patch,ch02_friction-film-and-traction.tex,365,1,S20,2.301\unit{GPa},I-2.13,2.30056,0.0191,,tools/PartI_recompute.csv I-2.13,,"2.301\unit{GPa}\,\rc{I-2.13}",
+patch,ch02_friction-film-and-traction.tex,437,1,S20,5.3868\unit{m/s},I-2.14,5.38682,-0.0004,,tools/PartI_recompute.csv I-2.14,,"5.3868\unit{m/s}\,\rc{I-2.14}",
+patch,ch02_friction-film-and-traction.tex,444,1,S20,1.7310 \times 10^{-10},I-2.15,1.73098e-10,0.0012,,tools/PartI_recompute.csv I-2.15,runs[worked example].checks[RP-1255 §25.1 U].ours = 1.73098e-10,"1.7310 \times 10^{-10}\,\rc{I-2.15}",
+patch,ch02_friction-film-and-traction.tex,444,2,S20,5004.3,I-2.16,5004.4,-0.0020,,tools/PartI_recompute.csv I-2.16,runs[worked example].checks[RP-1255 §25.1 G].ours = 5004.4,"5004.3\,\rc{I-2.16}",
+patch,ch02_friction-film-and-traction.tex,444,3,S20,9.3953 \times 10^{-4},I-2.17,0.000939524,0.0006,,tools/PartI_recompute.csv I-2.17,runs[worked example].checks[RP-1255 §25.1 W (point)].ours = 0.000939524,"9.3953 \times 10^{-4}\,\rc{I-2.17}",
+patch,ch02_friction-film-and-traction.tex,445,1,S20,6.4268 \times 10^{-4},I-2.18,0.000642672,0.0012,,tools/PartI_recompute.csv I-2.18,runs[worked example].checks[RP-1255 §25.1 W' (line)].ours = 0.000642672,"6.4268 \times 10^{-4}\,\rc{I-2.18}",
+patch,ch02_friction-film-and-traction.tex,454,1,S20,0.9264\unit{\mu m},I-2.20a,0.926356,0.0047,,tools/PartI_recompute.csv I-2.20a,runs[worked example].checks[RP-1255 §25.1 gear pitch point h_min [µm] (22-18)].ours = 0.926356,"0.9264\unit{\mu m}\,\rc{I-2.20a}",
+patch,ch02_friction-film-and-traction.tex,455,1,S20,1.1589\unit{\mu m},I-2.20b,1.15892,-0.0017,,tools/PartI_recompute.csv I-2.20b,,"1.1589\unit{\mu m}\,\rc{I-2.20b}",
+patch,ch02_friction-film-and-traction.tex,456,1,S20,0.9558\unit{\mu m},I-2.20c,0.9558,0.0000,,tools/PartI_recompute.csv I-2.20c,runs[worked example].checks[§25.1 h_min as printed 0.655 µm and Λ 1.54 (with 1.174)].ours = 0.9558,"0.9558\unit{\mu m}\,\rc{I-2.20c}",
+patch,ch02_friction-film-and-traction.tex,462,1,S20,2.18,I-2.22,2.18344,-0.1575,,tools/PartI_recompute.csv I-2.22,,"2.18\,\rc{I-2.22}",
+patch,ch02_friction-film-and-traction.tex,463,1,S20,2.25,I-2.23,2.25284,-0.1261,,tools/PartI_recompute.csv I-2.23,,"2.25\,\rc{I-2.23}",
+remainder,ch02_friction-film-and-traction.tex,508,1,S20,1.03\unit{\mu m},,,,,,,,"no S20 row with this value; row II-4.17 carries it under sheet ""S04"" (not a S20 result)"
+remainder,ch02_friction-film-and-traction.tex,508,2,S20,2.43,,,,,,,,"no S20 row with this value; row II-5.93 carries it under sheet ""S07"" (not a S20 result)"
+remainder,ch02_friction-film-and-traction.tex,509,1,S20,"8\,\%",,,,,,,,"no S20 row with this value; row I-T1.1-UB80E-spread carries it under sheet ""S01"" (not a S20 result)"
+patch,ch02_friction-film-and-traction.tex,556,1,S20,9.617 \times 10^{-3},I-2.37,0.00961678,0.0023,,tools/PartI_recompute.csv I-2.37,,"9.617 \times 10^{-3}\,\rc{I-2.37}",
+patch,ch02_friction-film-and-traction.tex,556,2,S20,2.188\unit{GPa},I-2.38,2.18755,0.0206,,tools/PartI_recompute.csv I-2.38,,"2.188\unit{GPa}\,\rc{I-2.38}",
+remainder,ch02_friction-film-and-traction.tex,557,1,S20,"95\,\%",,,,,,,,"no S20 row with this value; row IV-11.11-eta7 carries it under sheet ""S13"" (not a S20 result)"
+remainder,ch02_friction-film-and-traction.tex,774,1,S20,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch02_friction-film-and-traction.tex,812,1,S20,0.055,,,,,,,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+remainder,ch02_friction-film-and-traction.tex,812,2,S20,1.66,,,,,,,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+remainder,ch02_friction-film-and-traction.tex,813,1,S20,0.27\unit{mm},,,,,,,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+remainder,ch02_friction-film-and-traction.tex,933,1,S20,"$2 \times 10^{10}$\,Pa\,s",,,,,,,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+patch,ch02_friction-film-and-traction.tex,935,1,S20,5.9 \times 10^{10}\unit{Pa},I-2.47,5.9255e+10,-0.4303,,tools/PartI_recompute.csv I-2.47,,"5.9 \times 10^{10}\unit{Pa}\,\rc{I-2.47}",
+patch,ch02_friction-film-and-traction.tex,982,1,S20,1.134,I-2.48,1.1341,-0.0088,,tools/PartI_recompute.csv I-2.48,,"1.134\,\rc{I-2.48}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,74,1,S03,17.1,I-3.01,17.0973,0.0158,,tools/PartI_recompute.csv I-3.01,,"17.1\,\rc{I-3.01}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,382,1,S18,"75\,W",I-3.18,75.362,-0.4803,,tools/PartI_recompute.csv I-3.18,,"75\,W\,\rc{I-3.18}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,389,1,S18,"119.4\unit{N\,m}",I-3.03,119.366,0.0285,,tools/PartI_recompute.csv I-3.03,,"119.4\unit{N\,m}\,\rc{I-3.03}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,390,1,S18,837.8\unit{rad/s},I-3.04,837.758,0.0050,,tools/PartI_recompute.csv I-3.04,,"837.8\unit{rad/s}\,\rc{I-3.04}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,391,1,S18,7.451,I-3.05,7.45135,-0.0047,,tools/PartI_recompute.csv I-3.05,,"7.451\,\rc{I-3.05}",
+remainder,ch03_gears-bearings-synchronisers-noise.tex,393,1,S18,0.1257,,,,,,,,no recompute row and no matching value in results/S18.json (worked-example number outside the benchmark runs)
+remainder,ch03_gears-bearings-synchronisers-noise.tex,394,1,S18,0.1324,,,,,,,,no recompute row and no matching value in results/S18.json (worked-example number outside the benchmark runs)
+patch,ch03_gears-bearings-synchronisers-noise.tex,395,1,S18,440\unit{W},I-3.06,439.95,0.0114,,tools/PartI_recompute.csv I-3.06,,"440\unit{W}\,\rc{I-3.06}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,396,1,S18,461\unit{W},I-3.07,461.361,-0.0782,,tools/PartI_recompute.csv I-3.07,,"461\unit{W}\,\rc{I-3.07}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,399,1,S03,4704\unit{N},I-3.09,4703.59,0.0087,,tools/PartI_recompute.csv I-3.09,,"4704\unit{N}\,\rc{I-3.09}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,400,1,S03,1889\unit{N},I-3.10,1888.95,0.0026,,tools/PartI_recompute.csv I-3.10,,"1889\unit{N}\,\rc{I-3.10}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,400,2,S03,2193\unit{N},I-3.11,2193.32,-0.0146,,tools/PartI_recompute.csv I-3.11,,"2193\unit{N}\,\rc{I-3.11}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,400,3,S03,"5069\,N",I-3.12,5068.71,0.0057,,tools/PartI_recompute.csv I-3.12,,"5069\,N\,\rc{I-3.12}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,401,1,S03,8874\unit{N},I-3.14,8873.76,0.0027,,tools/PartI_recompute.csv I-3.14,,"8874\unit{N}\,\rc{I-3.14}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,401,2,S03,4718\unit{N},I-3.15,4718.26,-0.0055,,tools/PartI_recompute.csv I-3.15,,"4718\unit{N}\,\rc{I-3.15}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,402,1,S03,"9598\,N",I-3.16,9598.14,-0.0015,,tools/PartI_recompute.csv I-3.16,,"9598\,N\,\rc{I-3.16}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,403,1,S18,"112\,W",I-3.17,111.467,0.4782,,tools/PartI_recompute.csv I-3.17,,"112\,W\,\rc{I-3.17}",
+remainder,ch03_gears-bearings-synchronisers-noise.tex,403,2,S18,"188\,W",,,,,,,,no recompute row and no matching value in results/S18.json (worked-example number outside the benchmark runs)
+remainder,ch03_gears-bearings-synchronisers-noise.tex,404,1,S18,"58\,W",,,,,,,,"no S18 row with this value; row IV-12.54 carries it under sheet ""rc"" (not a S18 result)"
+patch,ch03_gears-bearings-synchronisers-noise.tex,414,1,S18,"1.86\,kW",I-3.20,1.863,-0.1610,,tools/PartI_recompute.csv I-3.20,,"1.86\,kW\,\rc{I-3.20}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,414,2,S18,"98.1\,\%",I-3.21,0.98137,-0.0377,,tools/PartI_recompute.csv I-3.21,,"98.1\,\%\,\rc{I-3.21}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,576,1,S09,"24.6\unit{N\,m}",I-3.29,24.6165,-0.0670,,tools/PartI_recompute.csv I-3.29,,"24.6\unit{N\,m}\,\rc{I-3.29}",
+remainder,ch03_gears-bearings-synchronisers-noise.tex,580,1,S09,77\unit{ms},,,,,,,,"no S09 row with this value; row IV-12.70 carries it under sheet ""rc"" (not a S09 result)"
+patch,ch03_gears-bearings-synchronisers-noise.tex,581,1,S09,148\unit{J},I-3.32,148.044,-0.0297,,tools/PartI_recompute.csv I-3.32,,"148\unit{J}\,\rc{I-3.32}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,583,1,S09,1508\unit{mm^2},I-3.33,1507.96,0.0027,,tools/PartI_recompute.csv I-3.33,,"1508\unit{mm^2}\,\rc{I-3.33}",
+patch,ch03_gears-bearings-synchronisers-noise.tex,583,2,S09,0.098\unit{J/mm^2},I-3.34,0.0981748,-0.1780,,tools/PartI_recompute.csv I-3.34,,"0.098\unit{J/mm^2}\,\rc{I-3.34}",
+remainder,ch04_gear-rating-and-micro-geometry.tex,31,1,S01,368,,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+remainder,ch04_gear-rating-and-micro-geometry.tex,31,2,S01,417,,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+remainder,ch04_gear-rating-and-micro-geometry.tex,32,1,S01,"523\,N\,m",,,,,,,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+remainder,ch04_gear-rating-and-micro-geometry.tex,32,2,S01,0.42,,,,,,,,"no S01 row with this value; row I-2.12 carries it under sheet ""S20"" (not a S01 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,32,3,S01,0.59,,,,,,,,"no S01 row with this value; row III-9.38 carries it under sheet ""rc"" (not a S01 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,54,1,S01,8.80,,,,,,runs[B1].outputs.first_gear.first_gear_speed,,"no recompute row; value found only as a coincidence in S01.json (runs[B1].outputs.first_gear.first_gear_speed = 8.79954), no row id to cite"
+remainder,ch04_gear-rating-and-micro-geometry.tex,54,2,S01,2.36,,,,,,,,"no S01 row with this value; row IV-13.28 carries it under sheet ""S14"" (not a S01 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,55,1,S01,"3\,\%",I-1.23,2.63241,13.9640,,tools/PartI_recompute.csv I-1.23,,,"ambiguous: 5 rows carry this value (I-1.23, V-15.11, V-15.27, V-15.28) and the section does not separate them"
+remainder,ch04_gear-rating-and-micro-geometry.tex,55,2,S01,"98\,km/h",,,,,,,,"no S01 row with this value; row II-7.40 carries it under sheet ""S03"" (not a S01 result)"
+patch,ch04_gear-rating-and-micro-geometry.tex,98,1,S03,"3.3\,\%",II-4.41,3.33357,-1.0070,y,tools/PartII_recompute.csv II-4.41,,"3.3\,\%\,\rc{II-4.41}",
+patch,ch04_gear-rating-and-micro-geometry.tex,103,1,S03,1.344,II-4.40,1.34428,-0.0208,,tools/PartII_recompute.csv II-4.40,runs[B1].outputs.Cadillac ATS-V.Z_NT = 1.34428,"1.344\,\rc{II-4.40}",
+patch,ch04_gear-rating-and-micro-geometry.tex,104,1,S03,1.88,II-4.48,1.88,0.0000,,tools/PartII_recompute.csv II-4.48,runs[B1].outputs.Challenger Hellcat.i_cm = 1.88,"1.88\,\rc{II-4.48}",
+patch,ch04_gear-rating-and-micro-geometry.tex,104,2,S03,2.09,II-4.49,2.09,0.0000,,tools/PartII_recompute.csv II-4.49,runs[B1].outputs.Cadillac ATS-V.i_cm = 2.09,"2.09\,\rc{II-4.49}",
+patch,ch04_gear-rating-and-micro-geometry.tex,106,1,S03,79.7,II-4.42,79.7464,-0.0582,,tools/PartII_recompute.csv II-4.42,runs[B1].outputs.Cadillac ATS-V.a_exact = 79.7464,"79.7\,\rc{II-4.42}",
+patch,ch04_gear-rating-and-micro-geometry.tex,106,2,S03,"87.1\,mm",II-4.43,87.0767,0.0268,,tools/PartII_recompute.csv II-4.43,runs[B1].outputs.Cadillac CTS-V.a_exact = 87.0767,"87.1\,mm\,\rc{II-4.43}",
+patch,ch04_gear-rating-and-micro-geometry.tex,106,3,S03,$-6.2$,II-4.44,-6.18075,0.3115,,tools/PartII_recompute.csv II-4.44,,"$-6.2$\,\rc{II-4.44}",
+patch,ch04_gear-rating-and-micro-geometry.tex,106,4,S03,"$+2.4$\,\%",II-4.45,2.44317,-1.7670,y,tools/PartII_recompute.csv II-4.45,,"$+2.4$\,\%\,\rc{II-4.45}",
+patch,ch04_gear-rating-and-micro-geometry.tex,107,1,S03,97,II-4.46,97.1341,-0.1381,,tools/PartII_recompute.csv II-4.46,runs[B1].outputs.Cadillac ATS-V.a_exact_endurance_sigma = 97.1341,"97\,\rc{II-4.46}",
+patch,ch04_gear-rating-and-micro-geometry.tex,107,2,S03,"106\,mm",II-4.47,106.063,-0.0594,,tools/PartII_recompute.csv II-4.47,runs[B1].outputs.Cadillac CTS-V.a_exact_endurance_sigma = 106.063,"106\,mm\,\rc{II-4.47}",
+patch,ch04_gear-rating-and-micro-geometry.tex,146,1,S04,1.0254,II-4.17,1.02541,-0.0010,,tools/PartII_recompute.csv II-4.17,runs[worked example].outputs.Z_beta = 1.02541,"1.0254\,\rc{II-4.17}",
+patch,ch04_gear-rating-and-micro-geometry.tex,149,1,S04,18.747,II-4.15,18.7466,0.0021,,tools/PartII_recompute.csv II-4.15,runs[worked example].checks[c_ga within 1 %].public = 18.7465,"18.747\,\rc{II-4.15}",
+remainder,ch04_gear-rating-and-micro-geometry.tex,150,1,S04,15.935,,,,,,runs[worked example].checks[c_gb within 1 %].public,,"no recompute row; value found only as a coincidence in S04.json (runs[worked example].checks[c_gb within 1 %].public = 15.9345), no row id to cite"
+remainder,ch04_gear-rating-and-micro-geometry.tex,161,1,S04,"18\,\%",,,,,,,,"no S04 row with this value; row III-8.14 carries it under sheet ""rc"" (not a S04 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,170,1,S04,"110\,N/(mm\,\textmu m)",,,,,,,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+remainder,ch04_gear-rating-and-micro-geometry.tex,171,1,S04,"15.7\,\textmu m",,,,,,,,"no S04 row with this value; row I-T2.2-0.5x carries it under sheet ""S20"" (not a S04 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,171,2,S04,3.4,,,,,,,,"no S04 row with this value; row I-3.39a carries it under sheet ""rc"" (not a S04 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,172,1,S04,2.6,,,,,,,,"no S04 row with this value; row I-1.21 carries it under sheet ""S01"" (not a S04 result)"
+remainder,ch04_gear-rating-and-micro-geometry.tex,197,1,S04,3.46,,,,,,,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+remainder,ch04_gear-rating-and-micro-geometry.tex,197,2,S04,2.45,,,,,,,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+patch,ch04_gear-rating-and-micro-geometry.tex,198,1,S04,"19\,\%",II-4.15,18.7466,1.3517,y,tools/PartII_recompute.csv II-4.15,runs[worked example].checks[c_ga within 1 %].public = 18.7465,"19\,\%\,\rc{II-4.15}",
+patch,ch04_gear-rating-and-micro-geometry.tex,204,1,S04,0.922,II-4.10,0.922249,-0.0270,,tools/PartII_recompute.csv II-4.10,runs[worked example].outputs.Z_L = 0.922403,"0.922\,\rc{II-4.10}",
+remainder,ch04_gear-rating-and-micro-geometry.tex,204,2,S04,1.0884,II-4.11,1.0884,0.0000,,tools/PartII_recompute.csv II-4.11,runs[worked example].checks[K_Fb within 1 %].public = 1.0884,,"ambiguous: 2 rows carry this value (II-4.11, II-4.12) and the section does not separate them"
+remainder,ch04_gear-rating-and-micro-geometry.tex,205,1,S04,1.0005,,,,,,,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+remainder,ch04_gear-rating-and-micro-geometry.tex,282,1,S04,1.49,,,,,,,,"no S04 row with this value; row III-8.07a carries it under sheet ""S01"" (not a S04 result)"
+remainder,ch05_shafts-splines-and-bearings.tex,34,1,S06,"6.25\,\%",,,,,,,,no recompute row and no matching value in results/S06.json (worked-example number outside the benchmark runs)
+remainder,ch05_shafts-splines-and-bearings.tex,35,1,S06,"25\,\%",,,,,,,,"no S06 row with this value; row I-3.29 carries it under sheet ""S09"" (not a S06 result)"
+remainder,ch05_shafts-splines-and-bearings.tex,54,1,S06,0.886,,,,,,,,no recompute row and no matching value in results/S06.json (worked-example number outside the benchmark runs)
+remainder,ch05_shafts-splines-and-bearings.tex,88,1,S07,0.417,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+patch,ch05_shafts-splines-and-bearings.tex,89,1,S07,2.4,II-5.93,2.43052,-1.2557,y,tools/PartII_recompute.csv II-5.93,runs[acceptance point].outputs.ball = 2.43052,"2.4\,\rc{II-5.93}",
+remainder,ch05_shafts-splines-and-bearings.tex,176,1,S07,3.857,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+patch,ch05_shafts-splines-and-bearings.tex,190,1,S07,9.55\unit{kN},II-5.30,9549.3,0.0073,,tools/PartII_recompute.csv II-5.30,,"9.55\unit{kN}\,\rc{II-5.30}",
+patch,ch05_shafts-splines-and-bearings.tex,191,1,S07,10.16\unit{kN},II-5.31,10162.1,-0.0207,,tools/PartII_recompute.csv II-5.31,,"10.16\unit{kN}\,\rc{II-5.31}",
+patch,ch05_shafts-splines-and-bearings.tex,193,1,S07,5.98\unit{kN},II-5.32,5977.73,0.0380,,tools/PartII_recompute.csv II-5.32,,"5.98\unit{kN}\,\rc{II-5.32}",
+patch,ch05_shafts-splines-and-bearings.tex,194,1,S07,4.18\unit{kN},II-5.33,4184.41,-0.1054,,tools/PartII_recompute.csv II-5.33,,"4.18\unit{kN}\,\rc{II-5.33}",
+patch,ch05_shafts-splines-and-bearings.tex,198,1,S07,1600\unit{h},II-5.34,1601.75,-0.1093,,tools/PartII_recompute.csv II-5.34,,"1600\unit{h}\,\rc{II-5.34}",
+remainder,ch05_shafts-splines-and-bearings.tex,230,1,S07,"9.0\,mm$^2$/s",,,,,,,,"no S07 row with this value; row I-2.05b carries it under sheet ""S20"" (not a S07 result)"
+patch,ch05_shafts-splines-and-bearings.tex,257,1,S07,"56\,007.6\unit{N}",II-5.20-22322E,56007.6,0.0000,,tools/PartII_recompute.csv II-5.20-22322E,,"56\,007.6\unit{N}\,\rc{II-5.20-22322E}",
+patch,ch05_shafts-splines-and-bearings.tex,259,1,S07,"14\,338\unit{Mrev}",II-5.21-22322E,14338.3,-0.0021,,tools/PartII_recompute.csv II-5.21-22322E,,"14\,338\unit{Mrev}\,\rc{II-5.21-22322E}",
+patch,ch05_shafts-splines-and-bearings.tex,260,1,S07,"165\,953\,h",II-5.22-22322E,165953,0.0000,,tools/PartII_recompute.csv II-5.22-22322E,,"165\,953\,h\,\rc{II-5.22-22322E}",
+patch,ch05_shafts-splines-and-bearings.tex,260,2,S07,"164\,647\,Mrev",II-5.21-23122,164647,0.0000,,tools/PartII_recompute.csv II-5.21-23122,,"164\,647\,Mrev\,\rc{II-5.21-23122}",
+remainder,ch05_shafts-splines-and-bearings.tex,262,1,S07,0.2483,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+patch,ch05_shafts-splines-and-bearings.tex,263,1,S07,1068\unit{Mrev},II-5.23-22322E,1068.2,-0.0187,,tools/PartII_recompute.csv II-5.23-22322E,,"1068\unit{Mrev}\,\rc{II-5.23-22322E}",
+patch,ch05_shafts-splines-and-bearings.tex,263,2,S07,"12\,363\,h",II-5.24-22322E,12363.4,-0.0032,,tools/PartII_recompute.csv II-5.24-22322E,,"12\,363\,h\,\rc{II-5.24-22322E}",
+remainder,ch05_shafts-splines-and-bearings.tex,267,1,S07,0.893,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+patch,ch05_shafts-splines-and-bearings.tex,268,1,S07,12.8,II-5.90,12.8451,-0.3511,,tools/PartII_recompute.csv II-5.90,,"12.8\,\rc{II-5.90}",
+patch,ch05_shafts-splines-and-bearings.tex,269,1,S07,43,II-5.91,42.8171,0.4272,,tools/PartII_recompute.csv II-5.91,,"43\,\rc{II-5.91}",
+patch,ch05_shafts-splines-and-bearings.tex,273,1,S07,0.40,II-5.92,0.398649,0.3389,,tools/PartII_recompute.csv II-5.92,runs[acceptance point].outputs.roller_sheet_form = 0.398649,"0.40\,\rc{II-5.92}",
+patch,ch05_shafts-splines-and-bearings.tex,273,2,S07,2.43,II-5.93,2.43052,-0.0214,,tools/PartII_recompute.csv II-5.93,runs[acceptance point].outputs.ball = 2.43052,"2.43\,\rc{II-5.93}",
+remainder,ch05_shafts-splines-and-bearings.tex,282,1,S07,0.638,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+remainder,ch05_shafts-splines-and-bearings.tex,283,1,S07,0.248,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+remainder,ch05_shafts-splines-and-bearings.tex,288,1,S07,0.842,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+remainder,ch05_shafts-splines-and-bearings.tex,288,2,S07,0.846,,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+patch,ch05_shafts-splines-and-bearings.tex,317,1,S07,"6\,\textmu m",II-5.41,6.125,-2.0408,y,tools/PartII_recompute.csv II-5.41,,"6\,\textmu m\,\rc{II-5.41}",
+patch,ch06_housings-fits-and-tolerance-stacks.tex,8,1,S22,"88\,\textmu m",II-6.30100,88,0.0000,,tools/PartII_recompute.csv II-6.30100,"runs[hand check].checks[Δd_fit, d = 80 mm, ΔT = 100 K (S22.4)].ours = 88","88\,\textmu m\,\rc{II-6.30100}",
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,9,1,S23,"64\,\textmu m",,,,,,,,"no S23 row with this value; row V-16.43 carries it under sheet ""rc"" (not a S23 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,58,1,S22,21.9\unit{N/\mu m},,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,60,1,S22,"230\,\textmu m",,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,61,1,S22,"2.9\,mm",,,,,,,,"no S22 row with this value; row IV-14.124 carries it under sheet ""S15"" (not a S22 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,62,1,S22,"56\,\%",,,,,,,,"no S22 row with this value; row IV-11.41 carries it under sheet ""S13"" (not a S22 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,69,1,S22,"16\,\%",,,,,,,,"no S22 row with this value; row I-T2.2-0.5x carries it under sheet ""S20"" (not a S22 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,69,2,S22,"26\,\%",,,,,,,,"no S22 row with this value; row V-15.02 carries it under sheet ""rc"" (not a S22 result)"
+patch,ch06_housings-fits-and-tolerance-stacks.tex,157,1,S22,0.115,II-6.10,0.115385,-0.3337,,tools/PartII_recompute.csv II-6.10,,"0.115\,\rc{II-6.10}",
+patch,ch06_housings-fits-and-tolerance-stacks.tex,158,1,S22,0.035,II-6.11,0.0346154,1.1111,y,tools/PartII_recompute.csv II-6.11,,"0.035\,\rc{II-6.11}",
+patch,ch06_housings-fits-and-tolerance-stacks.tex,160,1,S22,1.48\unit{kN},II-6.12,1479.29,0.0480,,tools/PartII_recompute.csv II-6.12,,"1.48\unit{kN}\,\rc{II-6.12}",
+patch,ch06_housings-fits-and-tolerance-stacks.tex,162,1,S22,42.4\unit{kN},II-6.13,42427.8,-0.0655,,tools/PartII_recompute.csv II-6.13,"runs[worked example].checks[F_M,max = α_A F_M,min (S22.2)].ours = 42427.9","42.4\unit{kN}\,\rc{II-6.13}",
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,164,1,S22,26.5\unit{kN},,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,167,1,S22,0.86\unit{kN},,,,,,,,"no S22 row with this value; row I-1.34 carries it under sheet ""rc"" (not a S22 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,168,1,S22,7.92\unit{kN},,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+patch,ch06_housings-fits-and-tolerance-stacks.tex,169,1,S22,691\unit{MPa},II-6.17,691.358,-0.0518,,tools/PartII_recompute.csv II-6.17,,"691\unit{MPa}\,\rc{II-6.17}",
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,172,1,S22,"108\unit{N\,m}",,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,173,1,S22,13.9\unit{mm},,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,208,1,S22,"48.9\,MPa",,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,209,1,S22,"75.1\,MPa",,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,209,2,S22,"54\,\%",,,,,,,,"no S22 row with this value; row IV-11.12-Tp7 carries it under sheet ""S13"" (not a S22 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,210,1,S22,"51.2\,MPa",,,,,,,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+patch,ch06_housings-fits-and-tolerance-stacks.tex,231,1,S22,"88\,\textmu m",II-6.30100,88,0.0000,,tools/PartII_recompute.csv II-6.30100,"runs[hand check].checks[Δd_fit, d = 80 mm, ΔT = 100 K (S22.4)].ours = 88","88\,\textmu m\,\rc{II-6.30100}",
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,232,1,S22,"90\,\textmu m",,,,,,,,"no S22 row with this value; row IV-11.11-eta6 carries it under sheet ""S13"" (not a S22 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,232,2,S22,"44\,\textmu m",,,,,,,,"no S22 row with this value; row I-T2.2-0.2R carries it under sheet ""S20"" (not a S22 result)"
+patch,ch06_housings-fits-and-tolerance-stacks.tex,246,1,S22,"88\,\textmu m",II-6.30100,88,0.0000,,tools/PartII_recompute.csv II-6.30100,"runs[hand check].checks[Δd_fit, d = 80 mm, ΔT = 100 K (S22.4)].ours = 88","88\,\textmu m\,\rc{II-6.30100}",
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,247,1,S23,"64\,\textmu m",,,,,,,,"no S23 row with this value; row V-16.43 carries it under sheet ""rc"" (not a S23 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,251,1,S07,"132\,\textmu m",,,,,,,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,269,1,S23,"10.9, 15.6, 25.0",,,,,,,,compound value (several numbers in one marker); lane B splits it
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,307,1,S23,"17.1\,\textmu m",,,,,,,,"no S23 row with this value; row I-3.01 carries it under sheet ""S03"" (not a S23 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,307,2,S23,"10.5\,\textmu m",,,,,,,,"no S23 row with this value; row I-T1.1-HD-spread carries it under sheet ""S01"" (not a S23 result)"
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,307,3,S23,1.64,,,,,,,,"no S23 row with this value; row I-T1.1-NAG1-1 carries it under sheet ""S01"" (not a S23 result)"
+patch,ch06_housings-fits-and-tolerance-stacks.tex,363,1,S23,"2.695\,mm",II-6.51,2.695,0.0000,,tools/PartII_recompute.csv II-6.51,,"2.695\,mm\,\rc{II-6.51}",
+remainder,ch06_housings-fits-and-tolerance-stacks.tex,363,2,S23,"2.320\,mm",,,,,,,,"no S23 row with this value; row IV-14.72 carries it under sheet ""rc"" (not a S23 result)"
+remainder,ch07_materials-and-heat-treatment.tex,66,1,S04,1711\unit{MPa},,,,,,,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,67,1,S24,0.229\unit{mm},,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,68,1,S24,179\unit{\mu m},,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,77,1,S24,0.48,,,,,,,,"no S24 row with this value; row I-T2.6-0.7-2.0 carries it under sheet ""S20"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,78,1,S24,0.95,,,,,,,,"no S24 row with this value; row I-2.32 carries it under sheet ""S20"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,79,1,S24,1.27,,,,,,,,"no S24 row with this value; row V-16.115 carries it under sheet ""S12"" (not a S24 result)"
+patch,ch07_materials-and-heat-treatment.tex,81,1,S24,0.38,II-7.5-ground 1%,0.378729,0.3356,,tools/PartII_recompute.csv II-7.5-ground 1%,,"0.38\,\rc{II-7.5-ground 1%}",
+remainder,ch07_materials-and-heat-treatment.tex,82,1,S24,0.57,,,,,,,,"no S24 row with this value; row IV-14.105 carries it under sheet ""S12"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,83,1,S24,0.64,II-7.29c,0.634154,0.9219,,tools/PartII_recompute.csv II-7.29c,,,"row II-7.29c: recomputed 0.634154 vs printed 0.64, +0.92 % (beyond 0.5 %); row status ""ok"""
+remainder,ch07_materials-and-heat-treatment.tex,84,1,S24,0.97,,,,,,,,"no S24 row with this value; row IV-11.24 carries it under sheet ""rc"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,85,1,S24,0.70,,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,113,1,S24,0.78,,,,,,,,"no S24 row with this value; row I-1.33 carries it under sheet ""rc"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,113,2,S24,"0.80\,mm",,,,,,,,"no S24 row with this value; row I-2.36 carries it under sheet ""rc"" (not a S24 result)"
+patch,ch07_materials-and-heat-treatment.tex,123,1,S24,0.54,II-4.50,0.538048,0.3628,,tools/PartII_recompute.csv II-4.50,runs[hand check].checks[k(T) at 899 °C].ours = 0.538048,"0.54\,\rc{II-4.50}",
+remainder,ch07_materials-and-heat-treatment.tex,125,1,S24,"1.53\,mm",,,,,,,,"no S24 row with this value; row IV-13.29 carries it under sheet ""S14"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,126,1,S24,0.63,,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,127,1,S24,"0.92\,mm",,,,,,,,"no S24 row with this value; row I-2.35 carries it under sheet ""S20"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,127,2,S24,"5\,\%",,,,,,,,"no S24 row with this value; row I-2.14 carries it under sheet ""S20"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,134,1,S03,"100.00\,mm",,,,,,,,"no S03 row with this value; row IV-11.11-eta8 carries it under sheet ""S13"" (not a S03 result)"
+remainder,ch07_materials-and-heat-treatment.tex,183,1,S24,"26\,\%",,,,,,,,"no S24 row with this value; row V-15.02 carries it under sheet ""rc"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,184,1,S24,"31\,\%",,,,,,,,"no S24 row with this value; row I-2.49 carries it under sheet ""rc"" (not a S24 result)"
+patch,ch07_materials-and-heat-treatment.tex,200,1,S24,3.8,II-7.60,3.83333,-0.8695,y,tools/PartII_recompute.csv II-7.60,,"3.8\,\rc{II-7.60}",
+patch,ch07_materials-and-heat-treatment.tex,200,2,S24,4.0,II-7.61,4.01961,-0.4879,,tools/PartII_recompute.csv II-7.61,,"4.0\,\rc{II-7.61}",
+patch,ch07_materials-and-heat-treatment.tex,215,1,S24,1.71\unit{GPa},II-7.23c,1709.22,0.0456,,tools/PartII_recompute.csv II-7.23c,,"1.71\unit{GPa}\,\rc{II-7.23c}",
+remainder,ch07_materials-and-heat-treatment.tex,217,1,S24,0.513\unit{GPa},,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,218,1,S24,1.88,,,,,,,,"no S24 row with this value; row II-4.48 carries it under sheet ""S03"" (not a S24 result)"
+remainder,ch07_materials-and-heat-treatment.tex,220,1,S24,2.29,,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch07_materials-and-heat-treatment.tex,227,1,S24,0.787\unit{GPa},,,,,,,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+remainder,ch08_layouts-and-the-shift-system.tex,65,1,S01,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch08_layouts-and-the-shift-system.tex,148,1,S09,17.75\unit{N},,,,,,,,"no S09 row with this value; row III-8.14 carries it under sheet ""rc"" (not a S09 result)"
+remainder,ch08_layouts-and-the-shift-system.tex,150,1,S09,22.2\unit{N},,,,,,,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+remainder,ch08_layouts-and-the-shift-system.tex,151,1,S09,27.2\unit{N},,,,,,,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+remainder,ch08_layouts-and-the-shift-system.tex,151,2,S09,30.2\unit{N},,,,,,,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+remainder,ch08_layouts-and-the-shift-system.tex,153,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,126,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,163,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,181,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,190,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,191,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,192,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,195,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,220,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch09_synchronisers.tex,230,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch09_synchronisers.tex,345,1,S09,"14.36\unit{N\,m}",III-9.04,14.3616,-0.0111,,tools/PartIII_recompute.csv III-9.04,"runs[worked example].checks[T_c for 0.25 s, drag neglected [Nm] (S09.3/S09.5)].ours = 14.3616","14.36\unit{N\,m}\,\rc{III-9.04}",
+patch,ch09_synchronisers.tex,346,1,S09,519\unit{N},III-9.05,518.551,0.0866,,tools/PartIII_recompute.csv III-9.05,"runs[worked example].checks[F_s,req, drag neglected [N] (step 6)].ours = 518.551","519\unit{N}\,\rc{III-9.05}",
+patch,ch09_synchronisers.tex,347,1,S09,268\unit{N},III-9.07,267.986,0.0052,,tools/PartIII_recompute.csv III-9.07,"runs[worked example].checks[double cone (73.0 + 66.9 mm) F_s,req [N]].ours = 267.986","268\unit{N}\,\rc{III-9.07}",
+patch,ch09_synchronisers.tex,349,1,S09,1.46,III-9.08,1.46117,-0.0801,,tools/PartIII_recompute.csv III-9.08,"runs[worked example].checks[S_b nominal, μ 0.10 / μ_D 0.10, β 120° (S09.4)].ours = 1.46117","1.46\,\rc{III-9.08}",
+patch,ch09_synchronisers.tex,350,1,S09,0.0777,III-9.09,0.0777282,-0.0363,,tools/PartIII_recompute.csv III-9.09,,"0.0777\,\rc{III-9.09}",
+patch,ch09_synchronisers.tex,351,1,S09,0.0696,III-9.10,0.0695506,0.0710,,tools/PartIII_recompute.csv III-9.10,,"0.0696\,\rc{III-9.10}",
+patch,ch09_synchronisers.tex,354,1,S09,201\unit{J},III-9.14,201.42,-0.2085,,tools/PartIII_recompute.csv III-9.14,"runs[worked example].checks[E, drag neglected [J] (S09.5)].ours = 201.42","201\unit{J}\,\rc{III-9.14}",
+patch,ch09_synchronisers.tex,354,2,S09,0.111\unit{J/mm^2},III-9.15,0.110847,0.1380,,tools/PartIII_recompute.csv III-9.15,runs[worked example].checks[e = E/A [J/mm²]].ours = 0.110847,"0.111\unit{J/mm^2}\,\rc{III-9.15}",
+patch,ch09_synchronisers.tex,355,1,S09,0.443\unit{W/mm^2},III-9.16,0.44339,-0.0880,,tools/PartIII_recompute.csv III-9.16,runs[worked example].checks[q = E/(A t_s) [W/mm²]].ours = 0.44339,"0.443\unit{W/mm^2}\,\rc{III-9.16}",
+patch,ch09_synchronisers.tex,355,2,S09,2.19\unit{N/mm^2},III-9.17,2.18633,0.1679,,tools/PartIII_recompute.csv III-9.17,runs[worked example].checks[p_c = F_s/(sin α A) [N/mm²] (ruling §96(a))].ours = 2.18633,"2.19\unit{N/mm^2}\,\rc{III-9.17}",
+patch,ch09_synchronisers.tex,356,1,S09,4.11\unit{m/s},III-9.18,4.1146,-0.1118,,tools/PartIII_recompute.csv III-9.18,"runs[worked example].checks[v_s = Δω_0 (d_c + b sin α)/2 [m/s] at the large end of the face (round 7 §173(a), SPEC v0.5.4)].ours = 4.1146","4.11\unit{m/s}\,\rc{III-9.18}",
+remainder,ch09_synchronisers.tex,356,2,S09,9.0 \times 10^3,,,,,,,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+remainder,ch09_synchronisers.tex,358,1,S09,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch09_synchronisers.tex,362,1,S09,0.219\unit{s},III-9.21,0.219274,-0.1250,,tools/PartIII_recompute.csv III-9.21,,"0.219\unit{s}\,\rc{III-9.21}",
+patch,ch09_synchronisers.tex,362,2,S09,177\unit{J},III-9.22,176.818,0.1029,,tools/PartIII_recompute.csv III-9.22,runs[worked example].checks[E upshift with drag [J] (T_c/(T_c + T_drag))].ours = 176.799,"177\unit{J}\,\rc{III-9.22}",
+patch,ch09_synchronisers.tex,363,1,S09,0.203\unit{s},III-9.24,0.203109,-0.0537,,tools/PartIII_recompute.csv III-9.24,,"0.203\unit{s}\,\rc{III-9.24}",
+patch,ch09_synchronisers.tex,363,2,S09,115\unit{J},III-9.25,114.648,0.3070,,tools/PartIII_recompute.csv III-9.25,runs[worked example].checks[E downshift [J] (T_c/(T_c − T_drag))].ours = 114.664,"115\unit{J}\,\rc{III-9.25}",
+patch,ch09_synchronisers.tex,364,1,S09,446\unit{N},III-9.28,446.337,-0.0755,,tools/PartIII_recompute.csv III-9.28,"runs[worked example].checks[F_s,req upshift with drag [N]].ours = 446.337","446\unit{N}\,\rc{III-9.28}",
+patch,ch09_synchronisers.tex,364,2,S09,435\unit{N},III-9.29,435.199,-0.0457,,tools/PartIII_recompute.csv III-9.29,"runs[worked example].checks[F_s,req downshift with drag [N]].ours = 435.199","435\unit{N}\,\rc{III-9.29}",
+remainder,ch10_dry-clutch-dmf-and-amt.tex,64,1,S11,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,177,1,S11,"174.8\unit{N\,m}",,,,,,runs[worked example].checks[T_load].ours,,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[T_load].ours = 174.78), no row id to cite"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,178,1,S11,"222.4\unit{N\,m}",,,,,,"runs[worked example].checks[T_c,launch].ours",,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[T_c,launch].ours = 222.367), no row id to cite"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,180,1,S11,"3.26\unit{kg\,m^2}",,,,,,"runs[worked example].checks[J_veh,ref (eta_dl in the denominator)].ours",,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[J_veh,ref (eta_dl in the denominator)].ours = 3.25946), no row id to cite"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,181,1,S11,14.3\unit{s},,,,,,,,"no S11 row with this value; row II-7.3-EhtB1 carries it under sheet ""S24"" (not a S11 result)"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,184,1,S11,334\unit{kJ},,,,,,,,no recompute row and no matching value in results/S11.json (worked-example number outside the benchmark runs)
+remainder,ch10_dry-clutch-dmf-and-amt.tex,188,1,S11,139\unit{K},,,,,,runs[worked example].checks[adiabatic plate rise].public,,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[adiabatic plate rise].public = 139), no row id to cite"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,268,1,S11,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,269,1,S11,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,270,1,S11,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,271,1,S11,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,284,1,S21,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch10_dry-clutch-dmf-and-amt.tex,288,1,S11,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch11_the-torque-converter.tex,157,1,S13,166.9,,,,,,,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+patch,ch11_the-torque-converter.tex,159,1,S13,185.1,IV-11.05,185.085,0.0081,,tools/PartIV_recompute.csv IV-11.05,"runs[worked example].checks[L01-013: K = n/sqrt(T) at 2639 rpm, 203.3 Nm (S13.1)].ours = 185.085","185.1\,\rc{IV-11.05}",
+patch,ch11_the-torque-converter.tex,159,2,S13,184.9,IV-11.06,184.942,-0.0227,,tools/PartIV_recompute.csv IV-11.06,"runs[worked example].checks[L01-013: K = n/sqrt(T) at 2622 rpm, 201.0 Nm (S13.1)].ours = 184.942","184.9\,\rc{IV-11.06}",
+patch,ch11_the-torque-converter.tex,162,1,S13,2.66 \times 10^{-3},IV-11.07,2.66152,-0.0571,,tools/PartIV_recompute.csv IV-11.07,,"2.66 \times 10^{-3}\,\rc{IV-11.07}",
+remainder,ch11_the-torque-converter.tex,162,2,S13,"19\,\%",,,,,,,,"no S13 row with this value; row II-4.15 carries it under sheet ""S04"" (not a S13 result)"
+remainder,ch11_the-torque-converter.tex,163,1,S13,"11\,\%",,,,,,,,"no S13 row with this value; row V-17.69 carries it under sheet ""rc"" (not a S13 result)"
+remainder,ch11_the-torque-converter.tex,208,1,S13,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch11_the-torque-converter.tex,225,1,S13,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch11_the-torque-converter.tex,273,1,S13,146.0,IV-11.100,145.621,0.2603,,tools/PartIV_recompute.csv IV-11.100,,"146.0\,\rc{IV-11.100}",
+patch,ch11_the-torque-converter.tex,276,1,S13,0.276\unit{m},IV-11.80,0.276083,-0.0301,,tools/PartIV_recompute.csv IV-11.80,,"0.276\unit{m}\,\rc{IV-11.80}",
+remainder,ch11_the-torque-converter.tex,277,1,S13,0.251\unit{m},,,,,,,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,280,1,S13,0.788,,,,,,,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,280,2,S13,1.61,,,,,,,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,283,1,S13,"23.0\,N\,m",,,,,,,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,283,2,S13,"1.7\,kW",,,,,,,,"no S13 row with this value; row I-T1.1-UB80E-1 carries it under sheet ""S01"" (not a S13 result)"
+remainder,ch11_the-torque-converter.tex,283,3,S13,"14.3\,N\,m",,,,,,,,"no S13 row with this value; row II-7.3-EhtB1 carries it under sheet ""S24"" (not a S13 result)"
+remainder,ch11_the-torque-converter.tex,283,4,S13,"1.0\,kW",,,,,,,,"no S13 row with this value; row I-2.20c carries it under sheet ""S20"" (not a S13 result)"
+patch,ch11_the-torque-converter.tex,310,1,S13,146,IV-11.100,145.621,0.2603,,tools/PartIV_recompute.csv IV-11.100,,"146\,\rc{IV-11.100}",
+patch,ch11_the-torque-converter.tex,310,2,S13,166,IV-11.101,166.227,-0.1366,,tools/PartIV_recompute.csv IV-11.101,,"166\,\rc{IV-11.101}",
+patch,ch11_the-torque-converter.tex,310,3,S13,151,IV-11.102,150.983,0.0113,,tools/PartIV_recompute.csv IV-11.102,,"151\,\rc{IV-11.102}",
+remainder,ch11_the-torque-converter.tex,317,1,S13,"61\,\%",,,,,,,,"no S13 row with this value; row IV-14.17 carries it under sheet ""rc"" (not a S13 result)"
+patch,ch11_the-torque-converter.tex,474,1,S13,56.2\unit{kW},IV-11.41,56.1831,0.0301,,tools/PartIV_recompute.csv IV-11.41,,"56.2\unit{kW}\,\rc{IV-11.41}",
+remainder,ch11_the-torque-converter.tex,476,1,S19,33.5\unit{kJ/K},,,,,,,,"no S19 row with this value; row IV-14.103 carries it under sheet ""S14"" (not a S19 result)"
+remainder,ch11_the-torque-converter.tex,477,1,S19,1.68\unit{K/s},,,,,,,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,477,2,S19,36\unit{s},,,,,,,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,480,1,S19,3.76\unit{K/s},,,,,,,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,480,2,S19,16\unit{s},,,,,,,,"no S19 row with this value; row I-T2.2-0.5x carries it under sheet ""S20"" (not a S19 result)"
+remainder,ch11_the-torque-converter.tex,482,1,S19,406\unit{K},,,,,,,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,482,2,S19,203\unit{K},,,,,,,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+remainder,ch11_the-torque-converter.tex,488,1,S19,9\unit{kW},,,,,,,,"no S19 row with this value; row I-1.30 carries it under sheet ""rc"" (not a S19 result)"
+remainder,ch12_lock-up-dampers-and-shudder.tex,11,1,S13,"85.0\,\%",IV-11.11-eta5,85,0.0000,,tools/PartIV_recompute.csv IV-11.11-eta5,,,"ambiguous: 2 rows carry this value (IV-11.11-eta5, IV-12.80) and the section does not separate them"
+patch,ch12_lock-up-dampers-and-shudder.tex,574,1,S21,291,IV-12.71,291.3,-0.1030,,tools/PartIV_recompute.csv IV-12.71,,"291\,\rc{IV-12.71}",
+remainder,ch12_lock-up-dampers-and-shudder.tex,575,1,S21,978,,,,,,,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+remainder,ch12_lock-up-dampers-and-shudder.tex,575,2,S21,2454,,,,,,,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+remainder,ch12_lock-up-dampers-and-shudder.tex,575,3,S21,"7200\,rpm",,,,,,,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+remainder,ch12_lock-up-dampers-and-shudder.tex,575,4,S21,30,,,,,,,,"no S21 row with this value; row I-3.19 carries it under sheet ""S18"" (not a S21 result)"
+remainder,ch12_lock-up-dampers-and-shudder.tex,576,1,S21,"66.7\,Hz",,,,,,,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+patch,ch12_lock-up-dampers-and-shudder.tex,578,1,S21,"1304\,rpm",IV-12.95,1304,0.0000,,tools/PartIV_recompute.csv IV-12.95,,"1304\,rpm\,\rc{IV-12.95}",
+patch,ch12_lock-up-dampers-and-shudder.tex,579,1,S21,"1956\,rpm",IV-12.96,1956,0.0000,,tools/PartIV_recompute.csv IV-12.96,,"1956\,rpm\,\rc{IV-12.96}",
+remainder,ch12_lock-up-dampers-and-shudder.tex,647,1,S21,"978\,rpm",,,,,,,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+remainder,ch13_planetary-gearsets.tex,59,1,S14,3.0,IV-13.02,3,0.0000,,tools/PartIV_recompute.csv IV-13.02,runs[B3].outputs.synthesis_best.sets.RS1.n_p = 3,,"ambiguous: 3 rows carry this value (IV-13.02, IV-13.94, IV-13.95) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,60,1,S14,1.5,IV-13.129,1.52113,-1.3891,y,tools/PartIV_recompute.csv IV-13.129,runs[acceptance].outputs.enumeration[0].ratio = 1.52083,"1.5\,\rc{IV-13.129}",
+remainder,ch13_planetary-gearsets.tex,81,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,82,1,S14,"900\,N\,m",IV-13.03,900,0.0000,,tools/PartIV_recompute.csv IV-13.03,,"900\,N\,m\,\rc{IV-13.03}",
+patch,ch13_planetary-gearsets.tex,219,1,S14,20,IV-13.14,20,0.0000,,tools/PartIV_recompute.csv IV-13.14,runs[worked example].outputs.double_star_full.+[0].alpha_wt_deg.sp = 20,"20\,\rc{IV-13.14}",
+patch,ch13_planetary-gearsets.tex,223,1,S14,18,IV-13.184,18,0.0000,,tools/PartIV_recompute.csv IV-13.184,,"18\,\rc{IV-13.184}",
+patch,ch13_planetary-gearsets.tex,223,2,S14,40,IV-13.16,40,0.0000,,tools/PartIV_recompute.csv IV-13.16,runs[B12].outputs.rows[7].teeth[1][0] = 40,"40\,\rc{IV-13.16}",
+remainder,ch13_planetary-gearsets.tex,225,1,S14,19,IV-13.17,7,171.4286,,tools/PartIV_recompute.csv IV-13.17,,,"ambiguous: 3 rows carry this value (IV-13.17, IV-13.18, IV-14.99) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,228,1,S14,6.47,IV-13.180,6.4706,-0.0093,,tools/PartIV_recompute.csv IV-13.180,,"6.47\,\rc{IV-13.180}",
+patch,ch13_planetary-gearsets.tex,228,2,S14,8.37,IV-13.181,8.36813,0.0223,,tools/PartIV_recompute.csv IV-13.181,,"8.37\,\rc{IV-13.181}",
+patch,ch13_planetary-gearsets.tex,230,1,S14,3.0769,IV-13.19,3.07692,-0.0007,,tools/PartIV_recompute.csv IV-13.19,,"3.0769\,\rc{IV-13.19}",
+patch,ch13_planetary-gearsets.tex,231,1,S14,1.692,IV-13.20,1.69231,-0.0183,,tools/PartIV_recompute.csv IV-13.20,,"1.692\,\rc{IV-13.20}",
+remainder,ch13_planetary-gearsets.tex,231,2,S14,0.667,IV-13.21,0.666667,0.0499,,tools/PartIV_recompute.csv IV-13.21,runs[B3].outputs.8 = 0.666667,,"ambiguous: 2 rows carry this value (IV-13.21, IV-13.32) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,275,1,S14,10,IV-13.185,10,0.0000,,tools/PartIV_recompute.csv IV-13.185,,"10\,\rc{IV-13.185}",
+patch,ch13_planetary-gearsets.tex,284,1,S14,7,IV-13.122,7,0.0000,,tools/PartIV_recompute.csv IV-13.122,,"7\,\rc{IV-13.122}",
+remainder,ch13_planetary-gearsets.tex,285,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch13_planetary-gearsets.tex,313,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,360,1,S14,-1.87970,IV-13.196,-1.8797,-0.0000,,tools/PartIV_recompute.csv IV-13.196,,"-1.87970\,\rc{IV-13.196}",
+patch,ch13_planetary-gearsets.tex,361,1,S14,-2.00000,IV-13.197,-2,-0.0000,,tools/PartIV_recompute.csv IV-13.197,runs[B3].outputs.synthesis_best.sets.RS1.i0 = -2,"-2.00000\,\rc{IV-13.197}",
+patch,ch13_planetary-gearsets.tex,361,2,S14,2.62859,IV-13.26,2.62859,0.0000,,tools/PartIV_recompute.csv IV-13.26,,"2.62859\,\rc{IV-13.26}",
+remainder,ch13_planetary-gearsets.tex,365,1,S14,2.3637,IV-13.28,2.36367,0.0013,,tools/PartIV_recompute.csv IV-13.28,,,"ambiguous: 2 rows carry this value (IV-13.28, IV-13.43) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,365,2,S14,1.1522,IV-13.30,1.15222,-0.0017,,tools/PartIV_recompute.csv IV-13.30,,"1.1522\,\rc{IV-13.30}",
+patch,ch13_planetary-gearsets.tex,366,1,S14,0.8521,IV-13.31,0.852058,0.0049,,tools/PartIV_recompute.csv IV-13.31,,"0.8521\,\rc{IV-13.31}",
+patch,ch13_planetary-gearsets.tex,366,2,S14,0.6667,IV-13.32,0.666667,0.0049,,tools/PartIV_recompute.csv IV-13.32,runs[B3].outputs.8 = 0.666667,"0.6667\,\rc{IV-13.32}",
+patch,ch13_planetary-gearsets.tex,369,1,S14,1.5429,IV-13.41,1.54287,0.0019,,tools/PartIV_recompute.csv IV-13.41,,"1.5429\,\rc{IV-13.41}",
+remainder,ch13_planetary-gearsets.tex,370,1,S14,4.0270,IV-13.27,4.027,0.0000,,tools/PartIV_recompute.csv IV-13.27,,,"ambiguous: 2 rows carry this value (IV-13.27, IV-13.42) and the section does not separate them"
+remainder,ch13_planetary-gearsets.tex,371,1,S14,2.3637,IV-13.43,2.36372,-0.0008,,tools/PartIV_recompute.csv IV-13.43,,,"ambiguous: 2 rows carry this value (IV-13.43, IV-13.28) and the section does not separate them"
+remainder,ch13_planetary-gearsets.tex,371,2,S14,$-3.0640$,IV-13.33,-3.064,-0.0000,,tools/PartIV_recompute.csv IV-13.33,,,"ambiguous: 2 rows carry this value (IV-13.33, IV-13.44) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,372,1,S01,1.50,IV-13.45,1.49993,0.0047,,tools/PartIV_recompute.csv IV-13.45,runs[B3].outputs.steps[0] = 1.5,"1.50\,\rc{IV-13.45}",
+patch,ch13_planetary-gearsets.tex,374,1,S01,6.04,IV-13.136,6.03544,0.0756,,tools/PartIV_recompute.csv IV-13.136,,"6.04\,\rc{IV-13.136}",
+patch,ch13_planetary-gearsets.tex,374,2,S01,1.704,IV-13.47,1.70371,0.0170,,tools/PartIV_recompute.csv IV-13.47,,"1.704\,\rc{IV-13.47}",
+patch,ch13_planetary-gearsets.tex,374,3,S01,1.543,IV-13.48,1.54286,0.0091,,tools/PartIV_recompute.csv IV-13.48,,"1.543\,\rc{IV-13.48}",
+patch,ch13_planetary-gearsets.tex,374,4,S01,1.330,IV-13.49,1.32961,0.0293,,tools/PartIV_recompute.csv IV-13.49,,"1.330\,\rc{IV-13.49}",
+patch,ch13_planetary-gearsets.tex,375,1,S01,1.352,IV-13.50,1.35228,-0.0207,,tools/PartIV_recompute.csv IV-13.50,,"1.352\,\rc{IV-13.50}",
+patch,ch13_planetary-gearsets.tex,375,2,S01,1.278,IV-13.51,1.27809,-0.0070,,tools/PartIV_recompute.csv IV-13.51,,"1.278\,\rc{IV-13.51}",
+patch,ch13_planetary-gearsets.tex,392,1,S14,1.9194,IV-13.54,1.91939,0.0005,,tools/PartIV_recompute.csv IV-13.54,,"1.9194\,\rc{IV-13.54}",
+patch,ch13_planetary-gearsets.tex,393,1,S14,2.2362,IV-13.55,2.23625,-0.0022,,tools/PartIV_recompute.csv IV-13.55,,"2.2362\,\rc{IV-13.55}",
+remainder,ch13_planetary-gearsets.tex,393,2,S14,2.7396,IV-13.56,2.73964,-0.0015,,tools/PartIV_recompute.csv IV-13.56,,,"ambiguous: 2 rows carry this value (IV-13.56, IV-13.86) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,394,1,S14,1.1429,IV-13.58,1.1429,0.0000,,tools/PartIV_recompute.csv IV-13.58,runs[acceptance].outputs.enumeration[3].ratio = 1.14284,"1.1429\,\rc{IV-13.58}",
+patch,ch13_planetary-gearsets.tex,394,2,S14,0.8672,IV-13.131,0.867183,0.0020,,tools/PartIV_recompute.csv IV-13.131,runs[worked example].checks[gear 5 ratio from the exact tooth counts vs Table 4 within 0.5 %].ours = 0.867183,"0.8672\,\rc{IV-13.131}",
+patch,ch13_planetary-gearsets.tex,394,3,S14,-3.401,IV-13.57,-3.40133,-0.0097,,tools/PartIV_recompute.csv IV-13.57,,"-3.401\,\rc{IV-13.57}",
+remainder,ch13_planetary-gearsets.tex,395,1,S01,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,410,1,S14,"0.5\,rpm",IV-13.125,0.464286,7.6922,y,tools/PartIV_recompute.csv IV-13.125,runs[worked example].outputs.6.max_speed_dev_rpm = 0.464286,"0.5\,rpm\,\rc{IV-13.125}",
+patch,ch13_planetary-gearsets.tex,410,2,S14,"0.1\,N\,m",IV-13.126,0.0542169,84.4443,y,tools/PartIV_recompute.csv IV-13.126,runs[worked example].outputs.3.max_torque_dev_Nm = 0.0542169,"0.1\,N\,m\,\rc{IV-13.126}",
+patch,ch13_planetary-gearsets.tex,412,1,S14,4.1708,IV-13.127,4.17083,-0.0007,,tools/PartIV_recompute.csv IV-13.127,runs[worked example].checks[gear 1 ratio from the exact tooth counts vs Table 4 within 0.5 %].ours = 4.17083,"4.1708\,\rc{IV-13.127}",
+patch,ch13_planetary-gearsets.tex,412,2,S14,2.3397,IV-13.128,2.33973,-0.0013,,tools/PartIV_recompute.csv IV-13.128,runs[worked example].checks[gear 2 ratio from the exact tooth counts vs Table 4 within 0.5 %].ours = 2.33973,"2.3397\,\rc{IV-13.128}",
+patch,ch13_planetary-gearsets.tex,412,3,S14,1.5211,IV-13.129,1.52113,-0.0020,,tools/PartIV_recompute.csv IV-13.129,runs[acceptance].outputs.enumeration[0].ratio = 1.52083,"1.5211\,\rc{IV-13.129}",
+patch,ch13_planetary-gearsets.tex,413,1,S14,1.1428,IV-13.130,1.14279,0.0009,,tools/PartIV_recompute.csv IV-13.130,runs[acceptance].outputs.enumeration[3].ratio = 1.14284,"1.1428\,\rc{IV-13.130}",
+patch,ch13_planetary-gearsets.tex,413,2,S14,0.8672,IV-13.131,0.867183,0.0020,,tools/PartIV_recompute.csv IV-13.131,runs[worked example].checks[gear 5 ratio from the exact tooth counts vs Table 4 within 0.5 %].ours = 0.867183,"0.8672\,\rc{IV-13.131}",
+patch,ch13_planetary-gearsets.tex,413,3,S14,0.6911,IV-13.132,0.691057,0.0062,,tools/PartIV_recompute.csv IV-13.132,runs[worked example].checks[gear 6 ratio from the exact tooth counts vs Table 4 within 0.5 %].ours = 0.691057,"0.6911\,\rc{IV-13.132}",
+patch,ch13_planetary-gearsets.tex,413,4,S14,$-3.4025$,IV-13.133,-3.40252,-0.0006,,tools/PartIV_recompute.csv IV-13.133,runs[worked example].checks[gear R ratio from the exact tooth counts vs Table 4 within 0.5 %].ours = -3.40252,"$-3.4025$\,\rc{IV-13.133}",
+patch,ch13_planetary-gearsets.tex,414,1,S01,6.035,IV-13.136,6.03544,-0.0073,,tools/PartIV_recompute.csv IV-13.136,,"6.035\,\rc{IV-13.136}",
+remainder,ch13_planetary-gearsets.tex,415,1,S14,"0.09\,\%",,,,,,,,"no S14 row with this value; row I-3.27 carries it under sheet ""rc"" (not a S14 result)"
+patch,ch13_planetary-gearsets.tex,415,2,S14,"0.13\,\%",IV-13.195,0.131656,-1.2578,y,tools/PartIV_recompute.csv IV-13.195,,"0.13\,\%\,\rc{IV-13.195}",
+patch,ch13_planetary-gearsets.tex,431,1,S14,-1.96774,IV-13.198,-1.96774,-0.0000,,tools/PartIV_recompute.csv IV-13.198,,"-1.96774\,\rc{IV-13.198}",
+remainder,ch13_planetary-gearsets.tex,431,2,S14,1.50820,IV-13.71,1.5082,0.0000,,tools/PartIV_recompute.csv IV-13.71,,,"ambiguous: 2 rows carry this value (IV-13.71, IV-13.74) and the section does not separate them"
+patch,ch13_planetary-gearsets.tex,433,1,S14,2.84689,IV-13.68,2.84689,0.0000,,tools/PartIV_recompute.csv IV-13.68,,"2.84689\,\rc{IV-13.68}",
+remainder,ch13_planetary-gearsets.tex,435,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,436,1,S01,6.365,IV-13.79,6.36473,0.0042,,tools/PartIV_recompute.csv IV-13.79,,"6.365\,\rc{IV-13.79}",
+remainder,ch13_planetary-gearsets.tex,437,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,452,1,S14,15,IV-13.87,15,0.0000,,tools/PartIV_recompute.csv IV-13.87,runs[B12].outputs.rows[21].teeth[1][0] = 15,"15\,\rc{IV-13.87}",
+remainder,ch13_planetary-gearsets.tex,472,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch13_planetary-gearsets.tex,473,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,475,1,S14,7,IV-13.182,7,0.0000,,tools/PartIV_recompute.csv IV-13.182,,"7\,\rc{IV-13.182}",
+patch,ch13_planetary-gearsets.tex,488,1,S14,28,IV-13.183,28,0.0000,,tools/PartIV_recompute.csv IV-13.183,runs[B12].outputs.rows[13].teeth[0] = 28,"28\,\rc{IV-13.183}",
+patch,ch13_planetary-gearsets.tex,488,2,S14,18,IV-13.184,18,0.0000,,tools/PartIV_recompute.csv IV-13.184,,"18\,\rc{IV-13.184}",
+patch,ch13_planetary-gearsets.tex,489,1,S14,10,IV-13.188,10,0.0000,,tools/PartIV_recompute.csv IV-13.188,,"10\,\rc{IV-13.188}",
+patch,ch13_planetary-gearsets.tex,491,1,S14,10,IV-13.185,10,0.0000,,tools/PartIV_recompute.csv IV-13.185,,"10\,\rc{IV-13.185}",
+patch,ch13_planetary-gearsets.tex,495,1,S01,1.297,IV-13.190,1.29728,-0.0216,,tools/PartIV_recompute.csv IV-13.190,,"1.297\,\rc{IV-13.190}",
+patch,ch13_planetary-gearsets.tex,495,2,S01,1.262,IV-13.189,1.26215,-0.0119,,tools/PartIV_recompute.csv IV-13.189,,"1.262\,\rc{IV-13.189}",
+patch,ch13_planetary-gearsets.tex,534,1,S14,"1058.4\,N\,m",IV-13.84,1058.4,0.0000,,tools/PartIV_recompute.csv IV-13.84,,"1058.4\,N\,m\,\rc{IV-13.84}",
+patch,ch13_planetary-gearsets.tex,534,2,S14,"1059.9\,N\,m",IV-13.137,1059.88,0.0019,,tools/PartIV_recompute.csv IV-13.137,,"1059.9\,N\,m\,\rc{IV-13.137}",
+patch,ch13_planetary-gearsets.tex,535,1,S14,2.65,IV-13.139,2.6497,0.0113,,tools/PartIV_recompute.csv IV-13.139,,"2.65\,\rc{IV-13.139}",
+patch,ch13_planetary-gearsets.tex,552,1,S14,0.9603,IV-13.96,0.9603,0.0000,,tools/PartIV_recompute.csv IV-13.96,,"0.9603\,\rc{IV-13.96}",
+patch,ch13_planetary-gearsets.tex,552,2,S14,0.93149,IV-13.97,0.931491,-0.0001,,tools/PartIV_recompute.csv IV-13.97,,"0.93149\,\rc{IV-13.97}",
+patch,ch13_planetary-gearsets.tex,562,1,S14,0.9864,IV-13.142,0.986404,-0.0004,,tools/PartIV_recompute.csv IV-13.142,runs[worked example].outputs.3.eta = 0.986404,"0.9864\,\rc{IV-13.142}",
+remainder,ch13_planetary-gearsets.tex,567,1,S14,5.3,,,,,,,,"no S14 row with this value; row III-8.08 carries it under sheet ""S01"" (not a S14 result)"
+remainder,ch13_planetary-gearsets.tex,567,2,S14,"8.1\,\%",,,,,,,,"no S14 row with this value; row V-17.77 carries it under sheet ""rc"" (not a S14 result)"
+patch,ch13_planetary-gearsets.tex,568,1,S14,0.91,IV-13.173,0.911456,-0.1597,,tools/PartIV_recompute.csv IV-13.173,,"0.91\,\rc{IV-13.173}",
+patch,ch13_planetary-gearsets.tex,568,2,S14,"1.36\,\%",IV-13.174,1.35987,0.0096,,tools/PartIV_recompute.csv IV-13.174,,"1.36\,\%\,\rc{IV-13.174}",
+remainder,ch13_planetary-gearsets.tex,570,1,S14,3.9,,,,,,,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+patch,ch13_planetary-gearsets.tex,570,2,S14,8.9,IV-13.175,8.9062,-0.0696,,tools/PartIV_recompute.csv IV-13.175,,"8.9\,\rc{IV-13.175}",
+remainder,ch13_planetary-gearsets.tex,594,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch13_planetary-gearsets.tex,609,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,609,2,S14,0.0016,IV-13.170,0.00155869,2.6503,y,tools/PartIV_recompute.csv IV-13.170,,"0.0016\,\rc{IV-13.170}",
+patch,ch13_planetary-gearsets.tex,614,1,S14,0.0003,IV-13.172,0.000345801,-13.2449,y,tools/PartIV_recompute.csv IV-13.172,,"0.0003\,\rc{IV-13.172}",
+patch,ch13_planetary-gearsets.tex,624,1,S14,0.918,IV-13.150,0.917895,0.0114,,tools/PartIV_recompute.csv IV-13.150,runs[worked example].outputs.1.eta_rp = 0.917895,"0.918\,\rc{IV-13.150}",
+patch,ch13_planetary-gearsets.tex,624,2,S14,0.952,IV-13.160,0.952012,-0.0013,,tools/PartIV_recompute.csv IV-13.160,,"0.952\,\rc{IV-13.160}",
+patch,ch13_planetary-gearsets.tex,624,3,S14,0.034,IV-13.177,0.0341174,-0.3441,,tools/PartIV_recompute.csv IV-13.177,,"0.034\,\rc{IV-13.177}",
+patch,ch13_planetary-gearsets.tex,655,1,S15,"2\,N\,m",IV-13.111,2,0.0000,,tools/PartIV_recompute.csv IV-13.111,,"2\,N\,m\,\rc{IV-13.111}",
+remainder,ch13_planetary-gearsets.tex,663,1,S13,"10.5\,N\,m",,,,,,,,"no S13 row with this value; row I-T1.1-HD-spread carries it under sheet ""S01"" (not a S13 result)"
+remainder,ch13_planetary-gearsets.tex,663,2,S13,"77\,\%",,,,,,,,"no S13 row with this value; row IV-12.70 carries it under sheet ""rc"" (not a S13 result)"
+patch,ch13_planetary-gearsets.tex,672,1,S13,"3\,\%",IV-11.07,2.66152,12.7175,y,tools/PartIV_recompute.csv IV-11.07,,"3\,\%\,\rc{IV-11.07}",
+remainder,ch13_planetary-gearsets.tex,685,1,S01,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch13_planetary-gearsets.tex,695,1,S01,7.38,IV-13.194,7.384,-0.0542,,tools/PartIV_recompute.csv IV-13.194,,"7.38\,\rc{IV-13.194}",
+remainder,ch13_planetary-gearsets.tex,711,1,S14,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+remainder,ch13_planetary-gearsets.tex,721,1,S14,5.3,,,,,,,,"no S14 row with this value; row III-8.08 carries it under sheet ""S01"" (not a S14 result)"
+remainder,ch13_planetary-gearsets.tex,721,2,S14,"8.1\,\%",,,,,,,,"no S14 row with this value; row V-17.77 carries it under sheet ""rc"" (not a S14 result)"
+remainder,ch13_planetary-gearsets.tex,721,3,S14,3.9,,,,,,,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+patch,ch13_planetary-gearsets.tex,721,4,S14,8.9,IV-13.175,8.9062,-0.0696,,tools/PartIV_recompute.csv IV-13.175,,"8.9\,\rc{IV-13.175}",
+patch,ch13_planetary-gearsets.tex,723,1,S14,2.65,IV-13.139,2.6497,0.0113,,tools/PartIV_recompute.csv IV-13.139,,"2.65\,\rc{IV-13.139}",
+patch,ch14_hydraulic-control-and-the-shift.tex,63,1,S12,"42\,cm$^3$",V-17.100,42,0.0000,,tools/PartV_recompute.csv V-17.100,,"42\,cm$^3$\,\rc{V-17.100}",
+patch,ch14_hydraulic-control-and-the-shift.tex,65,1,S15,50,V-17.103,50.4,-0.7937,y,tools/PartV_recompute.csv V-17.103,,"50\,\rc{V-17.103}",
+patch,ch14_hydraulic-control-and-the-shift.tex,65,2,S15,"14\,L/min",V-16.97,14.4617,-3.1926,y,tools/PartV_recompute.csv V-16.97,,"14\,L/min\,\rc{V-16.97}",
+patch,ch14_hydraulic-control-and-the-shift.tex,129,1,S15,"40.6\,dm$^3$/min",IV-14.05,40.6133,-0.0327,,tools/PartIV_recompute.csv IV-14.05,,"40.6\,dm$^3$/min\,\rc{IV-14.05}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,143,1,S15,"13.5\,cm$^3$/rev",,,,,,,,"no S15 row with this value; row IV-11.38 carries it under sheet ""rc"" (not a S15 result)"
+patch,ch14_hydraulic-control-and-the-shift.tex,145,1,S15,"8.5\,L/min",IV-14.114,8.51053,-0.1237,,tools/PartIV_recompute.csv IV-14.114,,"8.5\,L/min\,\rc{IV-14.114}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,146,1,S15,"40\,\%",IV-14.117,40.5263,-1.2987,,tools/PartIV_recompute.csv IV-14.117,,,"row IV-14.117: recomputed 40.5263 vs printed 40\,\%, -1.30 % (beyond 0.5 %); row status ""deviates"""
+remainder,ch14_hydraulic-control-and-the-shift.tex,146,2,S15,"36.7\,cm$^3$/rev",,,,,,,,no recompute row and no matching value in results/S15.json (worked-example number outside the benchmark runs)
+patch,ch14_hydraulic-control-and-the-shift.tex,149,1,S15,"28.5\,L/min",IV-14.113,28.5,0.0000,,tools/PartIV_recompute.csv IV-14.113,,"28.5\,L/min\,\rc{IV-14.113}",
+patch,ch14_hydraulic-control-and-the-shift.tex,150,1,S15,"0.59\,kW",IV-14.128,0.588235,0.3001,,tools/PartIV_recompute.csv IV-14.128,,"0.59\,kW\,\rc{IV-14.128}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,151,1,S18,"0.28\,N\,m/bar",,,,,,,,"no S18 row with this value; row IV-11.80 carries it under sheet ""S13"" (not a S18 result)"
+patch,ch14_hydraulic-control-and-the-shift.tex,154,1,S15,"85.5\,L/min",IV-14.120,85.5,0.0000,,tools/PartIV_recompute.csv IV-14.120,,"85.5\,L/min\,\rc{IV-14.120}",
+patch,ch14_hydraulic-control-and-the-shift.tex,154,2,S15,"2.85\,kW",IV-14.124,2.85,0.0000,,tools/PartIV_recompute.csv IV-14.124,,"2.85\,kW\,\rc{IV-14.124}",
+patch,ch14_hydraulic-control-and-the-shift.tex,155,1,S15,"3.53\,kW",IV-14.125,3.52941,0.0167,,tools/PartIV_recompute.csv IV-14.125,,"3.53\,kW\,\rc{IV-14.125}",
+patch,ch14_hydraulic-control-and-the-shift.tex,247,1,S14,"1058\,N\,m",IV-13.84,1058.4,-0.0378,,tools/PartIV_recompute.csv IV-13.84,,"1058\,N\,m\,\rc{IV-13.84}",
+patch,ch14_hydraulic-control-and-the-shift.tex,251,1,S12,"94.7\,mm",IV-14.42,94.6889,0.0117,,tools/PartIV_recompute.csv IV-14.42,,"94.7\,mm\,\rc{IV-14.42}",
+patch,ch14_hydraulic-control-and-the-shift.tex,253,1,S12,"22\,400\,N",IV-14.45,22400,0.0000,,tools/PartIV_recompute.csv IV-14.45,,"22\,400\,N\,\rc{IV-14.45}",
+patch,ch14_hydraulic-control-and-the-shift.tex,254,1,S12,"1273\,N\,m",IV-14.46,1272.62,0.0299,,tools/PartIV_recompute.csv IV-14.46,,"1273\,N\,m\,\rc{IV-14.46}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,256,1,S12,1.203,,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch14_hydraulic-control-and-the-shift.tex,257,1,S15,"0.865\,MPa",IV-14.93,0.864938,0.0072,,tools/PartIV_recompute.csv IV-14.93,,"0.865\,MPa\,\rc{IV-14.93}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,257,2,S15,"8\,\%",IV-14.114,8.51053,-5.9988,,tools/PartIV_recompute.csv IV-14.114,,,"row IV-14.114: recomputed 8.51053 vs printed 8\,\%, -6.00 % (beyond 0.5 %); row status ""ok"""
+patch,ch14_hydraulic-control-and-the-shift.tex,258,1,S12,0.083,IV-14.48,0.0831357,-0.1632,,tools/PartIV_recompute.csv IV-14.48,,"0.083\,\rc{IV-14.48}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,259,1,S12,"1527\,N\,m",,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch14_hydraulic-control-and-the-shift.tex,259,2,S12,1.44,IV-14.90,1.44288,-0.1996,,tools/PartIV_recompute.csv IV-14.90,,"1.44\,\rc{IV-14.90}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,261,1,S12,"1.17\,MPa",,,,,,,,"no S12 row with this value; row I-1.24bc carries it under sheet ""rc"" (not a S12 result)"
+remainder,ch14_hydraulic-control-and-the-shift.tex,263,1,S12,1.46,,,,,,,,"no S12 row with this value; row III-9.08 carries it under sheet ""S09"" (not a S12 result)"
+patch,ch14_hydraulic-control-and-the-shift.tex,267,1,S12,"2545\,N\,m",IV-14.91,2545.24,-0.0094,,tools/PartIV_recompute.csv IV-14.91,,"2545\,N\,m\,\rc{IV-14.91}",
+patch,ch14_hydraulic-control-and-the-shift.tex,268,1,S12,2.41,IV-14.92,2.4048,0.2162,,tools/PartIV_recompute.csv IV-14.92,,"2.41\,\rc{IV-14.92}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,291,1,S15,"1.05\,L/min",,,,,,,,"no S15 row with this value; row I-1.24ba carries it under sheet ""rc"" (not a S15 result)"
+patch,ch14_hydraulic-control-and-the-shift.tex,315,1,S18,"6\,N\,m",IV-14.15,6,0.0000,,tools/PartIV_recompute.csv IV-14.15,,"6\,N\,m\,\rc{IV-14.15}",
+patch,ch14_hydraulic-control-and-the-shift.tex,317,1,S18,"70\,\%",IV-14.112,70.2154,-0.3068,,tools/PartIV_recompute.csv IV-14.112,,"70\,\%\,\rc{IV-14.112}",
+patch,ch14_hydraulic-control-and-the-shift.tex,503,1,S15,"0.020\,cm$^3$",IV-14.126,0.0200477,-0.2379,,tools/PartIV_recompute.csv IV-14.126,,"0.020\,cm$^3$\,\rc{IV-14.126}",
+patch,ch14_hydraulic-control-and-the-shift.tex,594,1,S14,"1611\,N\,m",IV-14.53,1610.8,0.0124,,tools/PartIV_recompute.csv IV-14.53,,"1611\,N\,m\,\rc{IV-14.53}",
+patch,ch14_hydraulic-control-and-the-shift.tex,595,1,S14,"946\,N\,m",IV-14.54,945.6,0.0423,,tools/PartIV_recompute.csv IV-14.54,,"946\,N\,m\,\rc{IV-14.54}",
+patch,ch14_hydraulic-control-and-the-shift.tex,596,1,S14,"41\,\%",IV-14.55,41.2963,-0.7175,y,tools/PartIV_recompute.csv IV-14.55,,"41\,\%\,\rc{IV-14.55}",
+patch,ch14_hydraulic-control-and-the-shift.tex,599,1,S14,2014,IV-14.56,2013.5,0.0248,,tools/PartIV_recompute.csv IV-14.56,,"2014\,\rc{IV-14.56}",
+patch,ch14_hydraulic-control-and-the-shift.tex,599,2,S14,"1182\,rpm",IV-14.57,1182,0.0000,,tools/PartIV_recompute.csv IV-14.57,,"1182\,rpm\,\rc{IV-14.57}",
+patch,ch14_hydraulic-control-and-the-shift.tex,599,3,S14,"87.1\,rad/s",IV-14.58,87.0745,0.0293,,tools/PartIV_recompute.csv IV-14.58,,"87.1\,rad/s\,\rc{IV-14.58}",
+remainder,ch14_hydraulic-control-and-the-shift.tex,600,1,S14,"$-$348.3\,rad/s$^2$",,,,,,,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+remainder,ch14_hydraulic-control-and-the-shift.tex,601,1,S14,"158.5\,N\,m",,,,,,,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+patch,ch14_hydraulic-control-and-the-shift.tex,602,1,S14,"1104\,N\,m",IV-14.95,1104.1,-0.0091,,tools/PartIV_recompute.csv IV-14.95,,"1104\,N\,m\,\rc{IV-14.95}",
+patch,ch14_hydraulic-control-and-the-shift.tex,602,2,S14,"16.8\,\%",IV-14.96,16.7618,0.2279,,tools/PartIV_recompute.csv IV-14.96,,"16.8\,\%\,\rc{IV-14.96}",
+patch,ch14_hydraulic-control-and-the-shift.tex,607,1,S14,"181\,N\,m",IV-14.98,180.731,0.1488,,tools/PartIV_recompute.csv IV-14.98,,"181\,N\,m\,\rc{IV-14.98}",
+patch,ch14_hydraulic-control-and-the-shift.tex,607,2,S14,"19.1\,\%",IV-14.99,19.1128,-0.0670,,tools/PartIV_recompute.csv IV-14.99,,"19.1\,\%\,\rc{IV-14.99}",
+patch,ch14_hydraulic-control-and-the-shift.tex,766,1,S14,"467\,N\,m",IV-14.101,467.047,-0.0101,,tools/PartIV_recompute.csv IV-14.101,,"467\,N\,m\,\rc{IV-14.101}",
+patch,ch14_hydraulic-control-and-the-shift.tex,769,1,S12,"5080\,J",IV-14.100,5083.49,-0.0687,,tools/PartIV_recompute.csv IV-14.100,,"5080\,J\,\rc{IV-14.100}",
+patch,ch14_hydraulic-control-and-the-shift.tex,771,1,S14,"697\,rad/s$^2$",IV-14.102,696.596,0.0580,,tools/PartIV_recompute.csv IV-14.102,,"697\,rad/s$^2$\,\rc{IV-14.102}",
+patch,ch14_hydraulic-control-and-the-shift.tex,772,1,S14,"33.5\,\%",IV-14.103,33.5237,-0.0707,,tools/PartIV_recompute.csv IV-14.103,,"33.5\,\%\,\rc{IV-14.103}",
+patch,ch14_hydraulic-control-and-the-shift.tex,772,2,S12,"2910\,J",IV-14.104,2906.63,0.1159,,tools/PartIV_recompute.csv IV-14.104,,"2910\,J\,\rc{IV-14.104}",
+patch,ch14_hydraulic-control-and-the-shift.tex,773,1,S12,0.57,IV-14.105,0.571778,-0.3110,,tools/PartIV_recompute.csv IV-14.105,,"0.57\,\rc{IV-14.105}",
+patch,ch14_hydraulic-control-and-the-shift.tex,856,1,S14,"16.8\,\%",IV-14.96,16.7618,0.2279,,tools/PartIV_recompute.csv IV-14.96,,"16.8\,\%\,\rc{IV-14.96}",
+patch,ch15_the-dual-clutch-architecture.tex,554,1,S15,"1.14\,cm$^3$",V-15.128,1.14005,-0.0044,,tools/PartV_recompute.csv V-15.128,"runs[worked example].checks[volume to pressurise 42 cm³ with 3 % air, 1→9 bar abs, isothermal (ERRATA 2026-11-02 [D] book ch15)].ours = 1.14005","1.14\,cm$^3$\,\rc{V-15.128}",
+patch,ch15_the-dual-clutch-architecture.tex,554,2,S15,"2.7\,\%",V-15.141,2.7144,-0.5305,y,tools/PartV_recompute.csv V-15.141,,"2.7\,\%\,\rc{V-15.141}",
+patch,ch15_the-dual-clutch-architecture.tex,554,3,S15,"1.02\,cm$^3$",V-15.142,1.01777,0.2191,,tools/PartV_recompute.csv V-15.142,runs[worked example].checks[same at n_poly 1.4].ours = 1.01777,"1.02\,cm$^3$\,\rc{V-15.142}",
+remainder,ch16_the-wet-clutch.tex,101,1,S12,89.21\unit{mm},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch16_the-wet-clutch.tex,101,2,S12,89.00\unit{mm},V-16.99,89,0.0000,,tools/PartV_recompute.csv V-16.99,,"89.00\unit{mm}\,\rc{V-16.99}",
+remainder,ch16_the-wet-clutch.tex,102,1,S12,"0.24\,\%",,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+remainder,ch16_the-wet-clutch.tex,104,1,S12,60.85\unit{mm},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch16_the-wet-clutch.tex,104,2,S12,60.50\unit{mm},V-16.100,60.5,0.0000,,tools/PartV_recompute.csv V-16.100,,"60.50\unit{mm}\,\rc{V-16.100}",
+remainder,ch16_the-wet-clutch.tex,104,3,S12,"0.58\,\%",,,,,,,,"no S12 row with this value; row I-T2.6-1.0-0.5 carries it under sheet ""S20"" (not a S12 result)"
+patch,ch16_the-wet-clutch.tex,111,1,S12,"5.5\,\%",V-16.10,5.53269,-0.5909,y,tools/PartV_recompute.csv V-16.10,,"5.5\,\%\,\rc{V-16.10}",
+remainder,ch16_the-wet-clutch.tex,134,1,S12,6.0\unit{bar},,,,,,,,"no S12 row with this value; row I-3.38 carries it under sheet ""rc"" (not a S12 result)"
+remainder,ch16_the-wet-clutch.tex,135,1,S12,2.2\unit{bar},,,,,,,,"no S12 row with this value; row I-2.22 carries it under sheet ""S20"" (not a S12 result)"
+remainder,ch16_the-wet-clutch.tex,165,1,S12,2.68\unit{bar},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+remainder,ch16_the-wet-clutch.tex,166,1,S12,671\unit{N},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+remainder,ch16_the-wet-clutch.tex,166,2,S12,1.34\unit{bar},,,,,,,,"no S12 row with this value; row I-T1.1-6T40-5 carries it under sheet ""S01"" (not a S12 result)"
+remainder,ch16_the-wet-clutch.tex,167,1,S12,4.13,,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch16_the-wet-clutch.tex,186,1,S12,4900\unit{N},V-16.17,4900,0.0000,,tools/PartV_recompute.csv V-16.17,,"4900\unit{N}\,\rc{V-16.17}",
+patch,ch16_the-wet-clutch.tex,187,1,S12,80.94\unit{mm},V-16.05,80.9375,0.0031,,tools/PartV_recompute.csv V-16.05,,"80.94\unit{mm}\,\rc{V-16.05}",
+patch,ch16_the-wet-clutch.tex,187,2,S12,"476\unit{N\,m}",V-16.18,475.913,0.0183,,tools/PartV_recompute.csv V-16.18,,"476\unit{N\,m}\,\rc{V-16.18}",
+patch,ch16_the-wet-clutch.tex,188,1,S12,1.36,V-16.19,1.35975,0.0184,,tools/PartV_recompute.csv V-16.19,,"1.36\,\rc{V-16.19}",
+remainder,ch16_the-wet-clutch.tex,188,2,S12,"470\unit{N\,m}",,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch16_the-wet-clutch.tex,191,1,S12,"397\unit{N\,m}",V-16.94,396.594,0.1024,,tools/PartV_recompute.csv V-16.94,,"397\unit{N\,m}\,\rc{V-16.94}",
+patch,ch16_the-wet-clutch.tex,192,1,S12,1.13,V-16.95,1.13313,-0.2762,,tools/PartV_recompute.csv V-16.95,,"1.13\,\rc{V-16.95}",
+patch,ch16_the-wet-clutch.tex,193,1,S15,16.8\unit{bar},V-16.96,16.8041,-0.0244,,tools/PartV_recompute.csv V-16.96,,"16.8\unit{bar}\,\rc{V-16.96}",
+patch,ch16_the-wet-clutch.tex,193,2,S15,14.5\unit{bar},V-16.97,14.4617,0.2648,,tools/PartV_recompute.csv V-16.97,,"14.5\unit{bar}\,\rc{V-16.97}",
+remainder,ch16_the-wet-clutch.tex,196,1,S12,"15\,080\unit{mm^2}",,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch16_the-wet-clutch.tex,197,1,S12,0.32\unit{MPa},V-16.93,0.324941,-1.5206,y,tools/PartV_recompute.csv V-16.93,,"0.32\unit{MPa}\,\rc{V-16.93}",
+patch,ch16_the-wet-clutch.tex,198,1,S12,2.75\unit{bar},V-16.20,2.75,0.0000,,tools/PartV_recompute.csv V-16.20,,"2.75\unit{bar}\,\rc{V-16.20}",
+remainder,ch16_the-wet-clutch.tex,201,1,S12,15.1\unit{bar},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+remainder,ch16_the-wet-clutch.tex,201,2,S12,10.2\unit{bar},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+remainder,ch16_the-wet-clutch.tex,202,1,S12,"40\,\%",V-16.102,0.397833,9954.4701,,tools/PartV_recompute.csv V-16.102,,,"row V-16.102: recomputed 0.397833 vs printed 40\,\%, +9954.47 % (beyond 0.5 %); row status ""ok"""
+remainder,ch16_the-wet-clutch.tex,279,1,S12,,,,,,,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+patch,ch16_the-wet-clutch.tex,353,1,S12,"1.4\unit{N\,m}",V-16.113,1.4228,-1.6025,y,tools/PartV_recompute.csv V-16.113,,"1.4\unit{N\,m}\,\rc{V-16.113}",
+patch,ch16_the-wet-clutch.tex,353,2,S12,"14.2\unit{N\,m}",V-16.114,14.228,-0.1968,,tools/PartV_recompute.csv V-16.114,,"14.2\unit{N\,m}\,\rc{V-16.114}",
+remainder,ch16_the-wet-clutch.tex,388,1,S12,1062\unit{rpm},,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+remainder,ch16_the-wet-clutch.tex,390,1,S12,"0.294\unit{N\,m}",,,,,,,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+patch,ch16_the-wet-clutch.tex,444,1,S12,"0.709\unit{kg\,m^2}",V-16.47,0.708885,0.0162,,tools/PartV_recompute.csv V-16.47,,"0.709\unit{kg\,m^2}\,\rc{V-16.47}",
+patch,ch16_the-wet-clutch.tex,445,1,S12,"150\,800\unit{mm^2}",V-16.50,150796,0.0027,,tools/PartV_recompute.csv V-16.50,,"150\,800\unit{mm^2}\,\rc{V-16.50}",
+patch,ch16_the-wet-clutch.tex,448,1,S12,24.3\unit{kJ},V-16.48,24.2931,0.0284,,tools/PartV_recompute.csv V-16.48,,"24.3\unit{kJ}\,\rc{V-16.48}",
+patch,ch16_the-wet-clutch.tex,449,1,S12,0.161\unit{J/mm^2},V-16.51,0.161099,-0.0615,,tools/PartV_recompute.csv V-16.51,,"0.161\unit{J/mm^2}\,\rc{V-16.51}",
+patch,ch16_the-wet-clutch.tex,451,1,S12,62.2\unit{kJ},V-16.52,62.1903,0.0156,,tools/PartV_recompute.csv V-16.52,,"62.2\unit{kJ}\,\rc{V-16.52}",
+patch,ch16_the-wet-clutch.tex,452,1,S12,0.413\unit{J/mm^2},V-16.53,0.412412,0.1426,,tools/PartV_recompute.csv V-16.53,,"0.413\unit{J/mm^2}\,\rc{V-16.53}",
+remainder,ch16_the-wet-clutch.tex,452,2,S12,"28\,\%",V-16.121,27.4942,1.8397,,tools/PartV_recompute.csv V-16.121,,,"row V-16.121: recomputed 27.4942 vs printed 28\,\%, +1.84 % (beyond 0.5 %); row status ""deviates"""
+patch,ch16_the-wet-clutch.tex,454,1,S12,0.85\unit{s},V-16.119,0.848391,0.1897,,tools/PartV_recompute.csv V-16.119,,"0.85\unit{s}\,\rc{V-16.119}",
+patch,ch16_the-wet-clutch.tex,454,2,S12,0.97\unit{W/mm^2},V-16.120,0.972222,-0.2285,,tools/PartV_recompute.csv V-16.120,,"0.97\unit{W/mm^2}\,\rc{V-16.120}",
+patch,ch16_the-wet-clutch.tex,457,1,S12,1.27\unit{kg},V-16.115,1.27031,-0.0244,,tools/PartV_recompute.csv V-16.115,,"1.27\unit{kg}\,\rc{V-16.115}",
+patch,ch16_the-wet-clutch.tex,459,1,S12,35\unit{K},V-16.116,35.3417,-0.9668,y,tools/PartV_recompute.csv V-16.116,,"35\unit{K}\,\rc{V-16.116}",
+patch,ch16_the-wet-clutch.tex,459,2,S12,90\unit{K},V-16.117,90.4746,-0.5246,y,tools/PartV_recompute.csv V-16.117,,"90\unit{K}\,\rc{V-16.117}",
+patch,ch16_the-wet-clutch.tex,460,1,S12,"180\,\textdegree C",V-16.118,180.475,-0.2632,,tools/PartV_recompute.csv V-16.118,,"180\,\textdegree C\,\rc{V-16.118}",
+patch,ch16_the-wet-clutch.tex,518,1,S19,810\unit{W},V-16.68,809.77,0.0284,,tools/PartV_recompute.csv V-16.68,,"810\unit{W}\,\rc{V-16.68}",
+patch,ch16_the-wet-clutch.tex,518,2,S19,2.4\unit{kW},V-16.69,2.42931,-1.2065,y,tools/PartV_recompute.csv V-16.69,,"2.4\unit{kW}\,\rc{V-16.69}",
+patch,ch16_the-wet-clutch.tex,519,1,S19,6.2\unit{kW},V-16.71,6.21903,-0.3060,,tools/PartV_recompute.csv V-16.71,,"6.2\unit{kW}\,\rc{V-16.71}",
+remainder,ch16_the-wet-clutch.tex,519,2,S12,628\unit{W},V-16.70,628.319,-0.0508,,tools/PartV_recompute.csv V-16.70,,,"ambiguous: 2 rows carry this value (V-16.70, V-17.92) and the section does not separate them"
+patch,ch16_the-wet-clutch.tex,529,1,S15,7.3\unit{L/min},V-16.122,7.31651,-0.2257,,tools/PartV_recompute.csv V-16.122,,"7.3\unit{L/min}\,\rc{V-16.122}",
+patch,ch17_controlling-the-dual-clutch-shift.tex,200,1,S12,"42\,cm$^3$",V-17.100,42,0.0000,,tools/PartV_recompute.csv V-17.100,,"42\,cm$^3$\,\rc{V-17.100}",
+patch,ch17_controlling-the-dual-clutch-shift.tex,207,1,S12,"105\,cm$^3$/s",V-17.101,105,0.0000,,tools/PartV_recompute.csv V-17.101,,"105\,cm$^3$/s\,\rc{V-17.101}",
+patch,ch17_controlling-the-dual-clutch-shift.tex,207,2,S12,"6.3\,L/min",V-17.102,6.3,0.0000,,tools/PartV_recompute.csv V-17.102,,"6.3\,L/min\,\rc{V-17.102}",
+patch,ch17_controlling-the-dual-clutch-shift.tex,207,3,S15,"50\,L/min",V-17.103,50.4,-0.7937,y,tools/PartV_recompute.csv V-17.103,,"50\,L/min\,\rc{V-17.103}",
+remainder,ch17_controlling-the-dual-clutch-shift.tex,509,1,S11,"1641\,J",,,,,,,,no recompute row and no matching value in results/S11.json (worked-example number outside the benchmark runs)
+remainder,ch17_controlling-the-dual-clutch-shift.tex,513,1,S12,"7.9\,kW",,,,,,,,"no S12 row with this value; row V-17.49 carries it under sheet ""rc"" (not a S12 result)"
+remainder,ch17_controlling-the-dual-clutch-shift.tex,547,1,S12,"628\,W",V-17.92,628.319,-0.0508,,tools/PartV_recompute.csv V-17.92,,,"ambiguous: 2 rows carry this value (V-17.92, V-16.70) and the section does not separate them"
+remainder,ch17_controlling-the-dual-clutch-shift.tex,664,1,S11,"1641\,J",,,,,,,,no recompute row and no matching value in results/S11.json (worked-example number outside the benchmark runs)

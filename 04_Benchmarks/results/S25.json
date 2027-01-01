@@ -1,0 +1,400 @@
+{
+ "sheet": "S25",
+ "runs": [
+  {
+   "benchmark": "L11-015",
+   "application": "Table V Weibull lives from the printed parameters (S25.1 three-parameter form)",
+   "inputs": {
+    "Table V parameters": {
+     "value": {
+      "3P": {
+       "beta": 1.49,
+       "eta": 170.0,
+       "C": 0.041,
+       "S95": 30.2,
+       "S99": 14.8
+      },
+      "2P": {
+       "beta": 1.56,
+       "eta": 167.0,
+       "C": 0.0,
+       "S95": 24.8,
+       "S99": 8.7
+      }
+     },
+     "unit": "-",
+     "source": "L11-015 Table V p. 22 (alloy EX53, its Ref. 32; lives in 10^6 cycles); eq. [3] p. 7: S = exp(-(L/η - C_γ)^β)",
+     "confidence": "Medium-high"
+    }
+   },
+   "checks": [
+    {
+     "name": "life at S = 0.95, three-parameter, C_γ 0.041 (β 1.49, η 170) [10^6 cycles]",
+     "ours": 30.128891915831403,
+     "public": 30.2,
+     "deviation": -0.0024,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "S25.1 with t0 = C_γ η (eq. [3] scales by η, not by η - γ)"
+    },
+    {
+     "name": "life at S = 0.99, three-parameter, C_γ 0.041 (β 1.49, η 170) [10^6 cycles]",
+     "ours": 14.725869896697645,
+     "public": 14.8,
+     "deviation": -0.005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "S25.1 with t0 = C_γ η (eq. [3] scales by η, not by η - γ)"
+    },
+    {
+     "name": "life at S = 0.95, two-parameter (β 1.56, η 167) [10^6 cycles]",
+     "ours": 24.87896081040646,
+     "public": 24.8,
+     "deviation": 0.0032,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "S25.1 with t0 = C_γ η (eq. [3] scales by η, not by η - γ)"
+    },
+    {
+     "name": "life at S = 0.99, two-parameter (β 1.56, η 167) [10^6 cycles]",
+     "ours": 8.751106989986212,
+     "public": 8.7,
+     "deviation": 0.0059,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "S25.1 with t0 = C_γ η (eq. [3] scales by η, not by η - γ)"
+    }
+   ],
+   "status": "PASS",
+   "notes": "Checks S25.1 with a location parameter and the reading t0 = C_γ η of L11-015 eq. [3]. The data set itself (Ref. 32) is not held, so the fit is not repeated. CAL_S25_t0 stays 0 (BACKLOG 259).",
+   "sheet": "S25",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "SPEC §7(a)",
+   "application": "Success-run sample sizes against held reliability sources (S25.2)",
+   "inputs": {
+    "R, P_A, L_v, b": {
+     "value": "per check",
+     "unit": "-",
+     "source": "L11-010 p. 22; L11-001 pp. 4-5; L11-008 pp. 52-53; SPEC step 2 and §8 (Bertsche, cited)",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "n, R 0.90, P_A 0.95, L_v 1 (L11-010 p. 22: 29 parts)",
+     "ours": 29,
+     "public": 29,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": "S25.2 n_exact 28.4332, rounded up; Römer 2014 eq. 2.26/2.27 with the example of its ch. 2.5"
+    },
+    {
+     "name": "L_v for n 5, b 2, R_min 0.80, P_A 0.80, no failure (L11-001 p. 5: 1.20)",
+     "ours": 1.2010468299788133,
+     "public": 1.2,
+     "deviation": 0.0009,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "S25.2 solved for L_v; printed to two decimals (±0.4 %)"
+    },
+    {
+     "name": "n, R 0.90, P_A 0.90, L_v 1 against L11-008 p. 53 '21 Teile' (INFO)",
+     "ours": 22,
+     "public": 21,
+     "deviation": 0.0476,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "S25.2 n_exact 21.854 -> 22. Maisch eq. 5.16 (p. 52) is the beta-binomial form P_A = 1 - R^((r L_v)^b (n+1)) with a uniform prior: n + 1 = 21.85, n = 21. Different form, not a miss"
+    },
+    {
+     "name": "R_min for n 4, P_A 0.90, L_v 2, b 2 against L11-001 p. 4 text '90 %' (INFO)",
+     "ours": 0.8659643233600653,
+     "public": 0.9,
+     "deviation": -0.0378,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "b is not stated on p. 4 (the cover figure has b = 2); the page's own chart reads about 0.87 at L_r 2 for n = 4, which S25.2 gives (0.866); the text's 90 % does not follow from its formula (ERRATA 2026-11-08)"
+    },
+    {
+     "name": "L_v for 1 and 2 failures, L11-001 p. 5 (1.66, 1.98): χ² form",
+     "ours": null,
+     "public": 1.66,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "L11-001 p. 4 corrects for failures with χ²(2x+2; P_A); S25 step 2 specifies the exact binomial at L_v = 1 (r = 1, R 0.9, C 0.9: binomial 38, χ² form 37). Not built: BACKLOG row"
+    },
+    {
+     "name": "n, R 0.9, C 0.9, L_v 1 (SPEC step 2/§8: 22)",
+     "ours": 22,
+     "public": 22,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": "SPEC step 2 (Bertsche, cited)"
+    },
+    {
+     "name": "n, R 0.9, C 0.9, L_v 2, β 1.5 (SPEC step 2: about 8)",
+     "ours": 8,
+     "public": 8,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": "22/2.83 = 7.73, rounded up"
+    },
+    {
+     "name": "n, R 0.9, C 0.9, L_v 2, β 3 (SPEC step 2: 3)",
+     "ours": 3,
+     "public": 3,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": "21.85/8 = 2.73 (the spec's 2.75 is 22/8), rounded up"
+    },
+    {
+     "name": "n, one failure allowed, R 0.9, C 0.9 (SPEC §8: 38)",
+     "ours": 38,
+     "public": 38,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": "binomial, solved numerically"
+    },
+    {
+     "name": "B10/η at β 1.5 (SPEC §8: 0.2231)",
+     "ours": 0.22307552563691707,
+     "public": 0.2231,
+     "deviation": -0.0001,
+     "tolerance": "±0.05 %",
+     "status": "PASS",
+     "note": "S25.1"
+    }
+   ],
+   "status": "PARTIAL",
+   "notes": "Held sources reproduced exactly (29 parts; L_v 1.20). Maisch's 21 is the n+1 (uniform-prior) form; L11-001 p. 4's 90 % does not follow from its own formula (ERRATA 2026-11-08); the χ² failure correction is not in the spec.",
+   "sheet": "S25",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "SPEC §7(b)",
+   "application": "Rig-time plausibility of the compressed spectrum, S02 benchmark car (L11-009)",
+   "inputs": {
+    "vehicle": {
+     "value": "S02 benchmark_cases.vehicle(300.0) (L11-009 Weidler 2005 §5.1)",
+     "unit": "",
+     "source": "S02 engine call (Imports)",
+     "confidence": "Medium"
+    },
+    "life_km": {
+     "value": 240000,
+     "unit": "km",
+     "source": "SPEC §7(b)",
+     "confidence": ""
+    },
+    "omission": {
+     "value": 0.01,
+     "unit": "-",
+     "source": "CAL_S25_omission",
+     "confidence": ""
+    },
+    "S02 run id": {
+     "value": "S02-0abf2013",
+     "unit": "",
+     "source": "S02 v0.4.5",
+     "confidence": ""
+    }
+   },
+   "checks": [
+    {
+     "name": "Σ_gears compressed rig time, omission at k_H (pitting) [h]",
+     "ours": 795.6506151995957,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[300.0, 1000.0]",
+     "status": "PASS",
+     "note": "SPEC §7(b) band 300-1,000 h for a 240,000 km life; the band names no document (BACKLOG 259(c))"
+    },
+    {
+     "name": "Σ_gears compressed rig time, omission at k_F (bending) [h]",
+     "ours": 258.2054399184882,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[300.0, 1000.0]",
+     "status": "FAIL",
+     "note": "bending omission keeps 1.4-113 h per gear; a bending-only compression under-tests pitting (SPEC §9); ERRATA 2026-11-08, not tuned"
+    },
+    {
+     "name": "Σ_gears drive-side life hours [h] (INFO)",
+     "ours": 2891.141015100791,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "S02 step 9 time_full; omission AF at k_H 3.63, at k_F 11.20"
+    },
+    {
+     "name": "proving-ground equivalent [km] (SPEC §7(b): 30,000-60,000 km)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "needs a proving-ground schedule (surfaces and events); none held (collection 11 guide §4: EPA/NHTSA durability schedules not held)"
+    }
+   ],
+   "status": "FAIL",
+   "notes": "Gearbox rig time = sum over gears of S02's compressed time at CAL_S25_omission. Band unsourced (BACKLOG 259(c)); which exponent the band refers to is not stated (BACKLOG row).",
+   "sheet": "S25",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "SPEC §7(c)",
+   "application": "Weibull fit of textbook data sets (step 6)",
+   "inputs": {
+    "MIL-HDBK-338B data": {
+     "value": [
+      92,
+      130,
+      233,
+      260,
+      320,
+      325,
+      420,
+      430,
+      465,
+      518,
+      640,
+      700,
+      710,
+      770,
+      830,
+      1010,
+      1020,
+      1280,
+      1330,
+      1690
+     ],
+     "unit": "h",
+     "source": "L11-003 MIL-HDBK-338B §8.3 Example 2, pp. 8-19 to 8-20 (pdf p. 552)",
+     "confidence": "High"
+    },
+    "NIST data": {
+     "value": {
+      "failures": [
+       54,
+       187,
+       216,
+       240,
+       244,
+       335,
+       361,
+       373,
+       375,
+       386
+      ],
+      "suspended": [
+       500.0,
+       500.0,
+       500.0,
+       500.0,
+       500.0,
+       500.0,
+       500.0,
+       500.0,
+       500.0,
+       500.0
+      ]
+     },
+     "unit": "h",
+     "source": "L11-002 NIST/SEMATECH §8.4.1.3 (data of §8.2.2.1)",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "β, MIL-HDBK-338B 20 failures, median-rank regression x on y (1.53)",
+     "ours": 1.5343606609927576,
+     "public": 1.53,
+     "deviation": 0.0029,
+     "tolerance": "±3 %",
+     "status": "PASS",
+     "note": "L11-003 MIL-HDBK-338B §8.3 Example 2, pp. 8-19 to 8-20 (pdf p. 552); the handbook reads β from two points of the drawn line"
+    },
+    {
+     "name": "η, MIL-HDBK-338B, regression x on y (739.41 h)",
+     "ours": 739.4073889168786,
+     "public": 739.41,
+     "deviation": -0.0,
+     "tolerance": "±3 %",
+     "status": "PASS",
+     "note": "L11-003 MIL-HDBK-338B §8.3 Example 2, pp. 8-19 to 8-20 (pdf p. 552)"
+    },
+    {
+     "name": "β, MIL-HDBK-338B, regression y on x (INFO)",
+     "ours": 1.5214706771808153,
+     "public": 1.53,
+     "deviation": -0.0056,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "the other least-squares reading of 'least squares on the Weibull plot' (BACKLOG row)"
+    },
+    {
+     "name": "η, MIL-HDBK-338B, regression y on x (INFO)",
+     "ours": 741.6335616275301,
+     "public": 739.41,
+     "deviation": 0.003,
+     "tolerance": null,
+     "status": "INFO",
+     "note": ""
+    },
+    {
+     "name": "β, NIST 10 failures + 10 suspended at 500 h, MLE (1.7208)",
+     "ours": 1.7207972608013615,
+     "public": 1.7208,
+     "deviation": -0.0,
+     "tolerance": "±3 %",
+     "status": "PASS",
+     "note": "L11-002 NIST/SEMATECH §8.4.1.3 (data of §8.2.2.1)"
+    },
+    {
+     "name": "η, NIST, MLE (606.5280 h)",
+     "ours": 606.5275580035717,
+     "public": 606.528,
+     "deviation": -0.0,
+     "tolerance": "±3 %",
+     "status": "PASS",
+     "note": "L11-002 NIST/SEMATECH §8.4.1.3 (data of §8.2.2.1)"
+    },
+    {
+     "name": "log-likelihood, NIST, MLE (-75.135) (INFO)",
+     "ours": -75.13461816447487,
+     "public": -75.135,
+     "deviation": -0.0,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "L11-002 NIST/SEMATECH §8.4.1.3 (data of §8.2.2.1)"
+    },
+    {
+     "name": "plotting position F(t_10), NIST §8.2.2.1 (0.475)",
+     "ours": 0.47549019607843135,
+     "public": 0.475,
+     "deviation": 0.001,
+     "tolerance": "±0.2 %",
+     "status": "PASS",
+     "note": "modified Kaplan-Meier (L11-002 §8.2.1.5) reduces to (i - 0.3)/(n + 0.4) for Type I censoring; printed to 3 decimals"
+    }
+   ],
+   "status": "PASS",
+   "notes": "SPEC §7(c) names Bertsche's example as reproduced in the theses; not located in the held theses, so the two held handbook examples stand in (median-rank regression and MLE with censoring).",
+   "sheet": "S25",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

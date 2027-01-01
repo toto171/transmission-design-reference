@@ -1,0 +1,437 @@
+{
+ "sheet": "S20",
+ "runs": [
+  {
+   "benchmark": "B1-B6",
+   "application": "Oil fill from the level rule with a simplified sump, within 30 % (SPEC §7(b))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "V_oil vs owner's-manual fill",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no B1–B6 pack holds a fill (B1 'fluid capacity not in the guide', B3 null, B5 not public, B2/B4/B6 none) and no pack holds sump geometry; B9 fills (2.1/2.3/1.3 L, RULINGS round 8 §183) have no sump geometry either"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S20",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B2",
+   "application": "B2 1st gear 1,500 rpm and 4th gear 3,000 rpm, 100 °C: Λ plausibility (SPEC §7(d))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Λ 1st gear in 0.5–1.5; 4th gear in 1–3",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "B2 pack holds ratios and 400 N m only: no centre distance, tooth data, roughness or oil (S03 has no B2 geometry); no stand-in geometry is constructed; the contacts would come from S03 as imported results (BACKLOG, Imports tab)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S20",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "data sheet",
+   "application": "D341 ν at −20 °C from ν_40/ν_100 within 15 % (SPEC §7(c))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "ν(−20 °C) vs data sheet",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held data sheet gives ν at −20 °C beside ν_40 and ν_100 (L10-054 gives 40/60 °C, L05-015 ν_100 only)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S20",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Jet rule Δp = V²/22.8, N/cm² with V in m/s (L05-095 eq. 9; RULINGS fable §193)",
+   "inputs": {
+    "V": {
+     "value": 152.4,
+     "unit": "m/s",
+     "source": "L05-095 pdf p. 12 (500 ft/s)",
+     "confidence": "High"
+    },
+    "CAL_S20_jet_ratio": {
+     "value": 1.0,
+     "unit": "–",
+     "source": "L05-095 pdf pp. 9, 12",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "Δp = V²/22.8 at the printed 500 ft/s (152.4 m/s) [N/cm²]",
+     "ours": 1018.6736842105264,
+     "public": 1014,
+     "deviation": 0.0046,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L05-095 pdf p. 12 eq. (9): 'approximately 1014 N/cm² (1480 psi)' for 150 m/s (500 ft/s)"
+    },
+    {
+     "name": "English form 500²/169 [psi]",
+     "ours": 1479.2899408284025,
+     "public": 1480,
+     "deviation": -0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "same equation, English units"
+    },
+    {
+     "name": "Δp at 150 m/s as written [N/cm²]",
+     "ours": 986.8421052631579,
+     "public": 1014,
+     "deviation": -0.0268,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "150 m/s is the source's rounding of 500 ft/s; SPEC v0.4.4 header: 152.4²/22.8 = 1019 N/cm² agrees with the printed value"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S20",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "RP-1255 (L05-080) worked examples: EHL h_min to 1 % (SPEC §7(a))",
+   "inputs": {
+    "RollerInner": {
+     "value": {
+      "kind": "point_inf",
+      "eta0": 0.01,
+      "u": 10.0608,
+      "Ep": 228021978021.978,
+      "Rx": 0.0064,
+      "alpha": 2.2e-08,
+      "F": 4800.0,
+      "w": 300000.0,
+      "k": null
+     },
+     "unit": "SI",
+     "source": "RP-1255 §24.12.1",
+     "confidence": "High"
+    },
+    "RollerOuter": {
+     "value": {
+      "kind": "point_inf",
+      "eta0": 0.01,
+      "u": 10.0608,
+      "Ep": 228021978021.978,
+      "Rx": 0.0096,
+      "alpha": 2.2e-08,
+      "F": 4800.0,
+      "w": 300000.0,
+      "k": null
+     },
+     "unit": "SI",
+     "source": "RP-1255 §24.12.1",
+     "confidence": "High"
+    },
+    "BallInner": {
+     "value": {
+      "kind": "point",
+      "eta0": 0.04,
+      "u": 6.252,
+      "Ep": 219780219780.2198,
+      "Rx": 0.00511,
+      "alpha": 2.3e-08,
+      "F": 4513.0,
+      "k": 9.42,
+      "Rq1": 1.75e-07,
+      "Rq2": 6.25e-08
+     },
+     "unit": "SI",
+     "source": "RP-1255 §24.12.2",
+     "confidence": "High"
+    },
+    "BallOuter": {
+     "value": {
+      "kind": "point",
+      "eta0": 0.04,
+      "u": 6.252,
+      "Ep": 219780219780.2198,
+      "Rx": 0.00759,
+      "alpha": 2.3e-08,
+      "F": 4513.0,
+      "k": 7.09,
+      "Rq1": 1.75e-07,
+      "Rq2": 6.25e-08
+     },
+     "unit": "SI",
+     "source": "RP-1255 §24.12.2",
+     "confidence": "High"
+    },
+    "Gear251": {
+     "value": {
+      "kind": "line",
+      "eta0": 0.075,
+      "u": 5.386817257379282,
+      "Ep": 227472527472.52747,
+      "Rx": 0.010260604299770062,
+      "alpha": 2.2e-08,
+      "F": 22500.0,
+      "w": 1500000.0,
+      "k": null,
+      "Rq1": 3e-07,
+      "Rq2": 3e-07
+     },
+     "unit": "SI",
+     "source": "RP-1255 §25.1",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "RP-1255 §24.12.2 ball–inner race H_min (eq. 22-18, k 9.42)",
+     "ours": 0.00010890388988923643,
+     "public": 0.000109,
+     "deviation": -0.0009,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 1.09 × 10⁻⁴ (pdf p. 630)"
+    },
+    {
+     "name": "RP-1255 §24.12.2 ball–inner race h_min [µm]",
+     "ours": 0.5564988773339982,
+     "public": 0.557,
+     "deviation": -0.0009,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 0.557 µm"
+    },
+    {
+     "name": "RP-1255 §24.12.2 ball–inner race Λ",
+     "ours": 2.9947332373765736,
+     "public": 3.0,
+     "deviation": -0.0018,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 3.00; R_q 0.175 µm races, 0.0625 µm balls"
+    },
+    {
+     "name": "RP-1255 §24.12.2 ball–outer race H_min (k 7.09)",
+     "ours": 8.759834100823715e-05,
+     "public": 8.76e-05,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 0.876 × 10⁻⁴ (pdf p. 631)"
+    },
+    {
+     "name": "RP-1255 §24.12.2 ball–outer race h_min [µm]",
+     "ours": 0.66487140825252,
+     "public": 0.665,
+     "deviation": -0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 0.665 µm"
+    },
+    {
+     "name": "RP-1255 §24.12.2 ball–outer race Λ",
+     "ours": 3.577927262699885,
+     "public": 3.58,
+     "deviation": -0.0006,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 3.58"
+    },
+    {
+     "name": "k-dependence 1 − e^(−0.68k), ball–inner (k 9.42)",
+     "ours": 0.9983477214429025,
+     "public": 0.9983,
+     "deviation": 0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "printed 0.9983 in (22-18)"
+    },
+    {
+     "name": "k-dependence 1 − e^(−0.68k), ball–outer (k 7.09)",
+     "ours": 0.9919428871997031,
+     "public": 0.9919,
+     "deviation": 0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "printed 0.9919 in (22-18)"
+    },
+    {
+     "name": "RP-1255 §24.12.1 roller–inner race H_min (22-18, k = ∞)",
+     "ours": 5.050912650225411e-05,
+     "public": 5.05e-05,
+     "deviation": 0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 50.5 × 10⁻⁶ (pdf p. 624)"
+    },
+    {
+     "name": "RP-1255 §24.12.1 roller–outer race H_min (22-18, k = ∞)",
+     "ours": 4.067589575206775e-05,
+     "public": 4.07e-05,
+     "deviation": -0.0006,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 40.7 × 10⁻⁶"
+    },
+    {
+     "name": "RP-1255 §25.1 gear pitch point H_min (22-18, k = ∞)",
+     "ours": 9.028278798306931e-05,
+     "public": 9.03e-05,
+     "deviation": -0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 0.903 × 10⁻⁴ (pdf p. 639)"
+    },
+    {
+     "name": "RP-1255 §25.1 gear pitch point h_min [µm] (22-18)",
+     "ours": 0.9263559625743099,
+     "public": 0.93,
+     "deviation": -0.0039,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 0.93 µm"
+    },
+    {
+     "name": "RP-1255 §25.1 U",
+     "ours": 1.7309782608695648e-10,
+     "public": 1.731e-10,
+     "deviation": -0.0,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "printed 1.731 × 10⁻¹⁰"
+    },
+    {
+     "name": "RP-1255 §25.1 G",
+     "ours": 5004.395604395604,
+     "public": 5005,
+     "deviation": -0.0001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "printed 5005"
+    },
+    {
+     "name": "RP-1255 §25.1 W (point)",
+     "ours": 0.0009395235839463595,
+     "public": 0.0009395,
+     "deviation": 0.0,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "printed 9.395 × 10⁻⁴"
+    },
+    {
+     "name": "RP-1255 §25.1 W' (line)",
+     "ours": 0.0006426719816783597,
+     "public": 0.0006426,
+     "deviation": 0.0001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "printed 6.426 × 10⁻⁴"
+    },
+    {
+     "name": "Hamrock–Jacobson (21-59) H_min, §25.1 gear, against the printed value × 1.714/1.174",
+     "ours": 9.315245104845024e-05,
+     "public": 9.314582623509372e-05,
+     "deviation": 0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "derived from the source: printed 0.638 × 10⁻⁴ was evaluated with 1.174 for the 1.714 the equation prints (ERRATA row S20 2026-11-07)"
+    },
+    {
+     "name": "Hamrock–Jacobson (21-59) H_min, §24.12.1 roller–inner, printed × 1.714/1.174",
+     "ours": 5.697448834471215e-05,
+     "public": 5.698247018739353e-05,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 39.03 × 10⁻⁶ with 1.174"
+    },
+    {
+     "name": "Hamrock–Jacobson (21-59) H_min, §24.12.1 roller–outer, printed × 1.714/1.174",
+     "ours": 4.5291090867478225e-05,
+     "public": 4.528814310051107e-05,
+     "deviation": 0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "printed 31.02 × 10⁻⁶ with 1.174"
+    },
+    {
+     "name": "Dowson–Higginson / Hamrock–Jacobson on the §25.1 gear (SPEC step 2: '+8 % on the Part I gear example')",
+     "ours": 1.0801074995673938,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1.075, 1.085]",
+     "status": "PASS",
+     "note": "the spec's '+8 %' read to its printed integer (±0.5 %); the primary D-H form has no RP-1255 worked example (BACKLOG)"
+    },
+    {
+     "name": "roller–inner h_min [µm] vs printed 0.32 (2 s.f.)",
+     "ours": 0.3232584096144263,
+     "public": 0.32,
+     "deviation": 0.0102,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "printed to 2 significant figures; the H_min row above is the 1 % check"
+    },
+    {
+     "name": "roller–outer h_min [µm] vs printed 0.39 (2 s.f.)",
+     "ours": 0.39048859921985035,
+     "public": 0.39,
+     "deviation": 0.0013,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "printed to 2 significant figures"
+    },
+    {
+     "name": "§25.1 rectangular H_min as printed (0.638 × 10⁻⁴, coefficient 1.174)",
+     "ours": 9.315245104845024e-05,
+     "public": 6.38e-05,
+     "deviation": 0.4601,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "source misprint: eq. (21-59) prints 1.714; the sheet uses 1.714 (ERRATA)"
+    },
+    {
+     "name": "§25.1 h_min as printed 0.655 µm and Λ 1.54 (with 1.174)",
+     "ours": 0.9558004397618488,
+     "public": 0.655,
+     "deviation": 0.4592,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "with 1.714 Λ = 2.253; S20's primary D-H form gives h 1.032 µm, Λ 2.433"
+    },
+    {
+     "name": "§24.12.1 roller rectangular H_min as printed (39.03 / 31.02 × 10⁻⁶, coefficient 1.174)",
+     "ours": 5.697448834471215e-05,
+     "public": 3.903e-05,
+     "deviation": 0.4598,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "outer 4.529e-05 vs printed 31.02e-6"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S20",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

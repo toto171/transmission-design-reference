@@ -1,0 +1,71 @@
+# verified_numbers: the 65 deviating rows (audit F12)
+
+Generated 2026-11-07 from 00_Charter/verified_numbers.csv (status 'deviates': printed value more than 0.5 % from the sheet's recomputation). Lane B gave each a disposition in round 12 (2026-11-08), read against the chapter text at HEAD: **all 65 correct as printed; no printed value changes and no ERRATA row**. Classes: **A** (17) the register's printed column holds the source's or the uncorrected figure, and the book prints the recomputed value beside it; **B** (40) the book prints the recomputed value to the digits it shows, or as a bound ('within 0.5 rpm'), which the 0.5 % test does not allow for; **C** (2) corrected in the book in round 12, register not rerun; **D** (6) the row id is not printed in the text and the value printed there is right. The register-side fix (compare at printed digits, a status for source-figure rows, rerun after round 12) is BACKLOG 320 to lane C. Release notes: front/release_notes.tex.
+
+| id | where | quantity | printed | recomputed | rel. dev. | sheet | disposition |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| II-5.14 | 5.8 | a_ISO ball at kappa 1, e_C C_u/P 0.1 | 1.0 | 2.43052 | +1.4305 | S07 | correct (D, id not printed): id not printed; book prints 2.43 under II-5.93 |
+| II-4.22 | erratum 4.3 | K_Hb = sqrt(2x) if the labels were true | 1.0962 | 2.59567 | +1.3679 | S04 | correct (A, source figure in register): book prints 2.6 against the source label 1.10 (ch04 erratum) |
+| II-5.15 | 5.8 | a_ISO roller at kappa 1, e_C C_u/P 0.1 | 1.0 | 0.398649 | -0.6014 | S07 | correct (D, id not printed): id not printed; book prints 0.40 under II-5.92 |
+| II-7.24 | erratum 7.5 | corrected ((tmax-0.093)/(tmax-0.130))^9 | 1.5 | 2.29124 | +0.5275 | S24 | correct (A, source figure in register): book prints 2.29 instead of the printed 1.5 (ch07 erratum 7.5) |
+| II-7.23 | erratum 7.5 | Hertz tau_max = 0.30025 p_H [GPa] | 0.965 | 0.513428 | -0.4680 | S24 | correct (A, source figure in register): book prints 0.513 GPa against the source term 0.965 (ch07 erratum 7.5) |
+| IV-13.126 | 13.5 | max /member torque - L01-037 Table 6/ over 7 gears x 9 members [N m] | 0.1 | 0.0542169 | -0.4578 | S14 | correct (B, printed digits or bound): bound: book says 'within 0.1 N m'; the largest difference is 0.054 N m |
+| III-10.06 | 10 erratum | Faidh-Allah capacity from p_max, uniform wear [N m] | 840 | 608.34 | -0.2758 | rc | correct (A, source figure in register): book prints 608 N m (uniform wear) against the source 840 (ch10 erratum) |
+| II-4.23 | 4.6 | S_H pinion if Z_NT = 1.0 instead of the implied 0.803 | 1.2 | 1.4944 | +0.2453 | S04 | correct (A, source figure in register): counterfactual: book prints 1.49 against the example 1.20 (ch04 4.6) |
+| II-5.11 | 5.7 | a_1 at 99 % | 0.21 | 0.248332 | +0.1825 | S07 | correct (A, source figure in register): book prints 0.248 against the source 0.21 (ch05 5.7) |
+| IV-13.172 | 13.7 | /perturbation - rolling power/ in gear 6 (large-sun set alone rolls) | 0.0003 | 0.000345801 | +0.1527 | S14 | correct (B, printed digits or bound): book prints 0.0003, the recomputed value at the digits shown |
+| III-9.39 | 9 erratum | L06-063 analytic vs test error | 0.12 | 0.137681 | +0.1473 | rc | correct (A, source figure in register): book prints 13.8 % against the source 12 % (ch09 erratum) |
+| II-4.12 | 4.4 | K_Fb with the S04 v0.1 N_F | 1.0884 | 1.00052 | -0.0807 | S04 | correct (A, source figure in register): book prints 1.0005 for the old form against 1.0884 (ch04 4.4) |
+| IV-13.125 | 13.5 | max /member speed - L01-037 Table 5/ over 7 gears x 9 members [rpm] | 0.5 | 0.464286 | -0.0714 | S14 | correct (B, printed digits or bound): bound: book says 'within 0.5 rpm'; the largest difference is 0.46 rpm |
+| III-10.10 | WE 10.3 | axial wear with a_fm 0.86 [mm] | 2.15 | 2.24967 | +0.0464 | rc | correct (A, source figure in register): book prints 2.25 mm against the thesis 2.15 (ch10) |
+| II-7.25 | erratum 7.5 | run-in Hertz 1.71 sqrt(700/3305) [GPa] | 0.756 | 0.786972 | +0.0410 | S24 | correct (A, source figure in register): book prints 0.787 GPa against the report 0.756 (ch07 erratum 7.5) |
+| II-6.18 | WE 6.3 | M_A by S22.3 at F_M 56 kN, D_Km=(d_W+d_h)/2 [Nm] | 104 | 108.098 | +0.0394 | S22 | correct (A, source figure in register): book prints 108 N m against the printed 104, +3.9 %; S22 benchmark FAIL, ERRATA 2026-11-08 (ch06 WE 6.3) |
+| IV-14.107 | 14.7 | same as share of the 42 cm3 stroke volume [%] | 0.11 | 0.114286 | +0.0390 | S15 | correct (D, id not printed): row cited, the % not printed (ch14 14.7) |
+| IV-14.121 | 14.7 note | 3 % air (at 1 bar) compressed isothermally 1 -> 9 bar abs, plus oil [c | 1.1 | 1.14005 | +0.0364 | rc | correct (B, printed digits or bound): book prints 1.1, the recomputed value at the digits shown |
+| IV-12.91 | 12.6 WE | frequency gain at 20 deg = sqrt(stiffness gain) - 1, % | 15 | 15.4417 | +0.0294 | rc | correct (B, printed digits or bound): book prints 15, the recomputed value at the digits shown |
+| II-5.10 | 5.7 | a_1 at 95 % | 0.62 | 0.637912 | +0.0289 | S07 | correct (A, source figure in register): book prints 0.638 against the source 0.62 (ch05 5.7) |
+| IV-13.170 | 13.7 | max /perturbation - rolling power/ over 7 gears | 0.0016 | 0.00155869 | -0.0258 | S14 | correct (B, printed digits or bound): book prints 0.0016, the recomputed value at the digits shown |
+| V-17.98 | 17.1 WE | first zero of the ramp residual, t = 1/f, i_t = 3 mode [s] | 0.10 | 0.102534 | +0.0253 | rc | correct (B, printed digits or bound): book prints 0.10, the recomputed value at the digits shown |
+| II-7.21 | WE 7.2 | mean life ratio 67.5/46.1 | 1.5 | 1.46421 | -0.0239 | S24 | correct (D, id not printed): id not printed; book quotes the report's '1.5 times the mean life', 67.5/46.1 = 1.46 to two figures |
+| II-5.41 | 5.9 | 6310 thermal clearance loss, 5 K [um] | 6 | 6.125 | +0.0208 | S07 | correct (B, printed digits or bound): book prints 6, the recomputed value at the digits shown |
+| II-7.40 | erratum 7.2 | centre distance (51.02+148.98)/2 [mm] | 98 | 100 | +0.0204 | S03 | correct (A, source figure in register): book prints 100.00 mm against the source 98 (ch07 erratum) |
+| V-16.126 | 16.3 WE | capacity lost from mu_d 0.12 to 0.10 [%] | 17 | 16.6667 | -0.0196 | rc | correct (B, printed digits or bound): book prints 17, the recomputed value at the digits shown |
+| IV-11.98 | 11.6 conflict | A4: printed lambda 3.1e-3 read as K_T, divided by rho D^5 (860, 0.2762 | 2.2 | 2.24256 | +0.0193 | rc | correct (B, printed digits or bound): book prints 2.2, the recomputed value at the digits shown |
+| III-10.05 | 10 erratum | Rupnar clamp mass with printed 112.72 mm [kg] | 526 | 535.903 | +0.0188 | rc | correct (A, source figure in register): book prints 535.9 kg against the printed 526 (ch10 erratum) |
+| V-16.121 | 16.7 WE | hard-launch specific energy / 1.5 J/mm2 default [%] | 28 | 27.4942 | -0.0181 | S12 | correct (C, register stale): book corrected to 27.5 % in round 12 (F1); register not rerun |
+| IV-14.127 | 14.7 note | 3 % air compressed polytropically n 1.4, 1 -> 9 bar abs, plus oil [cm3 | 1.0 | 1.01777 | +0.0178 | rc | correct (B, printed digits or bound): book prints 1.0, the recomputed value at the digits shown |
+| IV-14.110 | 14.6 | W7/W4 leakage, 40 C over 80 C at 50 % wear | 0.17 | 0.167056 | -0.0173 | rc | correct (B, printed digits or bound): book prints 0.17, the recomputed value at the digits shown |
+| V-16.113 | 16.6 | full-gap laminar drag, example pack, h 0.2 mm, 200 rpm [N m] | 1.4 | 1.4228 | +0.0163 | S12 | correct (B, printed digits or bound): book prints 1.4, the recomputed value at the digits shown |
+| V-16.93 | 16.3 WE | facing pressure at 15 bar [MPa] | 0.32 | 0.324941 | +0.0154 | S12 | correct (B, printed digits or bound): book prints 0.32, the recomputed value at the digits shown |
+| II-7.22 | erratum 7.5 | printed theory (0.872/0.835)^9 | 1.5 | 1.4773 | -0.0151 | S24 | correct (D, id not printed): id not printed; book quotes the report's printed 1.5, (0.872/0.835)^9 = 1.48 to two figures |
+| IV-13.193 | 13.8 | remainder of the difference [N m] | 3.2 | 3.15768 | -0.0132 | rc | correct (B, printed digits or bound): book prints 3.2, the recomputed value at the digits shown |
+| IV-14.117 | 14.2 WE | hot-idle delivery over the 21 L/min demand [%] | 40 | 40.5263 | +0.0132 | S15 | correct (C, register stale): book corrected to 40.5 % in round 12 (F1); register not rerun |
+| IV-13.195 | 13.5 | L01-037 Table 4 reverse -3.407 against the tooth-count reverse [%] | 0.13 | 0.131656 | +0.0127 | S14 | correct (B, printed digits or bound): book prints 0.13, the recomputed value at the digits shown |
+| II-7.26 | erratum 7.5 | 111 000 psi in GPa | 0.756 | 0.765318 | +0.0123 | S24 | correct (A, source figure in register): book prints 111 000 psi = 0.765 GPa against the report 0.756 (ch07 erratum 7.5; id not printed beside it) |
+| II-6.15 | WE 6.3 | F_SA = Phi_n F_A [N] | 872 | 861.923 | -0.0116 | S22 | correct (A, source figure in register): book prints 0.86 kN, source 872 N named beside it (ch06 WE 6.3) |
+| II-6.11 | WE 6.3 | Phi_n = 0.3 Phi_K | 0.035 | 0.0346154 | -0.0110 | S22 | correct (B, printed digits or bound): book prints 0.035, the recomputed value at the digits shown |
+| V-16.123 | 16.6 WE | rise of aeration onset for doubled supply flow [%] | 41 | 41.4214 | +0.0103 | rc | correct (B, printed digits or bound): book prints 41, the recomputed value at the digits shown |
+| V-16.124 | 16.6 WE | factor on aeration onset for halved clearance | 2.8 | 2.82843 | +0.0102 | rc | correct (B, printed digits or bound): book prints 2.8, the recomputed value at the digits shown |
+| V-17.105 | 17.2 WE | fill window / 180 ms (longest Cho fill) | 2.2 | 2.22222 | +0.0101 | rc | correct (B, printed digits or bound): book prints 2.2, the recomputed value at the digits shown |
+| V-16.116 | 16.7 WE | bulk rise, 2500 rpm launch, eta 0.9, c 487 [K] | 35 | 35.3417 | +0.0098 | S12 | correct (B, printed digits or bound): book prints 35, the recomputed value at the digits shown |
+| II-7.60 | 7.5 | superfinish 10 % life ratio 46/12 | 3.8 | 3.83333 | +0.0088 | S24 | correct (B, printed digits or bound): book prints 3.8, the recomputed value at the digits shown |
+| II-7.5-duplex-peened 1% | 7.5 | 20MnCr5 root strength gain, duplex-peened 1% | 0.31 | 0.312581 | +0.0083 | S24 | correct (B, printed digits or bound): book prints 0.31, the recomputed value at the digits shown |
+| IV-12.90 | 12.6 WE | secant stiffness gain at 20 deg, design basis, % | 33 | 33.2679 | +0.0081 | rc | correct (B, printed digits or bound): book prints 33, the recomputed value at the digits shown |
+| IV-11.97 | 11.6 note | K_T = C D^5 for L01-003, C 4.43, D 0.400 [N m s2] | 0.045 | 0.0453632 | +0.0081 | rc | correct (B, printed digits or bound): book prints 0.045, the recomputed value at the digits shown |
+| V-17.103 | 17.2 WE | flow for a 50 ms fill of the same clutch [L/min] | 50 | 50.4 | +0.0080 | S15 | correct (B, printed digits or bound): book prints 50, the recomputed value at the digits shown |
+| V-17.113 | erratum | engine inertia 2.7 / 0.134 (Hermansson p.59) | 20 | 20.1493 | +0.0075 | rc | correct (B, printed digits or bound): book prints 20, the recomputed value at the digits shown |
+| V-17.112 | erratum | engine inertia 2.7 / 0.40 (Mishra p.170) | 6.8 | 6.75 | -0.0074 | rc | correct (B, printed digits or bound): book prints 6.8, the recomputed value at the digits shown |
+| V-17.99 | 17.7 WE | Rev A launch energy over closed form, 1667.5/1641.4 - 1 [%] | 1.6 | 1.58826 | -0.0073 | S12 | correct (B, printed digits or bound): book prints 1.6, the recomputed value at the digits shown |
+| III-9.38 | 9.7 | L06-063 SC-74 analytic t at alpha 6.0 [s] | 0.595 | 0.59873 | +0.0063 | rc | correct (A, source figure in register): book prints the source 0.595 s and the 5.96 deg that reproduces it; the row evaluates at 6.0 deg (ch09 9.7) |
+| IV-14.116 | 14.6 | W8/W4 leakage, 100 C over 80 C at 50 % wear, increase [%] | 31 | 31.1916 | +0.0062 | rc | correct (B, printed digits or bound): book prints 31, the recomputed value at the digits shown |
+| IV-12.81 | 12.2 | earliest lock-up 5 mph in km/h | 8.0 | 8.04672 | +0.0058 | rc | correct (B, printed digits or bound): book prints 8.0, the recomputed value at the digits shown |
+| VI-18.98 | cvbgeom | Jatco CVT8 coverage 2.631/0.378 | 7.0 | 6.96032 | -0.0057 | rc | correct (D, id not printed): id not printed; 7.0 is Jatco's stated coverage (pack B7); ch18 prints 6.96 in the worked example |
+| V-15.109 | 15.1 WE | assumed DCT overall first vs GTI Mk8, rel. difference [%] | 0.8 | 0.795503 | -0.0056 | rc | correct (B, printed digits or bound): book prints 0.8, the recomputed value at the digits shown |
+| V-15.129 | 15.6 C | S15 default / Olivi matched value | 42 | 41.7661 | -0.0056 | rc | correct (B, printed digits or bound): book prints 42, the recomputed value at the digits shown |
+| IV-12.93 | 12.6 WE | critical-speed shift 1630 -> 1748 rpm, % | 7.2 | 7.23926 | +0.0055 | rc | correct (B, printed digits or bound): book prints 7.2, the recomputed value at the digits shown |
+| IV-14.122 | 14.7 note | same as share of the 42 cm3 stroke volume [%] | 2.7 | 2.7144 | +0.0053 | rc | correct (B, printed digits or bound): book prints 2.7, the recomputed value at the digits shown |
+| V-15.141 | 15.6 N | same, share of 42 cm3 [%] | 2.7 | 2.7144 | +0.0053 | S15 | correct (B, printed digits or bound): book prints 2.7, the recomputed value at the digits shown |
+| V-16.117 | 16.7 WE | bulk rise, 4000 rpm launch, eta 0.9, c 487 [K] | 90 | 90.4746 | +0.0053 | S12 | correct (B, printed digits or bound): book prints 90, the recomputed value at the digits shown |
+| II-5.94 | WE 5.7 | ball / roller a_ISO at kappa 1, 0.1 | 6 | 6.09689 |  | rc | correct (B, printed digits or bound): book prints 6, the recomputed value at the digits shown |
+| II-4.41 | 4.2 | d_1 rise from Z_beta at beta 25 deg, (1/sqrt cos)^(2/3) - 1 [%] | 3.3 | 3.33357 |  | S03 | correct (B, printed digits or bound): book prints 3.3, the recomputed value at the digits shown |
+| II-4.45 | 4.2 | largest deviation from 85 mm [%] | 2.4 | 2.44317 |  | S03 | correct (B, printed digits or bound): book prints 2.4, the recomputed value at the digits shown |

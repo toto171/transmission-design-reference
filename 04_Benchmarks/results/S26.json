@@ -1,0 +1,621 @@
+{
+ "sheet": "S26",
+ "runs": [
+  {
+   "benchmark": "B1-B13 packs",
+   "application": "Torque density from the packs' values against the packs' own derived rows (SPEC §7 secondary, §8 two independent computations)",
+   "inputs": {
+    "packs": {
+     "value": "data.json values with their source ids",
+     "unit": "-",
+     "source": "04_Benchmarks/B*/data.json",
+     "confidence": "per row",
+     "note": ""
+    }
+   },
+   "checks": [
+    {
+     "name": "rho_T TR-6060, Cadillac ATS-V rating (lowest) (583 N m input / 66.3 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 8.793363499245853,
+     "public": 8.79,
+     "deviation": null,
+     "tolerance": "[8.784999999999998, 8.795]",
+     "status": "PASS",
+     "note": "B1; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T TR-6060, Cadillac CTS-V rating (759 N m input / 66.3 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 11.447963800904978,
+     "public": 11.45,
+     "deviation": null,
+     "tolerance": "[11.444999999999999, 11.455]",
+     "status": "PASS",
+     "note": "B1; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T TR-6060, Camaro SS rating (617 N m input / 66.3 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 9.306184012066366,
+     "public": 9.31,
+     "deviation": null,
+     "tolerance": "[9.305, 9.315000000000001]",
+     "status": "PASS",
+     "note": "B1; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T TR-6060, Camaro ZL1 rating (810 N m input / 66.3 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 12.217194570135748,
+     "public": 12.22,
+     "deviation": null,
+     "tolerance": "[12.215, 12.225000000000001]",
+     "status": "PASS",
+     "note": "B1; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T TR-6060, Camaro ZL1 / 1LE rating (highest) (880 N m input / 66.3 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 13.273001508295627,
+     "public": 13.27,
+     "deviation": null,
+     "tolerance": "[13.264999999999999, 13.275]",
+     "status": "PASS",
+     "note": "B1; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T TR-6060, Challenger Hellcat rating (highest) (880 N m input / 66.3 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 13.273001508295627,
+     "public": 13.27,
+     "deviation": null,
+     "tolerance": "[13.264999999999999, 13.275]",
+     "status": "PASS",
+     "note": "B1; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T ZF 8HP70, ZF mass with oil (700 N m input / 87 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 8.045977011494253,
+     "public": 8.05,
+     "deviation": null,
+     "tolerance": "[8.045, 8.055000000000001]",
+     "status": "PASS",
+     "note": "B3; pack prints 2 decimals; row confidence Medium"
+    },
+    {
+     "name": "rho_T PDK 7DT45 (ZF rating / trade-press mass) (450 N m input / 115 kg, wet) against the pack's derived value [N m/kg]",
+     "ours": 3.9130434782608696,
+     "public": 3.91,
+     "deviation": null,
+     "tolerance": "[3.9050000000000002, 3.915]",
+     "status": "PASS",
+     "note": "B5; pack prints 2 decimals; row confidence Low (INFO grade: Low)"
+    },
+    {
+     "name": "rho_T Hewland LLS-200, magnesium (610 N m input / 58 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 10.517241379310345,
+     "public": 10.52,
+     "deviation": null,
+     "tolerance": "[10.514999999999999, 10.525]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T Hewland LLS-200, aluminium (610 N m input / 66 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 9.242424242424242,
+     "public": 9.24,
+     "deviation": null,
+     "tolerance": "[9.235, 9.245000000000001]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T Hewland LWS-200, magnesium (935 N m input / 63 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 14.841269841269842,
+     "public": 14.84,
+     "deviation": null,
+     "tolerance": "[14.834999999999999, 14.845]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T Hewland LWS-200, aluminium (935 N m input / 69 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 13.55072463768116,
+     "public": 13.55,
+     "deviation": null,
+     "tolerance": "[13.545, 13.555000000000001]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T Xtrac P1152 (540 N m input / 59 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 9.152542372881356,
+     "public": 9.15,
+     "deviation": null,
+     "tolerance": "[9.145, 9.155000000000001]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T Xtrac P1159 (820 N m input / 64 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 12.8125,
+     "public": 12.81,
+     "deviation": null,
+     "tolerance": "[12.805, 12.815000000000001]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    },
+    {
+     "name": "rho_T Xtrac P1293 (670 N m input / 62 kg, not stated) against the pack's derived value [N m/kg]",
+     "ours": 10.806451612903226,
+     "public": 10.81,
+     "deviation": null,
+     "tolerance": "[10.805, 10.815000000000001]",
+     "status": "PASS",
+     "note": "B13; pack prints 2 decimals; row confidence High"
+    }
+   ],
+   "status": "PASS",
+   "notes": "Rows without a pack-derived value (B4 10L90, B7 JF016E, B3 ICCT mass, B9 motor basis) are computed and shown on the Metrics tab; Low rows are kept out of the leaders' band.",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B3",
+   "application": "L12-001 (EPA-420-R-13-007) case 1005: ZF 8HP70 vs 6HP28 teardown cost roll-up (SPEC §7 primary; the spec names the 8HP45, the held report is the 8HP70)",
+   "inputs": {
+    "roll-up": {
+     "value": "Table 2-2 material, labour, burden and mark-up per subsystem",
+     "unit": "USD (2009/2010)",
+     "source": "L12-001 p. 2-14",
+     "confidence": "High",
+     "note": ""
+    },
+    "mark-up class": {
+     "value": "T1 moderate complexity component supplier",
+     "unit": "-",
+     "source": "CAL_S26_markups (L12-005 Table 7-2 p. 7-28)",
+     "confidence": "Medium",
+     "note": ""
+    }
+   },
+   "checks": [
+    {
+     "name": "S26.2 structure identity: new (8HP70) net cost impact, printed mark-ups [USD]",
+     "ours": 436.40999999999997,
+     "public": 436.41,
+     "deviation": -0.0,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-001 Table 2-2 p. 2-14 (pdf p. 21), case study 1005; SPEC §7 within 10 %"
+    },
+    {
+     "name": "S26.2 structure identity: base (6HP28) net cost impact, printed mark-ups [USD]",
+     "ours": 361.59999999999997,
+     "public": 361.6,
+     "deviation": -0.0,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-001 Table 2-2 p. 2-14 (pdf p. 21), case study 1005; SPEC §7 within 10 %"
+    },
+    {
+     "name": "S26.2 structure identity: increment 8HP70 - 6HP28, printed mark-ups ($74.81) [USD]",
+     "ours": 74.81,
+     "public": 74.81,
+     "deviation": 0.0,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-001 Table 2-2 p. 2-14 (pdf p. 21), case study 1005; SPEC §7 within 10 %"
+    },
+    {
+     "name": "S26.2 new (8HP70) manufacturing cost M + L + B [USD]",
+     "ours": 374.34000000000003,
+     "public": 374.35,
+     "deviation": -0.0,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-001 Table 2-2 p. 2-14 (pdf p. 21), case study 1005"
+    },
+    {
+     "name": "S26.2 base (6HP28) manufacturing cost M + L + B [USD]",
+     "ours": 312.83,
+     "public": 312.83,
+     "deviation": 0.0,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-001 Table 2-2 p. 2-14 (pdf p. 21), case study 1005"
+    },
+    {
+     "name": "S26.2 default rates: new (8HP70) net with CAL_S26_markups 'T1 moderate complexity component supplier' on the printed M, L, B [USD]",
+     "ours": 432.3627000000001,
+     "public": 436.41,
+     "deviation": -0.0093,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "SPEC §7 'with the default rates ... within 10 %'; mark-ups L12-005 Table 7-2"
+    },
+    {
+     "name": "S26.2 default rates: base (6HP28) net with CAL_S26_markups 'T1 moderate complexity component supplier' on the printed M, L, B [USD]",
+     "ours": 361.31865,
+     "public": 361.6,
+     "deviation": -0.0008,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "SPEC §7 'with the default rates ... within 10 %'; mark-ups L12-005 Table 7-2"
+    },
+    {
+     "name": "S26.2 default rates: increment net with CAL_S26_markups 'T1 moderate complexity component supplier' on the printed M, L, B [USD]",
+     "ours": 71.04405000000008,
+     "public": 74.81,
+     "deviation": -0.0503,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "SPEC §7 'with the default rates ... within 10 %'; mark-ups L12-005 Table 7-2"
+    },
+    {
+     "name": "INFO: printed 8HP70 gear-train mark-up split (scrap+SG&A+profit+ED&T)/mfg against the default class total 15.5 %",
+     "ours": 0.1566251910063305,
+     "public": 0.155,
+     "deviation": 0.0105,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "basis of the default class (builder reading, BACKLOG)"
+    },
+    {
+     "name": "unit mass from the report's BOM masses within 5 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "L12-001 prints no part masses (MAQS worksheets not in the held PDF; p. 2-9 points to epa.gov)"
+    },
+    {
+     "name": "INFO: 8HP70 unit mass, L12-001 'as measured, including ATF' (89 kg, p. 2-12) against pack B3 ZF 87 kg with oil",
+     "ours": 89.0,
+     "public": 87,
+     "deviation": 0.023,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "two masses, one unit: basis"
+    },
+    {
+     "name": "INFO: 8HP70 unit mass, L12-001 89 kg against pack B3 FEV/ICCT 88.9 kg with ATF",
+     "ours": 89.0,
+     "public": 88.9,
+     "deviation": 0.0011,
+     "tolerance": null,
+     "status": "INFO",
+     "note": ""
+    }
+   ],
+   "status": "PARTIAL",
+   "notes": "Identity of the S26.2 structure on the printed subsystem roll-ups; the report costs only the subsystems that differ, so 436.41/361.60 are not unit costs. Unit mass from part masses NOT_RUN.",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B6",
+   "application": "FEV DCT teardowns: L12-001 case 1202 (8-speed wet DCT concept vs DQ250) and L12-002 (EPA-420-R-13-008) case 0902 (DQ250 vs Toyota U660E)",
+   "inputs": {
+    "roll-ups": {
+     "value": "Table 2-4 / Figure 2-5 per subsystem",
+     "unit": "USD (2009/2010)",
+     "source": "L12-001 p. 2-20; L12-002 p. 2-18",
+     "confidence": "High",
+     "note": ""
+    }
+   },
+   "checks": [
+    {
+     "name": "S26.2 structure identity: 8-speed wet DCT concept minus DQ250, printed mark-ups [USD]",
+     "ours": 217.66,
+     "public": 217.65,
+     "deviation": 0.0,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-001 Table 2-4 p. 2-20 (pdf p. 27), case study 1202"
+    },
+    {
+     "name": "S26.2 default rates: 8-speed DCT increment, OEM-make subsystems without mark-up, default class on the others [USD]",
+     "ours": 222.09919999999997,
+     "public": 217.65,
+     "deviation": 0.0204,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "case, gear train and misc carry no mark-up in Table 2-4 (OEM make, glossary p. 3-22)"
+    },
+    {
+     "name": "S26.2 structure identity: DQ250 minus U660E, printed mark-ups and packaging [USD]",
+     "ours": -97.32999999999998,
+     "public": -97.34,
+     "deviation": -0.0001,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-002 Figure 2-5 p. 2-18 (pdf p. 35), case study 0902; the page's text quotes other subsystem figures (ERRATA 2026-11-08)"
+    },
+    {
+     "name": "unit mass from BOM masses within 5 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no part masses printed in L12-001/L12-002"
+    },
+    {
+     "name": "INFO: DQ250 unit mass incl. dual-mass flywheel, L12-001 p. 2-16 (approx. 94 kg) against L12-002 p. 2-15 (207 lb)",
+     "ours": 94.0,
+     "public": 93.89362059,
+     "deviation": 0.0011,
+     "tolerance": null,
+     "status": "INFO",
+     "note": ""
+    }
+   ],
+   "status": "PARTIAL",
+   "notes": "SPEC §7 'the same for the FEV DCT (DQ250-class, B6 context)'.",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B7",
+   "application": "FEV CVT teardown (SPEC §7 'if held')",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "CVT teardown cost structure within 10 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no EPA/FEV CVT teardown is held (collection 12; pack B7 teardown_cost: 'not located')"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "Not held.",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B9",
+   "application": "Model 3 rear EDU and the L12-019 slide 11 benchmark table (SPEC v0.2 header; RULINGS round 8 §183)",
+   "inputs": {
+    "Model 3": {
+     "value": {
+      "P_kW": 211,
+      "T_axle_Nm": 3669,
+      "m_kg": 91,
+      "V_L": 37.8,
+      "V_motor_inverter_L": 18.8
+     },
+     "unit": "-",
+     "source": "L12-019 slide 11",
+     "confidence": "Medium",
+     "note": "motor-inverter volume labelled 'Estimate'"
+    }
+   },
+   "checks": [
+    {
+     "name": "power density, Jaguar I-PACE EDU, 147 kW on the 17.1 L motor-inverter basis (printed 8.6 kW/L)",
+     "ours": 8.596491228070175,
+     "public": 8.6,
+     "deviation": null,
+     "tolerance": "[8.549999999999999, 8.65]",
+     "status": "PASS",
+     "note": "L12-019 slide 11; printed to 0.1"
+    },
+    {
+     "name": "power density, AAM Gen 5 baseline EDU, 155 kW on the 11.8 L motor-inverter basis (printed 13.1 kW/L)",
+     "ours": 13.135593220338983,
+     "public": 13.1,
+     "deviation": null,
+     "tolerance": "[13.049999999999999, 13.15]",
+     "status": "PASS",
+     "note": "L12-019 slide 11; printed to 0.1"
+    },
+    {
+     "name": "power density, DOE target EDU (AAM design), 180 kW on the 10.1 L motor-inverter basis (printed 17.8 kW/L)",
+     "ours": 17.821782178217823,
+     "public": 17.8,
+     "deviation": null,
+     "tolerance": "[17.75, 17.85]",
+     "status": "PASS",
+     "note": "L12-019 slide 11; printed to 0.1"
+    },
+    {
+     "name": "power density, Model 3 rear EDU, 211 kW on the 18.8 L motor-inverter basis (SPEC §8: 11.2 kW/L)",
+     "ours": 11.22340425531915,
+     "public": 11.2,
+     "deviation": null,
+     "tolerance": "[11.149999999999999, 11.25]",
+     "status": "PASS",
+     "note": "L12-019 slide 11; printed to 0.1"
+    },
+    {
+     "name": "Model 3 row states the axle torque basis (3669 N m, axle)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Model 3 row: 3-in-1 mass includes the inverter (91 kg)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "INFO: DOE target EDU unit cost at the target, 180 kW × $6.50/kW [USD]",
+     "ours": 1170.0,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "a target, not a cost (L12-019 slide 11 'Target')"
+    },
+    {
+     "name": "Model 3 cost per kW",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "blacked out on L12-019 slide 11"
+    }
+   ],
+   "status": "PARTIAL",
+   "notes": "Power density on the motor-inverter volume, as the slide prints it.",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "L12-005",
+   "application": "MAQS part rows (FEV pilot study, Appendix G.1-04): S26.2 from mass, $/lb, labour and burden rates, pieces per hour, lines, multiplier and mark-up rates (SPEC §8 'FEV example')",
+   "inputs": {
+    "MAQS": {
+     "value": "7 rows that self-check",
+     "unit": "USD (2008/2009 rates)",
+     "source": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177)",
+     "confidence": "High",
+     "note": ""
+    }
+   },
+   "checks": [
+    {
+     "name": "S26.2 part 1A: Upper and lower housing assembly, machining (T1 assembly): net x qty [USD]",
+     "ours": 0.7959166666666666,
+     "public": 0.8,
+     "deviation": -0.0051,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    },
+    {
+     "name": "S26.2 part 2A: Balance shafts long and short: press gears onto shafts (T1 assembly): net x qty [USD]",
+     "ours": 0.5459166666666666,
+     "public": 0.55,
+     "deviation": -0.0074,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    },
+    {
+     "name": "S26.2 part 3A: Final assembly of balance shaft assembly (T1 assembly): net x qty [USD]",
+     "ours": 0.9043333333333333,
+     "public": 0.9,
+     "deviation": 0.0048,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    },
+    {
+     "name": "S26.2 part 1A cast: Bottom housing casting (T2/T3 diecast, Aluminum-A380): net x qty [USD]",
+     "ours": 4.583550375000001,
+     "public": 4.58,
+     "deviation": 0.0008,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    },
+    {
+     "name": "S26.2 part 1B: Bottom housing, machine casting (T2/T3): net x qty [USD]",
+     "ours": 0.7542782608695652,
+     "public": 0.75,
+     "deviation": 0.0057,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    },
+    {
+     "name": "S26.2 part 2A cast: Top housing balance shaft casting (T2/T3 diecast, Aluminum-A380): net x qty [USD]",
+     "ours": 4.933538256756757,
+     "public": 4.94,
+     "deviation": -0.0013,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    },
+    {
+     "name": "S26.2 part 2B: Top housing balance shaft, machine casting (T2/T3): net x qty [USD]",
+     "ours": 0.890828947368421,
+     "public": 0.89,
+     "deviation": 0.0009,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "L12-005 Appendix G.1-04 MAQS, balance shaft subassembly 0401 (pdf p. 177); printed to the cent"
+    }
+   ],
+   "status": "PASS",
+   "notes": "Part-level identity of S26.2 with the FEV placements (end-item scrap as a mark-up on manufacturing cost).",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "acceptance",
+   "application": "SPEC §8 planted miss and sensitivity stability",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "deviation table flags a planted 12 % mass miss at the 10 % mass tolerance",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "SPEC §8"
+    },
+    {
+     "name": "sensitivity ranking stable under ±1 % on each input",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "SPEC §8; L12-001 8HP70 roll-up"
+    }
+   ],
+   "status": "PASS",
+   "notes": "",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "charter §3 move 4",
+   "application": "'Done when at least six gearboxes across the architectures have been run', counted from benchmarks.json (S26 rows excluded)",
+   "inputs": {
+    "benchmarks.json": {
+     "value": "134 runs of the other sheets",
+     "unit": "-",
+     "source": "04_Benchmarks/benchmarks.json",
+     "confidence": "High",
+     "note": ""
+    }
+   },
+   "checks": [
+    {
+     "name": "B codes run by at least one sheet (status other than NOT_RUN), single-code runs only",
+     "ours": 10.0,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[6.0, None]",
+     "status": "PASS",
+     "note": "B1: 4 runs (S01, S03, S08); B3: 3 runs (S01, S14, S21); B5: 1 runs (S12); B6: 1 runs (S01); B7: 1 runs (S16); B8: 1 runs (S14); B9: 1 runs (S17); B10: 3 runs (S12, S17); B12: 1 runs (S14); B13: 3 runs (S10)"
+    }
+   ],
+   "status": "PASS",
+   "notes": "A code counts when one sheet ran it; that is not 'the whole chain run' on it (BACKLOG, definition).",
+   "sheet": "S26",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

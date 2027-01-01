@@ -1,0 +1,291 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S18_losses-and-efficiency-map/schema.json",
+ "title": "S18 Losses and efficiency map — transmission design calculation sheet",
+ "version": "0.1.1",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pairs": {
+     "type": "object",
+     "description": "per gear: z1, z2, m_n [mm], β [deg], b [mm], R_a [µm]; geometry (d, d_b, d_a, α_t, α_wt, β_b, m_t, ε_α) from S03's engine (Imports)"
+    },
+    "T_in": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "input torque [N m] (S02 / map grid)",
+     "x-symbol": "T_in"
+    },
+    "n_in": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "input speed [rpm] (S02 / map grid)",
+     "x-symbol": "n_in"
+    },
+    "gear": {
+     "type": "string",
+     "description": "gear (S02)"
+    },
+    "oil": {
+     "type": "object",
+     "description": "ν at T_oil [mm²/s], ρ [kg/m³], T_oil [°C] (S20, S19)"
+    },
+    "wheels": {
+     "type": "array",
+     "description": "dipping wheels: R_p, b, m, H_dent [m], Z, α, β [deg], immersion h [m], oil volume V_0 [m³] (user, S03)"
+    },
+    "bearings": {
+     "type": "array",
+     "description": "per bearing: shaft, G_rr, G_sl, μ_sl (SKF constants not held: user), M_seal, M_drag [N mm] (S07)"
+    },
+    "seals": {
+     "type": "array",
+     "description": "per seal: shaft, d [mm], type elastomer/PTFE (user)"
+    },
+    "drag": {
+     "type": "array",
+     "description": "open-element drag (T_drag [N m], Δn [rpm]) per gear (S12)"
+    },
+    "pump": {
+     "type": "object",
+     "description": "pump power at the point [kW] (S15); η_pump = η_vol η_mech from S15's engine"
+    },
+    "converter": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "converter efficiency η_TC when unlocked [–] (S13)",
+     "x-symbol": "η_TC"
+    },
+    "variator": {
+     "type": "object",
+     "description": "η_var [–]; p_clamp [bar], Q_CVT [L/min] (S16)"
+    },
+    "X_L": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "lubricant factor [–] (CAL_S18_XL)",
+     "x-symbol": "X_L"
+    },
+    "electrical": {
+     "type": "array",
+     "description": "(P_el [kW], η_el [–]) per machine, two for a DHT (S17)"
+    },
+    "bins": {
+     "type": "array",
+     "description": "cycle bins gear, T [N m], n [rpm], t [s] (S02)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "P_loss": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "loss map P_loss,total(T, n, gear) and breakdown by source [kW]",
+     "x-symbol": "P_loss",
+     "x-source": "S18 step 6 (S18.1-S18.5)",
+     "x-confidence": "High"
+    },
+    "eta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "efficiency map η = (P_in − P_loss)/P_in [–] (S01 η_dl, S17)",
+     "x-symbol": "η",
+     "x-source": "S18 step 6",
+     "x-confidence": "High"
+    },
+    "P_VZP": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "mesh load loss [kW]",
+     "x-symbol": "P_VZP",
+     "x-source": "S18.1/S18.2; L05-098 eq. 9",
+     "x-confidence": "High"
+    },
+    "T_ch": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "churning torque per wheel [N m]",
+     "x-symbol": "T_ch",
+     "x-source": "S18.3; L09-105 eqs. 34-43",
+     "x-confidence": "Medium-high"
+    },
+    "M_bearing": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "bearing friction torque [N mm]",
+     "x-symbol": "M_bearing",
+     "x-source": "S18.4; L04-030 eq. 14",
+     "x-confidence": "High"
+    },
+    "P_seal": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "seal loss [W]",
+     "x-symbol": "P_seal",
+     "x-source": "S18.5; L04-030 eq. 10 (d² per SPEC)",
+     "x-confidence": "Medium-high"
+    },
+    "P_pump_var": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "variator pump power p_clamp Q_CVT/(600 η_pump) [kW]",
+     "x-symbol": "P_pump,var",
+     "x-source": "S18.6 (Fable §216(c))",
+     "x-confidence": "High"
+    },
+    "P_loss_el": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "electrical-branch loss P_el (1 − η_el) [kW]",
+     "x-symbol": "P_loss,el",
+     "x-source": "S18 step 5 (round 8 §183)",
+     "x-confidence": "High"
+    },
+    "T_0": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "no-load torque at the input [N m] with breakdown (S19, S25)",
+     "x-symbol": "T_0",
+     "x-source": "S18 step 6",
+     "x-confidence": "High"
+    },
+    "E_cycle": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cycle loss energy [kJ] and share by source",
+     "x-symbol": "E_cycle",
+     "x-source": "S18 step 7",
+     "x-confidence": "High"
+    },
+    "dFC": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fuel impact [% or unit of FC_base] (ICE rule CAL_S18_fuel_sens) or Wh/km (EV)",
+     "x-symbol": "ΔFC",
+     "x-source": "S18 step 7",
+     "x-confidence": "Medium"
+    },
+    "levers": {
+     "type": "array",
+     "description": "one-at-a-time ΔE_cycle [%] per lever",
+     "x-source": "S18 step 8",
+     "x-confidence": "High"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S18_XL",
+   "default": {
+    "mineral": 1.0,
+    "synthetic_FM": 0.85
+   },
+   "unit": "–",
+   "basis": "SPEC §6: 1.0 mineral GL-4; 0.85 synthetic ATF/DCTF with friction modifier (FZG data L05-098, L05-011)",
+   "fills_with": "FZG efficiency test with the programme oil",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S18_churn_geometry",
+   "default": 1.0,
+   "unit": "–",
+   "basis": "SPEC §6: Changenet default (free gear in a bath); carried as a factor on T_ch, 1.0 = the correlation as published",
+   "fills_with": "spin-loss rig at 3 oil levels and temperatures",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S18_seal",
+   "default": {
+    "coef_W": 7.69e-06,
+    "PTFE_factor": 0.5
+   },
+   "unit": "W/(mm² rpm); –",
+   "basis": "SPEC §6 and step 4: ISO/TR 14179-2 seal formula via L04-030 eq. 10; PTFE ~50 % lower (SPEC step 4)",
+   "fills_with": "seal supplier data / rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S18_fuel_sens",
+   "default": 0.8,
+   "unit": "% fuel per % efficiency",
+   "basis": "SPEC §6: typical (0.6-1.0 % on WLTC, step 7)",
+   "fills_with": "vehicle test/sim",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S18_windage",
+   "default": 30.0,
+   "unit": "m/s",
+   "basis": "SPEC §6: windage off below 30 m/s pitch-line speed",
+   "fills_with": "high-speed rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S18_reaction_loss",
+   "default": null,
+   "unit": "kW",
+   "basis": "SPEC §6, RULINGS round 8 §183: zero-speed reaction torque loss exists (L10-018 pp. 8, 12), no number given; visible empty cell",
+   "fills_with": "DHT rig at standstill under reaction torque",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S18_churn_transition",
+   "default": "linear in γ between the γ = 750 and γ = 1250 m²/s forms",
+   "unit": "–",
+   "basis": "builder: L09-105 p. 60 gives no form for 750 < γ < 1250 m²/s; SPEC §8 asks for continuity or a documented rule (BACKLOG)",
+   "fills_with": "spin-loss rig across the γ band",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S18_phi_ish",
+   "default": 1.0,
+   "unit": "–",
+   "basis": "builder: SKF inlet-shear factor formula not held (SKF catalogue C07-022); 1.0 = no reduction (BACKLOG)",
+   "fills_with": "SKF catalogue formula or bearing rig",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S18_phi_rs",
+   "default": 1.0,
+   "unit": "–",
+   "basis": "builder: SKF kinematic-replenishment factor formula not held (C07-022); 1.0 = no reduction (BACKLOG)",
+   "fills_with": "SKF catalogue formula or bearing rig",
+   "added_by_builder": true
+  }
+ ]
+}

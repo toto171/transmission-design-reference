@@ -1,0 +1,65 @@
+{
+ "source": "L07-054 NTN CAT. No. 2203/E",
+ "kappa": 1.0,
+ "eCCu_P": 0.1,
+ "charts": {
+  "ball": {
+   "figure": "Fig. 3.3 (radial ball bearing)",
+   "pdf_page": 16,
+   "a_ISO_chart": 2.579,
+   "kappa1_other_points": {
+    "0.01": 0.394,
+    "0.04": 1.011,
+    "0.2": 6.937,
+    "0.5": 49.993
+   },
+   "kappa1_curve_bezier": [
+    [
+     734.1,
+     280.12
+    ],
+    [
+     724.91,
+     309.67
+    ],
+    [
+     708.91,
+     365.85
+    ],
+    [
+     649.71,
+     397.03
+    ]
+   ]
+  },
+  "roller": {
+   "figure": "Fig. 3.4 (radial roller bearing)",
+   "pdf_page": 17,
+   "a_ISO_chart": 0.406,
+   "kappa1_other_points": {
+    "0.01": 0.162,
+    "0.04": 0.253,
+    "0.2": 0.687,
+    "0.5": 1.787
+   },
+   "kappa1_curve_bezier": [
+    [
+     156.03,
+     93.12
+    ],
+    [
+     144.52,
+     142.01
+    ],
+    [
+     125.92,
+     209.78
+    ],
+    [
+     45.82,
+     225.53
+    ]
+   ]
+  }
+ }
+}

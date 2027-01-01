@@ -1,0 +1,535 @@
+{
+  "code": "B2",
+  "name": "Honda Civic Type R 6-speed manual (primary); Aisin AZ6 / Toyota TL70 (secondary, no public data)",
+  "variants": [
+    "FK8 (2017)",
+    "FK2 (2015)",
+    "FL5 (2023)"
+  ],
+  "type": "6-speed manual transaxle, transverse FWD with helical LSD and rev-match",
+  "pack_version": "0.2",
+  "built_utc": "2026-10-31T07:53:17Z",
+  "values": {
+    "designation": {
+      "value": "Honda 6-speed manual transmission with rev-match, as fitted to Civic Type R (2.0 VTEC TURBO), transverse FWD with helical LSD",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "Honda gearbox model code is not stated in S01 (null)."
+    },
+    "internal_code": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in the documents found"
+    },
+    "ratios": {
+      "value": [
+        3.625,
+        2.115,
+        1.529,
+        1.125,
+        0.911,
+        0.734
+      ],
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "1st-6th for 2.0 VTEC TURBO 6MT, EU press technical table (preliminary)."
+    },
+    "reverse_ratio": {
+      "value": 3.757,
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "final_drive_ratio": {
+      "value": 4.111,
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "Press release says FK8 final drive is 7% lower than the previous Type R."
+    },
+    "overall_spread": {
+      "value": 4.939,
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "Derived: 1st/6th = 3.625/0.734."
+    },
+    "step_sizes": {
+      "value": [
+        1.714,
+        1.383,
+        1.359,
+        1.235,
+        1.241
+      ],
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "Derived: g(i)/g(i+1), 5 values."
+    },
+    "overall_ratios_with_final_drive": {
+      "value": [
+        14.902,
+        8.695,
+        6.286,
+        4.625,
+        3.745,
+        3.017
+      ],
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "Derived: gear x 4.111."
+    },
+    "previous_generation_final_drive_implied": {
+      "value": 4.42,
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "Low",
+      "note": "Derived: 4.111/(1-0.07), from Honda's '7% lower final gear ratio' wording; FK2 value not published in S01."
+    },
+    "max_input_torque": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "gearbox rating not public. Application peak engine torque is 400 Nm (see applications)"
+    },
+    "engine_peak_torque": {
+      "value": 400,
+      "unit": "Nm",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "2,500-4,500 rpm; 320 PS (235 kW) at 6,500 rpm."
+    },
+    "max_input_speed": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in S01"
+    },
+    "max_vehicle_mass": {
+      "value": 1760,
+      "unit": "kg",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "'Max. Permissable Weight' (gross) of Type R."
+    },
+    "kerb_mass_vehicle": {
+      "value": 1380,
+      "unit": "kg",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "'Curb weight' Type R, EU."
+    },
+    "tyre_size": {
+      "value": "245/30 R20 (Continental SportContact 6), front and rear",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "mass_dry": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "mass_wet": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "overall_length": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "centre_distance": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "housing_material": {
+      "value": "Fin-shaped transmission case (material not stated)",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "Medium",
+      "note": "Case fins are matched to wind-directing shapes in the under-engine cover to cool the gearbox at speed."
+    },
+    "synchroniser_type": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in the Honda press documents found; Honda's carbon-friction synchroniser claim not located (search budget exhausted)"
+    },
+    "rev_match": {
+      "value": "Rev-matching on up and downshifts, switchable in user settings regardless of drive mode; throttle blip enhanced in +R mode",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "FL5 also has rev-match (S03, S04). Implemented in engine control: 'engine speed aligned with main shaft speed'."
+    },
+    "shift_actuation": {
+      "value": "Manual lever; mechanical",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "Medium",
+      "note": "Inferred from 'six-speed manual'; linkage type not stated."
+    },
+    "differential": {
+      "value": "Helical limited-slip differential, in the transaxle",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "clutch_flywheel": {
+      "value": "Single-mass flywheel; clutch inertia weight down 25% vs previous Type R",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "cooling": {
+      "value": "Water-cooled gearbox oil cooler plus finned case and under-cover airflow guide",
+      "unit": "-",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "lubricant_type": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents found (Honda MTF per owner's manual; manual not retrieved)"
+    },
+    "fluid_fill": {
+      "value": null,
+      "unit": "L",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents found"
+    },
+    "service_interval": {
+      "value": null,
+      "unit": "km",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents found"
+    },
+    "efficiency": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "shift_times_NVH_durability": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "cost_teardown": {
+      "value": null,
+      "unit": "USD",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "top_speed_vehicle": {
+      "value": 272,
+      "unit": "km/h",
+      "source": "B2-S01",
+      "confidence": "High",
+      "note": "Press figure; 0-100 km/h 5.7 s."
+    },
+    "top_speed_engine_rpm_check": {
+      "value": 6648.0,
+      "unit": "rpm",
+      "source": "B2-S01",
+      "confidence": "Medium",
+      "note": "Derived: 272 km/h in 6th at rolling radius from 245/30R20 (static nominal r=0.3275 m): v=0.377 r n/(i FD). Lands near the 6,500 rpm power peak, a plausibility check on the ratios, not a Honda figure."
+    },
+    "speed_per_1000rpm_by_gear": {
+      "value": [
+        8.29,
+        14.2,
+        19.64,
+        26.7,
+        32.97,
+        40.92
+      ],
+      "unit": "km/h per 1000 rpm",
+      "source": "B2-S01",
+      "confidence": "Medium",
+      "note": "Derived with nominal rolling radius 0.3275 m (no deflection/slip)."
+    },
+    "first_gear_tractive_force_ideal": {
+      "value": 18.2,
+      "unit": "kN",
+      "source": "B2-S01",
+      "confidence": "Medium",
+      "note": "Derived: 400 Nm x 3.625 x 4.111 / r (no efficiency, no slip). Force/weight = 1.345 at 1380 kg kerb: traction-limited on FWD in practice."
+    },
+    "production_years": {
+      "value": {
+        "FK8_first_year": 2017,
+        "FL5_first_model_year": 2023
+      },
+      "unit": "year",
+      "source": "B2-S07;B2-S01",
+      "confidence": "Medium",
+      "note": "These are the car generations that use the gear set, not a statement of when Honda started producing the gearbox; end years not found."
+    },
+    "applications_of_gearbox_family": {
+      "value": [
+        "Civic Type R FK8 (2017, EU spec) - data in this pack",
+        "Civic Type R FK2 (2015) - 6MT but no spec retrieved",
+        "Civic Type R FL5 (2023) - 'improved' 6MT, no spec retrieved"
+      ],
+      "unit": "-",
+      "source": "B2-S01,B2-S02,B2-S03",
+      "confidence": "Medium",
+      "note": "Family relationship between FK2/FK8/FL5 gearboxes is not documented in the sources; listed as applications only."
+    },
+    "ratios_FL5_US": {
+      "value": [
+        3.625,
+        2.115,
+        1.529,
+        1.125,
+        0.911,
+        0.734
+      ],
+      "unit": "-",
+      "source": "B2-S07",
+      "confidence": "High",
+      "note": "2023 Civic Type R US spec: identical to the 2017 EU FK8 gear set (S01). Sixth printed as 0.734 here."
+    },
+    "reverse_ratio_FL5_US": {
+      "value": 3.757,
+      "unit": "-",
+      "source": "B2-S07",
+      "confidence": "High",
+      "note": ""
+    },
+    "final_drive_ratio_FL5": {
+      "value": 3.842,
+      "unit": "-",
+      "source": "B2-S07",
+      "confidence": "High",
+      "note": "Numerically lower than the FK8 4.111, so the FL5 is geared taller by a factor of 1.070 (DERIVED 4.111/3.842) with the same gear set."
+    },
+    "overall_ratios_with_final_drive_FL5": {
+      "value": [
+        13.927,
+        8.126,
+        5.874,
+        4.322,
+        3.5,
+        2.82
+      ],
+      "unit": "-",
+      "source": "B2-S07",
+      "confidence": "High",
+      "note": "DERIVED: gear ratio x 3.842 for each gear. Overall spread 1st/6th = 4.939, unchanged by the final drive."
+    },
+    "final_drive_ratio_FK8_US_2021": {
+      "value": 4.111,
+      "unit": "-",
+      "source": "B2-S08",
+      "confidence": "High",
+      "note": "Confirms the preliminary EU value (4.111) with a US maker spec page; same ratios except 6th 0.735 and reverse 3.758 (rounding vs EU 0.734 / 3.757)."
+    },
+    "engine_torque_power_by_car": {
+      "value": {
+        "FK8_US_2021": {
+          "torque_lbft": 295,
+          "torque_Nm_DERIVED": 400.0,
+          "power_hp": 306,
+          "power_kW_DERIVED": 228.2
+        },
+        "FL5_US_2023": {
+          "torque_lbft": 310,
+          "torque_Nm_DERIVED": 420.3,
+          "power_hp": 315,
+          "power_kW_DERIVED": 234.9
+        }
+      },
+      "unit": "mixed",
+      "source": "B2-S07;B2-S08",
+      "confidence": "High",
+      "note": "SAE net US ratings; EU FK8 400 Nm / 235 kW kept in engine_peak_torque. 295 lb-ft = 400.0 Nm matches the EU rating. FL5 table torque band 2600-4000 rpm vs footnote 2500-4500."
+    },
+    "kerb_mass_by_car": {
+      "value": {
+        "FK8_US_2021_kg_DERIVED": 1416.0,
+        "FK8_US_2021_Limited_Edition_kg_DERIVED": 1393.0,
+        "FL5_US_2023_kg_DERIVED": 1446.0,
+        "FK8_EU_2017_kg": 1380
+      },
+      "unit": "kg",
+      "source": "B2-S07;B2-S08",
+      "confidence": "Medium",
+      "note": "US curb weights are in lb (3121, 3071, 3188; the unit of 3,188 is not printed on the page and is assumed lb); kg DERIVED. US curb weight and EU kerb weight (S01, 1380 kg) use different definitions, so do not compare directly."
+    },
+    "tyres_by_car": {
+      "value": {
+        "FK8_US_2021": "245/30ZR20 90Y, 20 x 8.5",
+        "FL5_US_2023": "265/30 R19 Michelin Pilot Sport 4S, 19 x 9.5J"
+      },
+      "unit": "-",
+      "source": "B2-S07;B2-S08",
+      "confidence": "High",
+      "note": ""
+    },
+    "weight_distribution_front_rear": {
+      "value": {
+        "FK8_US_2021": "61.9/38.1",
+        "FL5_US_2023": "62/38"
+      },
+      "unit": "%",
+      "source": "B2-S07;B2-S08",
+      "confidence": "High",
+      "note": ""
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Honda Civic Type R (FK8), Europe, 2017 (2.0 VTEC TURBO, 6MT)",
+      "engine": "2.0 L VTEC TURBO I4",
+      "engine_torque_Nm": 400,
+      "engine_power_kW": 235,
+      "kerb_mass_kg": 1380,
+      "tyre_size": "245/30 R20 front and rear",
+      "final_drive": 4.111,
+      "drive": "FWD, transverse",
+      "gear_ratios": [
+        3.625,
+        2.115,
+        1.529,
+        1.125,
+        0.911,
+        0.734
+      ],
+      "source": "B2-S01",
+      "note": "Preliminary data per Honda; max permissible 1760 kg."
+    },
+    {
+      "vehicle": "Honda Civic Type R (FK2), Europe, 2015",
+      "engine": "2.0 L VTEC TURBO I4",
+      "engine_torque_Nm": null,
+      "engine_power_kW": null,
+      "kerb_mass_kg": null,
+      "tyre_size": "235/35 R19",
+      "final_drive": null,
+      "drive": "FWD, transverse",
+      "gear_ratios": null,
+      "source": "B2-S02",
+      "note": "Tyre size from the development-car statement that production 19-inch wheels were used; spec table not retrieved."
+    },
+    {
+      "vehicle": "Honda Civic Type R (FL5), 2023",
+      "engine": "2.0 L VTEC TURBO I4 (more powerful, no figures in S03/S04)",
+      "engine_torque_Nm": null,
+      "engine_power_kW": null,
+      "kerb_mass_kg": null,
+      "tyre_size": null,
+      "final_drive": null,
+      "drive": "FWD, transverse",
+      "gear_ratios": null,
+      "source": "B2-S03,B2-S04",
+      "note": "Honda news releases give no numeric spec; Honda UK/EU or JP spec sheet not located."
+    },
+    {
+      "vehicle": "Honda Civic Type R (FL5), US, 2023 (2.0 VTEC TURBO, 6MT)",
+      "engine": "2.0 L VTEC TURBO I4",
+      "engine_torque_Nm": 420.3,
+      "power_kW": 234.9,
+      "kerb_mass_kg": 1446,
+      "tyre_size": "265/30 R19",
+      "final_drive": 3.842,
+      "drive": "FWD, transverse",
+      "gear_ratios": [
+        3.625,
+        2.115,
+        1.529,
+        1.125,
+        0.911,
+        0.734
+      ],
+      "source": "B2-S07",
+      "note": "Torque and power converted from 310 lb-ft and 315 hp; kerb mass from 3,188 (lb assumed). Supersedes the incomplete FL5 row above."
+    },
+    {
+      "vehicle": "Honda Civic Type R (FK8), US, 2021 (2.0 VTEC TURBO, 6MT)",
+      "engine": "2.0 L VTEC TURBO I4",
+      "engine_torque_Nm": 400.0,
+      "power_kW": 228.2,
+      "kerb_mass_kg": 1416,
+      "tyre_size": "245/30ZR20",
+      "final_drive": 4.111,
+      "drive": "FWD, transverse",
+      "gear_ratios": [
+        3.625,
+        2.115,
+        1.529,
+        1.125,
+        0.911,
+        0.735
+      ],
+      "source": "B2-S08",
+      "note": "Limited Edition 3071 lb. 6th 0.735 and reverse 3.758 differ from the EU sheet by rounding."
+    }
+  ],
+  "secondary_candidates": [
+    {
+      "name": "Aisin AZ6 / Toyota TL70 (86/BRZ/GR86, Altezza/IS 200)",
+      "finding": "Public primary data not found. The AZ6 (Toyota type J160) is a 6-speed manual for rear-wheel-drive, longitudinally mounted engines (Altezza 2.0 / IS 200); the 86/BRZ gearbox is called Toyota TL70 and is only linked to AZ6 by a trade blog (Low).",
+      "correction_to_brief": "The brief called the Aisin box 'transverse'. AZ6/TL70 are longitudinal RWD units; the transverse candidate is the Honda 6MT. Brief also lists GR Supra: its manual is not an AZ6 (not documented here).",
+      "values": {
+        "ratios": {
+          "value": null,
+          "unit": "-",
+          "source": "",
+          "confidence": "",
+          "note": "not public; Toyota/Subaru press kit not retrieved"
+        },
+        "max_input_torque": {
+          "value": null,
+          "unit": "Nm",
+          "source": "",
+          "confidence": "",
+          "note": "not public; Aisin product page not found"
+        },
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "source": "",
+          "confidence": "",
+          "note": "not public"
+        },
+        "source": "B2-S05"
+      }
+    }
+  ],
+  "sources_file": "sources.csv"
+}

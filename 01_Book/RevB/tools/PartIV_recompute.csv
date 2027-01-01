@@ -1,0 +1,563 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+IV-11.01,4.1,speed ratio w at the MATEC operating point,0.535,0.535475,+0.0009,rc,"omega_t 55.85 / omega_p 104.3 rad/s, L01-028 p.5"
+IV-11.02,4.1,torque ratio r at the MATEC operating point,1.86,1.86167,+0.0009,rc,"55.85 / 30 N m, L01-028 p.5"
+IV-11.03-05-2,4.1,zeta if residual 5% after 2 periods,,0.238393,,rc,"envelope exp(-2 pi zeta n); 'order 0.2 to 0.3' is Revision A's inference, no source states a damping ratio"
+IV-11.03-05-3,4.1,zeta if residual 5% after 3 periods,,0.158929,,rc,"envelope exp(-2 pi zeta n); 'order 0.2 to 0.3' is Revision A's inference, no source states a damping ratio"
+IV-11.03-02-2,4.1,zeta if residual 2% after 2 periods,,0.311309,,rc,"envelope exp(-2 pi zeta n); 'order 0.2 to 0.3' is Revision A's inference, no source states a damping ratio"
+IV-11.03-02-3,4.1,zeta if residual 2% after 3 periods,,0.207539,,rc,"envelope exp(-2 pi zeta n); 'order 0.2 to 0.3' is Revision A's inference, no source states a damping ratio"
+IV-11.03-01-2,4.1,zeta if residual 1% after 2 periods,,0.366468,,rc,"envelope exp(-2 pi zeta n); 'order 0.2 to 0.3' is Revision A's inference, no source states a damping ratio"
+IV-11.03-01-3,4.1,zeta if residual 1% after 3 periods,,0.244312,,rc,"envelope exp(-2 pi zeta n); 'order 0.2 to 0.3' is Revision A's inference, no source states a damping ratio"
+IV-11.04,4.4,K at CF = 3.272e-3 [rpm/sqrt(N m)] (4.12),167,166.942,-0.0003,S13,30/pi / sqrt(CF); S13.1 K = n_p/sqrt(T_p)
+IV-11.05,4.4,"UB80E K, test 1",185.1,185.085,-0.0001,S13,"2639 rpm, 203.3 N m, L01-013 p.5 Table 4"
+IV-11.06,4.4,"UB80E K, test 2",184.9,184.942,+0.0002,S13,"2622 rpm, 201.0 N m, L01-013 p.5 Table 4"
+IV-11.07,4.4,UB80E capacity factor [1e-3 N m/(rad/s)^2],2.66,2.66152,+0.0006,S13,(9.5493/185.1)^2
+IV-11.08,4.4,UB80E capacity vs reference: 'about 19 % less',0.19,0.186577,-0.0180,rc,1 - 2.661/3.272
+IV-11.09,4.4,stall speed vs reference at equal torque: 'roughly 11 % higher',0.11,0.108771,-0.0112,S13,K ratio 185.1/166.9
+IV-11.10,4.4,Chalmers CF read as per rpm^2: pump torque at 2639 rpm [N m],22800,22787.3,-0.0006,rc,3.272e-3 * 2639^2
+IV-11.11-eta0,4.5,eta = SR*TR at SR 0.00 [%],0.0,0,,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp0,4.5,"Tp at 2000 rpm, SR 0.00 [N m]",143.5,143.526,+0.0002,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta1,4.5,eta = SR*TR at SR 0.20 [%],36.8,36.8,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp1,4.5,"Tp at 2000 rpm, SR 0.20 [N m]",141.6,141.596,-0.0000,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta2,4.5,eta = SR*TR at SR 0.40 [%],62.4,62.4,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp2,4.5,"Tp at 2000 rpm, SR 0.40 [N m]",136.5,136.508,+0.0001,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta3,4.5,eta = SR*TR at SR 0.60 [%],78.0,78,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp3,4.5,"Tp at 2000 rpm, SR 0.60 [N m]",126.6,126.638,+0.0003,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta4,4.5,eta = SR*TR at SR 0.80 [%],84.8,84.8,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp4,4.5,"Tp at 2000 rpm, SR 0.80 [N m]",108.8,108.829,+0.0003,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta5,4.5,eta = SR*TR at SR 0.85 [%],85.0,85,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp5,4.5,"Tp at 2000 rpm, SR 0.85 [N m]",104.0,103.96,-0.0004,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta6,4.5,eta = SR*TR at SR 0.90 [%],90.0,90,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp6,4.5,"Tp at 2000 rpm, SR 0.90 [N m]",80.8,80.7992,-0.0000,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta7,4.5,eta = SR*TR at SR 0.95 [%],95.0,95,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp7,4.5,"Tp at 2000 rpm, SR 0.95 [N m]",54.3,54.2609,-0.0007,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.11-eta8,4.5,eta = SR*TR at SR 1.00 [%],100.0,100,+0.0000,S13,SR*TR; S13.1 eta(SR)=TR*SR
+IV-11.12-Tp8,4.5,"Tp at 2000 rpm, SR 1.00 [N m]",8.2,8.20274,+0.0003,S13,"CF*omega^2, omega=209.44 rad/s"
+IV-11.13,4.5/Fig 4.1,capacity drop SR 0.85 -> 1.00: '92 %',0.92,0.921097,+0.0012,rc,1 - 0.187/2.370
+IV-11.14,4.5,Tp at 2000 rpm SR=1.00 'about 8 N m',8,8.20274,+0.0253,S13,
+IV-11.15,4.5,TR 'almost linear': TR(0.4) on the 0..0.85 straight line vs table,1.56,1.60353,+0.0279,rc,dev = how far the straight line is from the table (not an erratum)
+IV-11.16,4.6.1,capacity for +10 % diameter: '61 %',0.61,0.61051,+0.0008,S13,S13.1 D^5
+IV-11.17,4.6.1,stall speed exponent -2.5: factor for +10 % D,,0.787986,,S13,n_stall = sqrt(T/(lambda rho D^5)) at constant T; Revision A 'roughly' - engine torque rises with speed
+IV-11.18,4.6.2,width reduction 51.0 -> 39.53 mm: 'about 20 %',0.2,0.224902,+0.1245,rc,L01-004 p.3 Table 1: 22.5 %
+IV-11.19-STR-T1,4.6.3,"contribution on STR, beta_T1 [%]",17,17.1863,+0.0110,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.20-eta-T1,4.6.3,"contribution on peak eta, beta_T1 [%]",19,19.3197,+0.0168,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.19-STR-T2,4.6.3,"contribution on STR, beta_T2 [%]",25,25.2255,+0.0090,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.20-eta-T2,4.6.3,"contribution on peak eta, beta_T2 [%]",21,21.0396,+0.0019,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.19-STR-I1,4.6.3,"contribution on STR, beta_I1 [%]",7,6.37722,-0.0890,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.20-eta-I1,4.6.3,"contribution on peak eta, beta_I1 [%]",12,11.7715,-0.0190,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.19-STR-I2,4.6.3,"contribution on STR, beta_I2 [%]",13,13.0894,+0.0069,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.20-eta-I2,4.6.3,"contribution on peak eta, beta_I2 [%]",16,15.708,-0.0182,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.19-STR-S1,4.6.3,"contribution on STR, beta_S1 [%]",16,16.1556,+0.0097,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.20-eta-S1,4.6.3,"contribution on peak eta, beta_S1 [%]",12,11.5804,-0.0350,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.19-STR-S2,4.6.3,"contribution on STR, beta_S2 [%]",22,21.966,-0.0015,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.20-eta-S2,4.6.3,"contribution on peak eta, beta_S2 [%]",20,20.5809,+0.0290,rc,"R/sum(R), L01-004 p.7 Table 4"
+IV-11.21,4.7.2,20 % less circuit velocity buys factor 1.56 in sigma,1.56,1.5625,+0.0016,rc,sigma ~ 1/v^2 (4.13)
+IV-11.22,4.7.1,dN_PT for 4000/2800 rpm (safe) [rpm],,1200,,rc,"< 1400 rpm, L01-051 p.1/13"
+IV-11.23,4.7.1,dN_PT for 2000/400 rpm (cavitates) [rpm],,1600,,rc,> 1400 rpm
+IV-11.24,4.7.3,TR_cav/TR_clean,0.973,0.973138,+0.0001,rc,"(1-0.203)/(1-0.181), L01-051 p.9"
+IV-11.25,4.7.3,torque-ratio penalty '2.7 %',0.027,0.026862,-0.0051,rc,
+IV-11.26,4.7.3,'280 mm in heavy cavitation behaves like a clean 265 mm' [mm],265,269.039,+0.0152,rc,"280*(1-0.181)^(1/5), capacity ~ D^5; Revision A candidate erratum (269 mm)"
+IV-11.27,4.7.4,capacity gain 0.3 -> 0.9 MPa: '12.2 %',0.122,0.121896,-0.0009,rc,L01-003 p.11 Table 8 (test)
+IV-11.28,4.7.4,diameter that would give the same capacity gain [%],,0.0232707,,rc,D^5 law: +2.3 % diameter
+IV-11.29-0.3,4.7.4,"implied v_ref at 0.3 MPa, rho 860, pv 700 Pa [m/s]",14.4,14.4295,+0.0020,rc,(4.13) inverted; Revision A's own method
+IV-11.29-0.6,4.7.4,"implied v_ref at 0.6 MPa, rho 860, pv 700 Pa [m/s]",16.9,16.8497,-0.0030,rc,(4.13) inverted; Revision A's own method
+IV-11.29-0.9,4.7.4,"implied v_ref at 0.9 MPa, rho 860, pv 700 Pa [m/s]",17.8,17.7822,-0.0010,rc,(4.13) inverted; Revision A's own method
+IV-11.30-0.3,4.7.4,v_ref from paper mass flow at 0.3 MPa (rho 830) [m/s],14.4,14.7613,+0.0251,rc,"MF/(A rho), L01-003 p.11-12 Table 9, A = 2.7e-2 m^2, rho_l = 830 (p.4)"
+IV-11.31-0.3,4.7.4,"sigma recomputed from Table 9 mass flow, pv 110 Pa",3.343,3.3164,-0.0080,rc,"(4.13) with the paper's own rho_l, pv, A"
+IV-11.30-0.6,4.7.4,v_ref from paper mass flow at 0.6 MPa (rho 830) [m/s],16.9,17.2289,+0.0195,rc,"MF/(A rho), L01-003 p.11-12 Table 9, A = 2.7e-2 m^2, rho_l = 830 (p.4)"
+IV-11.31-0.6,4.7.4,"sigma recomputed from Table 9 mass flow, pv 110 Pa",4.909,4.86976,-0.0080,rc,"(4.13) with the paper's own rho_l, pv, A"
+IV-11.30-0.9,4.7.4,v_ref from paper mass flow at 0.9 MPa (rho 830) [m/s],17.8,18.1794,+0.0213,rc,"MF/(A rho), L01-003 p.11-12 Table 9, A = 2.7e-2 m^2, rho_l = 830 (p.4)"
+IV-11.31-0.9,4.7.4,"sigma recomputed from Table 9 mass flow, pv 110 Pa",6.614,6.5612,-0.0080,rc,"(4.13) with the paper's own rho_l, pv, A"
+IV-11.32,4.7.4,v_ref rise first -> third row: '23 %',0.23,0.236111,+0.0266,rc,(and 407.4/330.8 - 1 = 23.2 %)
+IV-11.33,4.7.4,sigma ratio 0.9/0.3 MPa: 'tripling pressure only doubles sigma',2.0,1.97846,-0.0108,rc,
+IV-11.34,4.7.4,port penalty (5.07-4.10)/5.07: '19 %',0.19,0.191321,+0.0070,rc,"L01-003 p.6 Table 5 (CFD values, not test)"
+IV-11.35-P0.1,4.7.5,pump axial force change for 0.1 MPa [N],600.0,600,+0.0000,rc,"dF = dP*S_P, S_P = -0.006 m^2 (magnitude), L01-048 p.13"
+IV-11.36-T0.1,4.7.5,turbine axial force change for 0.1 MPa [N],100.0,100,+0.0000,rc,S_T = 0.001 m^2
+IV-11.35-P0.6,4.7.5,pump axial force change for 0.6 MPa [N],3600.0,3600,+0.0000,rc,"dF = dP*S_P, S_P = -0.006 m^2 (magnitude), L01-048 p.13"
+IV-11.36-T0.6,4.7.5,turbine axial force change for 0.6 MPa [N],600.0,600,+0.0000,rc,S_T = 0.001 m^2
+IV-11.37,4.7.6,Mbg0 gain 735.6 -> 946.8: '28.7 %',0.287,0.287113,+0.0004,rc,L01-033 p.3
+IV-11.38,4.7.6,diffusion-angle cut 34.66 -> 21.16 deg: '-13.5',13.5,13.5,-0.0000,rc,L01-033 p.13
+IV-11.39,4.7.6,similitude spread 978.5 vs 735.6: '33 %',0.33,0.330207,+0.0006,rc,(relative to the 1700 rpm value; 24.8 % relative to 978.5)
+IV-11.40,4.8,omega_p at 2639 rpm [rad/s],276.35,276.355,+0.0000,S13,
+IV-11.41,4.8,stall loss [kW] (4.14),56.2,56.1831,-0.0003,S13,Tp*omega_p; S13 outputs P_loss -> S19
+IV-11.42,4.8,oil mass 9 L * 830 [kg],7.5,7.47,-0.0040,S19,S19 allows m_oil 1.5-9 kg
+IV-11.43,4.8,lumped heat capacity [kJ/K],32.9,32.94,+0.0012,S19,m_oil*2000 + 20 kg*900; S19 lists steel at 480 J/kgK
+IV-11.44,4.8,same with 20 kg steel at 480 [kJ/K],32.9,24.54,-0.2541,S19,"S19 section 3 'm_housing, m_internals, c_p' (Al 900, steel 480)"
+IV-11.45,4.8,initial heating rate [K/s],1.7,1.70562,+0.0033,S19,
+IV-11.46,4.8,time 90 -> 150 C [s],35,35.1779,+0.0051,S19,"constant-rate, optimistic"
+IV-11.47,4.8,temperature rise at 15 L/min charge flow [K],135,135.381,+0.0028,S19,S15 lists converter through-flow 5-10 L/min; 15 L/min has no source
+IV-11.48,4.8,same at 10 L/min [K],135,203.071,+0.5042,S19,upper end of S15 range
+IV-11.49,4.8,implied cooler capacity 'seven times' [kW],,8.02615,,S19,"56.2/7 = 8 kW; unsourced; S19.3 gives Q = eps*mdot*cp*dT (UA 50-300 W/K, dT 30 K -> 1.5-9 kW)"
+IV-11.50,4.9.1,cells of pump+turbine+stator [million],19.67,19.2997,-0.0188,rc,L01-053 p.8: the three element counts sum to 19.30 M; Table 3 lists 19.67383 M
+IV-11.51,4.9.1,'roughly 250 times coarser' (19.67 M / 81 000),250,242.84,-0.0286,rc,
+IV-11.52,4.9.5,G_eta gain 1.790 -> 1.919: '7.2 %',0.072,0.072067,+0.0009,rc,L01-052 p.22-23
+IV-11.53,4.9.5,peak eta gain 0.823 -> 0.845 relative: '2.7 %',0.027,0.0267315,-0.0099,rc,
+IV-11.54,4.9.5,peak eta gain in points: 'two and a half points',2.5,2.2,-0.1200,rc,2.2 points; candidate erratum
+IV-11.55,4.9.3,transient window [s],0.05,0.05,+0.0000,rc,
+IV-11.56,4.9.3,pump revolutions in the window at 2000 rpm,1.67,1.66667,-0.0020,rc,
+IV-11.57,4.9.3,angle per step [deg],0.12,0.12,+0.0000,rc,
+IV-11.58,4.9.3,shedding cycles in 0.05 s at 279 Hz,,13.95,,rc,14 cycles; ten cycles need 35.8 ms
+IV-11.59a,4.4,Kotwicki T_t/w_p^2 at SR 0.9 (3.1) as printed -0.30135e-3 [1e-3] vs coupling branch (3.3),1.5945379999999996,4.09494,+1.5681,rc,continuity of the two branches at the switch SR = 0.9; coupling branch = 1.5945e-3
+IV-11.59b,4.4,Kotwicki T_t/w_p^2 at SR 0.9 (3.1) shifted -3.0135e-3 [1e-3] vs coupling branch (3.3),1.5945379999999996,1.65401,+0.0373,rc,continuity of the two branches at the switch SR = 0.9; coupling branch = 1.5945e-3
+IV-11.60,4.4,Kotwicki stall-branch coefficient 7.1315e-3 vs Chalmers TR*CF = 2.14*3.272e-3 [1e-3],7.1315,7.00208,-0.0181,rc,"same order, different converters"
+IV-11.61,S13,"lambda_I0 Audi A4 Quattro, L01-054 p.8 eq.14 (paper: 3.1e-3)",0.0031,0.00309342,-0.0021,S13,317/(860*0.2762^5*272^2)
+IV-11.62,S13,K_stall Audi A4 [rpm/sqrt(N m)],,146.031,,S13,2600/sqrt(317)
+IV-11.63-2e-05-0.22,S13,"K_stall from CAL_S13_lambda_stall = 2e-05, D = 220 mm, rho 830 [rpm/sqrt(N m)]",,3264.83,,S13,S13.1; typical K_stall in the same SPEC is 100-200
+IV-11.63-2e-05-0.25,S13,"K_stall from CAL_S13_lambda_stall = 2e-05, D = 250 mm, rho 830 [rpm/sqrt(N m)]",,2371.74,,S13,S13.1; typical K_stall in the same SPEC is 100-200
+IV-11.63-2e-05-0.28,S13,"K_stall from CAL_S13_lambda_stall = 2e-05, D = 280 mm, rho 830 [rpm/sqrt(N m)]",,1786.58,,S13,S13.1; typical K_stall in the same SPEC is 100-200
+IV-11.63-4e-05-0.22,S13,"K_stall from CAL_S13_lambda_stall = 4e-05, D = 220 mm, rho 830 [rpm/sqrt(N m)]",,2308.58,,S13,S13.1; typical K_stall in the same SPEC is 100-200
+IV-11.63-4e-05-0.25,S13,"K_stall from CAL_S13_lambda_stall = 4e-05, D = 250 mm, rho 830 [rpm/sqrt(N m)]",,1677.07,,S13,S13.1; typical K_stall in the same SPEC is 100-200
+IV-11.63-4e-05-0.28,S13,"K_stall from CAL_S13_lambda_stall = 4e-05, D = 280 mm, rho 830 [rpm/sqrt(N m)]",,1263.3,,S13,S13.1; typical K_stall in the same SPEC is 100-200
+IV-11.64-0.22,S13,"lambda that gives K = 167 at D = 220 mm, rho 830",,0.00764396,,S13,lambda = (30/pi/K)^2/(rho D^5)
+IV-11.64-0.25,S13,"lambda that gives K = 167 at D = 250 mm, rho 830",,0.00403396,,S13,lambda = (30/pi/K)^2/(rho D^5)
+IV-11.64-0.28,S13,"lambda that gives K = 167 at D = 280 mm, rho 830",,0.00228898,,S13,lambda = (30/pi/K)^2/(rho D^5)
+IV-11.65,S13,n_rpm-based lambda' = lambda*(pi/30)^2 for lambda 3.1e-3,,3.39953e-05,,S13,"= 3.4e-5: the CAL range 2e-5..4e-5 is lambda per (rpm)^2, not per (rad/s)^2"
+IV-11.66,S13,"L01-003 capacity C = 4.43 kg m^-3 rad^-2, D = 0.400 m -> K [rpm/sqrt(N m)]",,44.8352,,S13,C = T/(omega^2 D^5) = lambda*rho
+IV-11.67,S13,same converter scaled to D = 0.250 m by D^-2.5,,145.184,,S13,
+IV-11.68,S13,D^5 law acceptance test: doubling K_stall needs D*2^(-2/5),,0.757858,,S13,S13 section 8
+IV-11.69-0,S13,K(SR=0.00) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 0.0 %,,166.942,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-1,S13,K(SR=0.20) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 0.7 %,,168.076,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-2,S13,K(SR=0.40) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 2.5 %,,171.179,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-3,S13,K(SR=0.60) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 6.5 %,,177.725,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-4,S13,K(SR=0.80) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 14.8 %,,191.716,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-5,S13,K(SR=0.85) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 17.5 %,,196.154,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-6,S13,K(SR=0.90) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 33.3 %,,222.498,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-7,S13,K(SR=0.95) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 62.6 %,,271.51,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-11.69-8,S13,K(SR=1.00) from Chalmers CF [rpm/sqrt(N m)]; rise vs stall 318.3 %,,698.314,,S13,KC/sqrt(CF); S13 section 5.1 family curve is a CALIBRATE mark
+IV-12.01,5.1,"converter slip at cruise speed ratio 0.95 (1 - SR), % [%]",5.0,5,+0.0000,rc,SR = 0.95 (Rev A)
+IV-12.02,5.4,"60 rpm slip as fraction of 2000 rpm pump speed, % [%]",3.0,3,+0.0000,rc,"60 rpm, 2000 rpm (Rev A)"
+IV-12.03,5.4,"100 rpm slip as fraction of 2000 rpm pump speed, % (upper end of 60-100 rpm) [%]",,5,,rc,"100 rpm, 2000 rpm"
+IV-12.04,5.3.1,release/turbine-side centrifugal head ratio ((1+e)/2)^2/e^2 at e = 0.7,,1.47449,,S13,e = 0.7 (L01-021 p.9 test point)
+IV-12.05,5.3.1,same at e = 0.874 (coupling-range jump),,1.14936,,S13,e = 0.874 (L01-021 p.9)
+IV-12.06,5.3.1,"computed vs measured stable clearance at e = 0.7, % (0.14 mm vs 0.20 mm) [%]",,-30,,rc,"L01-021 p.9: measured 0.20 mm, computed about 0.14 mm"
+IV-12.07,5.3.1,clearance jump 0.20 mm -> 1.00 mm (factor),5.0,5,+0.0000,rc,"L01-021 p.9 (measured, e = 0.7 and 0.874)"
+IV-12.08,5.3.2,"oil dynamic viscosity at 80 C from rho = 808 kg/m3, nu = 10.8 mm2/s, Pa s [Pa s]",,0.0087264,,rc,"L01-017 p.3 (a CVT-fluid assumption, not an ATF)"
+IV-12.09,5.3.2,"quasi-steady / unsteady apply time, upper factor 'four to five times' (1/4 to 1/5)",4.0,4,+0.0000,rc,L01-017 p.9: quasi-steady is 1/4 to 1/5 of the unsteady time at e = 0.8
+IV-12.10,5.3.2,"same, lower factor 5",5.0,5,+0.0000,rc,as IV-12.09
+IV-12.11,5.5.1,"e-folding time of mode 2 = 1/Re, s [s]",0.25,0.253807,+0.0152,S21,Re = 3.94 1/s (L01-018 p.5 Table 2)
+IV-12.12,5.5.1,cycles per e-folding at 34.63 Hz,9.0,8.78934,-0.0234,S21,"Re = 3.94 1/s, f = 34.63 Hz"
+IV-12.13,5.5.1,"model frequency error vs measured 32.7 Hz, % [%]",6.0,5.90214,-0.0163,rc,"34.63 Hz, 32.7 Hz"
+IV-12.14,5.5.1,"model growth-rate error vs measured 4.0 1/s, % (magnitude) [%]",1.0,1.5,+0.5000,rc,"3.94 vs 4.0 1/s; NB c1 was tuned so that Re(mode 2) = 4.0 (L01-018 p.5), so this is a fit, not a validation"
+IV-12.15,5.5.1,H(mode 2) / next largest H (mode 1),,26.7854,,rc,"L01-018 p.5 Table 3: H = 114.12, 3056.75, 0.0, 11.02, 52.11 (unit 1/s per s/m = m/s2)"
+IV-12.16,5.5.1,H(mode 2) / second-largest of modes 3-5 (mode 5),,58.6596,,rc,as IV-12.15
+IV-12.17,5.5.1,eigenvalues of the friction damping block / (mu1 F R^2): larger one (smaller is 0),,2,,S12,"from L01-018 p.4 eq. (15)-(16), C11, C22, C12 = C21 = +/- mu1 F R^2; derived by the checker"
+IV-12.18,5.5.1,"critical x = mu1 F R^2 for the 2x2 block to stay positive-definite, in units of c1 (a1 = c1)",1.0,0.5,-0.5000,S12,"Part V App. B states 'mu1 F R^2 exceeds the mechanical damping c1'; block bound is a1 c1/(a1+c1) < c1. Normalised illustration, no source numbers"
+IV-12.19,Table 5.1,"stage 1 stiffness, N m/deg -> N m/rad [N m/rad]",28.6,28.6479,+0.0017,rc,"0.5 N m/deg (L01-049 p.16-17 Table A1: ks1 0.5, ks2 56, ks3 291)"
+IV-12.20,Table 5.1,"stage 2 stiffness, N m/deg -> N m/rad [N m/rad]",3209,3208.56,-0.0001,rc,"56 N m/deg (L01-049 p.16-17 Table A1: ks1 0.5, ks2 56, ks3 291)"
+IV-12.21,Table 5.1,"stage 3 stiffness, N m/deg -> N m/rad [N m/rad]",16673,16673.1,+0.0000,rc,"291 N m/deg (L01-049 p.16-17 Table A1: ks1 0.5, ks2 56, ks3 291)"
+IV-12.22,5.6,stage 3 / stage 1 stiffness ('582 times stiffer'),582.0,582,+0.0000,rc,"291, 0.5 N m/deg"
+IV-12.23,5.6,"baseline secant stiffness T/theta at 10 deg, N m/deg [N m/deg]",28.3,28.25,-0.0018,S11,"Table 5.1 baseline (0.5/56/291 N m/deg, breakpoints 5, 16 deg)"
+IV-12.24,5.6,"baseline secant stiffness T/theta at 13 deg, N m/deg [N m/deg]",34.7,34.6538,-0.0013,S11,"Table 5.1 baseline (0.5/56/291 N m/deg, breakpoints 5, 16 deg)"
+IV-12.25,5.6,"baseline secant stiffness T/theta at 16 deg, N m/deg [N m/deg]",38.7,38.6562,-0.0011,S11,"Table 5.1 baseline (0.5/56/291 N m/deg, breakpoints 5, 16 deg)"
+IV-12.26,5.6,"baseline secant stiffness T/theta at 20 deg, N m/deg [N m/deg]",89.1,89.125,+0.0003,S11,"Table 5.1 baseline (0.5/56/291 N m/deg, breakpoints 5, 16 deg)"
+IV-12.27,5.6,"baseline secant stiffness T/theta at 25 deg, N m/deg [N m/deg]",129.5,129.5,+0.0000,S11,"Table 5.1 baseline (0.5/56/291 N m/deg, breakpoints 5, 16 deg)"
+IV-12.28,5.6,"retuned secant at 10 deg using the stated retune (42 N m/deg, 13 deg) [N m/deg]",20.6,21.25,+0.0316,S11,"k2 = 42, breakpoint 13 deg"
+IV-12.29,5.6,"retuned secant at 13 deg using the stated retune (42 N m/deg, 13 deg) [N m/deg]",25.2,26.0385,+0.0333,S11,"k2 = 42, breakpoint 13 deg"
+IV-12.30,5.6,"retuned secant at 16 deg using the stated retune (42 N m/deg, 13 deg) [N m/deg]",75.0,75.7188,+0.0096,S11,"k2 = 42, breakpoint 13 deg"
+IV-12.31,5.6,"retuned secant at 20 deg using the stated retune (42 N m/deg, 13 deg) [N m/deg]",118.2,118.775,+0.0049,S11,"k2 = 42, breakpoint 13 deg"
+IV-12.32,5.6,"retuned secant at 25 deg using the stated retune (42 N m/deg, 13 deg) [N m/deg]",152.8,153.22,+0.0027,S11,"k2 = 42, breakpoint 13 deg"
+IV-12.33,5.6,retuned secant at 10 deg using 40.6 N m/deg with 13 deg (the mix that reproduces Rev A's column) [N m/deg],20.6,20.55,-0.0024,S11,"k2 = 40.6 (built), breakpoint 13 deg (design)"
+IV-12.34,5.6,retuned secant at 13 deg using 40.6 N m/deg with 13 deg (the mix that reproduces Rev A's column) [N m/deg],25.2,25.1769,-0.0009,S11,"k2 = 40.6 (built), breakpoint 13 deg (design)"
+IV-12.35,5.6,retuned secant at 16 deg using 40.6 N m/deg with 13 deg (the mix that reproduces Rev A's column) [N m/deg],75.0,75.0187,+0.0002,S11,"k2 = 40.6 (built), breakpoint 13 deg (design)"
+IV-12.36,5.6,retuned secant at 20 deg using 40.6 N m/deg with 13 deg (the mix that reproduces Rev A's column) [N m/deg],118.2,118.215,+0.0001,S11,"k2 = 40.6 (built), breakpoint 13 deg (design)"
+IV-12.37,5.6,retuned secant at 25 deg using 40.6 N m/deg with 13 deg (the mix that reproduces Rev A's column) [N m/deg],152.8,152.772,-0.0002,S11,"k2 = 40.6 (built), breakpoint 13 deg (design)"
+IV-12.38,5.6,"retuned secant at 10 deg using both built values (40.6 N m/deg, 12.9 deg) [N m/deg]",20.6,20.55,-0.0024,S11,"k2 = 40.6, breakpoint 12.9 deg (L01-049 p.14 Table 1 'Manufactured')"
+IV-12.39,5.6,"retuned secant at 13 deg using both built values (40.6 N m/deg, 12.9 deg) [N m/deg]",25.2,27.1031,+0.0755,S11,"k2 = 40.6, breakpoint 12.9 deg (L01-049 p.14 Table 1 'Manufactured')"
+IV-12.40,5.6,"retuned secant at 16 deg using both built values (40.6 N m/deg, 12.9 deg) [N m/deg]",75.0,76.5837,+0.0211,S11,"k2 = 40.6, breakpoint 12.9 deg (L01-049 p.14 Table 1 'Manufactured')"
+IV-12.41,5.6,"retuned secant at 20 deg using both built values (40.6 N m/deg, 12.9 deg) [N m/deg]",118.2,119.467,+0.0107,S11,"k2 = 40.6, breakpoint 12.9 deg (L01-049 p.14 Table 1 'Manufactured')"
+IV-12.42,5.6,"retuned secant at 25 deg using both built values (40.6 N m/deg, 12.9 deg) [N m/deg]",152.8,153.774,+0.0064,S11,"k2 = 40.6, breakpoint 12.9 deg (L01-049 p.14 Table 1 'Manufactured')"
+IV-12.43,5.6,"retuned/baseline secant ratio at 10 deg (Rev A column, 40.6 / 13 deg basis)",0.73,0.727434,-0.0035,S11,ratio of the two columns
+IV-12.44,5.6,"retuned/baseline secant ratio at 13 deg (Rev A column, 40.6 / 13 deg basis)",0.73,0.726526,-0.0048,S11,ratio of the two columns
+IV-12.45,5.6,"retuned/baseline secant ratio at 16 deg (Rev A column, 40.6 / 13 deg basis)",1.94,1.94066,+0.0003,S11,ratio of the two columns
+IV-12.46,5.6,"retuned/baseline secant ratio at 20 deg (Rev A column, 40.6 / 13 deg basis)",1.33,1.3264,-0.0027,S11,ratio of the two columns
+IV-12.47,5.6,"retuned/baseline secant ratio at 25 deg (Rev A column, 40.6 / 13 deg basis)",1.18,1.17971,-0.0002,S11,ratio of the two columns
+IV-12.48,5.6,"constant torque offset beyond the old breakpoint, retuned minus baseline, N m (40.6 / 13 deg) [N m]",582.0,581.8,-0.0003,S11,Rev A 'constant 582 N m'
+IV-12.49,5.6,same offset with the stated 42 N m/deg / 13 deg retune [N m],582.0,593,+0.0189,S11,as above
+IV-12.50,5.6,"same offset with both built values (40.6, 12.9 deg) [N m]",582.0,606.84,+0.0427,S11,"as above (note: 582 N m also equals 291/0.5, a coincidence)"
+IV-12.51,5.6,"effective stiffness up at 20 deg, % ('33 %') [%]",33.0,32.6396,-0.0109,S11,ratio 118.2/89.1
+IV-12.52,5.6,"frequency up at 20 deg = sqrt(stiffness ratio) - 1, % ('15 %') [%]",15.0,15.1692,+0.0113,S11,sqrt(1.33)
+IV-12.53,5.6,"second-order fluctuation reduction (159.15 -> 91.86 rpm), % [%]",42.28,42.2809,+0.0000,rc,L01-049 p.15
+IV-12.54,5.6,"critical speed 1748 rpm on second order, Hz [Hz]",58.27,58.2667,-0.0001,rc,L01-049 p.15 (58.27 Hz printed)
+IV-12.55,5.6,"baseline critical speed 1630 rpm on second order, Hz (printed 54.33 Hz) [Hz]",,54.3333,,rc,L01-049 p.8
+IV-12.56,5.6,driveline band 25-100 Hz on second order: lower rpm [rpm],750.0,750,+0.0000,rc,L01-049 p.1 (quoting Castellazzi 2017)
+IV-12.57,5.6,driveline band 25-100 Hz on second order: upper rpm [rpm],3000.0,3000,+0.0000,rc,as above
+IV-12.58,5.6,hardening: critical-speed frequency / linear eigenvalue (55.60 Hz / 47.71 Hz) for the optimised damper,,1.16537,,S11,L01-049 p.14 (critical speed 1668 rpm = 55.60 Hz; eigenvalue 47.71 Hz with optimised ks2)
+IV-12.59,5.7,stiffness ratio delta = k3/k2 = 291/56,5.2,5.19643,-0.0007,rc,Table 5.1 (Qu 2022 clutch damper) -- NB the delta > 2 criterion is from Takino 2018 (a different damper)
+IV-12.60,5.7,"stiffness ratio after the retune, 291/40.6",7.2,7.16749,-0.0045,rc,40.6 N m/deg (built)
+IV-12.61,5.7,"half of 60.7 Hz excitation, Hz (source prints 30.4) [Hz]",30.4,30.35,-0.0016,rc,L01-016 p.8 (Point P)
+IV-12.62,5.7,0.029 rad in degrees ('roughly 1.7 deg') [deg],1.7,1.66158,-0.0226,rc,L01-016 p.7: peak-to-peak turbine-runner angular displacement
+IV-12.63,5.7,"absorber effect on subharmonic amplitude 0.029 -> 0.007 rad, % reduction [%]",,75.8621,,rc,"L01-016 p.9 (J_d = 0.3 J_2, zeta_d = 0.1, beta' = 0.9)"
+IV-12.64,5.7,"Takino rig two-stage stiffness ratio (K1+K2+k)/(K1+k), source says 2",,2,,rc,L01-029 p.3 Table 1 (two-stage column) and p.4 text
+IV-12.65,5.7,Takino rig stage natural-frequency ratio 9.3/6.6 vs sqrt(2),,1.40909,,rc,L01-029 p.4: 6.6 and 9.3 Hz; sqrt(2) = 1.4142
+IV-12.66,5.8,R/rp = n^2 for a 4-cylinder (n = 2),4.0,4,+0.0000,S13,n = i/2 (L01-025 eq. (1) p.3); (5.3) from the linearised pendulum eq. (4) p.3-4
+IV-12.67,5.8,R/rp for a 3-cylinder (n = 1.5),2.25,2.25,+0.0000,S13,as above
+IV-12.68,5.8,R/rp for a V6 (n = 3)  [Rev A: 'standard practice'],9.0,9,+0.0000,S13,n = i/2 with i = 6; arithmetic only
+IV-12.69,5.8,R/rp for a V8 (n = 4)  [Rev A: 'standard practice'],16.0,16,+0.0000,S13,n = i/2 with i = 8; arithmetic only
+IV-12.70,5.8,1.35 rad in degrees ('about 77 deg') [deg],77.0,77.3493,+0.0045,rc,L01-025 p.9: phi_0 for the SLIDER-CRANK absorber 'Type 2' at Q = 4 % AVERAGE detuning (not a plain pendulum)
+IV-12.71,5.8,engine speed for second-order excitation at 9.71 Hz (rpm = 30 f) [rpm],291,291.3,+0.0010,S21,L01-025 p.7 Table 1 prints 291/986/2450/7190 rpm
+IV-12.72,5.8,engine speed for second-order excitation at 32.6 Hz (rpm = 30 f) [rpm],986,978,-0.0081,S21,L01-025 p.7 Table 1 prints 291/986/2450/7190 rpm
+IV-12.73,5.8,engine speed for second-order excitation at 81.8 Hz (rpm = 30 f) [rpm],2450,2454,+0.0016,S21,L01-025 p.7 Table 1 prints 291/986/2450/7190 rpm
+IV-12.74,5.8,engine speed for second-order excitation at 240.0 Hz (rpm = 30 f) [rpm],7190,7200,+0.0014,S21,L01-025 p.7 Table 1 prints 291/986/2450/7190 rpm
+IV-12.75,5.8,"second-order frequency band for the 900-2000 rpm evaluation range: lower, Hz [Hz]",,30,,S21,L01-025 p.7
+IV-12.76,5.8,"same, upper, Hz [Hz]",,66.6667,,S21,L01-025 p.7
+IV-12.77,5.3.1,"S12.2 centrifugal force / (ro^2-ri^2)^2 form, ri/ro = 0.3",,1.1978,,S12,"derived by the checker: p = 1/2 rho w^2 (r^2 - ri^2), F = integral p 2 pi r dr"
+IV-12.78,5.3.1,"S12.2 centrifugal force / (ro^2-ri^2)^2 form, ri/ro = 0.5",,1.66667,,S12,"derived by the checker: p = 1/2 rho w^2 (r^2 - ri^2), F = integral p 2 pi r dr"
+IV-12.79,5.3.1,"S12.2 centrifugal force / (ro^2-ri^2)^2 form, ri/ro = 0.7",,2.92157,,S12,"derived by the checker: p = 1/2 rho w^2 (r^2 - ri^2), F = integral p 2 pi r dr"
+IV-13.01,6.1.1,"sun held, ring/carrier = (1+a)/a at a=2",1.5,1.5,+0.0000,S14,a=2 (S14.1)
+IV-13.02,6.1.1,"ring held, sun/carrier = 1+a at a=2",3.0,3,+0.0000,S14,a=2 (S14.1)
+IV-13.03,6.1.2,"carrier reaction, a=2, T_s=300 N m [N m]",900.0,900,+0.0000,S14,eq 6.4 / S14.1
+IV-13.04,6.2,"lever: carrier displacement per unit sun, ring held",0.337,0.336735,-0.0008,rc,zs=33 zr=65
+IV-13.05,6.2,lever: 1+zr/zs,2.97,2.9697,-0.0001,rc,zs=33 zr=65
+IV-13.06,6.2.1,ASEE Fig.5(c) lever spacing 65*21/(21+55),18.0,17.9605,-0.0022,rc,L01-002 Fig 5c; Rev A says 'factor turns 21 into 18'; true scale 65/76=0.8553; paper rounds to integers 18 and 47
+IV-13.07,6.2.1,ASEE Fig.5(c) lever spacing 65*55/(21+55),47.0,47.0395,+0.0008,rc,L01-002 Fig 5c
+IV-13.08,6.3.2,"M85 i4 = a2/(1+a2), a2=2.094",0.677,0.676794,-0.0003,rc,L01-035 Table 1 (p.4); eq 6.12
+IV-13.09,6.3.2,"M85 i2 = (a2+a3)/(1+a2), a3=2.393",1.45,1.45023,+0.0002,rc,L01-035 Table 1; eq 6.10
+IV-13.10,6.3.2,"Ravigneaux of L01-001 Table 3, i1",2.8469,2.84689,-0.0000,S14,"z=19/41/85/14/22 (L01-001 Table 2, p.7); a2=85/41, a3=14*85/(19*22)"
+IV-13.11,6.3.2,"Ravigneaux of L01-001 Table 3, i2",1.601,1.60097,-0.0000,S14,"z=19/41/85/14/22 (L01-001 Table 2, p.7); a2=85/41, a3=14*85/(19*22)"
+IV-13.12,6.3.2,"Ravigneaux of L01-001 Table 3, i4",0.6746,0.674603,+0.0000,S14,"z=19/41/85/14/22 (L01-001 Table 2, p.7); a2=85/41, a3=14*85/(19*22)"
+IV-13.13,6.3.2,"Ravigneaux of L01-001 Table 3, iR",-2.0732,-2.07317,-0.0000,S14,"z=19/41/85/14/22 (L01-001 Table 2, p.7); a2=85/41, a3=14*85/(19*22)"
+IV-13.14,6.3.3,coaxiality z3=(z5-z4)/2,20.0,20,+0.0000,S14,eq 6.14 = L01-035 eq (4); S14.3
+IV-13.15,6.3.3,assembly (z5-z1)/N,18.0,18,+0.0000,S14,eq 6.18; N=3 (L01-035 p.9)
+IV-13.16,6.3.3,assembly (z4+z5)/N,40.0,40,+0.0000,S14,eq 6.18
+IV-13.17,6.3.3,"short-planet z2, alpha1 = 20 deg (Rev A: 'pressure angle')",19.0,7,-0.6316,S14,"L01-035 eq (8); alpha1 there is the satellite rotation angle (90 deg in Table 3 row 1), NOT a pressure angle; CANDIDATE ERRATUM (Rev A)"
+IV-13.18,6.3.3,"short-planet z2, alpha1 = 90 deg (L01-035 Table 3 row 1)",19.0,19,+0.0000,S14,"L01-035 eq (8), Table 3 row 1: z2=19 at alpha1=90"
+IV-13.19,6.3.3,a3 = z5/z1,3.0769,3.07692,+0.0000,S14,z5=80 z1=26
+IV-13.20,6.3.3,i2 = (a2+a3)/(1+a2),1.692,1.69231,+0.0002,S14,eq 6.10
+IV-13.21,6.3.3,i4 = a2/(1+a2),0.667,0.666667,-0.0005,S14,eq 6.12
+IV-13.22,6.4.1,"C(5,2) element pairs",10,10,+0.0000,S14,S14 step 4 enumeration
+IV-13.23,6.4.1,admissible pairs = 10 - 3,7,7,+0.0000,S14,"L01-001 Table 4 (p.8): acts 8,9,10 eliminated"
+IV-13.24,6.6.1,a1 = 1/(i3-1),1.8797,1.8797,-0.0000,S14,eq 6.22; i3=1.532 (UNSOURCED GM table)
+IV-13.25,6.6.1,a2 = |iR/i3|,2.0,2,+0.0000,S14,eq 6.23; iR=3.064
+IV-13.26,6.6.1,a3 = i1/i3,2.62859,2.62859,+0.0000,S14,eq 6.24; i1=4.027
+IV-13.27,6.6.1,6L50 computed i1,4.027,4.027,+0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.28,6.6.1,6L50 computed i2,2.3637,2.36367,-0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.29,6.6.1,6L50 computed i3,1.532,1.532,+0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.30,6.6.1,6L50 computed i4,1.1522,1.15222,+0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.31,6.6.1,6L50 computed i5,0.8521,0.852058,-0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.32,6.6.1,6L50 computed i6,0.6667,0.666667,-0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.33,6.6.1,6L50 computed iR,-3.064,-3.064,-0.0000,S14,"eq 6.20 with a1,a2,a3 above"
+IV-13.34,6.6.1,6L50 error vs published i1 [%]  (resolution 0.01),0.0,0,,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.35,6.6.1,6L50 error vs published i2 [%]  (resolution 0.01),0.01,0.0141004,+0.4100,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.36,6.6.1,6L50 error vs published i3 [%]  (resolution 0.01),0.0,0,,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.37,6.6.1,6L50 error vs published i4 [%]  (resolution 0.01),0.02,0.0188762,-0.0562,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.38,6.6.1,6L50 error vs published i5 [%]  (resolution 0.01),0.01,0.00678897,-0.3211,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.39,6.6.1,6L50 error vs published i6 [%]  (resolution 0.01),0.05,0.049975,-0.0005,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.40,6.6.1,6L50 error vs published iR [%]  (resolution 0.01),0.0,0,,rc,"|computed/published-1|; deviation of an error column: compare absolute, resolution 0.01 %"
+IV-13.41,6.5,bare Rav i2 = (2+2.6286)/3,1.5429,1.54287,-0.0000,S14,eq 6.10
+IV-13.42,6.5,i1 = k*2.6286,4.027,4.02702,+0.0000,S14,eq 6.21
+IV-13.43,6.5,i2 = k*1.5429,2.3637,2.36372,+0.0000,S14,eq 6.21
+IV-13.44,6.5,iR = -k*2,-3.064,-3.064,-0.0000,S14,eq 6.21
+IV-13.45,6.5,bare ladder hole 1.0000/0.6667,1.5,1.49993,-0.0000,S01,step
+IV-13.46,6.6.2,6L50 spread 4.0270/0.6667,6.041,6.0405,-0.0001,S01,Rev A 6.041 (text) vs 6.040 (Part V App. B table)
+IV-13.47,6.6.2,6L50 step 1-2,1.704,1.70371,-0.0002,S01,"S01.6 step phi_k,k+1"
+IV-13.48,6.6.2,6L50 step 2-3,1.543,1.54286,-0.0001,S01,"S01.6 step phi_k,k+1"
+IV-13.49,6.6.2,6L50 step 3-4,1.33,1.32961,-0.0003,S01,"S01.6 step phi_k,k+1"
+IV-13.50,6.6.2,6L50 step 4-5,1.352,1.35228,+0.0002,S01,"S01.6 step phi_k,k+1"
+IV-13.51,6.6.2,6L50 step 5-6,1.278,1.27809,+0.0001,S01,"S01.6 step phi_k,k+1"
+IV-13.52,6.6.1,62/33 front pair,1.879,1.87879,-0.0001,rc,"illustrative pair, no source"
+IV-13.53,6.6.1,79/42 front pair,1.881,1.88095,-0.0000,rc,"illustrative pair, no source"
+IV-13.54,6.6.3,6HP26 a1 = 1/0.521,1.9194,1.91939,-0.0000,S14,eq 6.22
+IV-13.55,6.6.3,6HP26 a2 = 0.691/(1-0.691),2.2362,2.23625,+0.0000,S14,i6=a2/(1+a2) inverted
+IV-13.56,6.6.3,6HP26 a3 = 4.167/1.521,2.7396,2.73964,+0.0000,S14,eq 6.24
+IV-13.57,6.6.3,6HP26 predicted reverse,-3.401,-3.40133,+0.0001,S14,eq 6.20
+IV-13.58,6.6.3,6HP26 predicted i4,1.1429,1.1429,-0.0000,S14,eq 6.20
+IV-13.59,6.6.3,6HP26 predicted i5,0.8672,0.867171,-0.0000,S14,eq 6.20
+IV-13.60,6.6.3,6HP26 spread 4.167/0.691,6.03,6.03039,+0.0001,S01,
+IV-13.61,6.6.3,6HP26 step 1-2,1.782,1.78184,-0.0001,S01,published ratios (Xue Table 4 / Rev A 2.3386)
+IV-13.62,6.6.3,6HP26 step 2-3,1.537,1.53754,+0.0004,S01,published ratios (Xue Table 4 / Rev A 2.3386)
+IV-13.63,6.6.3,6HP26 step 3-4,1.331,1.33071,-0.0002,S01,published ratios (Xue Table 4 / Rev A 2.3386)
+IV-13.64,6.6.3,6HP26 step 4-5,1.318,1.31834,+0.0003,S01,published ratios (Xue Table 4 / Rev A 2.3386)
+IV-13.65,6.6.3,6HP26 step 5-6,1.255,1.2547,-0.0002,S01,published ratios (Xue Table 4 / Rev A 2.3386)
+IV-13.66,6.6.3,"6HP26 i1 from published tooth counts (z=37/71, 38/85, 31/85) vs 4.167",4.167,4.17083,+0.0009,S14,L01-037 p.10; 4.167 is the paper's Table 4 value computed from alpha rounded to 2 dp; ratio 4.167 is not the tooth-count value; 0.09 % - below flag
+IV-13.67,6.6.3,6HP26 iR from tooth counts vs Rev A 'published -3.403',-3.403,-3.40252,-0.0001,S14,L01-037 p.10 tooth counts; Xue Table 4 prints -3.407
+IV-13.68,6.6.3,COBEM a3 = 14*85/(19*22),2.84689,2.84689,-0.0000,S14,L01-001 Table 2/5
+IV-13.69,6.6.3,COBEM i1 = (92/61)*2.84689,4.29369,4.29367,-0.0000,S14,
+IV-13.70,6.6.3,COBEM a1 = 61/31,1.96774,1.96774,+0.0000,S14,
+IV-13.71,6.6.3,COBEM k,1.5082,1.5082,-0.0000,S14,
+IV-13.72,6.6.3,COBEM Lepelletier i1,4.2937,4.29367,-0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.73,6.6.3,COBEM Lepelletier i2,2.4146,2.41458,-0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.74,6.6.3,COBEM Lepelletier i3,1.5082,1.5082,-0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.75,6.6.3,COBEM Lepelletier i4,1.1342,1.13425,+0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.76,6.6.3,COBEM Lepelletier i5,0.8602,0.860191,-0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.77,6.6.3,COBEM Lepelletier i6,0.6746,0.674603,+0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.78,6.6.3,COBEM Lepelletier iR,-3.1267,-3.12675,+0.0000,S14,L01-001 Table 6 (p.9)
+IV-13.79,6.6.3,COBEM spread,6.365,6.36473,-0.0000,S01,
+IV-13.80,6.6.3,alpha3 with z1=31 using Rev A's own compound-mesh expression 14*85/(31*22),2.742,1.74487,-0.3637,S14,Rev A prints 2.742 = 85/31 (a different formula); CANDIDATE ERRATUM (Rev A internal)
+IV-13.81,6.6.3,first gear with z1=31 (same expression) 1.5082*alpha3,4.136,2.6316,-0.3637,S14,
+IV-13.82,6.8.1,6HP26 sun torque k*400 [N m],608.4,608.4,+0.0000,S14,
+IV-13.83,6.8.1,6HP26 ring torque 400*4.167 [N m],1666.8,1666.8,+0.0000,S14,
+IV-13.84,6.8.1,carrier reaction 1666.8-608.4 [N m],1058.4,1058.4,+0.0000,S14,Xue Table 6 prints 1058.5 (p.14)
+IV-13.85,6.8.1,reaction / input torque,2.6,2.646,+0.0177,S14,Rev A '2.6 times' (2.646); ROUNDING ONLY (truncated to 2 s.f.; write 2.65)
+IV-13.86,6.1.2,"double-star carrier/sun torque, eq 6.5 as printed (-a) vs correct (a-1), a=2.7396 [|.|]",2.7396,1.7396,-0.3650,S14,"L01-037 eq (6) p.6 is Ts:Tr:Tc = 1:-a:a-1 (ring, then carrier); Rev A lists it as Ts:Tpc:Tr; CONFIRMED ERRATUM (Rev A transcription; contradicts Rev A 6.8.1)"
+IV-13.87,6.7,number of forward gear pairs,15,15,+0.0000,S14,
+IV-13.88,6.7,double-transition pairs,4,4,+0.0000,S14,"[(1, 5), (1, 6), (2, 5), (3, 6)]"
+IV-13.89,6.7,adjacent shifts that are DTS,0,0,,S14,
+IV-13.90,6.7.1,OWC wind-up at 1000 N m [rad],0.0036,0.00357143,-0.0079,rc,"Ko=2.8e5 N m/rad (L01-032 Table 3, p.16, NOT L01-058); ROUNDING ONLY (Rev A prints 3.6e-3)"
+IV-13.91,6.7.1,OWC wind-up at 1000 N m [deg],0.2,0.204628,+0.0231,rc,; ROUNDING ONLY (Rev A prints 0.2)
+IV-13.92,6.1.3,"Ravigneaux mobility, Davies eq (1) with n=7, j=10 (L01-001 eq 16)",2,2,+0.0000,S14,
+IV-13.93,6.1.3,"Ravigneaux mobility, planar G-K (7 links, 6 R, 4 G)",2,2,+0.0000,S14,
+IV-13.94,6.1.3,"Lepelletier mobility, Davies eq (1) with n=10 (9 tree branches), j=17 (11+6), d=2",3,1,-0.6667,S14,"L01-001 p.8: 9 branches, 8 chords, 11 thin + 6 thick edges; the paper reaches 3 by rank (F-m = 17-14), not by eq (1); CANDIDATE ERRATUM (Rev A says both counts give 3)"
+IV-13.95,6.1.3,"Lepelletier mobility, planar G-K (10 links, 11 R, 6 G)",3,-1,-1.3333,S14,same counts; as above
+IV-13.96,6.8.2,eta_d single-star = 0.97*0.99,0.9603,0.9603,-0.0000,S14,L01-037 p.8; CAL_S14_eta_mesh differs (0.985/0.99)
+IV-13.97,6.8.2,eta_d double-star = 0.97^2*0.99,0.93149,0.931491,+0.0000,S14,
+IV-13.98,6.8.2,"6HP26 eta gear 1 (perturbation, Rev A alphas)",0.91882,0.918824,+0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9188
+IV-13.99,6.8.2,"6HP26 eta gear 2 (perturbation, Rev A alphas)",0.94065,0.94065,-0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9407
+IV-13.100,6.8.2,"6HP26 eta gear 3 (perturbation, Rev A alphas)",0.9864,0.986401,+0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9864
+IV-13.101,6.8.2,"6HP26 eta gear 4 (perturbation, Rev A alphas)",0.98686,0.986863,+0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9869
+IV-13.102,6.8.2,"6HP26 eta gear 5 (perturbation, Rev A alphas)",0.99089,0.990885,-0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9909
+IV-13.103,6.8.2,"6HP26 eta gear 6 (perturbation, Rev A alphas)",0.98739,0.987387,-0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9874
+IV-13.104,6.8.2,"6HP26 eta gear R (perturbation, Rev A alphas)",0.94724,0.947241,+0.0000,S14,eq 6.26-6.27; published (L01-037 Table 7) 0.9472
+IV-13.105,6.8.2,"lowest loss among series gears (1,2,R) [%]  (Rev A: 'lose 6 to 8 %')",6.0,5.27589,-0.1207,S14,reverse loses 5.3 %; CANDIDATE ERRATUM (range): 5.3 to 8.1 %
+IV-13.106,6.8.2,"highest loss among series gears (1,2,R) [%]",8.0,8.11761,+0.0147,S14,gear 1: 8.1 %
+IV-13.107,6.8.2,smallest series/parallel loss ratio (Rev A box: 'a factor of six or more'),6.0,3.87969,-0.3534,S14,"R/gear 3; against the mean parallel loss (1.2 %) gear 2 gives 4.9, gear 1 gives 6.8; CANDIDATE ERRATUM (overstated)"
+IV-13.108,6.8.2,sensitivity-exponent table reproduced numerically (1 = all 21 entries match),1,1,+0.0000,S14,eq 6.26
+IV-13.109,6.8.3,idle drag Drive/Neutral 15.8/2.1 ('eightfold'),8.0,7.52381,-0.0595,S12,"L01-013 Table 5 (p.5); CANDIDATE ERRATUM: 7.5x; and the Drive value contains converter stall torque, see note"
+IV-13.110,6.8.3,"converter stall torque at 601 rpm, (601/K)^2, K=185.1 rpm/sqrt(N m) [N m]",0.0,10.5423,,S13,L01-013 Table 4 (p.5) K; Rev A attributes the whole 15.8 N m to clutch+pump drag; Rev A value 0 (not credited); share of the 13.7 N m Drive-Neutral difference = 77 %
+IV-13.111,6.8.3,line pressure 5->10 bar at 0.4 N m/bar [N m],2.0,2,+0.0000,S15,"L01-009 pp.2,6"
+IV-13.112,6.8.3,TCC slip power fraction 60/2000,0.03,0.03,+0.0000,S13,
+IV-13.113,6.8.4,spread NAG1 3.59/0.83,4.33,4.3253,-0.0011,S01,L01-013 Table 6 p.6 for UB80E/845RE/6T40
+IV-13.114,6.8.4,spread 6HP26 4.167/0.691,6.03,6.03039,+0.0001,S01,L01-013 Table 6 p.6 for UB80E/845RE/6T40
+IV-13.115,6.8.4,spread 6T40 4.584/0.746,6.15,6.14477,-0.0009,S01,L01-013 Table 6 p.6 for UB80E/845RE/6T40
+IV-13.116,6.8.4,spread 8HP 845RE 4.717/0.667,7.07,7.07196,+0.0003,S01,L01-013 Table 6 p.6 for UB80E/845RE/6T40
+IV-13.117,6.8.4,spread UB80E 5.25/0.673,7.8,7.80089,+0.0001,S01,L01-013 Table 6 p.6 for UB80E/845RE/6T40
+IV-14.01,7.1,lube/cooling flow over high-pressure flow [-],2.0,2,+0.0000,rc,"7 L/min HP circuit, >=14 L/min low-pressure circuit (L01-043 p8)"
+IV-14.02,7.2.1,TMC geometric flow at cavitation onset 3500 rpm (V*n) [L/min],60.0,55.65,-0.0725,rc,"V=15.9 cm3/rev x 3500 rpm, eta_vol=1 ceiling (L01-041)"
+IV-14.03,7.2.1,internal-gear geometric flow at 5000 rpm (V*n) [L/min],80.0,75,-0.0625,rc,"V=15.0 cm3/rev x 5000 rpm, eta_vol=1 ceiling (L01-041)"
+IV-14.04,7.2.2,q_p = pi m z b h [cm3/rev],17.1,17.1003,+0.0000,rc,"m=4.5 mm, z=12, b=12 mm, h=8.4 mm (L01-044 p7 eq 4)"
+IV-14.05,7.2.2,"Q at 2500 rpm, eta_vp=0.95 (eq 3) [dm3/min]",40.6,40.6133,+0.0003,S15,S15.2 form Q = V_d n eta_vol/1000; same numbers
+IV-14.06,7.2.2,effective displacement implied by 33.6 dm3/min at 2500 rpm [cm3/rev],13.4,13.44,+0.0030,rc,"33.6 dm3/min (L01-044 p20, plateau of the vehicle-test model)"
+IV-14.07,7.2.2,eta_vp implied by 33.6 dm3/min and q_p=17.1 [-],0.79,0.78595,-0.0051,rc,as above
+IV-14.08,7.2.3,"pump hydraulic power, 20 bar x 90 L/min [kW]",3.0,3,+0.0000,S15,S15.2 with eta_mech=1: p Q/600 = 20x90/600
+IV-14.09,7.2.3,same in horsepower [hp],4.0,4.02307,+0.0058,rc,1 hp = 745.7 W
+IV-14.10,7.2.3,"same with CAL_S15_eta_mech 0.85 (shaft power, S15.2) [kW]",nan,3.52941,+nan,S15,S15.2; Revision A explicitly 'before any efficiency'
+IV-14.11,7.2.3,90 L/min at 6000 rpm implies displacement [cm3/rev],15.0,15,+0.0000,rc,"90 L/min / 6000 rpm, eta_vol=1; matches V=15.0 of L01-041 Table 1"
+IV-14.12,7.3.2,150 psi [bar],10.3,10.3421,+0.0041,rc,L01-058 p162 (printed 135)
+IV-14.13,7.3.2,90 psi [bar],6.2,6.20528,+0.0009,rc,L01-058 p162
+IV-14.14,7.3.2,line-pressure drag per bar (EPA: +2 Nm for 5 -> 10 bar) [N m/bar],0.4,0.4,+0.0000,S18,"L01-009 p2, p6"
+IV-14.15,7.3.2,drag saving 25 -> 10 bar at 0.4 N m/bar [N m],6.0,6,+0.0000,S18,L01-009 p6 (EPA says 4 to 6 N m for 10 -> 20..25 bar)
+IV-14.16,7.3.2,saving as share of 150 N m engine torque [%],4.0,4,+0.0000,rc,150 N m part-load engine torque: no citation
+IV-14.17,7.4,PWM carrier from period 16.32 ms [Hz],61.3,61.2745,-0.0004,rc,Fig 4.4 L01-058 p137 (printed 110)
+IV-14.18,7.4,period of a 64 Hz carrier [ms],nan,15.625,+nan,rc,"64 Hz, p136; period printed 16.32 ms; the two disagree by 4.4 %"
+IV-14.19,7.4,30 ms lag as share of a 500 ms shift [%],6.0,6,+0.0000,rc,30 ms: L01-058 p163; 500 ms: illustrative
+IV-14.20,7.4,sum of the two magnetic-capacitance activity indices [%],62.5,62.53,+0.0005,rc,L01-058 p153 prints 37.51 % and 25.02 % (two trajectories; they are not additive)
+IV-14.21,7.5,leakage ratio for +25 % radial clearance (cube law) [-],2.0,1.95312,-0.0234,rc,eq (7) concentric term: c_r^3
+IV-14.22,7.5,eccentricity factor 1 + 1.5 (e/c_r)^2 at e = c_r [-],2.5,2.5,+0.0000,rc,"eq (7), e = c_r (spool touching the bore)"
+IV-14.23,7.5,leakage ratio for -20 % viscosity (1/nu) [-],1.25,1.25,+0.0000,rc,eq (6): q ~ 1/nu; paper abstract p1 prints +25 %
+IV-14.24,7.5,W1 leakage / pump flow at 33.6 dm3/min (the only pump flow RevA quotes) [%],nan,6.42857,+nan,rc,"q=2.16 dm3/min (Table 3 p20); RevA column is the paper's 'maximum share', whose denominator is the pump flow at the instant of the maximum: 24.30 dm3/min"
+IV-14.25,7.5,W2 leakage / pump flow at 33.6 dm3/min (the only pump flow RevA quotes) [%],nan,8.3631,+nan,rc,"q=2.81 dm3/min (Table 3 p20); RevA column is the paper's 'maximum share', whose denominator is the pump flow at the instant of the maximum: 24.22 dm3/min"
+IV-14.26,7.5,W3 leakage / pump flow at 33.6 dm3/min (the only pump flow RevA quotes) [%],nan,10.8333,+nan,rc,"q=3.64 dm3/min (Table 3 p20); RevA column is the paper's 'maximum share', whose denominator is the pump flow at the instant of the maximum: 24.43 dm3/min"
+IV-14.27,7.5,W4 leakage / pump flow at 33.6 dm3/min (the only pump flow RevA quotes) [%],nan,25.4762,+nan,rc,"q=8.56 dm3/min (Table 3 p20); RevA column is the paper's 'maximum share', whose denominator is the pump flow at the instant of the maximum: 24.32 dm3/min"
+IV-14.28,7.5,W5 leakage / pump flow at 33.6 dm3/min (the only pump flow RevA quotes) [%],nan,0.0625,+nan,rc,"q=0.021 dm3/min (Table 3 p20); RevA column is the paper's 'maximum share', whose denominator is the pump flow at the instant of the maximum: 24.42 dm3/min"
+IV-14.29,7.5,W8 leakage / pump flow at 33.6 dm3/min (the only pump flow RevA quotes) [%],nan,33.4226,+nan,rc,"q=11.23 dm3/min (Table 3 p20); RevA column is the paper's 'maximum share', whose denominator is the pump flow at the instant of the maximum: 19.98 dm3/min"
+IV-14.30,7.5,W2/W1 leakage ratio vs viscosity ratio 10.93/8.40 (Table 2) [-],1.301190476190476,1.30093,-0.0002,rc,exact 1/nu scaling holds in Table 3
+IV-14.31,7.5,effective clearance exponent from W4/W1 (+50 %) [-],nan,3.39608,+nan,rc,Table 3 q_D at 80 C: 8.56/2.16; RevA states 'cubic'
+IV-14.32,7.5,effective clearance exponent from W3/W1 (+10 %) [-],nan,5.47555,+nan,rc,Table 3: 3.64/2.16
+IV-14.33,7.5,nu(T=80 C): fit eq (30) vs Table 2 value [mm2/s],nan,11.0277,+nan,S20,"nu = 343.92 exp(-0.043 T) (L01-044 p19, R2=0.9853) vs Table 2 p19"
+IV-14.34,7.5,nu(T=-40 C): fit eq (30) vs Table 2 value [mm2/s],nan,1920.63,+nan,S20,"nu = 343.92 exp(-0.043 T) (L01-044 p19, R2=0.9853) vs Table 2 p19"
+IV-14.35,7.5,nu(T=20 C): fit eq (30) vs Table 2 value [mm2/s],nan,145.534,+nan,S20,"nu = 343.92 exp(-0.043 T) (L01-044 p19, R2=0.9853) vs Table 2 p19"
+IV-14.36,7.5,nu(T=40 C): fit eq (30) vs Table 2 value [mm2/s],nan,61.5844,+nan,S20,"nu = 343.92 exp(-0.043 T) (L01-044 p19, R2=0.9853) vs Table 2 p19"
+IV-14.37,7.5,nu(T=100 C): fit eq (30) vs Table 2 value [mm2/s],nan,4.6665,+nan,S20,"nu = 343.92 exp(-0.043 T) (L01-044 p19, R2=0.9853) vs Table 2 p19"
+IV-14.38,7.5,"viscosity ratio 20 C -> 100 C ('factor of thirty', 7.6) [-]",30.0,31.187,+0.0396,S20,fit eq (30); Table 2 gives 145/7 = 20.7
+IV-14.39,7.5,viscosity ratio 20 C -> 100 C from Table 2 [-],30.0,20.7143,-0.3095,S20,Table 2 p19: 145.0 and 7.0 mm2/s
+IV-14.40,7.5,W8 leakage as share of 9 % pump sizing [-],nan,6.31461,+nan,rc,RevA: 'pump was sized for 9 %' is RevA's own reading of W1 (8.89 %)
+IV-14.41,7.6.1,fill-time range ratio 180/50 [-],3.5,3.6,+0.0286,rc,L01-058 p145: 50-180 ms (Cho 1987); p233 prints 50-150 ms (Cho 1989)
+IV-14.42,7.7,"R_C uniform pressure, eq (7.8) [mm]",94.7,94.6889,-0.0001,S12,"S12.1 r_m; ro=110, ri=77.5"
+IV-14.43,7.7,numerator 2(ro^3-ri^3)/3 form: ro^3-ri^3 [mm3],865516.0,865516,-0.0000,rc,RevA prints 865 516
+IV-14.44,7.7,ro^2-ri^2 [mm2],6093.75,6093.75,+0.0000,rc,
+IV-14.45,7.7,clamp force Pmax A_C [N],22400.0,22400,+0.0000,S12,S12.1 (spring and centrifugal terms omitted by RevA)
+IV-14.46,7.7,capacity N_f mu_c F R_C [N m],1273.0,1272.62,-0.0003,S12,S12.1
+IV-14.47,7.7,capacity / demand 1058 N m [-],1.2,1.20285,+0.0024,S12/S14,1058.4 N m from RevA section 6.8.1 (1666.8 - 608.4)
+IV-14.48,7.7,mu_c at which margin = 1 [-],0.083,0.0831357,+0.0016,S12,
+IV-14.49,7.7,capacity with uniform-wear radius (ro+ri)/2 [N m],nan,1260,+nan,S12,S12.1 conservative alternative
+IV-14.50,7.7,capacity with mu_s = 0.12 [N m],nan,1527.14,+nan,S12,
+IV-14.51,7.7,facing pressure at Pmax (F / annulus area) [MPa],nan,1.17007,+nan,S12,S12 CAL_S12_pf_max: 1.0 slipping / 2.5 static
+IV-14.52,7.7,piston area / facing annulus area [-],nan,1.46259,+nan,S12,A_p = 0.028 m2 (L01-032 p16); annulus 0.0191 m2
+IV-14.53,7.8.2,"output torque before, i1 x 400 [N m]",1611.0,1610.8,-0.0001,S14,"ratios 4.027, 2.364 are the 6L50 (RevA 6.5)"
+IV-14.54,7.8.2,"output torque after torque phase, i2 x 400 [N m]",946.0,945.6,-0.0004,S14,
+IV-14.55,7.8.2,torque drop [%],41.0,41.2963,+0.0072,S14,
+IV-14.56,7.8.2,turbine speed before (500 rpm out) [rpm],2014.0,2013.5,-0.0002,S14,
+IV-14.57,7.8.2,turbine speed after [rpm],1182.0,1182,+0.0000,S14,
+IV-14.58,7.8.2,speed change [rad/s],87.1,87.0745,-0.0003,S14,RevA uses 832 rpm; unrounded 831.5
+IV-14.59,7.8.2,turbine deceleration over 250 ms [rad/s2],348.0,348.298,+0.0009,S14,250 ms = speed-phase maximum of L01-040 p12
+IV-14.60,7.8.2,inertia: engine + whole converter [kg m2],0.19,0.193,+0.0158,rc,"0.134 (L01-005 p59, a DCT-model value) + 0.059 (0.0585 L01-010 p5)"
+IV-14.61,7.8.2,same with 0.0585 unrounded [kg m2],0.19,0.1925,+0.0132,rc,
+IV-14.62,7.8.2,reaction torque at output i2 J w_dot (RevA inputs) [N m],156.0,156.308,+0.0020,S14,
+IV-14.63,7.8.2,same with unrounded J=0.1925 and w_dot=348.3 [N m],156.0,158.5,+0.0160,S14,
+IV-14.64,7.8.2,inertia-phase output torque 946 + 156 [N m],1102.0,1102,+0.0000,S14,
+IV-14.65,7.8.2,overshoot over post-shift level 156/946 [%],16.5,16.4905,-0.0006,S14,
+IV-14.66,7.8.3,engine/e-motor inertia ratio 0.134 / 1e-4 [-],nan,1340,+nan,rc,'three orders of magnitude': 1340 = 10^3.13
+IV-14.67,7.8.3,"converter inertia 0.0585 vs (1/4) m r^2, r = 0.1365 [kg m2]",nan,0.0585425,+nan,rc,L01-010 p5 prints 0.0585 for 12.568 kg and 0.273 m without the formula
+IV-14.68,7.8.3,EPA engine inertia 0.2 - 2/3 x 0.0585 [kg m2],nan,0.161,+nan,rc,L01-010 p5: 0.161 kg m2; RevA uses 0.134 from L01-005 instead
+IV-14.69,7.9.5,54 psi in MPa (source prints 0.41 MPa) [MPa],nan,0.372317,+nan,rc,L01-058 p227 (printed 200)
+IV-14.70,7.9.5,85 psi in MPa (source prints 0.58 MPa) [MPa],nan,0.586054,+nan,rc,"L01-058 p220, p227"
+IV-14.71,7.9.4,RMSE 10 % pedal [psi],0.82,0.8237,+0.0045,rc,L01-056 Table 2.1 p32: RMSE of the MODEL vs measured pressure (not adaptation accuracy)
+IV-14.72,7.9.4,RMSE 60 % pedal [psi],2.32,2.3213,+0.0006,rc,L01-056 Table 2.1 p32: RMSE of the MODEL vs measured pressure (not adaptation accuracy)
+IV-14.73,7.9.4,RMSE 25 % over-boost/under-stroke [psi],3.6,3.604,+0.0011,rc,L01-056 Table 2.1 p32: RMSE of the MODEL vs measured pressure (not adaptation accuracy)
+IV-14.74,7.10.1,peak jerk reduction (10.2 -> 8.9)/10.2 [%],15.2,12.7451,-0.1615,rc,"L01-045 Table 1 p5 prints 10.2, 8.9 and 15.2 %"
+IV-14.75,7.10.2,slip-work reduction (480 -> 420)/480 [%],16.0,12.5,-0.2188,rc,"L01-045 Table 1 p5 prints 480, 420 and 16 %"
+IV-14.76,7.10.2,72 t truck DTS 35.0 kJ over 480 J [-],70.0,72.9167,+0.0417,rc,"35.0 kJ: L01-036 p10 (Strategy 2, the worst-jerk strategy); 480 J: L01-045 (machine-tool gearbox)"
+IV-14.77,7.10.1,jerk gap: DTS RMS 20 over good 6 [-],nan,3.33333,+nan,rc,RevA 'three to five'; peak 32.5/6 = 5.4
+IV-14.78,7.10.3,shift time 1.05 s lengthened 3.5 % [s],nan,1.08675,+nan,rc,"L01-045 Table 1: optimised value prints '9.11' (extraction), -3.5 % implies 1.087 s"
+IV-14.79,7.10.3,t_delay = 30 ms + fill 50..180 ms (low end) [ms],80.0,80,+0.0000,rc,30 ms: L01-058 p163; 50-180 ms: p145
+IV-14.80,7.10.3,fill (<=180 ms) over speed phase (250 ms): summary item 7 says fill is LONGER [-],nan,0.72,+nan,rc,L01-040 p12 for 250 ms
+IV-14.81,S15.3,"orifice flow, d=1 mm, dp=5 bar, Cd=0.65, rho=850 (S15 acceptance hand value) [L/min]",nan,1.05062,+nan,S15,illustrative inputs chosen here; Cd = CAL_S15_Cd
+IV-14.82,S12.3,"fill volume of the L01-032 clutch, h_gap=0.25 mm per face (mid of S12 range) [cm3]",nan,42,+nan,S12,"A_p 0.028 m2, n_f 6, h_gap 0.25 mm (assumed, S12 typical 0.15-0.35)"
+IV-14.83,S12.3,flow needed to fill it in 50 ms [L/min],nan,50.4,+nan,S15,t_fill range 50-180 ms (L01-058 p145)
+IV-14.84,S12.3,flow needed to fill it in 180 ms [L/min],nan,14,+nan,S15,t_fill range 50-180 ms (L01-058 p145)
+IV-14.85,S15.2,"V_d,req at 1800 rpm for 21 L/min (7+14), eta_vol 0.95, 1.1 margin [cm3/rev]",nan,13.5088,+nan,S15,S15.2; source says demand is met at ~1800 rpm (L01-043 p8)
+IV-14.86,S15.2,"same at hot idle 700 rpm, eta_vol 0.90 (CAL_S15_eta_vol) [cm3/rev]",nan,36.6667,+nan,S15,S15.2 sizing point; Revision A summary says 'from idle'
+IV-14.87,S15.2,"pump shaft power 2000 rpm, 10 bar, 15 cm3, eta_vol 0.95, eta_mech 0.85 [kW]",nan,0.558824,+nan,S15,S15 section 7 plausibility band 0.5-1.5 kW
+IV-14.88,S18/S15,"pump drive torque per bar, V_d=15 cm3/rev, eta_mech 0.85 (T = V_d dp /(2 pi eta_mech)) [N m/bar]",nan,0.280862,+nan,S18,EPA measured 0.4 N m/bar total spin-loss slope (L01-009 p6); the pump alone gives 70 % of it
+IV-14.89,7.5,"S15 CAL leakage multiplier at 20 C vs paper W6/W4 (20 C vs 80 C, 50 % wear) [-]",nan,0.0443925,+nan,S15,CAL_S15_leak_clutch x0.2 at 20 C; L01-044 Table 3 W6 0.38 and W4 8.56 dm3/min
+IV-12.80,intro,"efficiency at SR 0.85 of the ch11 example table (SR x TR = 0.85 x 1.00), %",85.0,85,+0.0000,S13,L01-006 Table 2.1 p.21 (ch11 Table tab:tcchar); loss 15 % = 100 - 85
+IV-12.81,12.2,earliest lock-up 5 mph in km/h,8.0,8.04672,+0.0058,rc,L01-011 p.6
+IV-12.82,12.2,lock-up about 13 mph in km/h,20.9,20.9215,+0.0010,rc,L01-011 p.6
+IV-12.83,12.4,"30 rpm controlled slip as a fraction of 2000 rpm pump speed, %",1.5,1.5,+0.0000,rc,CAL_S13_lockup_slip default 30 rpm; 2000 rpm illustrative
+IV-12.84,12.4,"slip power per 100 N m at 30 rpm slip, W (P = T dw)",314,314.159,+0.0005,rc,S12.4 integrand T_c dw at steady slip
+IV-12.85,12.6 WE,"retuned/baseline secant ratio at 10 deg, design basis (42 N m/deg, 13 deg)",0.75,0.752212,+0.0029,rc,ratio of IV-12.28..32 to IV-12.23..27; S11 has no k_eff equation yet
+IV-12.86,12.6 WE,"retuned/baseline secant ratio at 13 deg, design basis (42 N m/deg, 13 deg)",0.75,0.751387,+0.0018,rc,ratio of IV-12.28..32 to IV-12.23..27; S11 has no k_eff equation yet
+IV-12.87,12.6 WE,"retuned/baseline secant ratio at 16 deg, design basis (42 N m/deg, 13 deg)",1.96,1.95877,-0.0006,rc,ratio of IV-12.28..32 to IV-12.23..27; S11 has no k_eff equation yet
+IV-12.88,12.6 WE,"retuned/baseline secant ratio at 20 deg, design basis (42 N m/deg, 13 deg)",1.33,1.33268,+0.0020,rc,ratio of IV-12.28..32 to IV-12.23..27; S11 has no k_eff equation yet
+IV-12.89,12.6 WE,"retuned/baseline secant ratio at 25 deg, design basis (42 N m/deg, 13 deg)",1.18,1.18317,+0.0027,rc,ratio of IV-12.28..32 to IV-12.23..27; S11 has no k_eff equation yet
+IV-12.90,12.6 WE,"secant stiffness gain at 20 deg, design basis, %",33,33.2679,+0.0081,rc,118.78/89.125
+IV-12.91,12.6 WE,"frequency gain at 20 deg = sqrt(stiffness gain) - 1, %",15,15.4417,+0.0294,rc,sqrt of IV-12.90 ratio
+IV-12.92,12.7,"stiffness ratio k3/k2 after the design retune, 291/42",6.9,6.92857,+0.0041,rc,L01-049 p.14 Table 1 design value 42 N m/deg
+IV-12.93,12.6 WE,"critical-speed shift 1630 -> 1748 rpm, %",7.2,7.23926,+0.0055,rc,"L01-049 p.8, p.15"
+IV-12.94,12.3 WE,rotation-term difference at SR 0.874 over that at SR 0.7 (same pump speed),0.49,0.490723,+0.0015,rc,derived by the writer from Ejiri 2006 eq. (11)
+IV-12.95,12.8 WE,"engine speed at which order 1.5 excites the 32.6 Hz mode, rpm (n = 60 f / k)",1304,1304,+0.0000,S21,S21.1 f = k_order n/60; L01-025 p.7 Table 1
+IV-12.96,12.8 WE,"engine speed at which order 1 excites the 32.6 Hz mode, rpm",1956,1956,+0.0000,S21,S21.1; four-cylinder on two cylinders
+IV-12.97,12.8 WE,pendulum path ratio R_pd/r_pd for order 1,1,1,+0.0000,rc,n_ord^2 (L01-025 eq. (4) p.3-4)
+IV-12.98,12.6,"drive-side damper torque at the second breakpoint 16 deg (end of stage 2), N m",618.5,618.5,+0.0000,rc,Table 12.1 stage rates
+IV-12.99,12.6 WE,"design-basis drive torque at 13 deg (end of retuned stage 2), N m",338.5,338.5,+0.0000,rc,0.5 x 5 + 42 x 8
+IV-13.120,13.1,"signed-i0 torque split vs L01-037 eqs 5 and 6, max abs difference",,0,,S14,identity check: the signed form reproduces both published splits
+IV-13.121,13.4,"signed closed forms vs Rev A eq 6.20, max abs difference over 6L50/6HP26/COBEM",,8.88178e-16,,S14,identity check of the rewritten closed forms
+IV-13.122,13.4,element pairs giving a finite ratio (of 10),7,7,+0.0000,S14,S14 step 4 enumeration
+IV-13.123,13.4,"element pairs giving a singular system (C2+B2, C3+B1)",2,2,+0.0000,S14,
+IV-13.124,13.4,element pairs holding the output at zero speed (B1+B2),1,1,+0.0000,S14,
+IV-13.125,13.5,max |member speed - L01-037 Table 5| over 7 gears x 9 members [rpm],0.5,0.464286,-0.0714,S14,alpha 1.92/2.24/2.74 as printed p.12; Table 5 is printed to 1 rpm
+IV-13.126,13.5,max |member torque - L01-037 Table 6| over 7 gears x 9 members [N m],0.1,0.0542169,-0.4578,S14,same inputs; Table 6 printed to 0.1 N m
+IV-13.127,13.5,"6HP26 i1 from tooth counts 37/71, 38/85, 31/85 (matrix)",4.1708,4.17083,+0.0000,S14,L01-037 p.10 tooth counts
+IV-13.128,13.5,"6HP26 i2 from tooth counts 37/71, 38/85, 31/85 (matrix)",2.3397,2.33973,+0.0000,S14,L01-037 p.10 tooth counts
+IV-13.129,13.5,"6HP26 i3 from tooth counts 37/71, 38/85, 31/85 (matrix)",1.5211,1.52113,+0.0000,S14,L01-037 p.10 tooth counts
+IV-13.130,13.5,"6HP26 i4 from tooth counts 37/71, 38/85, 31/85 (matrix)",1.1428,1.14279,-0.0000,S14,L01-037 p.10 tooth counts
+IV-13.131,13.5,"6HP26 i5 from tooth counts 37/71, 38/85, 31/85 (matrix)",0.8672,0.867183,-0.0000,S14,L01-037 p.10 tooth counts
+IV-13.132,13.5,"6HP26 i6 from tooth counts 37/71, 38/85, 31/85 (matrix)",0.6911,0.691057,-0.0001,S14,L01-037 p.10 tooth counts
+IV-13.133,13.5,"6HP26 iR from tooth counts 37/71, 38/85, 31/85 (matrix)",-3.4025,-3.40252,+0.0000,S14,L01-037 p.10 tooth counts
+IV-13.134,13.5,6HP26 second-row ring vs coaxiality z_s2 + 2 z_p2 = 38 + 2*23,84,84,+0.0000,rc,L01-037 p.10 prints z_r2 = 85
+IV-13.135,13.5,"planet count that would make 38/85 coaxial, (85-38)/2",23.5,23.5,+0.0000,rc,
+IV-13.136,13.5,6HP26 spread from tooth counts,6.035,6.03544,+0.0001,S01,
+IV-13.137,13.7,"6HP26 first-gear carrier reaction, tooth counts, 400 N m in [N m]",1059.9,1059.88,-0.0000,S14,L01-037 Table 6 prints 1058.5 from the 2-d.p. parameters
+IV-13.138,13.7,"6HP26 first-gear front-sun reaction, 2-d.p. parameters [N m]",208.3,208.333,+0.0002,S14,L01-037 Table 6
+IV-13.139,13.7,"reaction/turbine torque, tooth counts",2.65,2.6497,-0.0001,S14,
+IV-13.140,13.7,"6HP26 eta gear 1, perturbation, 2-d.p. alpha, 0.97/0.99",0.9188,0.918827,+0.0000,S14,L01-037 Table 7 0.9188
+IV-13.150,13.7,"6HP26 eta gear 1, rolling power (S14 step 7), 0.97/0.99",0.9179,0.917895,-0.0000,S14,
+IV-13.160,13.7,"6HP26 eta gear 1, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.952,0.952012,+0.0000,S14,
+IV-13.141,13.7,"6HP26 eta gear 2, perturbation, 2-d.p. alpha, 0.97/0.99",0.9407,0.940679,-0.0000,S14,L01-037 Table 7 0.9407
+IV-13.151,13.7,"6HP26 eta gear 2, rolling power (S14 step 7), 0.97/0.99",0.9391,0.939121,+0.0000,S14,
+IV-13.161,13.7,"6HP26 eta gear 2, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.964,0.963767,-0.0002,S14,
+IV-13.142,13.7,"6HP26 eta gear 3, perturbation, 2-d.p. alpha, 0.97/0.99",0.9864,0.986404,+0.0000,S14,L01-037 Table 7 0.9864
+IV-13.152,13.7,"6HP26 eta gear 3, rolling power (S14 step 7), 0.97/0.99",0.9864,0.986404,+0.0000,S14,
+IV-13.162,13.7,"6HP26 eta gear 3, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.992,0.99149,-0.0005,S14,
+IV-13.143,13.7,"6HP26 eta gear 4, perturbation, 2-d.p. alpha, 0.97/0.99",0.9869,0.986868,-0.0000,S14,L01-037 Table 7 0.9869
+IV-13.153,13.7,"6HP26 eta gear 4, rolling power (S14 step 7), 0.97/0.99",0.9865,0.986485,-0.0000,S14,
+IV-13.163,13.7,"6HP26 eta gear 4, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.992,0.992027,+0.0000,S14,
+IV-13.144,13.7,"6HP26 eta gear 5, perturbation, 2-d.p. alpha, 0.97/0.99",0.9909,0.9909,-0.0000,S14,L01-037 Table 7 0.9909
+IV-13.154,13.7,"6HP26 eta gear 5, rolling power (S14 step 7), 0.97/0.99",0.9913,0.991274,-0.0000,S14,
+IV-13.164,13.7,"6HP26 eta gear 5, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.9945,0.994538,+0.0000,S14,
+IV-13.145,13.7,"6HP26 eta gear 6, perturbation, 2-d.p. alpha, 0.97/0.99",0.9874,0.987401,+0.0000,S14,L01-037 Table 7 0.9874
+IV-13.155,13.7,"6HP26 eta gear 6, rolling power (S14 step 7), 0.97/0.99",0.9877,0.987747,+0.0000,S14,
+IV-13.165,13.7,"6HP26 eta gear 6, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.992,0.99233,+0.0003,S14,
+IV-13.146,13.7,"6HP26 eta gear R, perturbation, 2-d.p. alpha, 0.97/0.99",0.9472,0.947244,+0.0000,S14,L01-037 Table 7 0.9472
+IV-13.156,13.7,"6HP26 eta gear R, rolling power (S14 step 7), 0.97/0.99",0.9467,0.946704,+0.0000,S14,
+IV-13.166,13.7,"6HP26 eta gear R, rolling power, CAL_S14_eta_mesh 0.985/0.99",0.967,0.96664,-0.0004,S14,
+IV-13.170,13.7,max |perturbation - rolling power| over 7 gears,0.0016,0.00155869,-0.0258,S14,
+IV-13.171,13.7,|perturbation - rolling power| in gear 3 (front set alone rolls),0.0,2.22045e-16,,S14,
+IV-13.172,13.7,|perturbation - rolling power| in gear 6 (large-sun set alone rolls),0.0003,0.000345801,+0.1527,S14,"a single loaded set, but not identical: the methods differ in the direction of the loss"
+IV-13.173,13.7,lowest parallel-gear loss (gear 5) [%],0.91,0.911456,+0.0016,S14,
+IV-13.174,13.7,highest parallel-gear loss (gear 3) [%],1.36,1.35987,-0.0001,S14,
+IV-13.175,13.7,"largest series/parallel loss ratio, gear 1 against gear 5",8.9,8.9062,+0.0007,S14,"the smallest, reverse against gear 3, is IV-13.107 (3.9)"
+IV-13.176,13.7,"closed forms for gears 3 and 6, (a+eta)/(1+a) and eta(1+a)/(1+a eta), max abs deviation",,1.11022e-16,,S14,derivation check for the text's explanation of the gear-6 difference
+IV-13.177,13.7,gear-1 eta at CAL default minus at 0.97 (rolling power),0.034,0.0341174,+0.0035,S14,
+IV-13.180,13.3,"adjacency limit, small sun / short planet, pi/asin((19+2)/(26+19))",6.47,6.4706,+0.0001,S14,
+IV-13.181,13.3,"adjacency limit, long planet / large sun, pi/asin((20+2)/(20+40))",8.37,8.36813,-0.0002,S14,
+IV-13.182,13.6,6L/6HP26 multi-transition pairs including reverse,7,7,+0.0000,S14,"[(1, 5), (1, 6), (2, 5), (2, 'R'), (3, 6), (4, 'R'), (6, 'R')]"
+IV-13.183,13.6,8HP forward gear pairs,28,28,+0.0000,S14,"pack B3, US 7,789,792 Fig. 2"
+IV-13.184,13.6,8HP forward pairs that are single-transition (|common| = 2),18,18,+0.0000,S14,
+IV-13.185,13.6,8HP forward pairs that are not,10,10,+0.0000,S14,
+IV-13.186,13.6,8HP adjacent forward pairs all single-transition (1 = yes),1,1,+0.0000,S14,
+IV-13.187,13.6,8HP pairs with empty intersection,0,0,,S14,two 3-subsets of 5 always meet
+IV-13.188,13.6,5-choose-3 combinations; unused = ACE,10,10,+0.0000,S14,unused: ACE
+IV-13.189,13.6,"8HP70 (pack B3, ICCT) step 3-4",1.262,1.26215,+0.0001,S01,
+IV-13.190,13.6,"8HP70 (pack B3, ICCT) step 4-5",1.297,1.29728,+0.0002,S01,larger than the 3-4 step
+IV-13.191,13.8,Drive minus Neutral idle torque [N m],13.7,13.7,+0.0000,rc,L01-013 Table 5 p.5
+IV-13.192,13.8,converter share of the difference,0.77,0.769512,-0.0006,S13,S13.2 at 601 rpm
+IV-13.193,13.8,remainder of the difference [N m],3.2,3.15768,-0.0132,rc,upper bound on extra drag in Drive
+IV-13.194,13.9,10R80 spread (pack B4),7.38,7.384,+0.0005,S01,pack value as held
+IV-13.195,13.5,L01-037 Table 4 reverse -3.407 against the tooth-count reverse [%],0.13,0.131656,+0.0127,S14,first gear: IV-13.66 (0.09 %)
+IV-13.195b,13.5,L01-037 Table 4 first gear 4.167 against the tooth-count first [%],0.09,0.0918627,+0.0207,S14,Rev B 2026-11-08 (F1)
+IV-13.196,13.5,"6L50 i_01 = 1/(1 - i3), i3 = 1.532 (unsourced table)",-1.8797,-1.8797,-0.0000,S14,
+IV-13.197,13.5,6L50 i_02 = iR/i3 = -3.064/1.532,-2.0,-2,-0.0000,S14,
+IV-13.198,13.5,COBEM front set i_01 = -61/31,-1.96774,-1.96774,+0.0000,S14,L01-001 Table 5
+IV-14.90,14.3 WE,"static capacity / demand, mu_s 0.12",1.44,1.44288,+0.0020,S12,1527.1 N m (IV-14.50) over 1058.4 N m (IV-13.84)
+IV-14.91,14.3 WE,capacity if N_f = 6 plates means 12 faces [N m],2545,2545.24,+0.0001,S12,S12.1 with n_f = 12
+IV-14.92,14.3 WE,margin with 12 faces,2.41,2.4048,-0.0022,S12,
+IV-14.93,14.3 WE,"S15.4 p_req for S_T 1.3, 6 faces, mu_d 0.10, F_spring = F_cf = 0 [MPa]",0.865,0.864938,-0.0001,S15,above the 0.8 MPa maximum of L01-032
+IV-14.94,14.3 WE,p_req over the source's 0.8 MPa maximum,1.08,1.08117,+0.0011,S15,
+IV-14.95,14.8 WE,inertia-phase output torque i2 T + i2 J w_dot [N m],1104,1104.1,+0.0001,S14,"945.6 + 158.5 (IV-14.54, IV-14.63)"
+IV-14.96,14.8 WE,torque bump over the post-shift level [%],16.8,16.7618,-0.0023,S14,Revision A 16.5 % rounded J to 0.19 and w_dot to 348 first
+IV-14.97,14.8 WE,J with EPA engine inertia 0.161 + converter 0.0585 [kg m2],0.2195,0.2195,+0.0000,rc,L01-010 p.5 (both values)
+IV-14.98,14.8 WE,reaction torque with J 0.2195 [N m],181,180.731,-0.0015,S14,
+IV-14.99,14.8 WE,bump with J 0.2195 [%],19.1,19.1128,+0.0007,S14,
+IV-14.100,14.10 WE,"slip energy, 250 ms speed phase, referred to turbine [J]",5080,5083.49,+0.0007,S12,S12.4 linear ramp; (400 + 0.1925*348.3) * 87.07 * 0.25 / 2; output speed constant; offgoing fully released
+IV-14.101,14.10 WE,turbine-side torque during inertia phase T + J w_dot [N m],467,467.047,+0.0001,S14,
+IV-14.102,14.10 WE,w_dot for a 125 ms speed phase [rad/s2],697,696.596,-0.0006,S14,
+IV-14.103,14.10 WE,bump for a 125 ms speed phase [%],33.5,33.5237,+0.0007,S14,
+IV-14.104,14.10 WE,slip energy for a 125 ms speed phase [J],2910,2906.63,-0.0012,S12,S12.4
+IV-14.105,14.10 WE,slip energy ratio 125 ms / 250 ms,0.57,0.571778,+0.0031,S12,
+IV-14.106,14.7,oil compression volume for 8 bar in 42 cm3 at beta_eff 7000 bar [cm3],0.048,0.048,+0.0000,S15,dV = V dp / beta_eff
+IV-14.107,14.7,same as share of the 42 cm3 stroke volume [%],0.11,0.114286,+0.0390,S15,
+IV-14.108,14.6,W1 denominator of the printed share: 2.16 / 0.0889 [dm3/min],24.3,24.297,-0.0001,rc,L01-044 Table 3 p.20
+IV-14.109,14.6,W8 denominator of the printed share: 11.23 / 0.562 [dm3/min],20.0,19.9822,-0.0009,rc,L01-044 Table 3 p.20
+IV-14.110,14.6,"W7/W4 leakage, 40 C over 80 C at 50 % wear",0.17,0.167056,-0.0173,rc,L01-044 Table 3; compare CAL_S15_leak_clutch x0.2 at 20 C
+IV-14.111,14.6,viscosity fit nu(-20 C) = 343.92 exp(0.86) [mm2/s],813,812.738,-0.0003,rc,L01-044 p.19 fit; S15 cold range 2000-10000 mm2/s
+IV-14.112,14.4,pump drive torque share of EPA 0.4 N m/bar slope,70,70.2154,+0.0031,S18,IV-14.88 over 0.4 (L01-009 p.6)
+IV-14.113,14.2 WE,delivered flow 15 cm3 x 2000 rpm x 0.95 [L/min],28.5,28.5,+0.0000,S15,S15.2
+IV-14.114,14.2 WE,"delivered flow at hot idle, 13.5 cm3 x 700 rpm x 0.90 [L/min]",8.5,8.51053,+0.0012,S15,"pump sized at 1800 rpm, run at 700 rpm hot"
+IV-14.116,14.6,"W8/W4 leakage, 100 C over 80 C at 50 % wear, increase [%]",31,31.1916,+0.0062,rc,L01-044 Table 3 p.20
+IV-14.117,14.2 WE,hot-idle delivery over the 21 L/min demand [%],40.5,40.5263,+0.0006,S15,IV-14.114 / 21
+IV-14.115,14.9,85 psi in MPa,0.586,0.586054,+0.0001,rc,L01-058 prints 0.58
+IV-11.80,11.6,"S13.3 D_req, lambda 3.1e-3, rho 860, K 146 [m]",0.2762,0.276083,-0.0004,S13,round trip of L01-054 p.8 eq.14
+IV-11.81,11.6,"S13.3 D_req for K 185.1 at lambda 3.1e-3, rho 860 [m]",,0.251104,,S13,UB80E K with the A4 coefficient
+IV-11.82,11.6,K change for +10 % diameter (factor),,0.787986,,S13,S13.1
+IV-11.82b,11.6,"capacity change for +10 % diameter (factor), D^5",,1.61051,,S13,S13.1; IV-11.16 is the same less one
+IV-11.83-146,11.6,"idle load at 700 rpm, K 146.0 [N m]",,22.9874,,S13,S13 step 7; 700 rpm is S11's placement example idle
+IV-11.84-146,11.6,"idle power at 700 rpm, K 146.0 [kW]",,1.68507,,S13,
+IV-11.83-185,11.6,"idle load at 700 rpm, K 185.1 [N m]",,14.3016,,S13,S13 step 7; 700 rpm is S11's placement example idle
+IV-11.84-185,11.6,"idle power at 700 rpm, K 185.1 [kW]",,1.04836,,S13,
+IV-11.85,11.6 conflict,"K from CAL_S13_lambda_stall 3e-5 at D 0.25, rho 860 [rpm/sqrt(N m)]",,1902.44,,S13,same as IV-11.63 rows at rho 830
+IV-11.86,11.6 conflict,"D_req from CAL_S13_lambda_stall 3e-5, K 185.1, rho 860 [m]",,0.634895,,S13,
+IV-11.87,11.9,C_th oil 7.47 kg + Al 10 kg + steel 20 kg (S19 lower bounds) [kJ/K],,33.54,,S19,"S19 section 3: Al 900, steel 480, oil 2000 J/kgK"
+IV-11.88,11.9,heating rate all nodes [K/s],,1.67511,,S19,
+IV-11.89,11.9,time 90 -> 150 C all nodes [s],,35.8186,,S19,150 C = CAL_S19_T_oil_max peak
+IV-11.90,11.9,heating rate oil node alone [K/s],,3.76058,,S19,S19.1 limit G_int -> 0
+IV-11.91,11.9,time 90 -> 150 C oil alone [s],,15.955,,S19,
+IV-11.92,11.9,upper bound of cooler rejection UA 300 W/K x 30 K [kW],,9,,S19,"S19.3 <= UA dT; UA 50-300 W/K, coolant 90-105 C, oil 130 C"
+IV-11.93,11.9,stall loss / cooler bound,,6.24256,,S19,
+IV-11.94,11.9,temperature rise across converter at 5 L/min [K],,406.143,,S19,S15 converter through-flow 5-10 L/min
+IV-11.95,11.6 note,torus diameter where rho D^5 = 1 at rho 830 (K_T equals lambda in number) [mm],261,260.726,-0.0010,rc,S13 v0.3 names CAL_S13_KT_stall K_T = T_p/w^2 = lambda rho D^5
+IV-11.96,11.6 note,"K_T = lambda rho D^5 for the A4 converter, lambda 3.1e-3, rho 860, D 0.2762 [1e-3 N m s2]",4.3,4.28527,-0.0034,rc,L01-054 p.8 eq.14
+IV-11.97,11.6 note,"K_T = C D^5 for L01-003, C 4.43, D 0.400 [N m s2]",0.045,0.0453632,+0.0081,rc,"L01-003 Table 8, p.11; mark range 3-5e-3"
+IV-11.98,11.6 conflict,"A4: printed lambda 3.1e-3 read as K_T, divided by rho D^5 (860, 0.2762) [1e-3]",2.2,2.24256,+0.0193,rc,S13 v0.3.2 derivation applied to a lambda
+IV-11.99,11.6 conflict,K_stall from K_T = 3.1e-3 [rpm/sqrt(N m)] (measured 146),171,171.51,+0.0030,rc,L01-054: 2600/sqrt(317) = 146
+IV-11.100,11.6 note,K_stall = 9.549/sqrt(K_T) at K_T 4.3e-3 (band top) [rpm/sqrt(N m)],146,145.621,-0.0026,S13,ruling 140
+IV-11.101,11.6 note,K_stall at K_T 3.3e-3 (band bottom),166,166.227,+0.0014,S13,ruling 140
+IV-11.102,11.6 note,K_stall at K_T 4.0e-3 (default),151,150.983,-0.0001,S13,ruling 140
+IV-14.120,14.2 WE,delivered flow 15 cm3 x 6000 rpm x 0.95 [L/min],85.5,85.5,+0.0000,S15,S15.2
+IV-14.124,14.2 WE,hydraulic power 20 bar x 85.5 L/min [kW],2.85,2.85,+0.0000,S15,S15.2
+IV-14.125,14.2 WE,"shaft power, S15.2 v0.3.4: p Q/(600 eta_vol eta_mech), 0.95 x 0.85 [kW]",3.53,3.52941,-0.0002,S15,S15.2; BACKLOG 233
+IV-14.128,14.2 WE,"part-load shaft power, 10 bar, 28.5 L/min, 0.95 x 0.85 [kW]",0.59,0.588235,-0.0030,S15,S15.2; BACKLOG 233
+IV-14.129,14.2 WE,geometric 90 L/min x 20 bar over eta_mech 0.85 [kW],3.53,3.52941,-0.0002,rc,equals row IV-14.125
+IV-14.126,14.7 note,"air-free oil compression, 42 cm3 by 8 bar at beta_oil 16760 bar [cm3]",0.020,0.0200477,+0.0024,S15,CAL_S15_beta_eff (v0.3)
+IV-14.121,14.7 note,"3 % air (at 1 bar) compressed isothermally 1 -> 9 bar abs, plus oil [cm3]",1.1,1.14005,+0.0364,rc,"ideal gas, local air fraction x0 p0/p"
+IV-14.127,14.7 note,"3 % air compressed polytropically n 1.4, 1 -> 9 bar abs, plus oil [cm3]",1.0,1.01777,+0.0178,rc,lane D 1.02
+IV-14.122,14.7 note,same as share of the 42 cm3 stroke volume [%],2.7,2.7144,+0.0053,rc,
+IV-14.123,14.7 note,"integral of S15 v0.3 form with x_air held at its 1 bar value, n 1 [cm3]",2.8,2.78855,-0.0041,rc,overstates by holding x_air; spec item

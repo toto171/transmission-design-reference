@@ -1,0 +1,69 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+X-34.01,34.1,"life hours, 240 000 km, customer mix [h]",,4482.15,,S02,r_dyn 300 mm
+X-34.02,34.1,input revolutions over life,,4.87875e+08,,S02,
+X-34.03,34.1,shifts over life,,1.57794e+06,,S02,
+X-34.04,34.2,"T_eq bending, 2nd [N m]",,150.343,,S02,S02.2
+X-34.05,34.2,"T_eq pitting, 2nd [N m]",,125.054,,S02,S02.2
+X-34.06,34.2,"T_eq bending, 6th [N m]",,124.948,,S02,S02.2
+X-34.07,34.2,"T_eq pitting, 6th [N m]",,99.4756,,S02,S02.2
+X-34.08,34.2 WE,gear 2: drive-side hours over life [h],,479.912,,S02,step 9
+X-34.09,34.2 WE,"gear 2: hours kept, bending omission 1 % [h]",,1.77309,,S02,step 9
+X-34.10,34.2 WE,"gear 2: hours kept, pitting omission 1 % [h]",,50.7009,,S02,step 9
+X-34.11,34.2 WE,gear 2: pitting damage kept by the bending set [%],,96.7566,,S02,step 9 + S02.2 sums
+X-34.12,34.2 WE,gear 6: drive-side hours over life [h],,789.19,,S02,step 9
+X-34.13,34.2 WE,"gear 6: hours kept, bending omission 1 % [h]",,48.1698,,S02,step 9
+X-34.14,34.2 WE,"gear 6: hours kept, pitting omission 1 % [h]",,251.621,,S02,step 9
+X-34.15,34.2 WE,gear 6: pitting damage kept by the bending set [%],,91.4729,,S02,step 9 + S02.2 sums
+X-34.16,34.2 WE,T_max of the reference engine [N m],,280,,S02,"L11-009 Tabelle 1, ca. 280 N m"
+X-34.17,34.2 WE,"cycle compression AF, bending-equivalent single level at 1.0 T_max, 2nd",,229.042,,S25,S25.3
+X-34.18,34.2 WE,"pitting damage of that test, share of life's [%] at 1.0 T_max",,89.9441,,S25,"S25.3, other p"
+X-34.19,34.2 WE,"cycle compression AF, bending-equivalent single level at 1.3 T_max, 2nd",,2267.53,,S25,S25.3
+X-34.20,34.2 WE,"pitting damage of that test, share of life's [%] at 1.3 T_max",,51.4637,,S25,"S25.3, other p"
+X-34.21,34.3,"n, R 0.9, C 0.9, L_v 1",,21.8543,,S25,S25 s8: 22
+X-34.22,34.3,"n, R 0.9, C 0.9, L_v 2, beta 1.5",,7.72668,,S25,S25 s5: about 8
+X-34.23,34.3,"n, R 0.9, C 0.9, L_v 2, beta 3",,2.73179,,S25,S25 s5: 3
+X-34.24,34.3,"n with one failure allowed, R 0.9, C 0.9",,38,,S25,S25 s8: 38
+X-34.25,34.3,B10/eta at beta 1.5,,0.223075,,S25,S25.1; s8: 0.2231
+X-34.26,34.3 WE,"n, R 0.97, C 0.6, L_v 1",,30.0826,,S25,CAL_S25_R_C
+X-34.27,34.3 WE,"n, R 0.97, C 0.6, L_v 2, beta 1.3 (pitting)",,12.2173,,S25,CAL_S25_beta
+X-34.28,34.3 WE,"n, R 0.97, C 0.6, L_v 2, beta 1.8 (bending)",,8.63894,,S25,CAL_S25_beta
+X-34.29,34.3 WE,"n, R 0.97, C 0.6, L_v 2, beta 3 (wear-out)",,3.76032,,S25,beta 3 instead of 1.3
+X-34.30,34.3 CF,"B10/eta two-parameter, beta 1.3",,0.177098,,S25,"S25.1, t0 = 0"
+X-34.31,34.3 CF,B10/eta with t0 = 0.041 eta,,0.218098,,S25,S25.1 with t0; L11-015 p.17
+X-34.32,34.3 CF,"B1/eta two-parameter, beta 1.3",,0.0290547,,S25,"S25.1, t0 = 0"
+X-34.33,34.3 CF,B1/eta with t0 = 0.041 eta,,0.0700547,,S25,S25.1 with t0; L11-015 p.17
+X-34.34,34.3 CF,B1 three-/two-parameter ratio,,2.41113,,S25,
+X-34.35,34.3 CF,t0/B10 for L11-015's fit,,0.187989,,rc,gamma over the three-parameter B10
+X-34.36,34.1 ER,"driver mass counted twice, share of cycle mass [%]",,4.41176,,rc,review S2-04
+X-34.37,34.1 KI,"damage per cycle at half torque, p 8.738 [1/x]",,426.973,,rc,
+X-34.38,34.1 KI,"damage per cycle at half torque, p 6.610 [1/x]",,97.6806,,rc,
+X-34.39,34.5,"gearbox compressed rig time, bending omission 1 %, all gears [h]",,258.205,,S25,"S25 s7(b); band 300-1000 h; FAIL, ERRATA 2026-11-08"
+X-34.40,34.5,"gearbox compressed rig time, pitting omission 1 %, all gears [h]",,795.651,,S25,S25 s7(b); band 300-1000 h; PASS
+X-35.01,35.1 T,rho_T TR-6060 lowest rating (ATS-V) [N m/kg],8.79,8.79336,+0.0004,S26,"S26.1; input; wet, no flywheel/clutch"
+X-35.02,35.1 T,"rho_T TR-6060 highest rating (ZL1 1LE, Hellcat) [N m/kg]",13.27,13.273,+0.0002,S26,S26.1; input; wet
+X-35.03,35.1 T,rho_T 8HP70 [N m/kg],8.05,8.04598,-0.0005,S26,S26.1; input; with oil (ZF)
+X-35.04,35.1 T,rho_T 10L90 [N m/kg],,8.19159,,S26,S26.1; input; basis not stated
+X-35.05,35.1 T,rho_T PDK 7DT45 (ZF rating / trade-press wet mass) [N m/kg],3.91,3.91304,+0.0008,S26,"S26.1; input; fully wet, Low"
+X-35.06,35.1 T,rho_T Jatco JF016E [N m/kg],,2.65957,,S26,S26.1; input; wet incl. converter
+X-35.07,35.1 T,rho_T Hewland LLS-200 Mg [N m/kg],10.52,10.5172,-0.0003,S26,S26.1; input; not stated
+X-35.08,35.1 T,rho_T Hewland LWS-200 Mg [N m/kg],14.84,14.8413,+0.0001,S26,S26.1; input; not stated
+X-35.09,35.1 T,"rho_T Tesla Model 3 rear EDU, axle [N m/kg]",,40.3187,,S26,S26.1; axle; 3-in-1 incl. motor and inverter
+X-35.10,35.1 T,"rho_T Jaguar I-PACE EDU, axle [N m/kg]",,33.6831,,S26,"S26.1; axle; 2-in-1, no inverter"
+X-35.11,35.1 T,"rho_T AAM Gen 5 EDU, axle [N m/kg]",,43.75,,S26,S26.1; axle; 3-in-1
+X-35.12,35.1 T,"rho_T DOE target EDU, axle [N m/kg]",,51.8889,,S26,S26.1; axle; 3-in-1
+X-35.13,35.1 T,"rho_T Tesla Model 3 rear EDU, motor torque [N m/kg]",,4.57143,,S26,S26.1; motor (B9-S01 Low); 3-in-1
+X-35.14,35.1,516 lb ft in N m,,699.603,,rc,B3-S01 FEV/ICCT
+X-35.15,35.1,196 lb in kg (ICCT 8HP70 with ATF),,88.9036,,rc,B3-S01
+X-35.16,35.1 CF,ICCT vs ZF 8HP70 mass [%],,2.18809,,rc,
+X-35.17,35.1 CF,Model 3 axle vs motor basis ratio,,8.81971,,rc,same mass; = 3669/416
+X-35.18,35.1,Model 3 power density on 18.8 L motor-inverter volume [kW/L],,11.2234,,S26,L12-019 prints 11.2
+X-35.19,35.1,Model 3 power density on 37.8 L EDU volume [kW/L],,5.58201,,S26,"same unit, whole EDU"
+X-35.20,35.1,I-PACE power density on 17.1 L [kW/L],,8.59649,,S26,L12-019 prints 8.6
+X-35.21,35.2,"8HP70 incremental direct cost, subsystem sum [EUR]",,52,,rc,Table E-12 col. 3; pack: 52
+X-35.22,35.2,8HP70 incremental total cost 2012 to 2025 change [%],,-26.0274,,rc,Table 14 / E-14
+X-35.23,35.2,DOE target EDU cost at 180 kW and $6.50/kW [USD],,1170,,S26,L12-019 slide 11
+X-35.24,35.3 ER,650 lb ft in N m (S26 s7 '600 lb-ft class'),,881.283,,rc,B1-S01 top rating
+X-35.25,35.3 ER,430 lb ft in N m,,583.003,,rc,B1-S01 lowest rating
+X-35.26,35.2 T,"8HP70 over 6HP28, US net incremental direct cost, subsystem sum [USD]",74.81,74.81,+0.0000,rc,"L12-001 Table 2-2: gear train +74.40, internal clutches -12.56, electrical controls +12.97; printed +74.81"
+X-35.27,35.2,"8HP70 increment at S26's default supplier class (CAL_S26_markups) on the printed M, L, B [USD]",,71.0441,,S26,results/S26.json run B3 (S26 v0.1.0); -5.0 % against 74.81
+X-36.01,36 open,"installed machine power, four-speed vs plain power split, C segment [%]",,42.1053,,rc,L04-050 Fig. 10 p.112; p.113 (ch24)

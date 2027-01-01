@@ -1,0 +1,140 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "S27 technology roadmap register (roadmap.json, targets_in_force.json, standards_matrix.csv)",
+ "description": "Subset of JSON Schema (type, required, properties, additionalProperties, enum, const, pattern, items, minItems, minLength, oneOf, $ref) checked by s27_roadmap.validate(); no third-party validator is needed.",
+ "$defs": {
+  "date": {"type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"},
+  "confidence": {"type": "string", "enum": ["High", "Medium", "Low"]},
+  "source": {
+   "type": "object", "required": ["id", "loc"], "additionalProperties": false,
+   "properties": {"id": {"type": "string", "minLength": 1}, "loc": {"type": "string"}}
+  },
+  "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+  "history": {
+   "type": "array",
+   "items": {"type": "object", "required": ["date", "status", "source"], "properties": {
+     "date": {"$ref": "#/$defs/date"}, "status": {"type": "string", "minLength": 1}, "source": {"type": "string", "minLength": 1}}}
+  },
+  "target_field": {
+   "type": "object", "required": ["value"],
+   "properties": {
+    "value": {"type": ["string", "null"]},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "status": {"type": "string"},
+    "gap": {"type": "string", "pattern": "^GAP-\\d{2}"},
+    "note": {"type": "string"}
+   }
+  },
+  "common": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources"],
+   "properties": {"date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"}, "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"}}
+  },
+  "trend": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources", "architecture", "metric", "direction", "status"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^TRD-\\d{3}$"}, "register": {"const": "trends"},
+    "date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"},
+    "architecture": {"type": "string", "minLength": 1}, "metric": {"type": "string", "minLength": 1},
+    "direction": {"type": "string", "minLength": 1}, "leaders": {"type": "string"},
+    "market": {"type": "string"}, "status": {"type": "string", "enum": ["current", "superseded"]},
+    "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"},
+    "gap": {"type": "string"}, "note": {"type": "string"}
+   }
+  },
+  "standard": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources", "standard", "sheet", "edition_implemented", "edition_current", "status", "action"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^STD-"}, "register": {"const": "standards"},
+    "date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"},
+    "standard": {"type": "string", "minLength": 1}, "sheet": {"type": "string", "minLength": 1},
+    "edition_implemented": {"type": "string"}, "edition_source": {"type": "string"},
+    "edition_current": {"type": ["string", "null"]},
+    "status": {"type": "string", "enum": ["catalogue_not_checked", "edition_unstated", "current", "newer_edition_available"]},
+    "change_summary": {"type": "string"}, "impact": {"type": "string"}, "action": {"type": "string"},
+    "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"}
+   }
+  },
+  "regulation": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources", "jurisdiction", "instrument", "effective", "metric", "status", "impact", "history"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^REG-[A-Z]{2}-\\d{3}$"}, "register": {"const": "regulation"},
+    "date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"},
+    "jurisdiction": {"type": "string", "enum": ["India", "EU", "US", "China", "global"]},
+    "instrument": {"type": "string", "minLength": 1}, "effective": {"type": "string"},
+    "cycle": {"type": "string"}, "metric": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "minLength": 1}, "impact": {"type": "string"},
+    "history": {"$ref": "#/$defs/history"}, "gap": {"type": "string"},
+    "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"}
+   }
+  },
+  "patent": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources", "status"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^PAT-\\d{3}$"}, "register": {"const": "patents"},
+    "date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"},
+    "status": {"type": "string", "minLength": 1}, "cpc_classes": {"type": "array", "items": {"type": "string"}},
+    "assignees": {"type": "array", "items": {"type": "string"}}, "queries": {"type": "array", "items": {"type": "string"}},
+    "last_checked": {"type": ["string", "null"]},
+    "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"}
+   }
+  },
+  "open_question": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources", "question", "why", "affects", "owner", "status"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^OQ-\\d{3}$"}, "register": {"const": "open_questions"},
+    "date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"},
+    "question": {"type": "string", "minLength": 1}, "why": {"type": "string", "minLength": 1},
+    "affects": {"type": "string"}, "owner": {"type": "string", "minLength": 1},
+    "review_date": {"type": "string"}, "status": {"type": "string", "enum": ["open", "resolved"]},
+    "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"}
+   }
+  },
+  "target": {
+   "type": "object", "required": ["id", "register", "date", "as_of", "confidence", "sources", "market", "effective_from", "effective_to", "cycle", "fuel_co2_metric", "gradeability_rule", "noise_rule", "ev_test_standards"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^TGT-[A-Z]{2}-\\d{3}$"}, "register": {"const": "target"},
+    "date": {"$ref": "#/$defs/date"}, "as_of": {"$ref": "#/$defs/date"},
+    "market": {"type": "string", "enum": ["India", "EU", "US", "China"]},
+    "effective_from": {"type": "integer"}, "effective_to": {"type": ["integer", "null"]},
+    "cycle": {"$ref": "#/$defs/target_field"}, "fuel_co2_metric": {"$ref": "#/$defs/target_field"},
+    "gradeability_rule": {"$ref": "#/$defs/target_field"}, "noise_rule": {"$ref": "#/$defs/target_field"},
+    "ev_test_standards": {"$ref": "#/$defs/target_field"},
+    "confidence": {"$ref": "#/$defs/confidence"}, "sources": {"$ref": "#/$defs/sources"}
+   }
+  },
+  "roadmap": {
+   "type": "object", "required": ["register", "version", "spec_version", "built", "rows"],
+   "properties": {
+    "register": {"const": "S27"}, "gaps": {"type": "object"}, "version": {"type": "string"}, "spec_version": {"type": "string"}, "built": {"$ref": "#/$defs/date"},
+    "rows": {"type": "array", "minItems": 1, "items": {"oneOf": [
+      {"$ref": "#/$defs/trend"}, {"$ref": "#/$defs/standard"}, {"$ref": "#/$defs/regulation"},
+      {"$ref": "#/$defs/patent"}, {"$ref": "#/$defs/open_question"}, {"$ref": "#/$defs/target"}]}}
+   }
+  },
+  "targets_in_force_file": {
+   "type": "object", "required": ["register", "version", "years", "markets"],
+   "properties": {
+    "register": {"const": "S27"}, "version": {"type": "string"},
+    "years": {"type": "array", "items": {"type": "integer"}},
+    "markets": {"type": "object"}
+   }
+  },
+  "targets_in_force_entry": {
+   "type": "object", "required": ["market", "year", "in_force"],
+   "properties": {
+    "market": {"type": "string"}, "year": {"type": "integer"}, "in_force": {"type": "boolean"},
+    "target_id": {"type": "string", "pattern": "^TGT-[A-Z]{2}-\\d{3}$"},
+    "cycle": {"$ref": "#/$defs/target_field"}, "fuel_co2_metric": {"$ref": "#/$defs/target_field"},
+    "gradeability_rule": {"$ref": "#/$defs/target_field"}, "noise_rule": {"$ref": "#/$defs/target_field"},
+    "ev_test_standards": {"$ref": "#/$defs/target_field"},
+    "gap": {"type": "string"}
+   }
+  },
+  "standards_matrix_columns": {
+   "type": "array",
+   "items": {"type": "string", "enum": ["sheet", "standard", "edition_implemented", "edition_current", "status", "edition_source"]},
+   "minItems": 6
+  }
+ },
+ "$ref": "#/$defs/roadmap"
+}

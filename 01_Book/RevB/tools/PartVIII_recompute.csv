@@ -1,0 +1,179 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+VIII-26.01,26.2,i = z2/z1,,3.77778,,S08,step 1
+VIII-26.02,26.3,delta1 + delta2 [deg],,87.977,,rc,L09-032 T4.2.1
+VIII-26.03,26.3,delta2 for tan d2 = u [deg],,75.1735,,S08,"S08 s3, zero-offset start value"
+VIII-26.04,26.3 WE,d_m2 = 2 R_m2 sin d2 [mm],,145.221,,S08,from T4.2.1
+VIII-26.05,26.3 WE,d_m1 = 2 R_m1 sin d1 [mm],,50.701,,S08,from T4.2.1
+VIII-26.06,26.3 WE,d_m1 from d_m2 (z1/z2) cos bm2/cos bm1 [mm],,50.7013,,S08,S08 step 3 relation
+VIII-26.07,26.3 WE,closure of d_m1 [%],,0.000510239,,rc,
+VIII-26.08,26.3 WE,m_mn pinion [mm],3.988,3.98817,+0.0000,rc,printed 3.988
+VIII-26.09,26.3 WE,m_mn gear [mm],3.988,3.98819,+0.0000,rc,printed 3.988
+VIII-26.10,26.3 WE,R_e2 = R_m2 + b2/2 [mm],,94.381,,S08,RULINGS s187(c)
+VIII-26.11,26.3 WE,d_e2 [mm],,168.419,,S08,RULINGS s187(c); L09-032 p.26 says outer diameter 170 mm
+VIII-26.12,26.2,E/d_e2 [%],,18.8517,,S08,step 3; RULINGS round 9 s196(c): 18.9 %
+VIII-26.14,26.5 conflict,b2/R_m2,,0.319485,,rc,
+VIII-26.15,26.5 conflict,b2/R_e2,,0.275479,,rc,
+VIII-26.16,26.3 WE,psi = b2/d_e2,,0.154377,,S08,
+VIII-26.17,26.3 WE,d_v1 [mm],,55.8617,,S08,L09-032 p.9
+VIII-26.18,26.3 WE,d_v2 [mm],,321.586,,S08,L09-032 p.9
+VIII-26.19,26.3 WE,u_v,,5.75683,,S08,
+VIII-26.20,26.3 WE,u^2,,14.2716,,rc,
+VIII-26.21,26.4 WE,F_t1 at T_1 = 100 N m [N],,3944.7,,S08,S08 step 4
+VIII-26.22,26.4 WE,F_a1/F_t1 drive (out of mesh),,1.09122,,S08,"S08.2 lower sign, alpha 17.393"
+VIII-26.23,26.4 WE,F_r1/F_t1 drive,,-0.0172095,,S08,S08.2 lower sign
+VIII-26.24,26.4 WE,F_a1/F_t1 coast,,-0.662046,,S08,"S08.2 upper sign, alpha 22.318"
+VIII-26.25,26.4 WE,F_r1/F_t1 coast,,0.94508,,S08,S08.2 upper sign
+VIII-26.26,26.4 WE,F_a1 drive [N],,4304.51,,S08,
+VIII-26.27,26.4 WE,F_r1 drive [N],,-67.8863,,S08,
+VIII-26.28,26.4 WE,F_a1 coast [N],,-2611.57,,S08,
+VIII-26.29,26.4 WE,F_r1 coast [N],,3728.05,,S08,
+VIII-26.30,26.4,"L09-013 Fz/Fx vs -S08.2 upper sign, difference",,0,,rc,"identity, expect 0"
+VIII-26.31,26.4,"L09-013 Fy/Fx vs S08.2 upper sign, difference",,0,,rc,"identity, expect 0"
+VIII-26.32,26.5 conflict,printed beta_m1 - beta_m2 [deg],,23.957,,rc,T4.2.1
+VIII-26.33,26.5 conflict,arctan(E/R_m2) [deg],,21.3128,,rc,L09-013 p.71 with the gear's cone distance
+VIII-26.34,26.5 conflict,arctan(E/R_m1) [deg],,27.7343,,rc,L09-013 p.71 with the pinion's cone distance
+VIII-26.35,26.3,d_e2 ratio for doubled torque,,1.25992,,rc,"cube-root law, S08.1b"
+VIII-26.36,26.7,0.003 in [mm],,0.0762,,S08,L07-097 item 3; CAL_S08_backlash band
+VIII-26.37,26.7,0.005 in [mm],,0.127,,S08,L07-097 item 3
+VIII-26.38,26.7,0.004 in [mm],,0.1016,,S08,L07-097 item 7
+VIII-26.39,26.7,shim 0.020 in [mm],,0.508,,rc,L07-097 item 1
+VIII-26.40,26.7,shim 0.050 in [mm],,1.27,,rc,L07-097 item 1
+VIII-26.41,26.7,15 in lb [N m],,1.69477,,rc,L07-097 item 10
+VIII-26.42,26.7,30 in lb [N m],,3.38954,,rc,L07-097 item 10
+VIII-26.43,26.7,5 in lb [N m],,0.564924,,rc,L07-097 item 11
+VIII-26.44,26.7,10 in lb [N m],,1.12985,,rc,L07-097 item 11
+VIII-26.45,26.8 conflict,"loss at 100 kW, eta 0.9 [kW]",,10,,rc,
+VIII-26.46,26.8 conflict,"loss at 100 kW, eta 0.93 [kW]",,7,,rc,
+VIII-26.47,26.8 conflict,"loss at 100 kW, eta 0.975 [kW]",,2.5,,rc,
+VIII-26.48,26.1,5 % of 170 mm [mm],,8.5,,rc,L09-016 p.56 limit on the FZG set
+VIII-26.49,26.8 conflict,5 % of 200 mm [mm],,10,,rc,
+VIII-26.50,26 intro,"hypoid loss / spur loss, smallest case",,7,,rc,93 % against 99 %; L09-019
+VIII-26.52,26.5 conflict,"b/R_e for b = 0.33 R_m, R_e = R_m + b/2",,0.283262,,rc,RULINGS round 9 s196(a): 0.283
+VIII-26.53,26.5 conflict,sum of the two pressure angles [deg],,39.711,,rc,RULINGS round 9 s196(b): 39.711
+VIII-27.01,27.4,locking fraction at TB 2.45,0.42,0.42029,+0.0007,rc,printed 42 %
+VIII-27.02,27.4,locking fraction at TB 6.34,0.73,0.72752,-0.0034,rc,printed 73 %
+VIII-27.03,27.4,ratio of the two fractions,,1.731,,rc,
+VIII-27.04,27.4,cot 30 / cot 45,,1.73205,,rc,
+VIII-27.05,27.4,cot 30 / cot 60,,3,,rc,
+VIII-27.06,27.4 WE,ramp torque T_ramp = 2T_c at 42 % of 2800 N m,,1176,,S08,L09-034 Fig. 12 case
+VIII-27.07,27.4 WE,T_c per pack [N m],,588,,S08,
+VIII-27.08,27.4 WE,slower wheel (C_m + T_lock)/2 [N m],,1988,,S08,L09-034 eq. 29
+VIII-27.09,27.4 WE,faster wheel (C_m - T_lock)/2 [N m],,812,,S08,L09-034 eq. 30
+VIII-27.10,27.4 WE,TBR at T_pre = 0,2.45,2.44828,-0.0007,S08,S08.4; printed 2.45
+VIII-27.11,27.4 WE,n_f mu r_m/r_ramp at 45 deg,,0.42,,rc,S08.4 rearranged
+VIII-27.12,27.4 WE,"r_m/r_ramp at n_f = 6, mu = 0.10",,0.7,,rc,CAL_S08_mu_LSD default; L09-034 prints neither radius
+VIII-27.13,27.4 WE,TBR at 30 deg,6.34,6.33841,-0.0003,S08,printed 6.34
+VIII-27.14,27.4,TBR at mu 0.08,,2.01205,,S08,L09-034 mu_D
+VIII-27.15,27.4,TBR at mu 0.12,,3.03226,,S08,L09-034 mu_S
+VIII-27.16,27.4,split-mu traction gain (1 + TBR)/2 at 2.45,,1.725,,S08,"S08 step 7, against an ideal open differential"
+VIII-27.17,27.5,sum: T_lock at 2800 N m,1476,1476,+0.0000,S08,Fable s188(d); S08 SPEC v0.1.3 s8
+VIII-27.18,27.5,sum: TBR at 2800 N m,3.23,3.22961,-0.0001,S08,Fable s188(d); S08 SPEC v0.1.3 s8
+VIII-27.19,27.5,maximum: T_lock at 2800 N m,1176,1176,+0.0000,S08,Fable s188(d); S08 SPEC v0.1.3 s8
+VIII-27.20,27.5,maximum: TBR at 2800 N m,2.45,2.44828,-0.0007,S08,Fable s188(d); S08 SPEC v0.1.3 s8
+VIII-27.21,27.5,C_m0 = P/0.42 [N m],,714.286,,rc,"L09-034 Fig. 14c transition, read as ramp line = preload"
+VIII-27.22,27.5,sum: T_lock at C_m0,,600,,rc,
+VIII-27.23,27.5,sum: TBR at C_m0,,11.5,,rc,
+VIII-27.24,27.5,maximum: TBR at C_m0,,2.44828,,rc,
+VIII-27.25,27.5,preload wheel offset P/2 [N m],,150,,rc,L09-034 Fig. 13
+VIII-27.26,27.1,locking fraction at TBR 1.1,,0.047619,,rc,L09-095 p.31
+VIII-27.27,27.1,locking fraction at TBR 1.2,,0.0909091,,rc,L09-095 p.31
+VIII-27.28,27.1,TBR from (T2-T1)/T0 = 18.20 %,,1.44499,,rc,"L09-036 Table 6.1, Test 0"
+VIII-27.29,27.1,TBR from (T2-T1)/T0 = 16.96 %,,1.40848,,rc,"L09-036 Table 6.1, Test 1"
+VIII-27.30,27.2 WE,"F_pin, n_pin 2 [N]",,46666.7,,S08,S08.3; r_pin assumed
+VIII-27.31,27.2 WE,"tau_pin, n_pin 2 [MPa]",,74.2723,,S08,S08.3; d_pin assumed
+VIII-27.32,27.2 WE,"F_pin, n_pin 4 [N]",,23333.3,,S08,S08.3; r_pin assumed
+VIII-27.33,27.2 WE,"tau_pin, n_pin 4 [MPa]",,37.1362,,S08,S08.3; d_pin assumed
+VIII-27.34,27.6,locking fraction at TBR 3.0,,0.5,,rc,L09-095 p.28
+VIII-27.35,27.6,locking fraction at TBR 4.0,,0.6,,rc,L09-095 p.60
+VIII-27.36,27.6,slow-wheel share at TBR 3.0 [%],,75,,rc,
+VIII-27.37,27.5,T_case 2800 N m: difference of the two TBR [%],,32.0345,,rc,
+VIII-28.01,28.5,front over rear at R_r 5 m [%],,13.6486,,rc,guide s5.5; relation L09-076
+VIII-28.02,28.5,front over rear at R_r 6 m [%],,9.65856,,rc,guide s5.5; relation L09-076
+VIII-28.03,28.5,front over rear at R_r 10 m [%],,3.58089,,rc,guide s5.5; relation L09-076
+VIII-28.04,28.5,front over rear at R_r 20 m [%],,0.907136,,rc,guide s5.5; relation L09-076
+VIII-28.05,28.5,front over rear at R_r 30 m [%],,0.404183,,rc,guide s5.5; relation L09-076
+VIII-28.06,28.1,R_f at R_r = 6 m [m],,6.57951,,rc,
+VIII-28.07,28.8 WE,split-mu rear load [N],9560,9559.53,-0.0000,rc,guide 9560
+VIII-28.08,28.8 WE,split-mu rear share [%],54,54.1371,+0.0025,rc,guide 54
+VIII-28.09,28.8 WE,split-mu acceleration [m/s2],5.76,5.76077,+0.0001,rc,guide 5.76
+VIII-28.10,28.8 WE,split-mu rear axle torque [N m],3441,3441.43,+0.0001,rc,guide 3441
+VIII-28.11,28.8 WE,split-mu coupling torque [N m],1327,1326.94,-0.0000,rc,guide 1327
+VIII-28.12,28.8 WE,"engine torque at the wheels, 1st [N m]",5138,5137.92,-0.0000,rc,guide 5138
+VIII-28.13,28.8 WE,full throttle acceleration [m/s2],7.93,7.92889,-0.0001,rc,guide 7.93
+VIII-28.14,28.8 WE,full throttle rear share [%],59.5,59.4578,-0.0007,rc,guide 59.5
+VIII-28.15,28.8 WE,full throttle rear axle torque [N m],3055,3054.89,-0.0000,rc,guide 3055
+VIII-28.16,28.8 WE,full throttle coupling torque [N m],1178,1177.9,-0.0001,rc,guide 1178
+VIII-28.17,28.8 WE,snow rear load [N],8338,8338.5,+0.0001,rc,guide 8338
+VIII-28.18,28.8 WE,snow coupling torque [N m],347,347.237,+0.0007,rc,guide 347
+VIII-28.19,28.8 WE,1.2 x 1327 [N m],,1592.33,,rc,rounded up to 1600
+VIII-28.20,28.8 WE,"F_a at mu 0.09, uniform wear r_m [N]",13675,13675.2,+0.0000,S12,S12.1; results/S12.json PASS
+VIII-28.21,28.8 WE,face area [mm2],8168,8168.14,+0.0000,rc,guide 8168
+VIII-28.22,28.8 WE,mean pressure p_f [MPa],1.67,1.67421,+0.0025,S12,S12 step 1
+VIII-28.23,28.8 WE,"peak pressure at r_i, uniform wear [MPa]",1.98,1.97862,-0.0007,rc,guide 1.98
+VIII-28.24,28.8 WE,r_m uniform pressure [mm],,65.5128,,S12,S12.1 default
+VIII-28.25,28.8 WE,F_a with uniform-pressure r_m [N],,13568.2,,S12,S12.1 default
+VIII-28.26,28.8 WE,T_c at mu 0.11 [N m],1956,1955.56,-0.0002,S12,S12.1
+VIII-28.27,28.8 WE,T_c at mu 0.15 [N m],2667,2666.67,-0.0001,S12,S12.1
+VIII-28.28,28.8 WE,rear axle torque at design point [N m],4150,4149.6,-0.0001,rc,guide 4150
+VIII-28.29,28.8 WE,rear axle torque at mu 0.15 [N m],6917,6916,-0.0001,rc,guide 6917
+VIII-28.30,28.8 WE,gain G at 10 deg,14.75,14.7453,-0.0003,rc,guide 14.75
+VIII-28.31,28.8 WE,G at 8 deg,18.5,18.5,-0.0000,rc,guide 18.5
+VIII-28.32,28.8 WE,G at 12 deg,12.2,12.232,+0.0026,rc,guide 12.2
+VIII-28.33,28.8 WE,friction-free pilot torque [N m],108.5,108.509,+0.0001,rc,guide 108.5
+VIII-28.34,28.8 WE,force factor with ball friction,,0.894962,,rc,guide -10.5 %
+VIII-28.35,28.8 WE,pilot torque [N m],121,121.244,+0.0020,rc,guide 121
+VIII-28.36,28.8 WE,pilot clamp force [N],1837,1837.03,+0.0000,S12,S12.1 on the pilot
+VIII-28.37,28.8 WE,propshaft speed at 10 km/h [rad/s],21.1,21.0648,-0.0017,rc,guide 21.1
+VIII-28.38,28.8 WE,slip in 6 m turn [rad/s],2.03,2.03456,+0.0022,rc,guide 2.03
+VIII-28.39,28.8 WE,rear axle torque at 300 N m [N m],778,778.05,+0.0001,rc,guide 778
+VIII-28.40,28.8 WE,rear force at 300 N m [N],2161,2161.25,+0.0001,rc,guide 2161
+VIII-28.41,28.8 WE,slip power at 300 N m [W],610,610.367,+0.0006,S12,P = T_c dw
+VIII-28.42,28.8 WE,rear force at 100 N m [N],720,720.417,+0.0006,rc,guide 720
+VIII-28.43,28.8 WE,slip power at 100 N m [W],203,203.456,+0.0022,S12,
+VIII-28.44,28.8 WE,propshaft at 100 km/h [rad/s],210.6,210.648,+0.0002,rc,guide 210.6
+VIII-28.45,28.8 WE,spare slip 1.5 % [rad/s],3.16,3.15972,-0.0001,rc,guide 3.16
+VIII-28.46,28.8 WE,spare slip power at 200 N m [W],632,631.944,-0.0001,S12,
+VIII-28.47,28.8 WE,spare slip power at 1600 N m [kW],5.1,5.05556,-0.0087,S12,
+VIII-28.48,28.8 WE,thermal mass [J/K],1720,1720,+0.0000,rc,guide 1720
+VIII-28.49,28.8 WE,abuse power 800 N m [kW],16.9,16.8519,-0.0028,S12,
+VIII-28.50,28.8 WE,warming [K/s],,9.79759,,rc,guide about 10
+VIII-28.51,28.8 WE,rise in 5 s [K],49,48.9879,-0.0002,rc,guide 49
+VIII-28.52,28.8 WE,"abuse power at 20 km/h, 1327 N m [kW]",55.9,55.9037,+0.0001,S12,
+VIII-28.53,28.8 WE,rise in 5 s at 20 km/h [K],163,162.511,-0.0030,rc,guide 163
+VIII-28.54,28.8 WE,"drag, spare slip, warm [N m]",,0.558121,,S12,S12.5 viscous term
+VIII-28.55,28.8 WE,"drag, spare slip, cold [N m]",,22.3248,,S12,S12.5 viscous term
+VIII-28.56,28.8 WE,"drag, 6 m turn, cold [N m]",14.4,14.3751,-0.0017,S12,S12.5 viscous term
+VIII-28.57,28.5,1.1^4 - 1 [%],46,46.41,+0.0089,rc,guide 46
+VIII-28.58,28.5,n_f 12 on 75/55: F_a [kN],22.8,22.792,-0.0003,S12,
+VIII-28.59,28.8 WE,best/worst mu,,1.66667,,rc,
+VIII-28.60,28.8 WE,p_f over S12 slipping limit,,1.67421,,rc,CAL_S12_pf_max 1.0 MPa
+VIII-28.61,28.8 WE,"n_f for 1.0 MPa at 1600 N m, 75/55",,33.4843,,S12,"S12.1, S12 step 1"
+VIII-28.62,28.11,loss shares sum [%],,100,,rc,L09-056 Fig.
+VIII-28.63,28.4,uniform-pressure r_m over uniform-wear [%],,0.788955,,S12,S12 s8 line
+VIII-28.64,28.8 WE,snow acceleration [m/s2],2.94,2.943,+0.0010,rc,guide 2.94
+VIII-28.65,28.8 WE,snow rear axle torque [N m],901,900.558,-0.0005,rc,guide 901
+VIII-29.01,29.2 WE,"z_r/z_s if low range is a sun-in, ring-fixed planetary",,1.566,,rc,S14 / L09-074 eq. 2.39; tooth counts not printed
+VIII-29.02,29.2 WE,"overall ratio, first, high range",,14.76,,rc,L09-074 Table 1.1
+VIII-29.03,29.2 WE,"overall ratio, first, low range",,37.8742,,rc,
+VIII-29.04,29.2 WE,wheel radius ratio 44 in / original,,1.41026,,rc,
+VIII-29.05,29.2 WE,"low-range ratio per metre of radius, original tyre",,97.1132,,rc,
+VIII-29.06,29.2 WE,"low-range ratio per metre of radius, 44 in tyre",,68.8621,,rc,
+VIII-29.07,29.2 WE,axle torque at traction limit [N m],,13900,,rc,two wheels at 6950 N m
+VIII-29.08,29.2 WE,propshaft torque at traction limit [N m],,3390.24,,rc,before the final-drive loss
+VIII-29.09,29.4 WE,portal ratio 42/20,,2.1,,S03,L09-074 Table 4.6
+VIII-29.10,29.4 WE,"halfshaft torque at 6950 N m wheel, portal [N m]",,3309.52,,rc,
+VIII-29.11,29.4 WE,life torque 1390 N m at the halfshaft [N m],,661.905,,rc,
+VIII-29.12,29.4 WE,propshaft at traction limit with portal [N m],,1614.4,,rc,
+VIII-29.13,29.4 WE,"halfshaft torque for equal tractive force, 44 in + portal over original",,0.671551,,rc,
+VIII-29.14,29.4 WE,same with 2.19,,0.643953,,rc,"L09-074 pp.40, 83"
+VIII-29.15,29.4 WE,pinion tangential force total [kN],,82.7381,,S03,d_p 80 mm
+VIII-29.16,29.4 WE,force per idler path [kN],,41.369,,S03,equal sharing assumed
+VIII-29.17,29.4 WE,centre distance pinion-idler [mm],,78,,S03,
+VIII-29.18,29.4 WE,centre distance idler-gear [mm],,122,,S03,
+VIII-29.19,29.4 WE,direct-pair centre distance [mm],,124,,S03,
+VIII-29.20,29.4 WE,two meshes at 99 % [%],,98.01,,rc,L09-019 p.59
+VIII-29.21,29.4 WE,two meshes at 99.8 % [%],,99.6004,,rc,L09-019 p.59
+VIII-29.22,29.1,Torsen C split 58/42,,1.38095,,rc,L09-095 p.42
+VIII-29.23,29.1,4WD longitudinal against RWD total [%],,-2.82132,,rc,L09-028 pdf p.6
+VIII-29.24,29.4,"gear set mass, four corners [kg]",,59.6,,rc,L09-074 Table 4.6
+VIII-29.25,29.4,"stress ratio static/dynamic, pinion",,3.51562,,rc,L09-074 Table 4.7; notes only

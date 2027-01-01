@@ -1,0 +1,401 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S24_materials-and-heat-treatment/schema.json",
+ "title": "S24 Materials and heat treatment — transmission design calculation sheet",
+ "version": "0.1.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "m_n": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "normal module per gear [mm] (S03)",
+     "x-symbol": "m_n"
+    },
+    "d_section": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "section diameter for the hardenability rule [mm] (S03)",
+     "x-symbol": "d"
+    },
+    "b_H": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Hertzian contact half-width at the rating load [mm] (S04)",
+     "x-symbol": "b_H"
+    },
+    "quality": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "required material quality ML / MQ / ME (S04 margin)"
+    },
+    "steel": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "steel candidate (SPEC §3)"
+    },
+    "route": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "heat-treatment route: gas, LPC, carbonitride, induction, nitride (user)"
+    },
+    "finishing": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "finishing process (SPEC §5.6 names)"
+    },
+    "HV_surf": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "surface hardness [HV]",
+     "x-symbol": "HV_surf"
+    },
+    "HV_core": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "core hardness [HV]",
+     "x-symbol": "HV_core"
+    },
+    "core_HRC": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "core hardness at the tooth root centre [HRC]"
+    },
+    "CHD": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "case hardening depth at 550 HV1, target [mm]",
+     "x-symbol": "CHD_550"
+    },
+    "T": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "carburising temperature [°C at the interface, K inside k(T)]; global T_carb (local use, §194(c))",
+     "x-symbol": "T_carb"
+    },
+    "t_carb": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "carburising time [h]",
+     "x-symbol": "t_carb"
+    },
+    "k_carb_T": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Harris total-case-depth coefficient k(T) = 0.635 exp[−9,000 (1/T − 1/1198)] [mm/√h] (CAL_S24_k_carb; RULINGS round 5 §104(b))",
+     "x-symbol": "k(T)"
+    },
+    "f_eff": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CHD_550 / total case depth [–] (CAL_S24_f_eff)",
+     "x-symbol": "f_eff"
+    },
+    "tip_reduction": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "the 'tip rule' term of S24.1 [mm] (undefined in S24; 0 unless given)"
+    },
+    "peened": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "root shot-peened"
+    },
+    "cost_steps": {
+     "type": "array",
+     "description": "route steps for the cost index: grinding, honing, peening, superfinishing, ME_steel, LPC_vs_gas"
+    },
+    "plant_capability": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "achievable grades and tolerances by process (CAL_S24_capability)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "material_card": {
+     "type": "object",
+     "description": "per part: steel, route, surface/core hardness, CHD_min/max [mm], RA/IGO max (blank, CAL_S24_class_limits), grain size, cleanliness, R_a [µm], Q, peening, σ_H,lim/σ_FE [MPa], criterion",
+     "x-symbol": "—",
+     "x-source": "SPEC §4",
+     "x-confidence": "Medium-high"
+    },
+    "sigma_Hlim": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pitting endurance limit σ_H,lim [MPa] (to S04)",
+     "x-symbol": "σ_H,lim",
+     "x-source": "SPEC §5.1 (ISO 6336-5 as transcribed)",
+     "x-confidence": "Medium-high"
+    },
+    "sigma_FE": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "bending endurance σ_FE [MPa], named so; σ_F,lim = σ_FE/Y_ST (to S04)",
+     "x-symbol": "σ_FE",
+     "x-source": "SPEC §5.1, §9",
+     "x-confidence": "Medium-high"
+    },
+    "CHD_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "minimum CHD at 550 HV1 [mm]",
+     "x-symbol": "CHD_min",
+     "x-source": "S24.1",
+     "x-confidence": "High"
+    },
+    "CHD_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "maximum CHD at 550 HV1 [mm]",
+     "x-symbol": "CHD_max",
+     "x-source": "S24.1",
+     "x-confidence": "High"
+    },
+    "y_tau_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "depth of maximum shear 0.78 b_H [mm]",
+     "x-symbol": "y_τmax",
+     "x-source": "S24.1",
+     "x-confidence": "High"
+    },
+    "t_carb": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "carburising time (CHD_550/(f_eff k(T)))² [h]",
+     "x-symbol": "t_carb",
+     "x-source": "S24.1",
+     "x-confidence": "Medium"
+    },
+    "HV_profile": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "hardness profile HV(y) [HV] over y [mm] (to S04 flank fracture); builder stand-in shape CAL_S24_hv_shape",
+     "x-symbol": "HV(y)",
+     "x-source": "SPEC step 3",
+     "x-confidence": "Low (builder stand-in, CAL mark)"
+    },
+    "residual_profile": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "residual stress σ_RS(y) [MPa] (CAL_S24_residual_stress)",
+     "x-symbol": "σ_RS(y)",
+     "x-source": "SPEC step 3, §6",
+     "x-confidence": "Low (builder stand-in, CAL mark)"
+    },
+    "steel_ranking": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "ranked candidates with reasons",
+     "x-symbol": "—",
+     "x-source": "SPEC §5.4",
+     "x-confidence": "Medium-high"
+    },
+    "ht_route": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "route notes, tempering, grinding stock [mm]",
+     "x-symbol": "—",
+     "x-source": "SPEC §5.5",
+     "x-confidence": "Medium-high"
+    },
+    "capability_table": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "ISO 1328 grade Q and R_a [µm] per process (to S23, S05)",
+     "x-symbol": "Q, R_a",
+     "x-source": "SPEC §5.6",
+     "x-confidence": "Medium-high"
+    },
+    "peening_spec": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Almen, coverage, residual stress, bending factor (to S04: CAL_S24_peen_factor)",
+     "x-symbol": "—",
+     "x-source": "SPEC §5.7",
+     "x-confidence": "Medium-high"
+    },
+    "process_cost_index": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "relative cost per gear, low/high (to S26)",
+     "x-symbol": "—",
+     "x-source": "SPEC §5.8",
+     "x-confidence": "Medium"
+    },
+    "shaft_strengths": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "R_m, R_p0.2, σ_bW, τ_tW [MPa], K_V (to S06): NOT_RUN, no values in SPEC",
+     "x-symbol": "R_m, R_p0.2, σ_bW, τ_tW, K_V",
+     "x-source": "SPEC §4 (no method values)",
+     "x-confidence": "—"
+    },
+    "acceptance_tests": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "metallurgical checks for S25",
+     "x-symbol": "—",
+     "x-source": "SPEC §4",
+     "x-confidence": "Medium-high"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S24_iso6336_5_table",
+   "default": "transcribed values (SPEC §5.1): Eh σ_H,lim 1300/1500/1650, σ_FE 620/850–920/1050 MPa",
+   "unit": "MPa",
+   "basis": "open transcriptions (SPEC §5.1, §6); L07-014 v2602 checked 2026-11-08: the manual does not print the class values (BACKLOG)",
+   "fills_with": "verify against the standard's own tables (user has access)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_peen_factor",
+   "default": 1.0,
+   "unit": "–",
+   "basis": "SPEC §6 default 1.0 (→ S04); band 1.15–1.30 (SPEC §5.1, §5.7); held: ISO 6336-5:2016 §6.7.2 note as KISSsoft prints it, Y_T 1.0/1.1/1.05 for ML/MQ/ME (L07-014 Table 15.21 p. 295); AGMA 2004 25 % (L07-014 §24.2.12 p. 578)",
+   "fills_with": "pulsator test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_residual_stress",
+   "default": -300.0,
+   "unit": "MPa",
+   "basis": "SPEC §6: −300 MPa surface, decaying over CHD (literature); the decay form is not given: built linear to 0 at y = CHD (reading, BACKLOG)",
+   "fills_with": "XRD profile",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_k_carb",
+   "default": 0.635,
+   "unit": "mm/√h",
+   "basis": "k(T) = 0.635 exp[−9,000 (1/T − 1/1198)], T in K (total case depth): 0.635 at 925 °C, 0.54 at 899 °C, 0.443 at 870 °C; Harris relation, Q ≈ 150 kJ/mol (SPEC §6; RULINGS round 5 §104); default = coefficient at 1198 K",
+   "fills_with": "furnace data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_f_eff",
+   "default": 0.6,
+   "unit": "–",
+   "basis": "CHD_550/total case depth; NASA 9310 data ≈ 0.63 (L07-022), typical 0.5–0.7 (SPEC §6)",
+   "fills_with": "hardness traverses",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_class_limits",
+   "default": null,
+   "unit": "%, µm",
+   "basis": "RA and IGO limits per class: blank until C07-001 is consulted (SPEC §6)",
+   "fills_with": "copy of ISO 6336-5",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_capability",
+   "default": "table in SPEC §5.6 (material_table.json 'finishing')",
+   "unit": "Q, µm",
+   "basis": "process literature (SPEC §6)",
+   "fills_with": "plant SPC",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_cost_index",
+   "default": "SPEC §5.8 increments, low/high ends carried",
+   "unit": "–",
+   "basis": "open cost studies (SPEC §6, §5.8)",
+   "fills_with": "quotes",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S24_hv_shape",
+   "default": 2.0,
+   "unit": "–",
+   "basis": "builder stand-in: exponent n of HV(y) = HV_core + (HV_surf − HV_core) exp[−c (y/CHD)^n]; the ISO/TS 6336-4 Annex shape (Lang 1979 / Thomas 1998 per L05-017 §5) is not held (BACKLOG)",
+   "fills_with": "hardness traverses",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S24_grind_stock",
+   "default": [
+    0.1,
+    0.2
+   ],
+   "unit": "mm",
+   "basis": "SPEC §5.5: grinding stock 0.1–0.2 mm on flank for ground gears, 'a plant CALIBRATE' without a §6 name",
+   "fills_with": "measured distortion",
+   "added_by_builder": true
+  }
+ ]
+}

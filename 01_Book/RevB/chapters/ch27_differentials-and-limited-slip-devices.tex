@@ -1,0 +1,334 @@
+% Chapter 27 -- Differentials and limited-slip devices
+% New in Revision B (Part VIII has no Revision A text). Lane B, 2026-11-07.
+% Evidence: 05_Evidence/PartVIII/ch27_notes.md; every \pend and \rc value is a row in
+% tools/partVIII_checks/ch27_bookrows.py (rows VIII-27.01 upward). S08 numbers are evaluated from the spec
+% formulas (v0.1.3 for the preload forms), not read from the module. BACKLOG 188(d), 198 ruled 2026-11-07
+% (RULINGS_2026-11-07_fable.md s188(d); RULINGS_2026-11-07_round9.md s198): the box in sec:lsdpreload states the two seatings.
+\chapter{Differentials and limited-slip devices}
+\label{ch:differential}
+
+An open differential gives both wheels the torque the worse tyre can carry. Put one wheel on ice and the wheel on dry road
+gets no more than the wheel on ice, however much the engine offers. Every device in this chapter exists to break that rule
+by a controlled amount, and each pays for it in the same way: it passes torque from the faster wheel to the slower one
+through friction, so it turns power into heat and it moves the car's yaw balance.
+
+Sheet \sheet{S08} steps 6 and 7 size the open differential and rate limited-slip devices. Three results matter most. The
+parts of an open differential carry high torque but rarely move, so they need a static check and a fatigue check on a
+different spectrum from the ring gear's (\S\ref{sec:dfsize}). A ramp clutch LSD gives a constant torque-bias ratio set by
+the ramp angle and the clutch friction, and it inherits all of that friction's scatter (\S\ref{sec:lsdramp}). And the way a
+static preload combines with the ramp torque depends on where the spring seats: between the side gears the two add, and
+grounded to the case or the cross the larger one governs (\S\ref{sec:lsdpreload}).
+
+\emph{Notation in this chapter.} $T_{\mathrm{case}}$ is the torque into the differential case, the ring-gear torque of
+Chapter~\ref{ch:finaldrive}. $T_s$ and $T_f$ are the torques on the slower and the faster wheel. $T_c$ is the torque of one
+clutch pack, $T_{\mathrm{ramp}} = 2T_c$ the ramp torque of a two-pack unit, $T_{\mathrm{pre}}$ the preload torque across the
+differential, and $T_{\mathrm{lock}}$ the total locking torque. $\theta$ is the ramp angle, $r_{\mathrm{ramp}}$ the ramp
+radius, $n_f$ the clutch face pairs of one pack, $r_m$ the clutch mean radius. TBR is the torque-bias ratio $T_s/T_f$.
+Gadola, Chindamo and Lenzo write $C_m$, $C_1$, $C_2$, $\Delta C$ and $P$ for $T_{\mathrm{case}}$, the wheel torques, the
+torque difference and the preload, and $\sigma$ for the ramp angle; Guilin writes $T_d$, $T_s$, $T_f$ and $\Delta T$.
+
+\section{The open differential}
+\label{sec:dfopen}
+
+Neglecting losses, a symmetric differential obeys two relations. The case speed is the mean of the wheel speeds (Willis'
+formula), and the case torque splits equally, $T_1 = T_2 = T_{\mathrm{case}}/2$ \src{Gadola 2021}{eqs.~10--11, pdf p.8}.
+The first relation is why a car can turn. The second causes two traction problems. On a $\mu$-split surface the wheel on low
+grip sets the torque for both. In hard cornering the inner wheel unloads and saturates, which caps the outer wheel too
+\src{Gadola 2021}{eqs.~12--14, pdf p.8}.
+
+Real differentials are not lossless. The pinion gears and side gears rub on their washers and on the case, and that friction
+acts as a small built-in bias. Guilin puts it at a TBR of about 1.1--1.2 \src{Guilin 2025}{p.31}, and a measured rig result
+sits higher.
+
+\begin{conflict}{how far from equal is an open differential?}
+Guilin gives an open differential a TBR of about 1.1--1.2 and uses 1.2 in his simulations \src{Guilin 2025}{pp.31, 57}, which
+is a locking fraction of \rc{VIII-27.26} 5 to \rc{VIII-27.27} 9\,\%. Oll\'e Bernades tested a front-drive differential on a
+rig for Volvo and reports a right-to-left torque difference of 18.20\,\% of input with standard washers, and 16.96\,\% with
+coated side-gear and pinion washers, fitted with friction coefficients of 0.215 and 0.19 \src{Olle Bernades 2012}{Table~6.1,
+p.64}. As a TBR that is \rc{VIII-27.28} 1.445 and \rc{VIII-27.29} 1.408; his p.62 prints 1,406 for the second. He points
+mainly to the contact with the housing, studies it as a source of torque steer \src{Olle Bernades 2012}{abstract, pdf p.5},
+and calls these figures ``probably \ldots{} the worst case scenario'', static or quasi-static \src{Olle Bernades 2012}{p.65}.
+Neither figure is general: one is a stated approximation and the other a single unit on a rig.
+
+This is not a method conflict (RULINGS round 9, \S198(c)). \sheet{S08}'s equal split and TBR~= 1 are the model of Guilin's
+eq.~3.21 \src{Guilin 2025}{p.31}, an ideal and not a measurement. The two friction figures sit beside it as INFO, in \sheet{S08}
+\S9 and on its Differential tab, and neither moves a sheet value, so no choice between them is needed. If torque steer is a
+target on a front-drive car, take the differential's friction from a test.
+\end{conflict}
+
+\section{Sizing the open differential}
+\label{sec:dfsize}
+
+\sheet{S08} step 6 checks the pin, the washers, the teeth and the case. The ring gear's torque reaches the pinion gears
+through the pin, which is loaded in double shear and in bending at the case bore:
+\begin{equation}
+F_{\mathrm{pin}} = \frac{T_{\mathrm{case}}}{n_{\mathrm{pin}}\, r_{\mathrm{pin}}},\qquad
+\tau_{\mathrm{pin}} = \frac{2 F_{\mathrm{pin}}}{\pi d_{\mathrm{pin}}^2} \sheq{S08.3}
+\end{equation}
+with $n_{\mathrm{pin}}$ pinion gears (2 or 4) at mean radius $r_{\mathrm{pin}}$. The lever arm for bending is half the free
+span between the case bores. The side-gear thrust $F_a = F_t \tan\alpha\cos\delta$, with $\delta$ the pinion-gear pitch angle,
+loads the thrust washer over its annulus. The washer area of the pinion gears stays an input, because no held source gives
+it an annulus (RULINGS round 8, \S188(e)). The case joint to the ring gear goes to \sheet{S22}.
+
+The teeth need two checks, and this is the point of the step. Pinion gears and side gears carry the full axle torque whenever
+the car moves, but they turn relative to one another only when the wheels differ in speed. Rating them for fatigue at the
+ring gear's cycle count overstates the case by orders of magnitude; rating them statically alone misses split-$\mu$ fatigue
+(\sheet{S08} \S9). So the sheet does both:
+\begin{itemize}
+\item a static check at $T_{\mathrm{axle,max}}$ against yield of the case-hardened tooth, with $Y_{NT} = 2.5$ and
+$S_{F,\mathrm{static}} \ge 1.2$, \calib{S08}{CAL_S08_SF_static};
+\item a fatigue check over the differential-action spectrum, \calib{S08}{CAL_S08_diff_spectrum}. Its default, 5\,\% of life at
+30\,rpm of speed difference and 100 split-$\mu$ events per life, is a placeholder: no held source prints such a spectrum,
+and three documents were searched for one (RULINGS round 8, \S187(g)).
+\end{itemize}
+A fleet's cornering and split-$\mu$ data are what would fill that mark. Until then the fatigue result ranks designs and does
+not sign them off.
+
+\begin{workedexample}{pin shear at 2800\,N\,m}
+Take $T_{\mathrm{case}} = 2800$\,N\,m, the input torque of Gadola's motorsport case \src{Gadola 2021}{Fig.~12, pdf p.11}. The
+dimensions are assumed for the illustration: $r_{\mathrm{pin}} = 30$\,mm, $d_{\mathrm{pin}} = 20$\,mm.
+
+Two pinion gears: $F_{\mathrm{pin}} =$ \pend{S08}{46.7\,kN} and $\tau_{\mathrm{pin}} =$ \pend{S08}{74\,MPa}. Four pinion gears:
+\pend{S08}{23.3\,kN} and \pend{S08}{37\,MPa}.
+
+Four pinion gears halve the load on each pin, and they need the room in the case, so \sheet{S08} takes
+$n_{\mathrm{pin}}$ as a design input.
+\end{workedexample}
+
+\section{Describing limited slip}
+\label{sec:lsddefs}
+
+A limited-slip differential is a dissipative device in parallel with an open differential \src{Gadola 2021}{Fig.~8a, pdf
+p.9}. With a locking torque $T_{\mathrm{lock}}$ between the wheels,
+\begin{equation}
+T_s = \tfrac{1}{2}(T_{\mathrm{case}} + T_{\mathrm{lock}}),\quad T_f = \tfrac{1}{2}(T_{\mathrm{case}} - T_{\mathrm{lock}}),\quad
+\mathrm{TBR} = \frac{T_s}{T_f} = \frac{T_{\mathrm{case}} + T_{\mathrm{lock}}}{T_{\mathrm{case}} - T_{\mathrm{lock}}}
+\end{equation}
+for $T_{\mathrm{lock}} < T_{\mathrm{case}}$ \srcs{\one{Gadola 2021}{eqs.~29--33, pdf p.11}; \one{Guilin 2025}{eqs.~3.5, 3.6,
+pp.24--25}}. When $T_{\mathrm{lock}} \ge T_{\mathrm{case}}$ the unit behaves as a spool. The same fact is also quoted as a
+locking percentage, $T_{\mathrm{lock}}/T_{\mathrm{case}} = (\mathrm{TBR} - 1)/(\mathrm{TBR} + 1)$
+\srcs{\one{Gadola 2021}{eq.~36, pdf p.12}; \one{Guilin 2025}{eq.~3.10, p.25}}. The open differential is 0\,\% and the spool
+100\,\%, and Gadola notes that Porsche sold a 40\,\% unit on the 911 in the 1980s, symmetric on and off power. The
+torque-bias diagram plots the working range: a ``butterfly'' for the spool, a line for the open differential, and everything
+between for an LSD \src{Gadola 2021}{Fig.~7, pdf p.8}.
+
+The power the device burns is the locking torque times the wheel speed difference, and the torque goes from the faster
+wheel to the slower one, which produces a yaw moment \src{Gadola 2021}{eqs.~22--23, pdf p.9}. In a normal corner the outer wheel
+is the faster, so torque moves to the inner wheel and the moment resists the turn. When power spins up the inner wheel the
+transfer reverses and the moment turns the car into the corner, an oversteer contribution \src{Gadola 2021}{pdf p.6}. An LSD
+therefore sets handling balance as well as traction.
+
+\section{The ramp clutch LSD}
+\label{sec:lsdramp}
+
+The device known as ZF-type, Salisbury or Powerflow carries the pinion-gear pins in V-shaped ramps cut in two pressure rings
+\srcs{\one{Gadola 2021}{Fig.~10, pdf p.10}; \one{Guilin 2025}{Figs.~3.15--3.16, p.38}}. Case torque tries to drive the pins
+up the ramps, the rings separate, and each ring presses a wet clutch pack between the side gear and the case. Separate ramp
+faces act on and off power, so the two directions can be tuned independently.
+
+With the thrust on one side $F_{ax} = T_{\mathrm{case}}/(2 r_{\mathrm{ramp}}\tan\theta)$ \src{Gadola 2021}{eq.~27, pdf p.11}
+and a pack torque $T_c = n_f \mu F_{ax} r_m$, $r_m = \tfrac{2}{3}(R_o^3 - r_i^3)/(R_o^2 - r_i^2)$ for uniform pressure,
+\sheet{S08} writes:
+\begin{equation}
+\begin{aligned}
+T_c &= \frac{n_f\, \mu\, r_m\, T_{\mathrm{case}}}{2\, r_{\mathrm{ramp}} \tan\theta}\ \text{per pack}\\
+T_{\mathrm{lock}} &= T_{\mathrm{pre}} + \sum_k T_{c,k} = T_{\mathrm{pre}} + 2T_c\ \text{(spring between the side gears)}\\
+T_{\mathrm{lock}} &= \max\Bigl(T_{\mathrm{pre}},\ \sum_k T_{c,k}\Bigr)\ \text{(spring grounded to the case or the cross)}
+\end{aligned}
+\sheq{S08.4}
+\end{equation}
+\sheet{S08} selects the form with \texttt{preload\_arrangement}, takes the first as its default and reports both; \S\ref{sec:lsdpreload}
+gives the reason. TBR is as above. Both packs work under the same thrust, so $T_{\mathrm{ramp}} = 2T_c$ \src{Gadola 2021}{eq.~28, pdf p.11}.
+Take preload to zero and the locking fraction is
+\begin{equation}
+\frac{T_{\mathrm{ramp}}}{T_{\mathrm{case}}} = \frac{n_f\, \mu\, r_m}{r_{\mathrm{ramp}} \tan\theta}
+\end{equation}
+which does not contain the torque. A ramp LSD at zero preload has one TBR for each direction, at every torque. Its weakness
+follows from the same line: with no input torque there is no locking, so on a low-grip surface, where the slipping wheel can
+only react a small torque, the unit barely helps \src{Gadola 2021}{pdf p.12}.
+
+\begin{keyidea}{TBR is a friction property}
+A ramp LSD's bias comes from $n_f\, \mu\, r_m/(r_{\mathrm{ramp}}\tan\theta)$. The geometry is fixed on the drawing and the
+friction is not. A change of $\mu$ moves the locking fraction in proportion, and TBR faster than that, because TBR runs away
+as the fraction approaches one. Specify the oil and the plate material with the ramp angle, or the TBR on the drawing is
+only a nominal value.
+\end{keyidea}
+
+\begin{workedexample}{Gadola's motorsport differential}
+\emph{Data} \src{Gadola 2021}{Fig.~12 and eqs.~33--38, pdf pp.11--12}: input torque 2800\,N\,m, ramps 45$^\circ$ on power and
+30$^\circ$ off, 6 clutch face pairs, no preload, printed 42\,\% and TB 2.45 on power, 73\,\% and TB 6.34 off.
+
+\emph{On power.} $T_{\mathrm{ramp}} = 0.42 \times 2800 =$ \pend{S08}{1176\,N\,m}, or \pend{S08}{588\,N\,m} per pack. The wheels
+get $T_s =$ \pend{S08}{1988\,N\,m} and $T_f =$ \pend{S08}{812\,N\,m}, so TBR~= \pend{S08}{2.45}, as printed.
+
+\emph{What geometry that implies.} $n_f\,\mu\, r_m/r_{\mathrm{ramp}} = 0.42\tan 45^\circ =$ \rc{VIII-27.11} 0.42. The paper gives
+neither radius. At the sheet's default $\mu = 0.10$ \calib{S08}{CAL_S08_mu_LSD} and $n_f = 6$, the ratio $r_m/r_{\mathrm{ramp}}$ is
+\rc{VIII-27.12} 0.70.
+
+\emph{Off power.} The same geometry at 30$^\circ$ gives a fraction of $0.42/\tan 30^\circ$ and TBR~= \pend{S08}{6.34}, as printed.
+
+\emph{Friction scatter.} Gadola uses $\mu_S = 0.12$ and $\mu_D = 0.08$ for such a pack \src{Gadola 2021}{pdf p.13}. Scaled
+from 0.10, the on-power TBR is \pend{S08}{2.01} at 0.08 and \pend{S08}{3.03} at 0.12. A pack that sticks at one value and slips at
+the other runs between them, and those transition zones are where Gadola warns of stick-slip reaching the driveline.
+
+\emph{Traction.} On split-$\mu$ the total force is $\mu_{\mathrm{low}} W (1 + \mathrm{TBR})$ (\sheet{S08} step 7), against
+$2\mu_{\mathrm{low}} W$ for the ideal open unit: \pend{S08}{1.73} times the force.
+\end{workedexample}
+
+\begin{erratum}{two slips in Gadola et al.'s LSD equations}
+\emph{The on-power ramp angle.} The text before eq.~34 calls it ``a 60$^\circ$ ramp angle'' \src{Gadola 2021}{pdf p.11}; the
+caption of Fig.~12 and the paragraph before it say 45$^\circ$/30$^\circ$. The printed results settle it. The two locking fractions,
+\rc{VIII-27.01} 0.420 and \rc{VIII-27.02} 0.728, stand in the ratio \rc{VIII-27.03} 1.731, which is
+$\cot 30^\circ/\cot 45^\circ =$ \rc{VIII-27.04} 1.732. With 60$^\circ$ the ratio would be \rc{VIII-27.05} 3. The 60$^\circ$ looks carried over from
+Fig.~11, which shows a 60$^\circ$/30$^\circ$ pair. Use 45$^\circ$ with TB~2.45 (ERRATA 2026-11-07).
+
+\emph{Two meanings of $\Delta C$.} Eq.~20 writes $C_{1,2} = C_m/2 \mp \Delta C$, so there $\Delta C$ is half the wheel
+difference; eqs.~28--38 and the text use the full difference. Read across, the two give a TBR form with $T_{\mathrm{lock}}$ doubled.
+\sheet{S08} v0.1.1 picked that up through RULINGS round 7 \S162(e), and v0.1.2 withdrew it (RULINGS round 8, \S188(c)). In this
+book $T_{\mathrm{lock}}$ is always the full difference.
+\end{erratum}
+
+Ramp angles usually available on motorsport units run from 80$^\circ$, virtually no locking, to 30$^\circ$, heavy locking
+\src{Gadola 2021}{pdf p.13}, and \sheet{S08} \S3 now carries that band as its typical value (RULINGS round 9, \S198(b)). Gadola also describes a secondary effect, with the bevel gears' own thrust and friction adding
+locking through an empirical constant $k$ of 0.08--0.22 and a ramp friction term \src{Gadola 2021}{eq.~39, pdf p.13}.
+\sheet{S08} does not adopt it (RULINGS round 8, \S188), so expect a built unit to lock somewhat harder than \sheq{S08.4} says.
+
+\section{Preload}
+\label{sec:lsdpreload}
+
+Designers answer the ramp LSD's weakness with a static preload, usually a Belleville spring on the clutch packs, which gives a
+friction torque across the differential at zero input \srcs{\one{Gadola 2021}{pdf p.13}; \one{Guilin 2025}{Fig.~3.15, p.38}}.
+The cost is that the wheels are never free of each other. Preload couples them through a corner at low torque, and high
+values interfere with ABS, so Gadola warns against them on road cars \src{Gadola 2021}{pdf p.13}. Guilin adds that with
+preload the slower wheel always receives more torque, which brings handling difficulty at low speed, and that the torque
+wind-up between the drive axles can interfere with ABS \src{Guilin 2025}{p.39}.
+
+$T_{\mathrm{pre}}$ is the total torque across the differential and counts in full. In Gadola's preload-only case, 300\,N\,m puts
+the wheels at $C_m/2 \pm$ \rc{VIII-27.25} 150\,N\,m (RULINGS round 8, \S188(c)). How $T_{\mathrm{pre}}$ then combines with the
+ramp torque depends on what the spring is seated against.
+
+\begin{conflict}{how preload combines with ramp torque: two spring seatings (BACKLOG 188(d), ruled)}
+\sheet{S08} v0.1.2 carried a sum, and both held sources draw something else. The spec owner's ruling is that both shapes are
+right, each for its own arrangement (RULINGS 2026-11-07, Fable \S188(d), confidence medium-high).
+
+\emph{Spring seated between the side gears,} the common Belleville or coil pack. The free body of a side gear carries the spring
+force and the ramp force in the same direction, so the pack sees both: $T_{\mathrm{lock}} = T_{\mathrm{pre}} + \sum_k T_{c,k}$.
+This case rests on the spec owner's free-body argument. No held source prints it, and Gadola's eq.~28 covers $\sum_k$ only, with
+no preload term.
+
+\emph{Spring grounded to the case or the cross, with a preload stop.} The ramp force must first exceed the preload before the clamp
+rises, so the pack sees the larger of the two: $T_{\mathrm{lock}} = \max(T_{\mathrm{pre}}, \sum_k T_{c,k})$. This is the arrangement
+the held sources draw. Below a transition input torque $C_{m0}$, Gadola writes, ``the preload is still dominating'', and $C_{m0}$
+is ``where the ramp action overcomes the static preload torque. Beyond this point the differential becomes fully
+torque-sensitive'' \src{Gadola 2021}{pdf p.13}. His Fig.~14c is flat at 300\,N\,m up to $C_{m0}$ and then follows the ramp-only
+line to the same point F as Fig.~12 \src{Gadola 2021}{pdf p.12}. Guilin's Fig.~3.17b has the same shape: the transfer is flat at
+the preload, then follows the clutch line \src{Guilin 2025}{p.39}.
+
+\emph{What it changes.} Gadola's case with 300\,N\,m preload, 42\,\% ramp, at 2800\,N\,m:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{at 2800\,N\,m} & \multicolumn{2}{c}{at 714\,N\,m, $C_{m0}$} \\
+Seating & $T_{\mathrm{lock}}$ (N\,m) & TBR & $T_{\mathrm{lock}}$ (N\,m) & TBR \\
+\midrule
+Between the side gears & \pend{S08}{1476} & \pend{S08}{3.23} & 600 & 11.5 \\
+Grounded & \pend{S08}{1176} & \pend{S08}{2.45} & 300 & 2.45 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The values at 2800\,N\,m are \sheet{S08}'s acceptance lines; those at $C_{m0}$, taken where the ramp line reaches 300\,N\,m, are rows
+\rc{VIII-27.21} to \rc{VIII-27.24}. The grounded form reproduces the printed 2.45 at 2800\,N\,m. The between-gears 3.23 has no printed
+point. It is \rc{VIII-27.37} 32\,\% higher there, and the gap widens as the torque falls towards the transition, where the two
+seatings differ by a factor of nearly five.
+
+\emph{What holds for both.} The sum over the two packs, $T_{\mathrm{ramp}} = 2T_c$; the TBR form; $T_{\mathrm{pre}}$ as the total
+across the differential; $T_{\mathrm{lock}} = T_{\mathrm{pre}}$ at zero ramp torque and $T_{\mathrm{lock}} = 2T_c$ at zero preload.
+
+\emph{What to do.} Read the seating off the drawing before quoting a preloaded unit's TBR. Neither held source shows a measured
+curve for a preloaded unit at high torque, so the between-gears line in the table is still unconfirmed by a test.
+\end{conflict}
+
+\section{Speed-sensitive and helical devices}
+\label{sec:lsdother}
+
+\emph{Viscous couplings} make the locking torque a function of speed difference, not input torque. Interleaved plates in a
+silicone fluid shear the fluid and pass torque from the faster plates to the slower \src{Gadola 2021}{eq.~24, Fig.~9, pdf
+pp.9--10}; the original patent is \src{Rolt 1971}{}. The curve depends on viscosity, fill, plate count and temperature. Little
+torque passes at low speed difference, so parking is unaffected, and the action is smooth, which suits front-drive cars
+troubled by torque steer. For handling work the degressive curve and the delay while a speed difference builds make it a poor
+choice \src{Gadola 2021}{pdf p.10}. Chapter~\ref{ch:couplings} returns to it as an axle-to-axle device.
+
+\emph{Helical (Torsen-type) units} replace the bevels with worm-type element gears around the side gears. The Gleasman
+patent is the origin \src{Gleasman 1958}{}. Guilin describes the type~A unit: three element-gear pairs at 120$^\circ$, each element
+gear meshing with a side gear and joined to its partner by spur gears \src{Guilin 2025}{p.41}. A worm can drive a worm wheel
+but the wheel can hardly drive the worm, so when the wheels try to differ, friction forces appear. The helical meshing pushes
+the element gears against their housing bores, and the side gears' thrust lands on the washers. Each of the four
+drive-and-coast operating modes can be tuned through those washers.
+
+TBR is thus a fixed property of the unit, torque-sensitive like a ramp LSD, and with the same weakness on a surface that reacts
+no torque. In Guilin's example with a TBR of 3.0, a free wheel that can carry 100\,N\,m limits the other to 300\,N\,m, and
+the rest of a 450\,N\,m input spins the free wheel up \src{Guilin 2025}{p.45}. He uses 3.0 as his Torsen value and takes 4.0 as the upper end of his sensitivity study, locking
+fractions of \rc{VIII-27.34} 50 and \rc{VIII-27.35} 60\,\% \src{Guilin 2025}{pp.60, 65}. These are model inputs. Measured
+bias and efficiency for a Torsen unit are in SAE 2002-01-1046, which is cited and not held \src{SAE 2002-01-1046}{}. No held document
+prints a relation for the helical unit's TBR, so \sheet{S08} step 7 takes it as a measured or supplier input and reports NOT\_RUN
+without one (RULINGS round 9, \S198(a)). A type~C unit is a centre differential with an asymmetric split, 58\,\% to the rear in the
+example Guilin shows \src{Guilin 2025}{p.42}; Chapter~\ref{ch:transferportal} picks it up.
+
+\section{Lockers and electronic LSDs}
+\label{sec:lsdactive}
+
+\emph{A locker} joins the two side gears through dogs, and its limit is the dog or clutch, not friction. Heavy-truck differential
+locks are usually dog clutches, which need the two shafts speed-matched before they engage. The upper limit of the engagement
+window depends on tooth geometry, chamfer angles, actuator force and material, and its lower bound is not zero, because
+the teeth have to find their slots \src{Johansson 2026}{pdf pp.5, 31--32}. That is the same engagement problem
+\sheet{S10} treats for gearbox dogs. A direction-sensitive locking differential is a variant studied for passenger cars
+\src{Carlsson 2011}{}.
+
+\emph{An electronic LSD} replaces the ramp with an actuator, so the clutch capacity follows a command instead of the input
+torque, and \sheet{S08} takes its capacity from \sheet{S12}. The clutch physics are Chapter~\ref{ch:wetclutch}'s and the
+actuators Chapter~\ref{ch:couplings}'s. Control belongs to the vehicle: the patents cover slip-based and cornering-corrected
+torque requests \srcs{\one{Villella 2008}{}; \one{Walter 2019}{}; \one{Woo 2021}{}}. What an eLSD buys has been measured in simulation
+only in the held set. Bozdemir and Todevski found an integrated ESC and eLSD better than ESC alone by a small margin at first,
+and by more once real actuator delays were modelled, with less yaw overshoot and more speed carried through the manoeuvre
+\src{Bozdemir 2013}{abstract, pdf p.5}. A pair of independent clutches goes one step further and can drive the outer wheel
+harder; Chapter~\ref{ch:couplings} covers that as torque vectoring.
+
+\section{Choosing and what remains open}
+\label{sec:lsdchoose}
+
+\begin{table}[h]
+\centering\small
+\caption{Limited-slip devices by what sets the locking torque.}
+\label{tab:lsdchoice}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.2\textwidth}p{0.24\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Device & Locking set by & Merit & Cost \\
+\midrule
+Viscous & Speed difference & Smooth; no effect while parking & Delay; temperature; degressive curve \\
+Ramp clutch & Input torque & Separate tuning on and off power & No lock at zero input; friction scatter \\
+Ramp clutch with preload & Input torque and spring & Some lock at zero input & ABS interference; low-torque handling \\
+Helical & Input torque & No plates to wear & No lock at zero input; no held measurement \\
+Locker & Dog engagement & Full lock & Speed match needed; no differentiation when engaged \\
+eLSD & Command & Any curve the controller asks for & Actuator, controls, and heat in the clutch \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a road car with ABS the table argues for low preload or a commanded clutch; for a race car the ramp angles are a setup
+tool. Whichever is chosen, the \sheet{S08} benchmark can only check the arithmetic: pack B1 holds no LSD description, so the TBR
+check on the B1 axle is NOT\_RUN, and the held checks are Gadola's TB pair and the formula tests. Before quoting a TBR for a
+preloaded unit, find out where its spring seats.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item An open differential splits torque equally, so the worse tyre sets both wheels. Real units have internal friction; held figures run from a TBR of 1.1 to 1.445, and \sheet{S08} stays with the ideal.
+\item Differential gears carry full torque and rarely move. Check them statically at $T_{\mathrm{axle,max}}$ and for fatigue on the differential-action spectrum, whose default is a placeholder.
+\item TBR $= (T_{\mathrm{case}} + T_{\mathrm{lock}})/(T_{\mathrm{case}} - T_{\mathrm{lock}})$ with $T_{\mathrm{lock}}$ the full wheel difference.
+\item At zero preload a ramp LSD has one TBR per direction, set by $n_f \mu r_m/(r_{\mathrm{ramp}}\tan\theta)$. On Gadola's case that is 2.45 on power, moving from 2.0 to 3.0 across his friction range.
+\item Preload adds to the ramp torque when the spring sits between the side gears, and the larger of the two governs when it is grounded to the case or the cross. \sheet{S08} reports both; they give 3.23 and 2.45 on the same case.
+\item Viscous units lock on speed difference, helical units on torque with no held measurement or relation, lockers through dogs that need speed matching, and eLSDs on command.
+\end{enumerate}

@@ -1,0 +1,967 @@
+{
+  "code": "B1",
+  "name": "Tremec TR-6060",
+  "variants": [
+    "Cadillac ATS-V",
+    "Cadillac CTS-V",
+    "Camaro SS",
+    "Camaro ZL1",
+    "Camaro ZL1 / 1LE",
+    "Challenger Hellcat",
+    "TR-6070 (7-speed, mention only)"
+  ],
+  "type": "6-speed manual, longitudinal, rear-wheel drive, dual overdrive",
+  "pack_version": "0.2",
+  "built_utc": "2026-10-31T07:52:03Z",
+  "values": {
+    "designation": {
+      "value": "TREMEC TR-6060 six-speed manual, rear-wheel drive, dual overdrive, longitudinal",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Maker designation 'TR-6060'. Sheet type line: 'Rear wheel drive, six-speed manual dual overdrive transmission'."
+    },
+    "supplier": {
+      "value": "TREMEC (Novi, Michigan, USA, per sheet address)",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Plant(s) not stated in S01."
+    },
+    "ratios_by_application": {
+      "value": {
+        "Cadillac ATS-V": [
+          2.66,
+          1.78,
+          1.3,
+          1.0,
+          0.8,
+          0.63
+        ],
+        "Cadillac CTS-V": [
+          2.66,
+          1.78,
+          1.3,
+          1.0,
+          0.8,
+          0.63
+        ],
+        "Camaro SS": [
+          2.66,
+          1.78,
+          1.3,
+          1.0,
+          0.74,
+          0.5
+        ],
+        "Camaro ZL1": [
+          2.29,
+          1.63,
+          1.21,
+          1.0,
+          0.82,
+          0.54
+        ],
+        "Camaro ZL1 / 1LE": [
+          2.29,
+          1.63,
+          1.21,
+          1.0,
+          0.82,
+          0.68
+        ],
+        "Challenger Hellcat": [
+          2.26,
+          1.58,
+          1.19,
+          1.0,
+          0.77,
+          0.63
+        ]
+      },
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Gears 1-6, as printed on S01 p.2. Column labels are applications without model years; years are NOT stated by Tremec."
+    },
+    "reverse_ratio_by_application": {
+      "value": {
+        "Cadillac ATS-V": 2.9,
+        "Cadillac CTS-V": 2.9,
+        "Camaro SS": 2.9,
+        "Camaro ZL1": 3.11,
+        "Camaro ZL1 / 1LE": 3.11,
+        "Challenger Hellcat": 2.9
+      },
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Reverse ratio per column, S01 p.2."
+    },
+    "max_input_torque_by_application": {
+      "value": {
+        "Cadillac ATS-V": 583,
+        "Cadillac CTS-V": 759,
+        "Camaro SS": 617,
+        "Camaro ZL1": 810,
+        "Camaro ZL1 / 1LE": 880,
+        "Challenger Hellcat": 880
+      },
+      "unit": "Nm",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "'Input Torque' row of S01 p.2 (lb-ft in sheet: 430/560/455/600/650/650). Sheet states alternative ratios 'may result in different maximum input torque'."
+    },
+    "max_input_torque_range": {
+      "value": [
+        583,
+        880
+      ],
+      "unit": "Nm",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Derived: min and max of the six published columns. Brief expected ~700 Nm class; sheet gives 583 to 880 Nm depending on ratio set."
+    },
+    "max_input_speed": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in S01; see Tremec on request"
+    },
+    "max_vehicle_mass_reference": {
+      "value": 2400,
+      "unit": "kg",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "'Maximum gross vehicle weight: 2,400 kg (5,291 lb). For reference only. Not applicable to a specific application.'"
+    },
+    "centre_distance": {
+      "value": 85,
+      "unit": "mm",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Main/countershaft centre distance."
+    },
+    "overall_length": {
+      "value": 813,
+      "unit": "mm",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "mass_wet": {
+      "value": 66.3,
+      "unit": "kg",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "'Wet: 66.3 kg (146.2 lb)'. Fill included; flywheel/clutch not included (not stated)."
+    },
+    "mass_dry": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "housing_material": {
+      "value": "Die-cast aluminium alloy; three-piece 'end load design' housing; integrated clutch housing",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "synchroniser_type": {
+      "value": "Double- and triple-cone; hybrid and sintered-bronze friction material; anti-friction ball struts; fine-pitch splines",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Brief asked for triple-cone detail: Tremec says 'double-cone and triple-cone synchronizers on all gears' without naming which gears."
+    },
+    "synchroniser_cone_count_by_gear": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in Tremec sheet. The FG Falcon launch documentation (cited by Wikipedia, S12) reportedly says triple cone on 1st/2nd and double on the rest; that primary document was not retrieved."
+    },
+    "gear_construction": {
+      "value": "Two-piece gears with laser-welded clutch-teeth rings; advanced asymmetric clutch teeth on 2nd and 3rd; all speed gears on needle bearings",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "bearings": {
+      "value": "Taper roller and cylindrical roller bearings; triple-supported output shaft and countershaft",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "shift_system": {
+      "value": "Mechanical shift; multiple shifter locations; spring-loaded anti-friction roller with broached forward/reverse detent grooves on mainshaft; vehicle-speed-controlled reverse lockout (shown on shift pattern)",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Cable vs rod actuation is vehicle-specific, not stated."
+    },
+    "number_of_synchronisers": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public (six forward gears plus reverse; reverse sync status not stated in S01)"
+    },
+    "pump_type": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public (splash/pressure lubrication scheme not stated)"
+    },
+    "lubricant_type_tremec": {
+      "value": "Dexron III ATF",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "fluid_fill_tremec": {
+      "value": 3.45,
+      "unit": "L",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "'approximate'; 7.29 pt"
+    },
+    "fluid_by_application": {
+      "value": {
+        "Camaro SS/ZL1 2012 (GM)": "Manual Transmission Fluid, GM P/N 88861800 (V8)",
+        "Cadillac CTS-V 2012 (GM)": "Manual Transmission Fluid, GM P/N 88861800",
+        "Shelby GT500 2013 (Ford)": "Motorcraft MERCON V ATF (XT-5-QM)"
+      },
+      "unit": "-",
+      "source": "B1-S04,B1-S06,B1-S08",
+      "confidence": "High",
+      "note": "Owner's manual fluid tables. Grade differs from Tremec's 'Dexron III' line."
+    },
+    "fluid_fill_by_application": {
+      "value": {
+        "Camaro SS 2012 (V8 manual)": 3.9,
+        "Camaro ZL1 2012 (manual)": 4.4,
+        "Cadillac CTS-V 2012 (6.2 manual)": 3.8,
+        "Shelby GT500 2013 (no cooler)": 3.4,
+        "Shelby GT500 2013 (with transmission cooler)": 3.9
+      },
+      "unit": "L",
+      "source": "B1-S04,B1-S06,B1-S08",
+      "confidence": "High",
+      "note": "Service refill capacities from the manuals (GM 12-3 table; Ford 3.6 qt/4.1 qt). 2010 Camaro V8 manual also 3.9 L (S05). All exceed Tremec's 3.45 L: see pack_report conflicts."
+    },
+    "service_interval": {
+      "value": null,
+      "unit": "km",
+      "source": "",
+      "confidence": "",
+      "note": "not stated: GM Camaro manual says it is not necessary to check manual transmission fluid level; no change interval found in the manuals read"
+    },
+    "cooler": {
+      "value": "Optional thermostatically controlled air-to-oil transmission cooler (SVT Track Pack) on 2013 GT500; none standard",
+      "unit": "-",
+      "source": "B1-S08",
+      "confidence": "Medium-high",
+      "note": "GM applications: none stated in manuals read."
+    },
+    "power_take_off": {
+      "value": "No",
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "torque_density_by_application": {
+      "value": {
+        "Cadillac ATS-V": 8.79,
+        "Cadillac CTS-V": 11.45,
+        "Camaro SS": 9.31,
+        "Camaro ZL1": 12.22,
+        "Camaro ZL1 / 1LE": 13.27,
+        "Challenger Hellcat": 13.27
+      },
+      "unit": "Nm/kg",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Derived: input-torque rating / 66.3 kg wet mass. Mass is the one published figure, applied to all ratio sets."
+    },
+    "overall_spread_by_application": {
+      "value": {
+        "Cadillac ATS-V": 4.222,
+        "Cadillac CTS-V": 4.222,
+        "Camaro SS": 5.32,
+        "Camaro ZL1": 4.241,
+        "Camaro ZL1 / 1LE": 3.368,
+        "Challenger Hellcat": 3.587
+      },
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Derived: 1st/6th gear ratio, computed in Python."
+    },
+    "step_sizes_by_application": {
+      "value": {
+        "Cadillac ATS-V": [
+          1.494,
+          1.369,
+          1.3,
+          1.25,
+          1.27
+        ],
+        "Cadillac CTS-V": [
+          1.494,
+          1.369,
+          1.3,
+          1.25,
+          1.27
+        ],
+        "Camaro SS": [
+          1.494,
+          1.369,
+          1.3,
+          1.351,
+          1.48
+        ],
+        "Camaro ZL1": [
+          1.405,
+          1.347,
+          1.21,
+          1.22,
+          1.519
+        ],
+        "Camaro ZL1 / 1LE": [
+          1.405,
+          1.347,
+          1.21,
+          1.22,
+          1.206
+        ],
+        "Challenger Hellcat": [
+          1.43,
+          1.328,
+          1.19,
+          1.299,
+          1.222
+        ]
+      },
+      "unit": "-",
+      "source": "B1-S01",
+      "confidence": "High",
+      "note": "Derived: g(i)/g(i+1) for i=1..5, computed in Python, rounded 3 dp."
+    },
+    "ratios_GT500_2013": {
+      "value": [
+        2.66,
+        1.82,
+        1.3,
+        1.0,
+        0.77,
+        0.5
+      ],
+      "unit": "-",
+      "source": "B1-S08",
+      "confidence": "Medium-high",
+      "note": "Ford supplement p.7 'Gear ratios'; first/second differ from the Tremec 'Camaro' columns. Reverse 2.90. Host caveat see S08."
+    },
+    "ratios_Camaro_SS_2018_EU": {
+      "value": [
+        2.66,
+        1.78,
+        1.3,
+        1.0,
+        0.74,
+        0.5
+      ],
+      "unit": "-",
+      "source": "B1-S07",
+      "confidence": "High",
+      "note": "GM Europe technical data, 6.2L manual column: 2.66/1.78/1.30/1.00/0.74/0.50, reverse 2.90; matches the Tremec 'Camaro SS' column."
+    },
+    "final_drive_options_seen": {
+      "value": {
+        "Camaro SS 2018 EU (6.2 manual)": 3.73,
+        "Shelby GT500 2013": 3.31,
+        "Camaro ZL1 2019 manual": 3.73,
+        "Camaro ZL1 2019 automatic (not a TR-6060 car)": 2.85
+      },
+      "unit": "-",
+      "source": "B1-S07,B1-S08,B1-S13",
+      "confidence": "High",
+      "note": "Only two final-drive ratios could be sourced from primary documents. Pass 2: ZL1 2019 manual 3.73 (S13, Medium: product-guide mirror)."
+    },
+    "efficiency": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public; no ANL/ORNL map found for the TR-6060"
+    },
+    "shift_times": {
+      "value": null,
+      "unit": "ms",
+      "source": "",
+      "confidence": "",
+      "note": "not applicable/not public for a manual box"
+    },
+    "durability_NVH_claims": {
+      "value": "Marketing statements only: 'seamless shifting', 'short throws', 'smooth gear synchronization'",
+      "unit": "-",
+      "source": "B1-S02",
+      "confidence": "Low",
+      "note": "No quantified NVH or durability figure published."
+    },
+    "cost_teardown": {
+      "value": null,
+      "unit": "USD",
+      "source": "",
+      "confidence": "",
+      "note": "not public; no EPA/FEV/ICCT teardown found for the TR-6060"
+    },
+    "production_years": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "Tremec states none. Applications are listed from 2007 (GT500) per Wikipedia (S12) only; not recorded as a value."
+    },
+    "related_unit_TR6070": {
+      "value": {
+        "type": "7-speed RWD manual built on the TR-6060",
+        "centre_distance_mm": 85,
+        "overall_length_mm": 782,
+        "mass_wet_kg": 65.2,
+        "max_gear_spread_up_to": 6.33,
+        "synchronisers": "double/triple cone, carbon + sintered bronze hybrid on all forward gears"
+      },
+      "unit": "-",
+      "source": "B1-S03",
+      "confidence": "High",
+      "note": "Mention only, per brief: TR-6070 is a different unit."
+    },
+    "max_engine_torque_by_application_Nm": {
+      "value": {
+        "Camaro SS 2018 EU (LT1)": 617,
+        "Shelby GT500 2013 (5.8 SC)": 855.5,
+        "Camaro ZL1 2012 (LSA)": 754,
+        "Camaro ZL1 2019 (LT4)": 868
+      },
+      "unit": "Nm",
+      "source": "B1-S07,B1-S08,B1-S10,B1-S13",
+      "confidence": "Medium",
+      "note": "617 Nm High (S07); 631 lb-ft = 855.5 Nm Medium-high (S08, converted at 1.35582 Nm per lb-ft); ZL1 754 Nm is Low (trade press S10). Pass 2: ZL1 2019 868 Nm (650 lb-ft) from the GM product guide mirror (S13, Medium)."
+    },
+    "gt350_transmission_note": {
+      "value": {
+        "gearbox": "Tremec TR-3160 six-speed manual (not TR-6060)",
+        "ratios": [
+          3.253,
+          2.233,
+          1.611,
+          1.243,
+          1.0,
+          0.629
+        ],
+        "final_drive": 3.73,
+        "engine_torque_Nm_DERIVED": 581.6,
+        "curb_weight_lb": {
+          "GT350": 3760,
+          "GT350_Track": 3791,
+          "GT350R": 3655,
+          "GT350R_Electronics": 3703
+        },
+        "tyres": {
+          "GT350": "F 295/35ZR19, R 305/35ZR19",
+          "GT350R": "F 305/30ZR19, R 315/30ZR19"
+        }
+      },
+      "unit": "mixed",
+      "source": "B1-S14",
+      "confidence": "Medium",
+      "note": "The assignment named the 2015+ Mustang GT350 as a TR-6060 application, but Ford's own spec sheet names the TR-3160. The GT350 is therefore NOT added to applications; its data is kept here for the TR-3160 pack that may exist. Read via summariser (no MD5). 429 lb-ft x 1.3558 = 581.7 Nm (DERIVED); curb 3,760 lb = 1705.5 kg (DERIVED)."
+    },
+    "camaro_zl1_2019_spec": {
+      "value": {
+        "engine": "6.2 L LT4 supercharged V8",
+        "power_kW": 485,
+        "torque_Nm": 868,
+        "final_drive_manual": 3.73,
+        "curb_weight_kg_manual_coupe": 1761,
+        "curb_weight_kg_automatic_coupe": 1789,
+        "tyres": "F 285/30ZR20, R 305/30ZR20",
+        "gearbox": "TREMEC six-speed manual with Active Rev Match (TR-6060 designation not printed)"
+      },
+      "unit": "mixed",
+      "source": "B1-S13",
+      "confidence": "Medium",
+      "note": "Mirror of a GM product guide, read via summariser; the 650 hp / 650 lb-ft / 3883 lb figures are printed in US units with SI beside them. ZL1 gear ratios and fluid capacity are not in the guide."
+    },
+    "tyre_size_camaro_ss": {
+      "value": {
+        "front": "245/40R20",
+        "rear": "275/35R20"
+      },
+      "unit": "-",
+      "source": "B1-S19",
+      "confidence": "Medium",
+      "note": "Tyre-maker fitment page for the 2017 Camaro SS lists \"Front: 245/40R20, Rear: 275/35R20\" (staggered). Not an OEM document; other model years (2016, 2018-2023) and the 1LE/18-inch variants were not checked. No GM primary found: GM Europe technical data (B1-S07) has no tyre sizes."
+    },
+    "tyre_size_camaro_zl1": {
+      "value": {
+        "ZL1 (2019)": {
+          "front": "285/30ZR20",
+          "rear": "305/30ZR20"
+        },
+        "ZL1 1LE (2019)": {
+          "front": "305/30R19",
+          "rear": "325/30R19"
+        }
+      },
+      "unit": "-",
+      "source": "B1-S13",
+      "confidence": "Medium",
+      "note": "From the 2019 ZL1 product guide mirror (same document as B1-S13; local copy 94806 bytes, 5 pp, md5 ea2be3280ebc1cd57bb45cd29261aaba). Standard ZL1 sizes already in applications; the 1LE sizes are new. Mirror host is not GM."
+    },
+    "rolling_circumference_camaro_tyres_mm": {
+      "value": {
+        "245/40R20": 2147,
+        "275/35R20": 2135,
+        "285/30R20": 2074,
+        "305/30R20": 2111,
+        "305/30R19": 2034,
+        "325/30R19": 2071
+      },
+      "unit": "mm",
+      "source": "B1-S22",
+      "confidence": "Medium-high",
+      "note": "Continental data book values at 60 km/h (library/tyre_revs_per_km.csv). ZR speed codes dropped; 305/30R19 and 325/30R19 (ZL1 1LE) are read from the same table. Maker data, not ETRTO; cross-check against Stellantis revs/km for five Charger sizes: -1.0 % to +0.6 %."
+    },
+    "engine_peak_LT1_camaro_ss_EU_spec": {
+      "value": {
+        "torque_Nm": 617,
+        "torque_rpm": 4600,
+        "power_kW": 333,
+        "power_PS": 453,
+        "power_rpm": 5700
+      },
+      "unit": "mixed",
+      "source": "B1-S07",
+      "confidence": "High",
+      "note": "GM Europe technical data (Camaro 6.2 V8): \"333/453 @ 5700 min-1; 617 Nm @ 4600 min-1\". EU-rated (kW/PS), not SAE. US SAE rating of the same engine (455 hp, 455 lb-ft) was not found in a GM primary; EPA test-car list carries rated horsepower 455 for the SS (no rpm). Existing pack value engine_torque_Nm 617 is unchanged."
+    },
+    "engine_full_load_curve_camaro_ss_LT1": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public: GM publishes peak points only. GM Powered Solutions sheet for the LT4 shows the dyno chart as an image placeholder. No dyno-independent numeric curve found (trade-press/dyno curves deliberately not used). Use peak point engine_peak_LT1_camaro_ss_EU_spec."
+    },
+    "engine_peak_LT4_camaro_zl1": {
+      "value": {
+        "torque_lbft": 650,
+        "torque_Nm_from_lbft_derived": 881,
+        "torque_rpm": 3600,
+        "power_hp": 650,
+        "power_kW": 485,
+        "power_rpm": 6400
+      },
+      "unit": "mixed",
+      "source": "B1-S20,B1-S13",
+      "confidence": "High",
+      "note": "GM Powered Solutions LT4 sheet (SAE J1349): 650 hp (485 kW) @ 6400 rpm, 650 lb-ft (881 Nm) @ 3600 rpm. The 2019 ZL1 product guide (B1-S13) prints 650 lb-ft / 868 Nm @ 3600 and 650 hp / 485 kW @ 6400. CONFLICT: 868 Nm is not 650 lb-ft (650 x 1.35582 = 881.3 Nm; 868 Nm = 640 lb-ft). Existing pack values 868 Nm (applications, camaro_zl1_2019_spec) left unchanged; 881 Nm is the arithmetic equivalent of the SAE lb-ft figure."
+    },
+    "engine_full_load_curve_camaro_zl1_LT4": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public as numbers; GM sheet shows a chart image only. Peak point in engine_peak_LT4_camaro_zl1."
+    },
+    "n_max_LT4_engine": {
+      "value": 6600,
+      "unit": "rpm",
+      "source": "B1-S20",
+      "confidence": "Medium-high",
+      "note": "GM Powered Solutions sheet: \"Maximum engine speed: 6600 RPM\", engine-level and application-dependent (\"information may vary with application\"). Camaro ZL1 vehicle fuel-cut/redline was not found in a GM vehicle document."
+    },
+    "n_max_LT1_camaro_ss": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public: no GM vehicle or engine document with the LT1 redline/fuel-cut speed found in the sources read (GM Europe technical data and owner manuals do not print it)."
+    },
+    "n_idle_camaro_LT1_LT4": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in the documents read."
+    },
+    "n_launch_range_camaro_zl1_custom_launch_control": {
+      "value": {
+        "manual": [
+          1800,
+          4000
+        ],
+        "automatic": [
+          800,
+          2400
+        ]
+      },
+      "unit": "rpm",
+      "source": "B1-S21",
+      "confidence": "High",
+      "note": "ZL1 Custom Launch Control adjustable Launch RPM range, 2017 Camaro High Performance Owner Manual Supplement p.20 (example setting 3500 rpm). Candidate for S01 engine.n_launch."
+    },
+    "epa_road_load_camaro_ss_manual": {
+      "value": {
+        "LT1 6.2 L, 6-speed manual, 3.73 axle; same test vehicle MY2016-2018": {
+          "model_year": 2016,
+          "represented_model": "CAMARO",
+          "test_vehicle_id": "621GFE2116",
+          "ETW_lb": 4000.0,
+          "ETW_kg_derived": 1814.0,
+          "axle_ratio_epa": 3.73,
+          "N_V_epa": 23.4,
+          "rated_hp_epa": 455.0,
+          "A_lbf": 36.88,
+          "B_lbf_per_mph": 0.5551,
+          "C_lbf_per_mph2": 0.01826,
+          "SI_derived": {
+            "A_N": 164.05,
+            "B_N_per_ms": 5.523,
+            "C_N_per_ms2": 0.4064
+          },
+          "test_numbers": [
+            "GGMX10038950",
+            "GGMX10038951",
+            "GGMX10038952"
+          ],
+          "test_procedures": [
+            "Federal fuel 3-day exhaust",
+            "HWFE",
+            "US06"
+          ],
+          "file_rows": [
+            1856,
+            1857,
+            1858
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2016-07/16tstcar.csv"
+        },
+        "LT1 6.2 L, 6-speed manual, 3.73 axle; same test vehicle MY2019-2023 (rows re-checked in MY2023 list, B1-S18, file rows 1418-1419)": {
+          "model_year": 2019,
+          "represented_model": "CAMARO",
+          "test_vehicle_id": "621GFE2142",
+          "ETW_lb": 4000.0,
+          "ETW_kg_derived": 1814.0,
+          "axle_ratio_epa": 3.73,
+          "N_V_epa": 23.4,
+          "rated_hp_epa": 455.0,
+          "A_lbf": 37.51,
+          "B_lbf_per_mph": 0.5506,
+          "C_lbf_per_mph2": 0.01843,
+          "SI_derived": {
+            "A_N": 166.85,
+            "B_N_per_ms": 5.479,
+            "C_N_per_ms2": 0.4102
+          },
+          "test_numbers": [
+            "KGMX10054474",
+            "KGMX10054476"
+          ],
+          "test_procedures": [
+            "HWFE",
+            "Federal fuel 3-day exhaust"
+          ],
+          "file_rows": [
+            1515,
+            1516
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2020-10/19tstcar-2020-10-02.xlsx"
+        }
+      },
+      "unit": "lbf, lbf/mph, lbf/mph**2",
+      "source": "B1-S15,B1-S16,B1-S17,B1-S18",
+      "confidence": "High",
+      "note": "EPA Test Car List \"Target Coef A/B/C\" (dynamometer target road load; \"Set Coef\" columns are the dyno settings and are not used). Rows chosen: manual, 6.2 L, 455 hp. test_vehicle_id 621GFE2116 (MY2016-2018 coefficients) was replaced by 621GFE2142 from MY2019 (coefficients changed by +0.6 lbf in A). ETW 4000 lb is the 4000-lb class (curb 3658 lb + 300 lb). Rows listed are the Federal fuel 3-day/HWFE (and US06 in MY2016) rows; US06 rows carry the same coefficients. SI conversion is derived: N = lbf x 4.44822; N s/m = (lbf/mph) x 4.44822/0.44704; N s2/m2 = (lbf/mph2) x 4.44822/0.44704^2. EPA gives no Cd x A."
+    },
+    "epa_road_load_camaro_zl1_manual": {
+      "value": {
+        "ETW 4250 lb class (coupe, curb 3883 lb + 300 lb; assignment inferred)": {
+          "model_year": 2017,
+          "represented_model": "CAMARO",
+          "test_vehicle_id": "621HFV2805",
+          "ETW_lb": 4250.0,
+          "ETW_kg_derived": 1928.0,
+          "axle_ratio_epa": 3.73,
+          "N_V_epa": 25.7,
+          "rated_hp_epa": 650.0,
+          "A_lbf": 55.97,
+          "B_lbf_per_mph": 0.3848,
+          "C_lbf_per_mph2": 0.02156,
+          "SI_derived": {
+            "A_N": 248.97,
+            "B_N_per_ms": 3.829,
+            "C_N_per_ms2": 0.4799
+          },
+          "test_numbers": [
+            "HGMX10044758",
+            "HGMX10044759"
+          ],
+          "test_procedures": [
+            "HWFE",
+            "Federal fuel 3-day exhaust"
+          ],
+          "file_rows": [
+            1645,
+            1646
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2018-06/17tstcar-2018-05-30.xlsx"
+        },
+        "ETW 4500 lb class (convertible, curb 4113 lb + 300 lb; assignment inferred)": {
+          "model_year": 2017,
+          "represented_model": "CAMARO",
+          "test_vehicle_id": "621HFV2805",
+          "ETW_lb": 4500.0,
+          "ETW_kg_derived": 2041.0,
+          "axle_ratio_epa": 3.73,
+          "N_V_epa": 25.7,
+          "rated_hp_epa": 650.0,
+          "A_lbf": 57.85,
+          "B_lbf_per_mph": 0.391,
+          "C_lbf_per_mph2": 0.02155,
+          "SI_derived": {
+            "A_N": 257.33,
+            "B_N_per_ms": 3.891,
+            "C_N_per_ms2": 0.4797
+          },
+          "test_numbers": [
+            "HGMX10044756",
+            "HGMX10044757"
+          ],
+          "test_procedures": [
+            "Federal fuel 3-day exhaust",
+            "HWFE"
+          ],
+          "file_rows": [
+            1643,
+            1644
+          ],
+          "source_file": "https://www.epa.gov/sites/default/files/2018-06/17tstcar-2018-05-30.xlsx"
+        }
+      },
+      "unit": "lbf, lbf/mph, lbf/mph**2",
+      "source": "B1-S16,B1-S18",
+      "confidence": "High",
+      "note": "EPA test vehicle 621HFV2805 (LT4 6.2 SC, 650 hp, 6-speed manual, 3.73 axle, N/V 25.7); first appears in the MY2017 list (B1-S16, file rows 1643-1646) and is unchanged through MY2023 (B1-S18, rows 1430-1433). The coupe/convertible assignment of the two ETW classes is an inference from the ZL1 curb weights in B1-S13 plus 300 lb; EPA does not label the body style."
+    },
+    "cd_times_a_camaro": {
+      "value": null,
+      "unit": "m2",
+      "source": "",
+      "confidence": "",
+      "note": "not found: no GM document read prints Cd or frontal area for the 6th-generation Camaro; use the EPA coefficients above. (Trade-press Cd figures not used.)"
+    },
+    "kerb_mass_camaro_by_variant": {
+      "value": {
+        "SS/6.2 V8 coupe manual, EU spec (B1-S07)": 1659,
+        "ZL1 coupe manual (B1-S13)": 1761,
+        "ZL1 coupe automatic": 1789,
+        "ZL1 convertible manual": 1866,
+        "ZL1 convertible automatic": 1882,
+        "ZL1 1LE coupe (est. in the guide)": 1732
+      },
+      "unit": "kg",
+      "source": "B1-S07,B1-S13",
+      "confidence": "Medium-high",
+      "note": "Re-listing for S01 of curb weights already quoted in applications: S07 \"Curb weight\" for the 6.2 V8 coupe 1659 kg (EU, mass in running order 1734 kg); S13 curb weights 3883/3944/4113/4148/3820 lb with kg beside them. US SS curb weight not found in a GM primary."
+    },
+    "gvw_camaro": {
+      "value": {
+        "6.2 V8 coupe, EU: max permissible laden mass": 1844
+      },
+      "unit": "kg",
+      "source": "B1-S07",
+      "confidence": "High",
+      "note": "GM Europe technical data row \"Max. permissible laden mass (kg)\" for the 6.2 V8 coupe column. US GVWR for SS and ZL1 not found in the documents read (it is on the door label)."
+    },
+    "wheelbase_camaro": {
+      "value": {
+        "6.2 V8 coupe (EU data)": 2812,
+        "ZL1 (110.7 in)": 2811
+      },
+      "unit": "mm",
+      "source": "B1-S07,B1-S13",
+      "confidence": "High",
+      "note": "S07 prints 2812 mm for the V8 column and 2811 mm for the 2.0 column; S13 prints 110.7 in / 2811 mm for the ZL1."
+    },
+    "v_max_camaro_6p2_EU": {
+      "value": 290,
+      "unit": "km/h",
+      "source": "B1-S07",
+      "confidence": "Medium",
+      "note": "GM Europe technical data \"Top speed\" for the 6.2 V8 coupe (290 km/h; convertible 250 km/h). Printed as is; likely a governed/homologation figure for Europe, not a limiter statement."
+    },
+    "first_gear_speed_at_redline_published": {
+      "value": null,
+      "unit": "km/h",
+      "source": "",
+      "confidence": "",
+      "note": "not published in any document read."
+    },
+    "first_gear_speed_at_n_max_derived_zl1": {
+      "value": 97.9,
+      "unit": "km/h",
+      "source": "B1-S20,B1-S22,B1-S01,B1-S13",
+      "confidence": "Low",
+      "note": "DERIVED, not published: v = n x C_roll / (i1 x i_fd) x 0.06 with n = 6600 rpm (engine-level maximum, B1-S20), C_roll = 2.111 m (Continental 305/30R20 rolling circumference at 60 km/h, B1-S22), i1 = 2.29 (Tremec ZL1 column, B1-S01), i_fd = 3.73 (B1-S13). Real fuel-cut speed in the car may differ; tyre growth and slip not included."
+    },
+    "topup_2026-10-31_new_keys": {
+      "value": [
+        "cd_times_a_camaro",
+        "engine_full_load_curve_camaro_ss_LT1",
+        "engine_full_load_curve_camaro_zl1_LT4",
+        "engine_peak_LT1_camaro_ss_EU_spec",
+        "engine_peak_LT4_camaro_zl1",
+        "epa_road_load_camaro_ss_manual",
+        "epa_road_load_camaro_zl1_manual",
+        "first_gear_speed_at_n_max_derived_zl1",
+        "first_gear_speed_at_redline_published",
+        "gvw_camaro",
+        "kerb_mass_camaro_by_variant",
+        "n_idle_camaro_LT1_LT4",
+        "n_launch_range_camaro_zl1_custom_launch_control",
+        "n_max_LT1_camaro_ss",
+        "n_max_LT4_engine",
+        "rolling_circumference_camaro_tyres_mm",
+        "tyre_size_camaro_ss",
+        "tyre_size_camaro_zl1",
+        "v_max_camaro_6p2_EU",
+        "wheelbase_camaro",
+        "topup_2026-10-31_new_keys"
+      ],
+      "unit": "-",
+      "source": "B1-S15",
+      "confidence": "High",
+      "note": "Added 2026-10-31 by data-gathering top-up (BACKLOG 21). Existing values untouched; this list names the new leaves."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Chevrolet Camaro SS coupe, 2016-2018 model years, Europe spec (LT1 6.2 V8, 6-speed manual)",
+      "engine": "6.2 L LT1 V8",
+      "engine_torque_Nm": 617,
+      "engine_power_kW": 333,
+      "kerb_mass_kg": 1659,
+      "tyre_size": null,
+      "final_drive": 3.73,
+      "drive": "RWD, longitudinal",
+      "gear_ratios": [
+        2.66,
+        1.78,
+        1.3,
+        1.0,
+        0.74,
+        0.5
+      ],
+      "source": "B1-S07",
+      "note": "Kerb 'Curb weight' 1659 kg; mass in running order 1734 kg; weight distribution 54/46; tyre size not in S07."
+    },
+    {
+      "vehicle": "Ford Mustang Shelby GT500, 2013 model year (5.8 L supercharged V8, TR6060)",
+      "engine": "5.8 L DOHC supercharged V8",
+      "engine_torque_Nm": 855.5,
+      "engine_power_kW": 493.7,
+      "kerb_mass_kg": null,
+      "tyre_size": "F P265/40-19, R P285/35-20",
+      "final_drive": 3.31,
+      "drive": "RWD, longitudinal",
+      "gear_ratios": [
+        2.66,
+        1.82,
+        1.3,
+        1.0,
+        0.77,
+        0.5
+      ],
+      "source": "B1-S08",
+      "note": "631 lb-ft @4000, 662 hp @6500 (SAE); kerb mass not in supplement (S08)."
+    },
+    {
+      "vehicle": "Chevrolet Camaro ZL1, 2012 model year (6.2 L LSA supercharged V8, manual)",
+      "engine": "6.2 L LSA SC V8",
+      "engine_torque_Nm": 754,
+      "engine_power_kW": 427,
+      "kerb_mass_kg": 1869,
+      "tyre_size": "F 285/35ZR20, R 305/35ZR20 (sizes listed in S04 tyre section; trim assignment inferred)",
+      "final_drive": null,
+      "drive": "RWD, longitudinal",
+      "gear_ratios": null,
+      "source": "B1-S04,B1-S10",
+      "note": "Torque 556 lb-ft (754 Nm), 580 hp (427 kW) and 4,120 lb (1869 kg) are Low (trade press, S10). Axle ratio not found in any primary."
+    },
+    {
+      "vehicle": "Cadillac CTS-V, 2012 model year (6.2 L LSA supercharged V8, 6-speed manual)",
+      "engine": "6.2 L LSA SC V8",
+      "engine_torque_Nm": null,
+      "engine_power_kW": null,
+      "kerb_mass_kg": null,
+      "tyre_size": "F 255/40ZR19, R 285/35ZR19 (sizes listed in S06; assignment to CTS-V inferred)",
+      "final_drive": null,
+      "drive": "RWD, longitudinal",
+      "gear_ratios": [
+        2.66,
+        1.78,
+        1.3,
+        1.0,
+        0.8,
+        0.63
+      ],
+      "source": "B1-S01,B1-S06",
+      "note": "Ratios and 759 Nm rating from Tremec 'Cadillac CTS-V' column. Engine torque, kerb mass, axle ratio not in manual."
+    },
+    {
+      "vehicle": "Dodge Challenger SRT Hellcat (6-speed manual)",
+      "engine": "6.2 L supercharged Hemi V8",
+      "engine_torque_Nm": null,
+      "engine_power_kW": null,
+      "kerb_mass_kg": null,
+      "tyre_size": null,
+      "final_drive": null,
+      "drive": "RWD, longitudinal",
+      "gear_ratios": [
+        2.26,
+        1.58,
+        1.19,
+        1.0,
+        0.77,
+        0.63
+      ],
+      "source": "B1-S01,B1-S11",
+      "note": "Only the Tremec column (880 Nm rating) is public; press kit CAPTCHA-gated."
+    },
+    {
+      "vehicle": "Chevrolet Camaro ZL1, 2019 model year (6.2 L LT4 supercharged V8, 6-speed manual)",
+      "engine": "6.2 L LT4 SC V8",
+      "engine_torque_Nm": 868,
+      "engine_power_kW": 485,
+      "kerb_mass_kg": 1761,
+      "tyre_size": "F 285/30ZR20, R 305/30ZR20",
+      "final_drive": 3.73,
+      "drive": "RWD, longitudinal",
+      "gear_ratios": null,
+      "source": "B1-S13",
+      "note": "First application with kerb mass, tyre size and final drive from one document (a mirror of the GM product guide, Medium). Ratios not printed there; the Tremec 'Camaro ZL1' column in S01 is the only ratio source and its model years are unstated. Curb 3883 lb coupe with manual."
+    }
+  ],
+  "sources_file": "sources.csv"
+}

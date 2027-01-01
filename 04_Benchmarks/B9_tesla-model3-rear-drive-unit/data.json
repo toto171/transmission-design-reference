@@ -1,0 +1,1162 @@
+{
+  "code": "B9",
+  "name": "Tesla Model 3 rear drive unit",
+  "variants": [
+    "Model 3 RWD (3DU, rear)",
+    "Long Range RWD",
+    "Standard Range Plus RWD",
+    "4DU (newer rear unit, service manual)"
+  ],
+  "type": "single-speed EV reducer, transverse rear",
+  "pack_version": "0.2",
+  "built_utc": "2026-10-31T07:49:35Z",
+  "values": {
+    "final_drive_ratio_overall": {
+      "value": {
+        "EPA_MY2017_2018_Long_Range_RWD_and_AWD": 9.0,
+        "EPA_MY2019_Standard_Range_Plus_Mid_Range_RWD_and_MY2020_most_AWD": 9.04,
+        "from_tooth_counts_DERIVED": 9.0363
+      },
+      "unit": "-",
+      "source": "B9-S06;B9-S07;B9-S08;B9-S09;B9-S19",
+      "confidence": "High",
+      "note": "EPA test-car 'Axle Ratio' field (government): 9 for the 2017/2018 Long Range RWD and AWD test vehicles, 9.04 for 2019 SR/SR+/MR RWD and 2020 AWD (one 2020 AWD Performance test vehicle with 19 in wheels lists 9). Pass-1 value 9.0 came from trade press quoting the owner's manual ('9:1'). Teeth-derived 9.0363 (InsideEVs, Low) matches 9.04. The field is rounded to 0.01 so 9.0 vs 9.04 may be a rounding or a real running change; EPA does not say."
+    },
+    "stage_ratios": {
+      "value": [
+        2.6129,
+        3.4583
+      ],
+      "unit": "-",
+      "source": "B9-S19",
+      "confidence": "Low",
+      "note": "DERIVED in code from tooth counts: 81/31 = 2.6129, 83/24 = 3.4583, product 9.0363. Tooth counts come from a video timeline summarised by trade press (not verified against a teardown report)."
+    },
+    "motor_peak_torque": {
+      "value": 416,
+      "unit": "Nm",
+      "source": "B9-S01",
+      "confidence": "Low",
+      "note": "307 lb-ft x 1.3558 = 416.2 Nm (DERIVED conversion) for the 2017 launch RWD car; Tesla confirmed 307 lb-ft Pass 2 cross-check: DOE/AAM table gives 3669 Nm at the axle for a Model 3 EDU; /9.04 = 405.9 Nm and /9.0 = 407.7 Nm motor-equivalent (DERIVED, ignores losses); ICEM 2022 benchmark requires Tmax > 430 Nm (front-axle motor model)."
+    },
+    "motor_peak_power": {
+      "value": 202,
+      "unit": "kW",
+      "source": "B9-S01",
+      "confidence": "Low",
+      "note": "Article: 'Tesla says our 271 hp figure is the correct one'. 271 hp x 0.7457 = 202 kW (DERIVED, assumes mechanical hp); article also quotes 165 kW which Tesla said was not the final figure Pass 2: DOE/AAM table EDU peak power 211 kW; EPA rated horsepower for 2019 SR/SR+ RWD 282 hp = 210.3 kW, Mid Range 270 hp = 201.3 kW (DERIVED), 2017/2018 Long Range 258 hp = 192.4 kW. See key epa_test_car_data."
+    },
+    "motor_type": {
+      "value": "Interior permanent magnet (PM) synchronous motor, single-barrier V-shape rotor with iron ribs, 3 pole pairs, 54 stator slots, NdFeB magnets (BMN-52UH in the model); inverter SiC MOSFET, integrated 3-in-1",
+      "unit": "-",
+      "source": "B9-S10;B9-S13;B9-S12",
+      "confidence": "Medium",
+      "note": "DOE/AAM benchmark table lists motor topology PM and SiC MOSFET inverter (Medium-high); pole/slot geometry from thesis and IEEE paper models of the Model 3 motor (Medium). InsideEVs calls the rear motor 'IPM-SynRM' (Low). The model geometry is of the Model 3 motor in general (ICEM 2022 says front-axle), not confirmed for the rear unit."
+    },
+    "drive_unit_mass": {
+      "value": 91,
+      "unit": "kg",
+      "source": "B9-S10",
+      "confidence": "Medium-high",
+      "note": "AAM benchmark table, Tesla Model 3 EDU mass 91 kg (3-in-1: motor, inverter, gearbox). Electrek: whole drive unit 'just under 200 lbs' (= 90.7 kg DERIVED), consistent but Low and variant unstated."
+    },
+    "gearbox_portion_mass": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public: the DOE table gives only the whole 3-in-1 EDU mass (91 kg)."
+    },
+    "gear_tooth_counts": {
+      "value": {
+        "input_shaft": 31,
+        "countershaft_gear": 81,
+        "countershaft_pinion": 24,
+        "ring_gear": 83
+      },
+      "unit": "teeth",
+      "source": "B9-S19",
+      "confidence": "Low",
+      "note": "From a teardown video timeline as summarised by InsideEVs; not stated which unit (rear 3DU assumed from the 9.0363 ratio matching EPA). Gear module, helix angle and face width not public."
+    },
+    "centre_distances": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources retrieved; no teardown report or drawing with scale was found. Tooth counts exist (gear_tooth_counts) but module and helix angle do not."
+    },
+    "bearings_arrangement": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources retrieved (Munro and A2Mac1 reports are commercial)."
+    },
+    "oil_specification_and_quantity": {
+      "value": {
+        "rear_3DU_refill_mL": 2100,
+        "rear_4DU_refill_mL": 2300,
+        "front_3DU_refill_mL": 1300,
+        "fluid_3DU_up_to_MY2023": "ATF-9 (P/N 1135241-00-A) or EDF2 (1616951-00-A), ultimately KAF1 (V1.2) (1646886-02-B or -04-B)",
+        "fluid_3DU_MY2024_on": "KAF1 (1646886-02-A or -04-A)",
+        "fluid_4DU": "KAF1 (V1.2)",
+        "minimum_refill_3DU_L": 2.1
+      },
+      "unit": "mL",
+      "source": "B9-S14;B9-S15",
+      "confidence": "High",
+      "note": "Tesla service manual. Conflict resolved: the 3DU drain-and-refill page tells the technician to fill the measure container with 2300 mL so the oil pump can dispense the full 2.1 L without drawing air (leave under 200 mL); the minimum refill of the rear drive unit is 2.1 L, matching Fluids and Capacities (2100 mL). The 2300 mL figure is the container volume, not the capacity. 4DU capacity is 2300 mL."
+    },
+    "efficiency_map": {
+      "value": null,
+      "unit": "%",
+      "source": "",
+      "confidence": "",
+      "note": "not public. The DOE report's drive-cycle efficiencies (about 94 to 96 %) belong to AAM's own simulated motor with a 22.93:1 reduction, not to the Tesla unit, and are not recorded."
+    },
+    "max_motor_speed": {
+      "value": 18100,
+      "unit": "rpm",
+      "source": "B9-S11;B9-S12",
+      "confidence": "Medium",
+      "note": "Maximum operational speed 18100 rpm used as the Model 3 benchmark requirement in two Politecnico di Torino papers (overspeed at least 20000 rpm in S12). InsideEVs: 18,447 rpm at 262 km/h (Low). Tesla-published value not retrieved."
+    },
+    "max_vehicle_speed": {
+      "value": 262,
+      "unit": "km/h",
+      "source": "B9-S19",
+      "confidence": "Low",
+      "note": "262 km/h (163 mph) at 18,447 rpm in the video summarised by InsideEVs; the vehicle variant is not stated. Implied rolling radius from the two figures and the 9.0363 ratio: 0.340 m (DERIVED). Tesla owner's manual (403) not retrieved."
+    },
+    "patents": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "no Tesla drive-unit patent identified: the one search hit (US 12,162,343, 'Drive module with improved efficiency') is a BorgWarner patent and is not a Tesla design."
+    },
+    "edu_doe_benchmark": {
+      "value": {
+        "integration": "3-in-1",
+        "inverter": "SiC MOSFET",
+        "motor_topology": "PM",
+        "nominal_dc_bus_V": 350,
+        "edu_peak_power_kW": 211,
+        "max_output_torque_axle_Nm": 3669,
+        "edu_mass_kg": 91,
+        "edu_volume_L": 37.8,
+        "motor_inverter_volume_L_estimate": 18.8,
+        "power_density_kW_per_L": 11.2,
+        "power_per_mass_kW_per_kg_DERIVED": 2.32
+      },
+      "unit": "mixed",
+      "source": "B9-S10",
+      "confidence": "Medium-high",
+      "note": "Reference columns: I-PACE 147 kW, 3146 Nm, 93.4 kg, 30.8 L. Basis (measured or catalogue) and Model 3 variant not stated. The 350 V bus value is as printed."
+    },
+    "epa_test_car_data": {
+      "value": [
+        {
+          "model_year": 2017,
+          "model": "Tesla Model 3 Long Range",
+          "drive": "2-Wheel Drive, Rear",
+          "test_vehicle_id": "3R217-R00012",
+          "axle_ratio": 9.0,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4250.0,
+          "ETW_kg_DERIVED": 1928.0,
+          "rated_hp": 258.0,
+          "rated_kW_DERIVED": 192.4,
+          "source": "B9-S06"
+        },
+        {
+          "model_year": 2018,
+          "model": "Tesla Model 3 Long Range AWD",
+          "drive": "All Wheel Drive",
+          "test_vehicle_id": "3D218-008371",
+          "axle_ratio": 9.0,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4500.0,
+          "ETW_kg_DERIVED": 2041.0,
+          "rated_hp": 252.0,
+          "rated_kW_DERIVED": 187.9,
+          "source": "B9-S07"
+        },
+        {
+          "model_year": 2019,
+          "model": "Tesla Model 3 Mid Range RWD",
+          "drive": "2-Wheel Drive, Rear",
+          "test_vehicle_id": "3R118-101926",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4250.0,
+          "ETW_kg_DERIVED": 1928.0,
+          "rated_hp": 270.0,
+          "rated_kW_DERIVED": 201.3,
+          "source": "B9-S08"
+        },
+        {
+          "model_year": 2019,
+          "model": "Tesla Model 3 Standard Range Plus RWD",
+          "drive": "2-Wheel Drive, Rear",
+          "test_vehicle_id": "3R019-101926",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 3875.0,
+          "ETW_kg_DERIVED": 1758.0,
+          "rated_hp": 282.0,
+          "rated_kW_DERIVED": 210.3,
+          "source": "B9-S08"
+        },
+        {
+          "model_year": 2019,
+          "model": "Tesla Model 3 Standard Range RWD",
+          "drive": "2-Wheel Drive, Rear",
+          "test_vehicle_id": "3R019-297396",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 3875.0,
+          "ETW_kg_DERIVED": 1758.0,
+          "rated_hp": 282.0,
+          "rated_kW_DERIVED": 210.3,
+          "source": "B9-S08"
+        },
+        {
+          "model_year": 2020,
+          "model": "Tesla Model 3 Long Range AWD",
+          "drive": "All Wheel Drive",
+          "test_vehicle_id": "3D220-230004",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4250.0,
+          "ETW_kg_DERIVED": 1928.0,
+          "rated_hp": 252.0,
+          "rated_kW_DERIVED": 187.9,
+          "source": "B9-S09"
+        },
+        {
+          "model_year": 2020,
+          "model": "Tesla Model 3 Long Range AWD Performance (18\" Wheels)",
+          "drive": "All Wheel Drive",
+          "test_vehicle_id": "3D220-521025",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4250.0,
+          "ETW_kg_DERIVED": 1928.0,
+          "rated_hp": 287.0,
+          "rated_kW_DERIVED": 214.0,
+          "source": "B9-S09"
+        },
+        {
+          "model_year": 2020,
+          "model": "Tesla Model 3 Long Range AWD Performance (19\" Wheels)",
+          "drive": "All Wheel Drive",
+          "test_vehicle_id": "3D220-215315",
+          "axle_ratio": 9.0,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4500.0,
+          "ETW_kg_DERIVED": 2041.0,
+          "rated_hp": 487.0,
+          "rated_kW_DERIVED": 363.2,
+          "source": "B9-S09"
+        },
+        {
+          "model_year": 2020,
+          "model": "Tesla Model 3 Long Range AWD Performance (20\" Wheels)",
+          "drive": "All Wheel Drive",
+          "test_vehicle_id": "3D220-477646",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 4250.0,
+          "ETW_kg_DERIVED": 1928.0,
+          "rated_hp": 287.0,
+          "rated_kW_DERIVED": 214.0,
+          "source": "B9-S09"
+        },
+        {
+          "model_year": 2020,
+          "model": "Tesla Model 3 Standard Range Plus RWD",
+          "drive": "2-Wheel Drive, Rear",
+          "test_vehicle_id": "3R020-429179",
+          "axle_ratio": 9.04,
+          "N_V_ratio": 116.1,
+          "ETW_lb": 3875.0,
+          "ETW_kg_DERIVED": 1758.0,
+          "rated_hp": 282.0,
+          "rated_kW_DERIVED": 210.3,
+          "source": "B9-S09"
+        }
+      ],
+      "unit": "mixed",
+      "source": "B9-S06;B9-S07;B9-S08;B9-S09",
+      "confidence": "High",
+      "note": "All distinct Tesla Model 3 rows in the EPA test-car lists MY2017-MY2020 (test vehicle, axle ratio, ETW, N/V, rated hp). ETW lb x 0.45359237 = kg and hp x 0.7457 = kW are DERIVED. N/V is 116.1 (speed per rpm ratio) for every Model 3 row. Later MY2021+ lists not read. Caution: for AWD rows the meaning of Rated Horsepower is not stated (the 2018 Long Range AWD shows 252 hp, below the 258 hp RWD), so only RWD rows are compared with motor power; the 487 hp row is the 2020 Performance at vehicle level."
+    },
+    "motor_geometry_model": {
+      "value": {
+        "pole_pairs": 3,
+        "stator_slots": 54,
+        "stator_outer_diameter_mm": 225,
+        "rotor_outer_diameter_mm": 149.9,
+        "airgap_mm": 0.7,
+        "stack_length_mm": 134,
+        "stator_core": "M270-35A",
+        "magnet": "BMN-52UH",
+        "total_motor_mass_model": 34.8848,
+        "flux_linkage_PM_Vs": 0.067,
+        "characteristic_current_A": 896,
+        "imax_Apk": 1404,
+        "dc_link_V": 231
+      },
+      "unit": "mixed",
+      "source": "B9-S12;B9-S13",
+      "confidence": "Medium",
+      "note": "FEA model parameters of the Model 3 motor from Politecnico di Torino (SyR-e baseline built from the Vepco/MotorXP analysis). Mass unit not printed in the thesis (model active parts, probably kg). The paper ICEM 2022 lists stack <132 mm and Imax <1414 A where the later papers use 134 mm and 1404 A."
+    },
+    "motor_fea_power_curve": {
+      "value": {
+        "peak_kW": 217,
+        "kW_at_max_speed_18100rpm": 176
+      },
+      "unit": "kW",
+      "source": "B9-S12",
+      "confidence": "Medium",
+      "note": "FEA result for the Model 3 motor at 231 V and 1404 Apk, PM 80 degC; modelled, not measured. Compares with DOE/AAM 211 kW EDU and EPA 282 hp = 210 kW."
+    },
+    "motor_requirements_polito": {
+      "value": {
+        "Tmax_Nm_over": 430,
+        "Pmax_kW_over": 192,
+        "nmax_rpm_over": 18100,
+        "nbase_rpm_over": 4200,
+        "Vdc_V_under": 231,
+        "Imax_Apk_under": 1414,
+        "stator_D_mm_under": 225,
+        "stack_L_mm_under": 132,
+        "PM_mass_kg_under": 1.8
+      },
+      "unit": "mixed",
+      "source": "B9-S11",
+      "confidence": "Medium",
+      "note": "Requirement list the authors derived from a Model 3 front-axle motor analysis; not Tesla-published. Pmax > 192 kW equals 258 hp (EPA, MY2017/18 Long Range) = 192.4 kW, a numerical coincidence worth checking."
+    },
+    "rear_unit_oil_system": {
+      "value": "Electric oil pump bolted to the 3DU (two bolts), spin-on oil filter (63.5 mm socket), oil-to-coolant heat exchanger (plate stack), breather; oil drained by removing the oil pump; fill plug",
+      "unit": "-",
+      "source": "B9-S15;B9-S16;B9-S17",
+      "confidence": "High",
+      "note": "Tesla service manual; 3DU oil pump 5 Nm + 20 deg, oil filter 3 Nm + 135 deg (3DU drain page), fill plug 15 Nm. Oil-cooled stator is stated only in the InsideEVs video timeline (Low)."
+    },
+    "service_torque_values_Nm": {
+      "value": {
+        "3DU_oil_pump_bolts": "5 Nm + 20 deg",
+        "3DU_oil_filter": "3 Nm + 135 deg",
+        "3DU_fill_plug": 15,
+        "4DU_drain_plug": 15,
+        "4DU_fill_plug": 15,
+        "3DU_inverter_to_gearbox_bolts_x12": 12.5,
+        "3DU_3phase_terminal_bolts_x3": 11.5
+      },
+      "unit": "Nm",
+      "source": "B9-S18;B9-S15",
+      "confidence": "High",
+      "note": "Tesla service manual (lb-ft values omitted)."
+    },
+    "drive_unit_variants": {
+      "value": "3DU: Model years up to 2023 (rear fluid ATF-9/EDF2, 2100 mL); 3DU MY2024 on: KAF1; 4DU: newer unit with KAF1 (V1.2), 2300 mL, bulkhead resolver connector; front 3DU 1300 mL",
+      "unit": "-",
+      "source": "B9-S14",
+      "confidence": "High",
+      "note": "Names 3DU and 4DU as used in the service manual; Tesla does not explain the codes there."
+    },
+    "tyre_sizes_by_wheel_size": {
+      "value": {
+        "2017-2023 North America (service manual)": {
+          "18in": "235/45R18 F=R",
+          "19in": "235/40R19 F=R",
+          "20in": "235/35R20 F=R"
+        },
+        "2024 model, Thailand owner manual": {
+          "18in": "235/45R18 F=R",
+          "19in": "235/40R19 F=R",
+          "20in": "F 235/35R20, R 275/30R20"
+        }
+      },
+      "unit": "-",
+      "source": "B9-S21,B9-S22",
+      "confidence": "High",
+      "note": "Tesla service/owner manual pages. Tesla lists sizes by wheel size, not by trim, in these pages. The 2024 (Highland) 20-inch staggered fitment differs from the 2017-2023 square fitment."
+    },
+    "tyre_size_by_variant": {
+      "value": {
+        "Standard Range Plus / RWD": null,
+        "Long Range AWD": null,
+        "Performance 2020 (EPA test configurations, derived by joining EPA wheel labels with the Tesla size per wheel)": {
+          "18-inch wheels": "235/45R18",
+          "19-inch wheels": "235/40R19",
+          "20-inch wheels": "235/35R20"
+        }
+      },
+      "unit": "-",
+      "source": "B9-S21,B9-S09",
+      "confidence": "Medium",
+      "note": "Variant-to-wheel mapping is not stated in the Tesla pages read. Only the MY2020 Performance rows carry wheel size in the EPA model name (18/19/20 inch, B9-S09), joined here with the Tesla size per wheel (B9-S21); SR+/RWD and LR AWD wheel assignment (18 inch standard in the US for RWD) not found in a primary source in this pass. Tesla's own Specifications page (owner manual p.213ff) could not be read: PDF fetch truncated before that chapter and the tesla.com spec pages are script-rendered."
+    },
+    "v_max_by_variant": {
+      "value": {
+        "Model 3 RWD / SR+": null,
+        "Long Range AWD": null,
+        "Performance": null
+      },
+      "unit": "km/h",
+      "source": "",
+      "confidence": "",
+      "note": "not found in an open primary source: Tesla spec pages (tesla.com/model3, /model3-performance) are script-rendered and returned no spec table; owner-manual Specifications chapter not reachable. Existing pack value max_vehicle_speed 262 km/h (Low, video via InsideEVs) is unchanged and is NOT assigned to a variant."
+    },
+    "motor_n_max_official": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not published by Tesla in the documents reached. Pack keeps max_motor_speed 18100 rpm (Politecnico di Torino requirement/FEA, Medium) and the 18,447 rpm at 262 km/h (Low, in max_vehicle_speed note): 1.9 % apart."
+    },
+    "epa_road_load_model3_all_variants": {
+      "value": [
+        {
+          "test_vehicle_id": "3R217-R00012",
+          "models_by_year": {
+            "2017": [
+              "Long Range"
+            ],
+            "2018": [
+              "Long Range"
+            ],
+            "2019": [
+              "Long Range"
+            ],
+            "2020": [
+              "Long Range"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.0,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 258.0,
+          "A_lbf": 38.51,
+          "B_lbf_per_mph": -0.0811,
+          "C_lbf_per_mph2": 0.0161,
+          "SI_derived": {
+            "A_N": 171.3,
+            "B_N_per_ms": -0.807,
+            "C_N_per_ms2": 0.3584
+          },
+          "first_listed_in": "B9-S06",
+          "first_listed_file_rows": [
+            3767,
+            3768
+          ],
+          "test_numbers_first_year": [
+            "HTSL10049210",
+            "HTSL10049211"
+          ],
+          "model_years_listed": [
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3D218-008371",
+          "models_by_year": {
+            "2018": [
+              "Long Range AWD"
+            ],
+            "2019": [
+              "Long Range AWD"
+            ]
+          },
+          "ETW_lb": 4500.0,
+          "axle_ratio_epa": 9.0,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 252.0,
+          "A_lbf": 41.72,
+          "B_lbf_per_mph": 0.0515,
+          "C_lbf_per_mph2": 0.01498,
+          "SI_derived": {
+            "A_N": 185.58,
+            "B_N_per_ms": 0.512,
+            "C_N_per_ms2": 0.3334
+          },
+          "first_listed_in": "B9-S07",
+          "first_listed_file_rows": [
+            3759,
+            3760
+          ],
+          "test_numbers_first_year": [
+            "JTSL10054423",
+            "JTSL10054424"
+          ],
+          "model_years_listed": [
+            2018,
+            2019
+          ]
+        },
+        {
+          "test_vehicle_id": "3R019-297396",
+          "models_by_year": {
+            "2019": [
+              "Model 3 Standard Range RWD"
+            ],
+            "2020": [
+              "Model 3 Standard Range RWD"
+            ]
+          },
+          "ETW_lb": 3875.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 282.0,
+          "A_lbf": 36.01,
+          "B_lbf_per_mph": -0.1289,
+          "C_lbf_per_mph2": 0.01667,
+          "SI_derived": {
+            "A_N": 160.18,
+            "B_N_per_ms": -1.283,
+            "C_N_per_ms2": 0.371
+          },
+          "first_listed_in": "B9-S08",
+          "first_listed_file_rows": [
+            3785,
+            3786
+          ],
+          "test_numbers_first_year": [
+            "KTSL10058733",
+            "KTSL10058734"
+          ],
+          "model_years_listed": [
+            2019,
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3R118-101926",
+          "models_by_year": {
+            "2019": [
+              "Mid Range RWD"
+            ],
+            "2020": [
+              "Mid Range RWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 270.0,
+          "A_lbf": 36.91,
+          "B_lbf_per_mph": -0.113,
+          "C_lbf_per_mph2": 0.01647,
+          "SI_derived": {
+            "A_N": 164.18,
+            "B_N_per_ms": -1.124,
+            "C_N_per_ms2": 0.3666
+          },
+          "first_listed_in": "B9-S08",
+          "first_listed_file_rows": [
+            3823,
+            3824
+          ],
+          "test_numbers_first_year": [
+            "JTSL10056529",
+            "JTSL10056535"
+          ],
+          "model_years_listed": [
+            2019,
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3R019-101926",
+          "models_by_year": {
+            "2019": [
+              "Standard Range Plus RWD"
+            ]
+          },
+          "ETW_lb": 3875.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 282.0,
+          "A_lbf": 36.01,
+          "B_lbf_per_mph": -0.1289,
+          "C_lbf_per_mph2": 0.01667,
+          "SI_derived": {
+            "A_N": 160.18,
+            "B_N_per_ms": -1.283,
+            "C_N_per_ms2": 0.371
+          },
+          "first_listed_in": "B9-S08",
+          "first_listed_file_rows": [
+            3825,
+            3826
+          ],
+          "test_numbers_first_year": [
+            "KTSL10057410",
+            "KTSL10057411"
+          ],
+          "model_years_listed": [
+            2019
+          ]
+        },
+        {
+          "test_vehicle_id": "3D220-230004",
+          "models_by_year": {
+            "2020": [
+              "Model 3 Long Range AWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 252.0,
+          "A_lbf": 38.71,
+          "B_lbf_per_mph": 0.0305,
+          "C_lbf_per_mph2": 0.015,
+          "SI_derived": {
+            "A_N": 172.19,
+            "B_N_per_ms": 0.303,
+            "C_N_per_ms2": 0.3339
+          },
+          "first_listed_in": "B9-S09",
+          "first_listed_file_rows": [
+            3501,
+            3502
+          ],
+          "test_numbers_first_year": [
+            "LTSL10062054",
+            "LTSL10062055"
+          ],
+          "model_years_listed": [
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3D220-521025",
+          "models_by_year": {
+            "2020": [
+              "Model 3 Long Range AWD Performance (18\" Wheels)"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 287.0,
+          "A_lbf": 38.72,
+          "B_lbf_per_mph": 0.0305,
+          "C_lbf_per_mph2": 0.015,
+          "SI_derived": {
+            "A_N": 172.24,
+            "B_N_per_ms": 0.303,
+            "C_N_per_ms2": 0.3339
+          },
+          "first_listed_in": "B9-S09",
+          "first_listed_file_rows": [
+            3503,
+            3504
+          ],
+          "test_numbers_first_year": [
+            "LTSL10062104",
+            "LTSL10062105"
+          ],
+          "model_years_listed": [
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3D220-215315",
+          "models_by_year": {
+            "2020": [
+              "Model 3 Long Range AWD Performance (19\" Wheels)"
+            ]
+          },
+          "ETW_lb": 4500.0,
+          "axle_ratio_epa": 9.0,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 487.0,
+          "A_lbf": 38.58,
+          "B_lbf_per_mph": 0.3227,
+          "C_lbf_per_mph2": 0.01241,
+          "SI_derived": {
+            "A_N": 171.61,
+            "B_N_per_ms": 3.211,
+            "C_N_per_ms2": 0.2762
+          },
+          "first_listed_in": "B9-S09",
+          "first_listed_file_rows": [
+            3505,
+            3506
+          ],
+          "test_numbers_first_year": [
+            "LTSL10061730",
+            "LTSL10061735"
+          ],
+          "model_years_listed": [
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3D220-477646",
+          "models_by_year": {
+            "2020": [
+              "Model 3 Long Range AWD Performance (20\" Wheels)"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 287.0,
+          "A_lbf": 47.82,
+          "B_lbf_per_mph": 0.0429,
+          "C_lbf_per_mph2": 0.016,
+          "SI_derived": {
+            "A_N": 212.71,
+            "B_N_per_ms": 0.427,
+            "C_N_per_ms2": 0.3561
+          },
+          "first_listed_in": "B9-S09",
+          "first_listed_file_rows": [
+            3507,
+            3508
+          ],
+          "test_numbers_first_year": [
+            "LTSL10062102",
+            "LTSL10062103"
+          ],
+          "model_years_listed": [
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3R020-429179",
+          "models_by_year": {
+            "2020": [
+              "Model 3 Standard Range Plus RWD"
+            ]
+          },
+          "ETW_lb": 3875.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 282.0,
+          "A_lbf": 29.62,
+          "B_lbf_per_mph": 0.2465,
+          "C_lbf_per_mph2": 0.0112,
+          "SI_derived": {
+            "A_N": 131.76,
+            "B_N_per_ms": 2.453,
+            "C_N_per_ms2": 0.2493
+          },
+          "first_listed_in": "B9-S09",
+          "first_listed_file_rows": [
+            3509,
+            3510
+          ],
+          "test_numbers_first_year": [
+            "LTSL10061714",
+            "LTSL10061715"
+          ],
+          "model_years_listed": [
+            2020
+          ]
+        },
+        {
+          "test_vehicle_id": "3D221-731644",
+          "models_by_year": {
+            "2021": [
+              "Model 3 Long Range AWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 393.0,
+          "A_lbf": 34.98,
+          "B_lbf_per_mph": 0.0867,
+          "C_lbf_per_mph2": 0.0149,
+          "SI_derived": {
+            "A_N": 155.6,
+            "B_N_per_ms": 0.863,
+            "C_N_per_ms2": 0.3316
+          },
+          "first_listed_in": "B9-S23",
+          "first_listed_file_rows": [
+            3291,
+            3292
+          ],
+          "test_numbers_first_year": [
+            "MTSL10066786",
+            "MTSL10066787"
+          ],
+          "model_years_listed": [
+            2021
+          ]
+        },
+        {
+          "test_vehicle_id": "3D221-731645",
+          "models_by_year": {
+            "2021": [
+              "Model 3 Performance AWD"
+            ],
+            "2022": [
+              "Model 3 Performance AWD"
+            ],
+            "2023": [
+              "Model 3 Performance AWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 430.0,
+          "A_lbf": 49.01,
+          "B_lbf_per_mph": -0.2001,
+          "C_lbf_per_mph2": 0.02,
+          "SI_derived": {
+            "A_N": 218.01,
+            "B_N_per_ms": -1.991,
+            "C_N_per_ms2": 0.4452
+          },
+          "first_listed_in": "B9-S23",
+          "first_listed_file_rows": [
+            3293,
+            3294,
+            3295,
+            3296,
+            3297,
+            3298
+          ],
+          "test_numbers_first_year": [
+            "MTSL10066779",
+            "MTSL10066780",
+            "MTSL10066781",
+            "MTSL10066782",
+            "MTSL10066783",
+            "MTSL10066784"
+          ],
+          "model_years_listed": [
+            2021,
+            2022,
+            2023
+          ]
+        },
+        {
+          "test_vehicle_id": "3R021-742477",
+          "models_by_year": {
+            "2021": [
+              "Model 3 Standard Range Plus RWD"
+            ]
+          },
+          "ETW_lb": 3875.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 265.0,
+          "A_lbf": 30.3,
+          "B_lbf_per_mph": 0.2129,
+          "C_lbf_per_mph2": 0.0127,
+          "SI_derived": {
+            "A_N": 134.78,
+            "B_N_per_ms": 2.118,
+            "C_N_per_ms2": 0.2827
+          },
+          "first_listed_in": "B9-S23",
+          "first_listed_file_rows": [
+            3299,
+            3300
+          ],
+          "test_numbers_first_year": [
+            "MTSL10067211",
+            "MTSL10067212"
+          ],
+          "model_years_listed": [
+            2021
+          ]
+        },
+        {
+          "test_vehicle_id": "3R121-000670",
+          "models_by_year": {
+            "2021": [
+              "Model 3 Standard Range Plus RWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 9.04,
+          "N_V_epa": 116.1,
+          "rated_hp_epa": 256.0,
+          "A_lbf": 37.17,
+          "B_lbf_per_mph": 0.047,
+          "C_lbf_per_mph2": 0.0144,
+          "SI_derived": {
+            "A_N": 165.34,
+            "B_N_per_ms": 0.468,
+            "C_N_per_ms2": 0.3205
+          },
+          "first_listed_in": "B9-S23",
+          "first_listed_file_rows": [
+            3301,
+            3302
+          ],
+          "test_numbers_first_year": [
+            "MTSL10071075",
+            "MTSL10071076"
+          ],
+          "model_years_listed": [
+            2021
+          ]
+        },
+        {
+          "test_vehicle_id": "3D322-028886",
+          "models_by_year": {
+            "2022": [
+              "Model 3 Long Range AWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 1.0,
+          "N_V_epa": 115.0,
+          "rated_hp_epa": 393.0,
+          "A_lbf": 34.98,
+          "B_lbf_per_mph": 0.0865,
+          "C_lbf_per_mph2": 0.0148,
+          "SI_derived": {
+            "A_N": 155.6,
+            "B_N_per_ms": 0.861,
+            "C_N_per_ms2": 0.3294
+          },
+          "first_listed_in": "B9-S24",
+          "first_listed_file_rows": [
+            3515,
+            3516,
+            3517,
+            3518,
+            3519,
+            3520
+          ],
+          "test_numbers_first_year": [
+            "NTSL10071408",
+            "NTSL10071409",
+            "NTSL10071410",
+            "NTSL10071411",
+            "NTSL10071412",
+            "NTSL10071414"
+          ],
+          "model_years_listed": [
+            2022
+          ]
+        },
+        {
+          "test_vehicle_id": "3R022-043763",
+          "models_by_year": {
+            "2022": [
+              "Model 3 RWD"
+            ],
+            "2023": [
+              "Model 3 RWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 1.0,
+          "N_V_epa": 115.0,
+          "rated_hp_epa": 257.0,
+          "A_lbf": 37.17,
+          "B_lbf_per_mph": 0.047,
+          "C_lbf_per_mph2": 0.0144,
+          "SI_derived": {
+            "A_N": 165.34,
+            "B_N_per_ms": 0.468,
+            "C_N_per_ms2": 0.3205
+          },
+          "first_listed_in": "B9-S24",
+          "first_listed_file_rows": [
+            3527,
+            3528
+          ],
+          "test_numbers_first_year": [
+            "NTSL10071574",
+            "NTSL10071575"
+          ],
+          "model_years_listed": [
+            2022,
+            2023
+          ]
+        },
+        {
+          "test_vehicle_id": "3D223-556179",
+          "models_by_year": {
+            "2023": [
+              "Model 3 Long Range AWD"
+            ]
+          },
+          "ETW_lb": 4250.0,
+          "axle_ratio_epa": 1.0,
+          "N_V_epa": 115.0,
+          "rated_hp_epa": 370.0,
+          "A_lbf": 34.08,
+          "B_lbf_per_mph": 0.2413,
+          "C_lbf_per_mph2": 0.0129,
+          "SI_derived": {
+            "A_N": 151.6,
+            "B_N_per_ms": 2.401,
+            "C_N_per_ms2": 0.2871
+          },
+          "first_listed_in": "B9-S25",
+          "first_listed_file_rows": [
+            3527,
+            3528,
+            3529,
+            3530,
+            3531,
+            3532
+          ],
+          "test_numbers_first_year": [
+            "PTSL10080479",
+            "PTSL10080480",
+            "PTSL10080481",
+            "PTSL10080482",
+            "PTSL10080483",
+            "PTSL10080485"
+          ],
+          "model_years_listed": [
+            2023
+          ]
+        }
+      ],
+      "unit": "lbf, lbf/mph, lbf/mph**2",
+      "source": "B9-S06,B9-S07,B9-S08,B9-S09,B9-S23,B9-S24,B9-S25",
+      "confidence": "High",
+      "note": "All distinct Model 3 test vehicles (ID prefix 3R = RWD, 3D = AWD) in the EPA lists MY2017-2023, one record per (vehicle, ETW, coefficient set). RWD/SR+ records: 3R217-R00012 (LR RWD 2017, ETW 4250, 38.51/-0.0811/0.01610), 3R118-101926 (Mid Range RWD, 36.91/-0.1130/0.01647), 3R019-101926 and 3R019-297396 (SR+ / SR RWD, ETW 3875, 36.01/-0.1289/0.01667), 3R020-429179 (SR+ 2020, 29.62/0.2465/0.01120), 3R021-742477 (SR+ 2021, ETW 3875, 30.30/0.2129/0.01270), 3R121-000670 and 3R022-043763 (RWD 2021-2023, ETW 4250, 37.17/0.0470/0.01440). The EV rows are charge-depleting tests, there is no Cold CO row. Axle-ratio convention changed: 9.0/9.04 up to MY2021, \"1.00\" with N/V 115.0 from MY2022 for the newer test vehicles (3D322-028886, 3D223-556179, 3R022-043763): the EPA field is not a gear ratio for those rows. Pack final_drive_ratio_overall (9.0/9.04) is unaffected."
+    },
+    "topup_2026-10-31_new_keys": {
+      "value": [
+        "epa_road_load_model3_all_variants",
+        "motor_n_max_official",
+        "topup_2026-10-31_new_keys",
+        "tyre_size_by_variant",
+        "tyre_sizes_by_wheel_size",
+        "v_max_by_variant"
+      ],
+      "unit": "-",
+      "source": "B9-S21",
+      "confidence": "High",
+      "note": "Added 2026-10-31 by data-gathering top-up (BACKLOG 21). Existing values untouched; this list names the new leaves."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Tesla Model 3 RWD (2017 launch, single rear motor)",
+      "engine": "rear IPM motor",
+      "engine_torque_Nm": 416,
+      "power_kW": 202,
+      "years": "2017-",
+      "source": "B9-S01"
+    },
+    {
+      "vehicle": "Tesla Model 3 Long Range 2-Wheel Drive, Rear MY2017 (EPA test vehicle 3R217-R00012)",
+      "engine": "rear IPM motor",
+      "engine_torque_Nm": null,
+      "power_kW": 192.4,
+      "years": "2017",
+      "axle_ratio": 9.0,
+      "ETW_kg_DERIVED": 1928.0,
+      "source": "B9-S06"
+    },
+    {
+      "vehicle": "Tesla Model 3 Long Range AWD All Wheel Drive MY2018 (EPA test vehicle 3D218-008371)",
+      "engine": "rear IPM motor (AWD also front motor)",
+      "engine_torque_Nm": null,
+      "power_kW": 187.9,
+      "years": "2018",
+      "axle_ratio": 9.0,
+      "ETW_kg_DERIVED": 2041.0,
+      "source": "B9-S07"
+    },
+    {
+      "vehicle": "Tesla Model 3 Mid Range RWD 2-Wheel Drive, Rear MY2019 (EPA test vehicle 3R118-101926)",
+      "engine": "rear IPM motor",
+      "engine_torque_Nm": null,
+      "power_kW": 201.3,
+      "years": "2019",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1928.0,
+      "source": "B9-S08"
+    },
+    {
+      "vehicle": "Tesla Model 3 Standard Range Plus RWD 2-Wheel Drive, Rear MY2019 (EPA test vehicle 3R019-101926)",
+      "engine": "rear IPM motor",
+      "engine_torque_Nm": null,
+      "power_kW": 210.3,
+      "years": "2019",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1758.0,
+      "source": "B9-S08"
+    },
+    {
+      "vehicle": "Tesla Model 3 Standard Range RWD 2-Wheel Drive, Rear MY2019 (EPA test vehicle 3R019-297396)",
+      "engine": "rear IPM motor",
+      "engine_torque_Nm": null,
+      "power_kW": 210.3,
+      "years": "2019",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1758.0,
+      "source": "B9-S08"
+    },
+    {
+      "vehicle": "Tesla Model 3 Long Range AWD All Wheel Drive MY2020 (EPA test vehicle 3D220-230004)",
+      "engine": "rear IPM motor (AWD also front motor)",
+      "engine_torque_Nm": null,
+      "power_kW": 187.9,
+      "years": "2020",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1928.0,
+      "source": "B9-S09"
+    },
+    {
+      "vehicle": "Tesla Model 3 Long Range AWD Performance (18\" Wheels) All Wheel Drive MY2020 (EPA test vehicle 3D220-521025)",
+      "engine": "rear IPM motor (AWD also front motor)",
+      "engine_torque_Nm": null,
+      "power_kW": 214.0,
+      "years": "2020",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1928.0,
+      "source": "B9-S09"
+    },
+    {
+      "vehicle": "Tesla Model 3 Long Range AWD Performance (19\" Wheels) All Wheel Drive MY2020 (EPA test vehicle 3D220-215315)",
+      "engine": "rear IPM motor (AWD also front motor)",
+      "engine_torque_Nm": null,
+      "power_kW": 363.2,
+      "years": "2020",
+      "axle_ratio": 9.0,
+      "ETW_kg_DERIVED": 2041.0,
+      "source": "B9-S09"
+    },
+    {
+      "vehicle": "Tesla Model 3 Long Range AWD Performance (20\" Wheels) All Wheel Drive MY2020 (EPA test vehicle 3D220-477646)",
+      "engine": "rear IPM motor (AWD also front motor)",
+      "engine_torque_Nm": null,
+      "power_kW": 214.0,
+      "years": "2020",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1928.0,
+      "source": "B9-S09"
+    },
+    {
+      "vehicle": "Tesla Model 3 Standard Range Plus RWD 2-Wheel Drive, Rear MY2020 (EPA test vehicle 3R020-429179)",
+      "engine": "rear IPM motor",
+      "engine_torque_Nm": null,
+      "power_kW": 210.3,
+      "years": "2020",
+      "axle_ratio": 9.04,
+      "ETW_kg_DERIVED": 1758.0,
+      "source": "B9-S09"
+    }
+  ],
+  "sources_file": "sources.csv"
+}

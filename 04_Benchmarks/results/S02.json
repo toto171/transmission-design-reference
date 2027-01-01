@@ -1,0 +1,685 @@
+{
+ "sheet": "S02",
+ "runs": [
+  {
+   "benchmark": "B9",
+   "application": "Model 3 time-at-point weighting on UDDS/HWFET",
+   "inputs": {},
+   "outputs": {},
+   "checks": [
+    {
+     "name": "bin shares within 10 % of the ANL/ORNL time weighting",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: pack B9 holds no ANL/ORNL time-weighting data (BACKLOG 25, open part); UDDS/HWFET now in cycles/epa"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S02",
+   "sheet_version": "0.4.6",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "published spectra",
+   "application": "Weidler 2005 reference car (L11-009), customer preset + WOT (regulatory mix as INFO)",
+   "inputs": {
+    "m_kerb": {
+     "value": 1500,
+     "unit": "kg",
+     "source": "L11-009 (Weidler 2005) §5.1 pp. 17-18, Tabelle 1",
+     "confidence": "Medium",
+     "note": "'Fahrzeugleergewicht inklusive Fahrer und Treibstoff'; the sheet's 200 kg payload (2 x 75 kg + 50 kg) is added on top, so the driver is counted twice on this car (75 kg, about 4 % of the cycle mass; review S2-04, effect on the bands small)"
+    },
+    "m_gvw": {
+     "value": 1700,
+     "unit": "kg",
+     "source": "",
+     "confidence": "",
+     "note": "not in source: kerb + CAL_S02_payload, used only for the mountain share"
+    },
+    "CdA": {
+     "value": 0.5886999999999999,
+     "unit": "m2",
+     "source": "L11-009 (Weidler 2005) §5.1 pp. 17-18, Tabelle 1",
+     "confidence": "Medium",
+     "note": "cW 0.29 x A 2.03 m2"
+    },
+    "ratios": {
+     "value": [
+      4.459,
+      2.614,
+      1.723,
+      1.245,
+      1.0,
+      0.838
+     ],
+     "unit": "-",
+     "source": "L11-009 (Weidler 2005) §5.1 pp. 17-18, Tabelle 1 (from its /5/)",
+     "confidence": "Medium",
+     "note": ""
+    },
+    "i_fd": {
+     "value": 3.27,
+     "unit": "-",
+     "source": "L11-009 (Weidler 2005) §5.1 pp. 17-18, Tabelle 1",
+     "confidence": "Medium",
+     "note": "Hinterachsübersetzung"
+    },
+    "engine": {
+     "value": {
+      "n_rpm": [
+       2500,
+       5500
+      ],
+      "T_Nm": [
+       280,
+       251.75418270899812
+      ]
+     },
+     "unit": "rpm, Nm",
+     "source": "L11-009 (Weidler 2005) §5.1 pp. 17-18, Tabelle 1",
+     "confidence": "Medium",
+     "note": "'ca. 280 Nm' at 2500 rpm; 'ca. 145 kW' at 5500 rpm -> 251.7 Nm (derived); held flat below 2500 rpm"
+    },
+    "n_max": {
+     "value": 6000,
+     "unit": "rpm",
+     "source": "L11-009 (Weidler 2005) §5.1 pp. 17-18, Tabelle 1 Bild 5.2 axis end",
+     "confidence": "Low",
+     "calibrate": "CAL_S02_bench_n_max",
+     "note": "CALIBRATE: not stated; full-load curve plotted to 6000 rpm. Affects the speed-bin ceiling and the full-load shift line"
+    },
+    "n_idle": {
+     "value": null,
+     "unit": "rpm",
+     "source": "",
+     "confidence": "",
+     "note": "not in source"
+    },
+    "r_dyn": {
+     "value": [
+      300.0,
+      320.0
+     ],
+     "unit": "mm",
+     "source": "",
+     "confidence": "",
+     "note": "tyre not in source; bracket inside S01 §3 typical range"
+    },
+    "life_km": {
+     "value": 240000,
+     "unit": "km",
+     "source": "SPEC §7",
+     "confidence": "",
+     "note": ""
+    },
+    "usage_mix": {
+     "value": {
+      "regulatory": {
+       "urban": 0.35,
+       "rural": 0.35,
+       "motorway": 0.25,
+       "mountain": 0.05,
+       "towing": 0.0
+      },
+      "customer": {
+       "urban": 0.2,
+       "rural": 0.35,
+       "motorway": 0.4,
+       "mountain": 0.05,
+       "towing": 0.0
+      }
+     },
+     "unit": "-",
+     "source": "CAL_S02_usage_mix",
+     "confidence": "",
+     "note": "CALIBRATE presets; bands checked on 'customer'"
+    },
+    "wot_share": {
+     "value": {
+      "launch": 0.03,
+      "accel": 0.02
+     },
+     "unit": "-",
+     "source": "CAL_S02_wot_share",
+     "confidence": "",
+     "note": "CALIBRATE default, applied with the customer preset"
+    }
+   },
+   "outputs": {
+    "r_dyn_300mm_customer": {
+     "time_share": {
+      "1": 0.05734774197617116,
+      "2": 0.17793306335251746,
+      "3": 0.15479628201778187,
+      "4": 0.20702673998283008,
+      "5": 0.15545065602354052,
+      "6": 0.24744551664715886
+     },
+     "T_eq_over_Tmax_bending": {
+      "1": 0.3717732671152428,
+      "2": 0.536938982361264,
+      "3": 0.46035235731209656,
+      "4": 0.48777958982465436,
+      "5": 0.4005300008238146,
+      "6": 0.4462410756884607
+     },
+     "N_total": 487875444.98135644,
+     "T_eq": {
+      "1": {
+       "bending": 104.09651479226798,
+       "pitting": 90.5013757682303,
+       "ball": 55.732694544313986,
+       "roller": 58.96002653897806
+      },
+      "2": {
+       "bending": 150.34291506115392,
+       "pitting": 125.05448361137238,
+       "ball": 70.36936473604163,
+       "roller": 74.61057377864772
+      },
+      "3": {
+       "bending": 128.89866004738704,
+       "pitting": 106.02017363454851,
+       "ball": 76.41274356470456,
+       "roller": 78.53330111110546
+      },
+      "4": {
+       "bending": 136.5782851509032,
+       "pitting": 112.99905098847438,
+       "ball": 76.04540872678218,
+       "roller": 78.8921548257189
+      },
+      "5": {
+       "bending": 112.1484002306681,
+       "pitting": 98.56570999980659,
+       "ball": 81.42396162804445,
+       "roller": 83.29438256591763
+      },
+      "6": {
+       "bending": 124.947501192769,
+       "pitting": 99.47562488254522,
+       "ball": 66.25718988099337,
+       "roller": 68.39162832551644
+      }
+     },
+     "shifts_total": 1577944.7741444574,
+     "launches": 61721.07661382103,
+     "hours": 4482.15060198805,
+     "thermal_worst_usage": "mountain"
+    },
+    "r_dyn_320mm_customer": {
+     "time_share": {
+      "1": 0.06774778868446625,
+      "2": 0.19774039887324363,
+      "3": 0.1713792438958995,
+      "4": 0.20027030457258732,
+      "5": 0.17926453102639356,
+      "6": 0.18359773294740978
+     },
+     "T_eq_over_Tmax_bending": {
+      "1": 0.3959528421977679,
+      "2": 0.5207467941370072,
+      "3": 0.44280259183417453,
+      "4": 0.4907137109828675,
+      "5": 0.4396626443268265,
+      "6": 0.4275845273641848
+     },
+     "N_total": 483007052.6409281,
+     "T_eq": {
+      "1": {
+       "bending": 110.86679581537501,
+       "pitting": 96.51287931015479,
+       "ball": 58.55716135562363,
+       "roller": 62.249612395362135
+      },
+      "2": {
+       "bending": 145.80910235836203,
+       "pitting": 120.48169230364509,
+       "ball": 71.29569800460087,
+       "roller": 74.82199937480326
+      },
+      "3": {
+       "bending": 123.98472571356886,
+       "pitting": 101.7127840799539,
+       "ball": 75.26755814231548,
+       "roller": 77.18906297694372
+      },
+      "4": {
+       "bending": 137.3998390752029,
+       "pitting": 113.1257684157971,
+       "ball": 76.87874081205152,
+       "roller": 79.50390364730356
+      },
+      "5": {
+       "bending": 123.10554041151143,
+       "pitting": 102.14639358760056,
+       "ball": 77.01730093795074,
+       "roller": 79.0758282395294
+      },
+      "6": {
+       "bending": 119.72366766197175,
+       "pitting": 94.72552880353139,
+       "ball": 65.79376542588307,
+       "roller": 67.69339572189803
+      }
+     },
+     "shifts_total": 1506374.3970679394,
+     "launches": 61721.07661382103,
+     "hours": 4482.15060198805,
+     "thermal_worst_usage": "mountain"
+    },
+    "r_dyn_300mm_regulatory": {
+     "time_share": {
+      "1": 0.06738252512929935,
+      "2": 0.22422356050763798,
+      "3": 0.18405872615886154,
+      "4": 0.22463508093736723,
+      "5": 0.1350847087155283,
+      "6": 0.16461539855130558
+     },
+     "T_eq_over_Tmax_bending": {
+      "1": 0.18740567642066105,
+      "2": 0.2738108772923523,
+      "3": 0.32833387999397007,
+      "4": 0.33656667302220317,
+      "5": 0.34305934077752054,
+      "6": 0.2860845947597668
+     },
+     "N_total": 537805735.4968733,
+     "T_eq": {
+      "1": {
+       "bending": 52.4735893977851,
+       "pitting": 50.116453501844,
+       "ball": 45.01271946742324,
+       "roller": 45.583984173325526
+      },
+      "2": {
+       "bending": 76.66704564185865,
+       "pitting": 71.80634923795532,
+       "ball": 59.37357577040231,
+       "roller": 60.918046349426106
+      },
+      "3": {
+       "bending": 91.93348639831162,
+       "pitting": 86.00576506733549,
+       "ball": 71.59422890234994,
+       "roller": 73.31573519922144
+      },
+      "4": {
+       "bending": 94.23866844621689,
+       "pitting": 86.34497969361927,
+       "ball": 67.87587576271953,
+       "roller": 69.97493422202862
+      },
+      "5": {
+       "bending": 96.05661541770576,
+       "pitting": 90.74264575465666,
+       "ball": 74.75030894586213,
+       "roller": 76.80994815336486
+      },
+      "6": {
+       "bending": 80.1036865327347,
+       "pitting": 75.24528604488314,
+       "ball": 62.10463004634458,
+       "roller": 63.72573124009593
+      }
+     },
+     "shifts_total": 1949290.1938531315,
+     "launches": 84874.09145573793,
+     "hours": 5392.735801143618,
+     "thermal_worst_usage": "mountain"
+    },
+    "r_dyn_320mm_regulatory": {
+     "time_share": {
+      "1": 0.08008103131673038,
+      "2": 0.24885503942849557,
+      "3": 0.1952912197755339,
+      "4": 0.21350196083541265,
+      "5": 0.14670331902741485,
+      "6": 0.1155674296164126
+     },
+     "T_eq_over_Tmax_bending": {
+      "1": 0.19507078997227173,
+      "2": 0.2895808751624697,
+      "3": 0.31900318379735654,
+      "4": 0.32547093808418054,
+      "5": 0.32859324503061305,
+      "6": 0.2827794681204719
+     },
+     "N_total": 533765170.1895752,
+     "T_eq": {
+      "1": {
+       "bending": 54.61982119223608,
+       "pitting": 51.949636273752866,
+       "ball": 45.52611463717357,
+       "roller": 46.30716360461755
+      },
+      "2": {
+       "bending": 81.08264504549152,
+       "pitting": 75.84640817754003,
+       "ball": 62.8438613866158,
+       "roller": 64.44817836552986
+      },
+      "3": {
+       "bending": 89.32089146325983,
+       "pitting": 83.79285788149907,
+       "ball": 69.91172057457513,
+       "roller": 71.57682511961016
+      },
+      "4": {
+       "bending": 91.13186266357056,
+       "pitting": 85.26164910106391,
+       "ball": 69.35286248947048,
+       "roller": 71.3040506160406
+      },
+      "5": {
+       "bending": 92.00610860857165,
+       "pitting": 85.9594057836877,
+       "ball": 69.79338035633147,
+       "roller": 71.73397318163858
+      },
+      "6": {
+       "bending": 79.17825107373213,
+       "pitting": 74.90968449022837,
+       "ball": 62.64873535751368,
+       "roller": 64.24492941319012
+      }
+     },
+     "shifts_total": 1850653.944756716,
+     "launches": 84874.09145573793,
+     "hours": 5392.735801143618,
+     "thermal_worst_usage": "mountain"
+    }
+   },
+   "checks": [
+    {
+     "name": "distance share in top two gears 50-75 % (r_dyn 300 mm, customer + WOT)",
+     "ours": 0.6317243385403756,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.5, 0.75]",
+     "status": "PASS",
+     "note": "SPEC v0.3 §7: distance share; distance shares by gear [0.008, 0.065, 0.098, 0.197, 0.208, 0.423]; time shares [0.057, 0.178, 0.155, 0.207, 0.155, 0.247] (top two 0.403, reported alongside)"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 1 in 0.35-0.6 (r_dyn 300 mm, customer + WOT)",
+     "ours": 0.3717732671152428,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 2 in 0.35-0.6 (r_dyn 300 mm, customer + WOT)",
+     "ours": 0.536938982361264,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 3 in 0.35-0.6 (r_dyn 300 mm, customer + WOT)",
+     "ours": 0.46035235731209656,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 5 in 0.25-0.5 (r_dyn 300 mm, customer + WOT)",
+     "ours": 0.4005300008238146,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 6 in 0.25-0.5 (r_dyn 300 mm, customer + WOT)",
+     "ours": 0.4462410756884607,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "input revolutions for 240,000 km of order 5e8 (r_dyn 300 mm, customer + WOT)",
+     "ours": 8.688308960400725,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[8.199, 9.199]",
+     "status": "PASS",
+     "note": "N = 4.88e+08; 'of order 5e8' (SPEC v0.3) read as log10 N within log10(5e8) +/- 0.5"
+    },
+    {
+     "name": "distance share in top two gears 50-75 % (r_dyn 320 mm, customer + WOT)",
+     "ours": 0.5814503589323979,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.5, 0.75]",
+     "status": "PASS",
+     "note": "SPEC v0.3 §7: distance share; distance shares by gear [0.011, 0.078, 0.123, 0.208, 0.255, 0.327]; time shares [0.068, 0.198, 0.171, 0.2, 0.179, 0.184] (top two 0.363, reported alongside)"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 1 in 0.35-0.6 (r_dyn 320 mm, customer + WOT)",
+     "ours": 0.3959528421977679,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 2 in 0.35-0.6 (r_dyn 320 mm, customer + WOT)",
+     "ours": 0.5207467941370072,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 3 in 0.35-0.6 (r_dyn 320 mm, customer + WOT)",
+     "ours": 0.44280259183417453,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 5 in 0.25-0.5 (r_dyn 320 mm, customer + WOT)",
+     "ours": 0.4396626443268265,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 6 in 0.25-0.5 (r_dyn 320 mm, customer + WOT)",
+     "ours": 0.4275845273641848,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "input revolutions for 240,000 km of order 5e8 (r_dyn 320 mm, customer + WOT)",
+     "ours": 8.683953472160779,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[8.199, 9.199]",
+     "status": "PASS",
+     "note": "N = 4.83e+08; 'of order 5e8' (SPEC v0.3) read as log10 N within log10(5e8) +/- 0.5"
+    },
+    {
+     "name": "distance share in top two gears 50-75 % (r_dyn 300 mm, regulatory)",
+     "ours": 0.5193674198678899,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.5, 0.75]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7); SPEC v0.3 §7: distance share; distance shares by gear [0.011, 0.093, 0.134, 0.243, 0.201, 0.319]; time shares [0.067, 0.224, 0.184, 0.225, 0.135, 0.165] (top two 0.300, reported alongside)"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 1 in 0.35-0.6 (r_dyn 300 mm, regulatory)",
+     "ours": 0.18740567642066105,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 2 in 0.35-0.6 (r_dyn 300 mm, regulatory)",
+     "ours": 0.2738108772923523,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 3 in 0.35-0.6 (r_dyn 300 mm, regulatory)",
+     "ours": 0.32833387999397007,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 5 in 0.25-0.5 (r_dyn 300 mm, regulatory)",
+     "ours": 0.34305934077752054,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 6 in 0.25-0.5 (r_dyn 300 mm, regulatory)",
+     "ours": 0.2860845947597668,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "input revolutions for 240,000 km of order 5e8 (r_dyn 300 mm, regulatory)",
+     "ours": 8.730625429500076,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[8.199, 9.199]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7); N = 5.38e+08; 'of order 5e8' (SPEC v0.3) read as log10 N within log10(5e8) +/- 0.5"
+    },
+    {
+     "name": "distance share in top two gears 50-75 % (r_dyn 320 mm, regulatory)",
+     "ours": 0.46749595280343526,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.5, 0.75]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7); SPEC v0.3 §7: distance share; distance shares by gear [0.014, 0.112, 0.158, 0.248, 0.234, 0.234]; time shares [0.08, 0.249, 0.195, 0.214, 0.147, 0.116] (top two 0.262, reported alongside)"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 1 in 0.35-0.6 (r_dyn 320 mm, regulatory)",
+     "ours": 0.19507078997227173,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 2 in 0.35-0.6 (r_dyn 320 mm, regulatory)",
+     "ours": 0.2895808751624697,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 3 in 0.35-0.6 (r_dyn 320 mm, regulatory)",
+     "ours": 0.31900318379735654,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.35, 0.6]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 5 in 0.25-0.5 (r_dyn 320 mm, regulatory)",
+     "ours": 0.32859324503061305,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "T_eq(8.7)/T_max gear 6 in 0.25-0.5 (r_dyn 320 mm, regulatory)",
+     "ours": 0.2827794681204719,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.25, 0.5]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7);"
+    },
+    {
+     "name": "input revolutions for 240,000 km of order 5e8 (r_dyn 320 mm, regulatory)",
+     "ours": 8.727350231332373,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[8.199, 9.199]",
+     "status": "INFO",
+     "note": "regulatory mix: not expected to meet the customer bands (SPEC v0.2 §7); N = 5.34e+08; 'of order 5e8' (SPEC v0.3) read as log10 N within log10(5e8) +/- 0.5"
+    },
+    {
+     "name": "normalised LDD shape between published upper and lower curves",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: the collection-11 spectra (L11-009, L11-010, L11-021, L11-038) are plotted, not tabulated; digitising them is BACKLOG 24"
+    },
+    {
+     "name": "INFO: benchmark n_max 6,000 rpm is Low (CAL_S02_bench_n_max)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "read off the Bild 5.2 axis (L11-009); it sets the speed-bin ceiling and the S01 full-load shift line used by the WOT events; all band checks depend on it"
+    },
+    {
+     "name": "INFO: Weidler reference gear shares on its own route (3rd 4 %, 4th 12 %, 6th 60 %)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "different route (Black Forest rural road, L11-009 §6.1.2); context only"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S02",
+   "sheet_version": "0.4.6",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+% Release notes for v1.0 (audit F7, section 3). Lane B, 2026-11-08, round 12.
+% Sources: 04_Benchmarks/benchmarks.json (version 0.2, 2026-11-08); 00_Charter/ERRATA.md and BACKLOG.md;
+% 00_Charter/reviews/; tools/verified_numbers_deviations_v1.0.md; 09_Tools/release.py --dry-run; marker counts by grep
+% of \pend in chapters/*.tex at this commit.
+\chapter*{Release notes, v1.0}
+\markboth{Release notes, v1.0}{Release notes, v1.0}
+\addcontentsline{toc}{chapter}{Release notes, v1.0}
+% Tables here are numbered R1 to R3 and do not float; the numbering is restored at the end.
+\let\revbthetable\thetable\setcounter{table}{0}\renewcommand{\thetable}{R\arabic{table}}
+
+Version~1.0 of this reference releases the whole book and all twenty-seven calculation sheets, but not all of it to
+the same standard. Every sheet and Parts~I to V have been reviewed. Parts~VI to XI are drafts that no reviewer has
+read, apart from Chapter~\ref{ch:synthesis}, and Parts~VI to IX still carry 355 orange pending marks. Fourteen
+benchmark checks in seven sheets miss their tolerance, each with a cause recorded and nothing tuned to hide it. These
+notes say where each limitation sits, so that a number can be weighed before it is used.
+
+\section*{What has been reviewed}
+
+All 27 sheets have been through the independent review; the reports are in \texttt{00\_Charter/reviews/}, the
+last of them batches 8 to 12 and a closing pass on the synthesis chapter. \sheet{S01} and \sheet{S03} to
+\sheet{S07} were reviewed before batch 8 (1 to 3 November 2026); \sheet{S02} passed its re-review at v0.4.6 after
+batch 12a. Each sheet's state is listed in \texttt{00\_Charter/INDEX.md}. Parts~I to V have been reviewed and their corrections applied.
+Their round-12 change, which replaced every orange mark with a grey one (next section), has not been re-read by the
+reviewer. Parts~VI to XI were drafted and are not reviewed; their review is deferred to v1.1. The one exception is
+Part~X, where the closing pass read Chapter~\ref{ch:synthesis} in full and checked Chapter~\ref{ch:benchband}'s
+\sheet{S26} values and Table~\ref{tab:bbincr}; the corrections it asked for are in this release.
+
+\section*{What a grey recomputed mark means in Parts I to V and X}
+
+In this release no orange mark is left in Parts~I to V or Part~X. The 507 marks of Parts~I to V and the 57 of
+Part~X became grey marks, {\color{srcGrey}\scriptsize[recomputed, \textit{id}]}, on rows of the part's
+recomputation table that name the sheet. Such a number is the sheet's equation evaluated on the book's own inputs
+by the book's recomputation scripts. The sheet modules were not run on those inputs; the sheets' own benchmark runs
+use the benchmark vehicles, not the chapters' worked examples. One set is the exception: \sheet{S26}'s test suite
+reads the 16 sheet values printed in Chapter~\ref{ch:benchband} from the chapter source and reproduces them with
+the module. Four printed values changed in the switch: 0.635 and 5.5\,\% in Chapter~\ref{ch:materials},
+40.5\,\% in Chapter~\ref{ch:hydraulics} and 27.5\,\% in Chapter~\ref{ch:wetclutch}. The record is
+\texttt{01\_Book/RevB/tools/pending\_resolution\_I-V\_applied.csv}. A grey mark on a row whose sheet column reads
+\texttt{rc} keeps its earlier meaning: arithmetic on values a source prints, which no sheet will produce.
+
+\section*{Numbers still pending}
+
+The orange marks left are all in Parts~VI to IX (Table~\ref{tab:relpend}). The value beside each is the draft's
+own recomputation, from Revision~A or from the specification's form, and the sheets that would replace them are
+built. They are resolved in v1.1, after the resolver that matches a mark to its sheet row is fixed: it compares the
+mark with the register's Revision~A column instead of the recomputed one, which on Parts~I to V matched 12 marks to
+rows of a different quantity (BACKLOG~317).
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\centering\small
+\captionof{table}{Pending marks left in v1.0, by chapter.}
+\label{tab:relpend}
+\begin{tabular}{@{}llr@{\qquad}llr@{}}
+\toprule
+Part & Chapter & Marks & Part & Chapter & Marks\\
+\midrule
+VI & \ref{ch:beltvariator} & 36 & VIII & \ref{ch:finaldrive} & 26\\
+   & \ref{ch:cvtcontrol} & 30 & & \ref{ch:differential} & 17\\
+   & \ref{ch:toroidal} & 2 & & \ref{ch:couplings} & 18\\
+   & \ref{ch:powersplit} & 19 & & \ref{ch:transferportal} & 0\\
+VII & \ref{ch:evreducer} & 40 & IX & \ref{ch:dogs} & 42\\
+   & \ref{ch:twospeed} & 56 & & \ref{ch:seamless} & 8\\
+   & \ref{ch:dht} & 21 & & \ref{ch:raceclutch} & 4\\
+   & \ref{ch:evbearnvh} & 11 & & \ref{ch:drag} & 25\\
+\midrule
+\multicolumn{2}{@{}l}{VI and VII} & 215 & \multicolumn{2}{l}{VIII and IX} & 140\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+
+\section*{Benchmark checks that miss}
+
+The benchmark register, \texttt{04\_Benchmarks/benchmarks.json}, holds 14 checks with status FAIL, in seven sheets
+(Table~\ref{tab:relfail}). Each has an ERRATA row with its suspected cause, and in none was an input or a default
+changed to make it pass. Two of them are results rather than defects: \sheet{S16}'s toroidal cavity does not meet
+its own overload check at the source's traction coefficient, and \sheet{S25}'s rig-time band names no document and
+no exponent.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\centering\small
+\captionof{table}{The 14 failed benchmark checks of v1.0.}
+\label{tab:relfail}
+\begin{tabular}{@{}p{0.07\textwidth}p{0.05\textwidth}p{0.36\textwidth}p{0.11\textwidth}p{0.31\textwidth}@{}}
+\toprule
+Sheet & FAIL & Check: ours against expected & ERRATA & Suspected cause\\
+\midrule
+\sheet{S05} & 5 & Loaded transmission error of the GATES test gears (L07-036), $\pm$30\,\%: 1.92 against 1.27\,\textmu m unmodified, 0.25--0.53 against 0.78--0.95\,\textmu m with four reliefs & 2026-11-02 & GATES is a computed prediction, not a measurement, and its Table~1 profile shift does not fit its own diameters (BACKLOG~120)\\
+\sheet{S12} & 3 & L02-052 drag: peak 0.389 against 0.249\,N\,m; Leister locator 1\,684 against 1\,200\,rpm; drag at the locator 0.372 against 0.249\,N\,m & 2026-11-02, 2026-11-07 & The measured film breaks up earlier ($Q^*$ 0.23--0.31) than the model, which keeps it whole up to the locator (BACKLOG~240)\\
+\sheet{S23} & 2 & Carrier shim range 0.8\,mm against 1--2\,mm; 16 classes against 20--40 & 2026-11-07 & Stand-in contributor tolerances; at $\pm$300\,\textmu m as-cast the range is 1.0\,mm (BACKLOG~279(g))\\
+\sheet{S16} & 1 & Toroidal overload ratio $\psi$ 1.07 against the minimum 1.2 & 2026-11-07 & A design finding: the illustrative cavity does not pass at the source's traction coefficient 0.06\\
+\sheet{S19} & 1 & Manual gearbox at 100\,km/h, 25\,\textdegree C ambient: 68.1 against 70--90\,\textdegree C & 2026-11-07 & The \sheet{S18} stand-in is a low-loss box, and the engine conduction and bay share are unsourced marks (BACKLOG~278)\\
+\sheet{S22} & 1 & Tightening torque $M_A$ 108.1 against 104\,N\,m (+3.94\,\%, $\pm$1\,\%) & 2026-11-08 & The thread-friction term, by elimination; the held page does not give its friction pairing\\
+\sheet{S25} & 1 & Compressed rig time at the bending exponent 258 against 300--1\,000\,h (796\,h at the pitting exponent passes) & 2026-11-08 & The band names no document and no exponent (BACKLOG~259(c), 300(d))\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+
+\section*{The 65 deviating verified numbers}
+
+Lane~C's register of verified numbers, \texttt{00\_Charter/verified\_numbers.csv}, flags 65 rows as deviating: the
+printed value differs from the recomputation by more than 0.5\,\%. Each was read against the chapter text for this
+release. All 65 are correct as printed; no printed value changes and no ERRATA row is needed. They fall into four
+classes, listed row by row in \texttt{01\_Book/RevB/tools/verified\_numbers\_deviations\_v1.0.md}.
+
+\begin{itemize}
+\item 17 rows hold the source's figure in the register's printed column, and the book prints the recomputed value
+beside it, usually in an erratum box: II-4.12, II-4.22, II-4.23, II-5.10, II-5.11, II-6.15, II-6.18, II-7.23,
+II-7.24, II-7.25, II-7.26, II-7.40, III-9.38, III-9.39, III-10.05, III-10.06, III-10.10. II-6.18 is
+\sheet{S22}'s failed check above.
+\item 40 rows are printed to the digits the book shows, or as a bound such as ``within 0.5\,rpm'', and the 0.5\,\%
+test does not allow for that: the remaining rows of Parts~II, IV and V.
+\item 2 rows were corrected in the book in round 12: IV-14.117 (40.5\,\%) and V-16.121 (27.5\,\%). The register's
+release rerun now finds both within 0.5\,\%.
+\item 6 rows are not printed in the text under their own identifier, and the value printed in their place is right:
+II-5.14, II-5.15, II-7.21, II-7.22, IV-14.107 and VI-18.98.
+\end{itemize}
+
+For this release the register took in the recomputation tables of Parts~VII to X (Appendix~\ref{app:verified}),
+growing from 1,952 to 2,795 rows, and the classes above now stand in its status column (BACKLOG~320). Seven of the
+newly checked rows deviate and have not yet been classed: III-10.19b, IV-13.195b, IX-32.09, IX-33.02, IX-33.03,
+IX-33.47 and IX-33.48. They are listed for the next pass as BACKLOG~323; until then read them as open.
+
+\section*{Questions open with the specification owner}
+
+Five rulings that bear on numbers are open (Table~\ref{tab:relq}). Each row says what the sheet does until the
+ruling, and what would change if it went the other way.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\centering\small
+\captionof{table}{Open specification-owner questions that bear on numbers.}
+\label{tab:relq}
+\begin{tabular}{@{}p{0.09\textwidth}p{0.08\textwidth}p{0.77\textwidth}@{}}
+\toprule
+BACKLOG & Sheet & Question and its effect\\
+\midrule
+291 & \sheet{S22} & Required clamp load: the larger of three loads (VDI 2230, 1986 text, L07-081) or sealing plus opening against slip (VDI 2230:2015 as KISSsoft prints it, L07-014 p.~785). Both give 1\,kN on the held example; they differ on a joint that must both seal and resist eccentric opening, such as a housing split line. \sheet{S22} builds the first and prints the second beside it.\\
+307 & S01--S08 & Whether the rule that a workbook's benchmark comparison cells are live formulas binds S01 to S08 in v1.0. Their deviation and status cells are typed values today; no number changes, but the workbooks do not recompute their own comparison.\\
+308 & \sheet{S14} & Which side of the sun--long-pinion line the 6HP26's short pinion sits on, which no held source gives. The default gives 7\,124\,N on the long pinion in second gear; the other side gives 7\,577\,N, 6.4\,\% more (5\,896 and 4\,259\,N in third gear).\\
+310 & \sheet{S24}, \sheet{S04} & Which sheet owns the shot-peening factor on $\sigma_{FE}$. Both carry one, both at 1.0; calibrated, a peened \sheet{S24} card fed to \sheet{S04} would count peening twice.\\
+316 & \sheet{S02} & How the abusive-event share (1\,\% of the life distance, 2\,400\,km of 240\,000\,km) becomes an event count. No rate is given, so the count stays the user's input; Chapter~\ref{ch:dvp} does not use it.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip
+
+\section*{Known errata not fixed in this release}
+
+The closing review listed six errata for these notes, to be carried if they were not fixed first. Four are
+corrected in this release. The Eaton/DOE result of a 45\,\% cut in motor losses and 9\,\% in energy (L04-060
+pp.~85--86, ERRATA of 8 November 2026) is a simulated passenger car with half the motor torque and worse
+acceleration; Chapter~\ref{ch:synthesis} had placed it on Eaton's bus and read it as a saving in machine cost, and
+Chapter~\ref{ch:twospeed}, where the misreading started, under heavy vehicles. Chapter~\ref{ch:synthesis} also had
+stale register counts and \sheet{S02} version, left out that the P2 hybrid matches or beats the multi-speed DHT on
+machine power, and claimed in its summary that a second ratio pays only with a smaller motor. A fifth, two wordings
+and a ratio in \sheet{S27}'s register, is corrected in the register. The sixth remains, with one more found while
+these notes were written.
+
+\begin{itemize}
+\item Chapter~\ref{ch:synthesis} prints three numbers with grey marks that are still pending where they are
+derived: the dog's peak of 944 and 1\,544\,N\,m (Chapter~\ref{ch:seamless}, \sheet{S10}) and the ``about 160 times''
+of Chapter~\ref{ch:twospeed}, which rests on a pending \sheet{S09} value of 33.1\,kJ. \sheet{S10} reproduces 944.37
+and 1\,544.37\,N\,m; the \sheet{S09} value has not been rechecked.
+\item Chapter~\ref{ch:evreducer}'s conflict box ``\sheet{S26} has no drive-unit basis'' describes the specification
+before the sheet was built. \sheet{S26} v0.1.0 groups every density by class, torque basis and mass basis
+(Chapter~\ref{ch:benchband}).
+\end{itemize}
+
+\section*{What the release leaves out}
+
+A release is an export written by \texttt{09\_Tools/release.py}, never a copy of the repository. For v1.0 it takes
+2\,058 committed files and leaves out 182, every one a library PDF that may not be redistributed or has not been
+classified: 131 whose openness is still unclassified from the July index, 41 with no manifest row and so no class, 5 marked
+\texttt{LIC\_}, 3 licensed and 2 grey-redistribution documents. Their citations stay in the book. For those with a
+manifest row, \texttt{02\_Library/manifest\_all.csv} gives the source each can be obtained from.
+
+\section*{For v1.1}
+
+Review Parts~VI to XI, fix the resolver (BACKLOG~317) and resolve the 355 pending marks, take the five rulings above
+into the sheets they touch, and close the two errata of the previous section.
+
+\let\thetable\revbthetable\setcounter{table}{0}

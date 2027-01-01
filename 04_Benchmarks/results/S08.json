@@ -1,0 +1,377 @@
+{
+ "sheet": "S08",
+ "runs": [
+  {
+   "benchmark": "B1",
+   "application": "Camaro SS rear axle 3.73 (SPEC §7)",
+   "inputs": {
+    "i_fd": {
+     "value": 3.73,
+     "unit": "–",
+     "source": "B1-S07",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "ratio 3.73 from the pack's tooth counts",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "pack B1 prints the axle ratio only (no tooth counts, ring size, offset or LSD)"
+    },
+    {
+     "name": "step-1 choice reproduces the printed 3.73 at its two decimals",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "41/11 = 3.7273 (builder's step-1 choice, not GM's part data)"
+    },
+    {
+     "name": "S_H at the spectrum in 1.0–1.6 with the derated allowable",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no ring-gear size, offset or spiral angle in pack B1; S02 axle spectrum not linked"
+    },
+    {
+     "name": "drive-side axial force out of mesh (locating bearing)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "production pinion-bearing arrangement not in the pack; the sheet's own rule check is in Forces"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "B6",
+   "application": "DQ381/DQ500 transverse final drive and differential (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "final-drive ratio from tooth counts; differential checks",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "pack B6 prints final-drive ratios (4.16/3.12, 4.47/3.30, 4.059) only; helical pair rating belongs to S03/S04"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "LSD",
+   "application": "LSD TBR vs a pack's published TBR (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "TBR within 20 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no pack prints a TBR or clutch LSD description (B2: helical LSD, no TBR); no helical relation is held (RULINGS round 9 §198(a)): TBR is a measured or supplier input"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "practice check",
+   "application": "Assembly settings vs GM/AAM rules of thumb (L07-097 PIP3720D)",
+   "inputs": {
+    "backlash_in": {
+     "value": [
+      0.003,
+      0.005
+     ],
+     "unit": "in",
+     "source": "L07-097 item 3",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "CAL_S08_backlash default inside the held AAM range 0.076–0.127 mm (L07-097 item 3)",
+     "ours": 0.1,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0762, 0.127]",
+     "status": "PASS",
+     "note": "default 0.10 mm (L07-097 items 3 and 7; RULINGS round 8 §187(f)); the 0.15 mm 'service manuals' default of v0.1.1 was above the held range"
+    },
+    {
+     "name": "pinion-bearing preload new 1.7–3.4 N m; carrier +0.56–1.13 N m at the pinion (L07-097 items 10–11)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "printed in Settings as the rolling-torque targets for S07"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "FZG hypoid test set G31.75 geometry (L09-032 Table 4.2.1, KIMoS data): pitch-cone tangency",
+   "inputs": {
+    "z1": {
+     "value": 9,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "z2": {
+     "value": 34,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "a": {
+     "value": 31.75,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "m_mn": {
+     "value": 3.988,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "beta_m1": {
+     "value": 44.932,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "beta_m2": {
+     "value": 20.975,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "delta1": {
+     "value": 24.822,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "delta2": {
+     "value": 63.155,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "R_m1": {
+     "value": 60.387,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "R_m2": {
+     "value": 81.381,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "b1": {
+     "value": 31.132,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    },
+    "b2": {
+     "value": 26.0,
+     "unit": "mm/°",
+     "source": "L09-032 p. 54 Table 4.2.1",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "δ_1 from (β_m1, β_m2, δ_2) by the pitch-plane offset angle [°]",
+     "ours": 24.821500148786274,
+     "public": 24.822,
+     "deviation": -0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "R_m1 = m_mn z_1/(2 cos β_m1 sin δ_1) [mm]",
+     "ours": 60.38554141483256,
+     "public": 60.387,
+     "deviation": -0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "R_m2 [mm]",
+     "ours": 81.37708417150881,
+     "public": 81.381,
+     "deviation": -0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "offset implied by tangent pitch cones at the printed angles [mm]",
+     "ours": 31.406815304861702,
+     "public": 31.75,
+     "deviation": -0.0108,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "r_1 = |a − r_2 sin φ| √(1 + tan²δ_2/sin²φ) is a small difference of large terms: 1 % in a moves r_1 by 7 %"
+    },
+    {
+     "name": "design mode: β_m2 solved from a, m_mn, β_m1, δ_2 [°]",
+     "ours": 20.660071345302043,
+     "public": 20.975,
+     "deviation": -0.015,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "design mode: δ_1 [°]",
+     "ours": 24.767831554370474,
+     "public": 24.822,
+     "deviation": -0.0022,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "design mode: R_m1 [mm]",
+     "ours": 60.50810864109026,
+     "public": 60.387,
+     "deviation": 0.002,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "design mode: R_m2 [mm]",
+     "ours": 81.20719409654085,
+     "public": 81.381,
+     "deviation": -0.0021,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "3-D force check: trace at β_m1 to the pinion generatrix, T_2/T_1 = z_2/z_1 (frictionless)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Published ISO 10300 / AGMA 2003 example within 2 % on stresses (SPEC §7, §8)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "σ_H, σ_F within 2 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held document prints a bevel/hypoid stress example with its inputs (L09-008/010 are FE/test reports; L09-032's BECAL results are images; ISO 10300 and AGMA 2003 are cited, not held)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Ramp LSD torque bias (L09-034, motorsport unit of Fig. 12: ramps 45°/30°, 6 faces)",
+   "inputs": {
+    "TB_off": {
+     "value": 6.34,
+     "unit": "–",
+     "source": "L09-034 eq. 35",
+     "confidence": "Medium-high"
+    }
+   },
+   "checks": [
+    {
+     "name": "on-power TB from the off-power TB 6.34 with θ 45°/30° (S08.4 ∝ cot θ)",
+     "ours": 2.4484787250531395,
+     "public": 2.45,
+     "deviation": -0.0006,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "with the text's 60° on-power ramp the same unit gives TB 1.64; Fig. 12's caption (45°/30°) is the consistent reading (ERRATA)"
+    },
+    {
+     "name": "locking 42 % on power ↔ TB 2.45 (L09-034 eqs. 33, 36)",
+     "ours": 2.4482758620689653,
+     "public": 2.45,
+     "deviation": -0.0007,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "locking 73 % off power ↔ TB 6.34",
+     "ours": 6.4074074074074066,
+     "public": 6.34,
+     "deviation": 0.0106,
+     "tolerance": "±1.5 %",
+     "status": "PASS",
+     "note": "0.73 is rounded; 6.34 needs 72.75 %"
+    },
+    {
+     "name": "TBR = 1 at T_c = 0; spool when 2T_c ≥ T_case",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S08",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  }
+ ]
+}

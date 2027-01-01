@@ -1,0 +1,367 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S26_weight-cost-and-benchmark-comparator/schema.json",
+ "title": "S26 Weight, cost and benchmark comparator — transmission design calculation sheet",
+ "version": "0.1.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "design": {
+     "type": "object",
+     "description": "design row: id, class, T_max [N m] with torque basis (input/axle/motor), mass basis code, components [{subsystem, item, mass_kg, source}] for the bottom-up mass (sheets; user)",
+     "x-symbol": "T_max, m"
+    },
+    "packs": {
+     "type": "array",
+     "description": "comparator rows from 04_Benchmarks/B*/data.json (key paths in s26_comparator.PACK_ROWS), L12-019 slide 11 and L12-001: T [N m] and basis, m [kg] and basis, V [L], P [kW], cost per kW, confidence"
+    },
+    "parts": {
+     "type": "array",
+     "description": "S26.2 parts: mass_kg, price_kg [USD/kg], s_mat, ops [{r_lab USD/h, n_op, r_bur USD/h, pph, n_lines, k_par}], purchased [USD], markup {scrap, sga, profit, edt} or markup_class, packaging, qty"
+    },
+    "rollups": {
+     "type": "object",
+     "description": "FEV system roll-ups: {subsystem: (material, labour, burden)} [currency of the source], printed mark-ups and packaging"
+    },
+    "cost_basis": {
+     "type": "object",
+     "description": "CAL_S26_rates (USD/h, USD/kg, 2009/2010), CAL_S26_markups (class rates, ICM), unit-level burden/SG&A/profit/warranty fractions, tooling [USD], volume [units/yr]"
+    },
+    "region": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "US, EU or India (CAL_S26_region_factors)"
+    },
+    "inflation": {
+     "type": "object",
+     "description": "CAL_S26_inflation: base year and index"
+    },
+    "tolerances": {
+     "type": "object",
+     "description": "CAL_S26_tolerances: ratio 0/5 %, mass 10 %, efficiency 3 points, cost 25 %, default 10 %"
+    },
+    "benchmarks_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "04_Benchmarks/benchmarks.json (read only; S26 rows excluded)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "rho_T": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "torque density T_max/m_basis [N m/kg], torque and mass basis stated per row",
+     "x-symbol": "ρ_T",
+     "x-source": "S26.1",
+     "x-confidence": "High"
+    },
+    "c_T": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cost per N m C_unit/T_max [currency/N m]",
+     "x-symbol": "c_T",
+     "x-source": "S26.1",
+     "x-confidence": "High"
+    },
+    "rho_V": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "volumetric torque density T/V [N m/L]",
+     "x-symbol": "ρ_V",
+     "x-source": "SPEC step 1",
+     "x-confidence": "High"
+    },
+    "p_V": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "power density P/V [kW/L], volume basis stated (motor-inverter envelope for L12-019 rows)",
+     "x-symbol": "p_V",
+     "x-source": "SPEC v0.2 header; L12-019 slide 11",
+     "x-confidence": "Medium"
+    },
+    "c_P": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cost per kW [currency/kW]",
+     "x-symbol": "c_P",
+     "x-source": "SPEC v0.2 header; L12-019 slide 11",
+     "x-confidence": "Medium"
+    },
+    "bands": {
+     "type": "object",
+     "description": "leaders' band of ρ_T per (class, torque basis, mass basis): min, max, members, rows left out (Low), flag",
+     "x-symbol": "—",
+     "x-source": "SPEC steps 1 and 4, §9",
+     "x-confidence": "Medium"
+    },
+    "comparator": {
+     "type": "object",
+     "description": "design against the band of its own group: position, where; refusal across bases",
+     "x-symbol": "—",
+     "x-source": "SPEC step 4, §9",
+     "x-confidence": "Medium"
+    },
+    "mass_bottom_up": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "bottom-up mass Σ m_i (1 + misc) by subsystem [kg]",
+     "x-symbol": "m",
+     "x-source": "SPEC step 2; CAL_S26_mass_misc",
+     "x-confidence": "Medium"
+    },
+    "C_unit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "S26.2 manufacturing cost Σ [m p (1 + s) + Σ t r] + purchased + assembly [currency]",
+     "x-symbol": "C_unit",
+     "x-source": "S26.2; L12-005 Appendix G.1-04; L12-001 Table 2-2",
+     "x-confidence": "Medium-high"
+    },
+    "C_direct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "net cost impact to OEM: manufacturing cost + FEV mark-ups (scrap, SG&A, profit, ED&T) + packaging [currency]",
+     "x-symbol": "C_direct",
+     "x-source": "S26.2 (FEV placements); L12-001 p. 1-2, glossary p. 3-22",
+     "x-confidence": "Medium-high"
+    },
+    "C_NIC": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "C_direct with unit-level mark-ups, optional ICM and tooling/volume [currency]",
+     "x-symbol": "C_NIC",
+     "x-source": "S26.2; L12-007 Table ES-2",
+     "x-confidence": "Medium"
+    },
+    "regionalised": {
+     "type": "object",
+     "description": "roll-up with material/labour/burden region factors and the inflation index",
+     "x-symbol": "—",
+     "x-source": "SPEC step 3; CAL_S26_region_factors",
+     "x-confidence": "Low"
+    },
+    "tornado": {
+     "type": "array",
+     "description": "one-at-a-time ±20 % swings of the cost drivers, ranked (top 10)",
+     "x-symbol": "—",
+     "x-source": "SPEC step 6",
+     "x-confidence": "Medium"
+    },
+    "trend_lines": {
+     "type": "object",
+     "description": "least-squares ρ_T against year per group with two dated rows; NOT_RUN otherwise",
+     "x-symbol": "—",
+     "x-source": "SPEC step 5",
+     "x-confidence": "Medium"
+    },
+    "deviations": {
+     "type": "array",
+     "description": "per benchmark check: ours, public, deviation, tolerance, status, recorded status, agreement, cause category",
+     "x-symbol": "—",
+     "x-source": "SPEC step 4",
+     "x-confidence": "High"
+    },
+    "benchmarks_run": {
+     "type": "object",
+     "description": "B codes with a run other than NOT_RUN; gate >= 6 (charter §3 move 4)",
+     "x-symbol": "—",
+     "x-source": "SPEC step 4; charter §3",
+     "x-confidence": "High"
+    },
+    "results_S26": {
+     "type": "string",
+     "description": "04_Benchmarks/results/S26.json written through sheetkit.record_benchmark",
+     "x-symbol": "—",
+     "x-source": "BACKLOG 186",
+     "x-confidence": "High"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S26_rates",
+   "default": {
+    "base_year": "2009/2010",
+    "labour_USD_h": {
+     "General Assembly": 35.51,
+     "CNC Operator": 35.7,
+     "Mold/Cast/Sinter Operator": 43.52,
+     "Heat Treat Operator": 46.52
+    },
+    "burden_USD_h": {
+     "Mech Assembly, LC, Base": 15.0,
+     "Diecast, LMC": 100.05,
+     "CNC Machining, LMC": 25.0,
+     "Heat Treat, MLS, LMC": 100.0
+    },
+    "material_USD_kg": {
+     "Aluminum-A380, Cast": 2.4250848840336534,
+     "LC-Steel-1215, Bar": 1.3668660255462408
+    }
+   },
+   "unit": "USD (2009/2010)",
+   "basis": "FEV/EPA rates as published (SPEC §6): L12-005 Appendix G.1-04 MAQS (balance shaft subassembly 0401, pdf p. 177): labour 35.51/35.70/43.52, burden 15.00/25.00/100.05 and Al A380 1.10 $/lb from rows that self-check against their printed per-part costs; heat treat 46.52/100.00 and LC-Steel-1215 0.62 $/lb read from rows 4B and 5A of the rendered page, not reproduced; material $/lb converted at 0.45359237 kg/lb; L12-001 Table 1-1 item 8 (p. 1-7): 2009/2010 production-year rates, North America, 450,000 units/yr",
+   "fills_with": "plant and supplier quotes",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S26_region_factors",
+   "default": {
+    "US": {
+     "material": 1.0,
+     "labour": 1.0,
+     "burden": 1.0
+    },
+    "EU": {
+     "material": 1.1,
+     "labour": 1.1,
+     "burden": 1.1
+    },
+    "India": {
+     "material": 1.0,
+     "labour": 0.15,
+     "burden": 0.7
+    }
+   },
+   "unit": "-",
+   "basis": "SPEC §6 (rough): US 1.0; EU 1.1; India labour 0.15, material 1.0, burden 0.7. 'EU 1.1' read as one factor on every element (builder reading, BACKLOG)",
+   "fills_with": "local quotes",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S26_inflation",
+   "default": {
+    "base_year": 2010,
+    "index": 1.0
+   },
+   "unit": "-",
+   "basis": "SPEC §6 'PPI index to the current year': no PPI series is held (collection 12 manifests); index 1.0 keeps the reports' 2009/2010 dollars (L12-001 Table 1-1 item 8). Lane C C-row requested",
+   "fills_with": "BLS PPI series (public)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S26_markups",
+   "default": {
+    "classes": {
+     "T2/T3 large size, high complexity": {
+      "scrap": 0.007,
+      "sga": 0.07,
+      "profit": 0.08,
+      "edt": 0.02
+     },
+     "T2/T3 medium size, moderate complexity": {
+      "scrap": 0.005,
+      "sga": 0.065,
+      "profit": 0.06,
+      "edt": 0.01
+     },
+     "T2/T3 small size, low complexity": {
+      "scrap": 0.003,
+      "sga": 0.06,
+      "profit": 0.04,
+      "edt": 0.0
+     },
+     "T1 complete system/subsystem supplier": {
+      "scrap": 0.007,
+      "sga": 0.07,
+      "profit": 0.08,
+      "edt": 0.06
+     },
+     "T1 high complexity component supplier": {
+      "scrap": 0.007,
+      "sga": 0.07,
+      "profit": 0.08,
+      "edt": 0.04
+     },
+     "T1 moderate complexity component supplier": {
+      "scrap": 0.005,
+      "sga": 0.065,
+      "profit": 0.06,
+      "edt": 0.025
+     },
+     "T1 low complexity component supplier": {
+      "scrap": 0.003,
+      "sga": 0.06,
+      "profit": 0.04,
+      "edt": 0.01
+     },
+     "OEM make (no supplier mark-up)": {
+      "scrap": 0.0,
+      "sga": 0.0,
+      "profit": 0.0,
+      "edt": 0.0
+     }
+    },
+    "default_class": "T1 moderate complexity component supplier",
+    "icm": {
+     "short": {
+      "low": 1.05,
+      "medium": 1.2,
+      "high": 1.45
+     },
+     "long": {
+      "low": 1.02,
+      "medium": 1.05,
+      "high": 1.26
+     }
+    },
+    "icm_default": null
+   },
+   "unit": "-",
+   "basis": "FEV complexity-class mark-ups (SPEC §6): L12-005 Table 7-2 p. 7-28 (end-item scrap, SG&A, profit, ED&T by supplier tier, size and complexity; totals 17.7/14.0/10.3 and 21.7/19.7/15.5/11.3 %); OEM-made parts carry no supplier mark-up (L12-001 glossary p. 3-22). Default class T1 moderate (0.5/6.5/6.0/2.5 %): the split L12-001 Table 2-2 prints for the 8HP70 gear train (0.50/6.59/6.06/2.50 % of its manufacturing cost); builder reading. Indirect cost multipliers L12-007 Table ES-2 p. ES-3, not applied by default (L12-001 Table 1-1 item 2 excludes indirect costs from its totals)",
+   "fills_with": "supplier quotes; the programme's indirect-cost model",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S26_mass_misc",
+   "default": 0.1,
+   "unit": "-",
+   "basis": "SPEC step 2 and §6: fasteners, seals, misc +8-12 %, default +10 % (typical)",
+   "fills_with": "weighed prototype",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S26_tolerances",
+   "default": {
+    "ratio_tooth_counts": 0.0,
+    "ratio": 0.05,
+    "mass": 0.1,
+    "efficiency_pt": 0.03,
+    "cost": 0.25,
+    "default": 0.1
+   },
+   "unit": "-",
+   "basis": "SPEC step 4, §3 and §6 (charter): ratios 0 % with public tooth counts, 5 % otherwise; mass 10 %; efficiency 3 points; cost 25 %; other metrics 10 %",
+   "fills_with": "—",
+   "added_by_builder": false
+  }
+ ]
+}

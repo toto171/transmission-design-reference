@@ -1,0 +1,430 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S10_dog-clutches-and-sequential-shift/schema.json",
+ "title": "S10 Dog clutches and sequential shift — transmission design calculation sheet",
+ "version": "0.2.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "z_d": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "dogs per ring",
+     "x-symbol": "z_d"
+    },
+    "r_d": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "engagement radius [mm]",
+     "x-symbol": "r_d"
+    },
+    "w_d": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "dog width [mm]",
+     "x-symbol": "w_d"
+    },
+    "g_d": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "gap [mm]",
+     "x-symbol": "g_d"
+    },
+    "h_lead": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "axial lead-in [mm]",
+     "x-symbol": "h_lead"
+    },
+    "gamma_b": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "back angle [deg]",
+     "x-symbol": "γ_b"
+    },
+    "dw": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "speed difference at the dog [rad/s]",
+     "x-symbol": "Δω"
+    },
+    "J_free": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "free-side inertia at the dog [kg m2]",
+     "x-symbol": "J_free"
+    },
+    "k_t": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "torsional stiffness at the dog [Nm/rad]",
+     "x-symbol": "k_t"
+    },
+    "actuator": {
+     "type": "object",
+     "description": "p [bar], bore [mm], moving mass [kg], stroke [mm], resistance [N]"
+    },
+    "barrel": {
+     "type": "object",
+     "description": "r_b [mm], track angle psi [deg], detent [Nm]"
+    },
+    "N_shift": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "shifts per rebuild",
+     "x-symbol": "N_shift"
+    },
+    "w_mating": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "circumferential width of the mating dog [mm]",
+     "x-symbol": "w_mating"
+    },
+    "dn_res": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: residual speed difference after motor synchronisation [rpm, signed]",
+     "x-symbol": "Δn_res"
+    },
+    "phi_res": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: relative alignment of the ring's and the gear's dog teeth at the end of synchronisation, on the dog's shaft [rad] (L05-005 eqs. 3-4); echoed, alignment test vs φ_res* NOT_RUN (round 10 §202)",
+     "x-symbol": "φ_res"
+    },
+    "dn_sync": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: speed difference between the motor-driven shaft and the target on the dog's shaft [rpm] (Fable-2 §220; replaces Δω_m)",
+     "x-symbol": "Δω_sync"
+    },
+    "eta_m": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "default": 0.9,
+     "description": "step 9: motor-drive efficiency for the power bound, from S17 (CAL_S17_eta_m, default 0.9; Fable-2 §220)",
+     "x-symbol": "η_m"
+    },
+    "t_rd": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: torque ramp-down duration [ms]; CAL_S10_ramp_EV, no default",
+     "x-symbol": "t_rd"
+    },
+    "t_ru": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: torque ramp-up duration [ms]; CAL_S10_ramp_EV, no default",
+     "x-symbol": "t_ru"
+    },
+    "x_end": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: ring travel into the oncoming dogs where the ramp up starts [mm] (L05-005 p. 576); no default",
+     "x-symbol": "x_end"
+    },
+    "x_neutral": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: ring travel to neutral [mm]; default half the step-5 stroke (builder reading)",
+     "x-symbol": "–"
+    },
+    "x_face": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: ring travel from neutral to the oncoming dog faces [mm]; default half the step-5 stroke (builder reading)",
+     "x-symbol": "–"
+    },
+    "J_rot": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: rotor inertia = J_free of the motor-synchronised case, on the dog's shaft [kg m2]",
+     "x-symbol": "J_rot"
+    },
+    "T_m_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: motor torque available, on the dog's shaft [Nm] (S17)",
+     "x-symbol": "T_m,max"
+    },
+    "P_bat": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "step 9: battery power available [kW] (S17)",
+     "x-symbol": "P_bat"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "t_window": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "engagement window on the dog's shaft [ms]; reported, no band",
+     "x-symbol": "t_window",
+     "x-source": "S10.1; L08-001 eq. 2; Fable 209(a)",
+     "x-confidence": "Medium"
+    },
+    "v_ax_req": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "required axial speed [mm/s]; design check <= 500",
+     "x-symbol": "v_ax,req",
+     "x-source": "S10.1; Fable 209(a)",
+     "x-confidence": "Medium"
+    },
+    "P_engage": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "first-pass probability 1 - P_strike, P_strike = 2 w_d/(w_d + g_d) with equal dogs",
+     "x-symbol": "P_engage",
+     "x-source": "step 1; L08-001 eq. 2; round 7 §164(b)",
+     "x-confidence": "Medium"
+    },
+    "delay_p95": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "95th-percentile engagement delay [ms]",
+     "x-symbol": "–",
+     "x-source": "step 1",
+     "x-confidence": "Medium"
+    },
+    "E_imp": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "impact energy [J]",
+     "x-symbol": "E_imp",
+     "x-source": "S10.2",
+     "x-confidence": "Medium"
+    },
+    "T_peak": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "peak dog torque on the dog's shaft [Nm]",
+     "x-symbol": "T_peak",
+     "x-source": "S10.2; L08-001 eq. 1",
+     "x-confidence": "Medium-high"
+    },
+    "sigma_imp": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "face contact stress [MPa]",
+     "x-symbol": "σ_imp",
+     "x-source": "S10.2",
+     "x-confidence": "Medium"
+    },
+    "F_ret": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "retention force, incline with friction [N]",
+     "x-symbol": "F_ret",
+     "x-source": "S10.3; round 7 §164(e)",
+     "x-confidence": "Medium-high"
+    },
+    "T_b": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "barrel torque [Nm]",
+     "x-symbol": "T_b",
+     "x-source": "S10.4",
+     "x-confidence": "Medium"
+    },
+    "t_shift": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "travel + window + ramp [ms]",
+     "x-symbol": "t_shift",
+     "x-source": "step 6",
+     "x-confidence": "Medium"
+    },
+    "bore": {
+     "type": "object",
+     "description": "F_f,req [N] from v_ax,req and dog friction under residual torque, bore at the air pressure [mm]",
+     "x-source": "step 5",
+     "x-confidence": "Medium"
+    },
+    "cut_timing": {
+     "type": "object",
+     "description": "cut advance, minimum cut, ramp, interruption [ms]",
+     "x-source": "step 6",
+     "x-confidence": "Medium"
+    },
+    "seamless": {
+     "type": "object",
+     "description": "step 7: overlap check; engine torque kept on, T_dog = T_e + T_peak sin ω_n t on lane B's undamped single-mass reading; peak T_e + T_peak [N m] (the bound), E = ∫ T_dog Δω dt [J] on trapezoids and closed form ½ J Δω² + T_e Δω/ω_n",
+     "x-source": "step 7; round 7 §165; Fable-2 §237",
+     "x-confidence": "Medium"
+    },
+    "durability": {
+     "type": "object",
+     "description": "step 8: cumulative impact energy [kJ]; wear NOT_RUN (no law)",
+     "x-source": "step 8",
+     "x-confidence": "Medium"
+    },
+    "motor_sync": {
+     "type": "object",
+     "description": "step 9: window and impact at dn_res with J_rot; t_sync bounds J_dog Δω_sync/T_m,max and ½ J_dog Δω_sync²/(η_m P_batt,max) [ms], the larger governs; five phases t_rd, t_neutral, t_sync, t_engage, t_ru and t_shift only when all are present (else NOT_RUN naming the missing); φ_res with its definition, alignment test NOT_RUN; Piracha window INFO",
+     "x-source": "step 9; Fable 193, 209(b); Fable-2 §220; round 10 §202; L02-010 pp. 7-8, Fig. 32; L05-005 pp. 573-576",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S10_zd_eff",
+   "default": 1.5,
+   "unit": "-",
+   "basis": "impact sharing on first contact (SPEC §6), basis 'practice' (RULINGS round 7 §165)",
+   "fills_with": "strain-gauged dog test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_sigma_impact",
+   "default": 1200.0,
+   "unit": "MPa",
+   "basis": "hardened-steel bearing-stress order (SPEC §6), basis 'practice' (§165)",
+   "fills_with": "rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_mu_dog",
+   "default": 0.1,
+   "unit": "-",
+   "basis": "lubricated steel (SPEC §6), basis 'practice' (§165)",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_k_path",
+   "default": 7500.0,
+   "unit": "Nm/rad at the wheel",
+   "basis": "stiffness of the dog-clutch path, default 5-10 kNm/rad at the wheel (mid value), reduced to the dog's shaft by (i_k i_fd)^2 (SPEC §6; CALIBRATE stand-in, basis 'practice', RULINGS round 7 §164(d))",
+   "fills_with": "driveline test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_cut_profile",
+   "default": {
+    "t_cut_ms": 40.0,
+    "T_cut_frac": 0.05,
+    "t_ramp_ms": 30.0
+   },
+   "unit": "ms, -, ms",
+   "basis": "racing practice (SPEC §6), basis 'practice' (§165)",
+   "fills_with": "vehicle calibration",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_wear_law",
+   "default": null,
+   "unit": "-",
+   "basis": "none - no open wear law is reliable (SPEC step 8)",
+   "fills_with": "dog durability rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_ramp_EV",
+   "default": null,
+   "unit": "ms",
+   "basis": "t_rd and t_ru, motor torque ramp down and up (step 9); no default: no held page gives a value, L02-010 and L05-005 print no duration or rate (RULINGS round 10 §202(d))",
+   "fills_with": "motor torque-ramp test on the vehicle",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S10_eta_cam",
+   "default": 0.9,
+   "unit": "-",
+   "basis": "barrel-cam efficiency, S10.4 needs one; no held value",
+   "fills_with": "barrel torque measurement",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S10_t_p_rise",
+   "default": 15.0,
+   "unit": "ms",
+   "basis": "SPEC step 6 'actuator pressure rise 10-20 ms', mid value, basis 'practice' (§165)",
+   "fills_with": "actuator step test",
+   "added_by_builder": true
+  }
+ ]
+}

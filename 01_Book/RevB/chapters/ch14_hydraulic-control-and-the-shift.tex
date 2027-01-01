@@ -1,0 +1,917 @@
+% Chapter 14 -- Hydraulic control and the clutch-to-clutch shift
+% Rebuilt from Revision A Part II chapter 7 (raw text lines 2998--3848).
+% Evidence: partIV brief ch14 (2026-11-02); recomputations in tools/partIV_checks/ch14_recompute.py (rows
+% IV-14.01--IV-14.89, agent script) and tools/partIV_checks/ch14_bookrows.py (rows IV-14.90--IV-14.115, writer).
+\chapter{Hydraulic control and the clutch-to-clutch shift}
+\label{ch:hydraulics}
+
+A planetary automatic changes ratio by moving oil. The gear set of Chapter~\ref{ch:planetary} is passive: which
+ratio it holds depends only on which clutches and brakes are applied, and every application is a hydraulic act. A pump
+makes flow, a regulator turns flow into line pressure, a solenoid turns a current into a control pressure, a valve
+turns that into clutch pressure, and a piston turns clutch pressure into clamp load on a plate pack. That pack has to
+go from no capacity to full capacity in a few hundred milliseconds while the pack it replaces lets go, and the driver
+should feel nothing more than the ratio change. Every link in the chain has dynamics. The last one, filling the
+clutch, runs open loop and depends on temperature and wear, and it is where shift quality is won or lost.
+
+This chapter follows the chain in the order the design needs it. It starts from the flow budget of sheet \sheet{S15}
+(hydraulic system), sizes the pump, takes clutch capacity from sheet \sheet{S12} (wet clutches) because the line
+pressure is set by it, and then works through regulation, solenoids, leakage and the fill. The second half is the
+shift itself: its four phases, how it is controlled, and how its quality is measured.
+
+\emph{Notation in this chapter.} Pressures are $p$ ($p_{\mathrm{line}}$, $p_{\mathrm{req}}$, $p_{\mathrm{kiss}}$),
+flows $Q$, pump displacement $V_d$ per revolution. A clutch has $n_f$ friction faces, a mean friction radius $r_m$,
+piston area $A_p$, dynamic and static friction coefficients $\mu_d$ and $\mu_s$ (\sheet{S12}; the bond-graph source of
+\S\ref{sec:hydcap} writes $\mu_c$ for the dynamic one), and a capacity $T_c$. In the fill model $x$ is the piston
+position, $K$ and $F_0$ the return-spring rate and preload, and $K_{is}$ the rate of the isolation (wave or cushion)
+spring, following Revision~A and its source; \sheet{S15} and \sheet{S12} lump the spring as $F_{\mathrm{spring}}$.
+$F_{cf}$ is the centrifugal force of the oil in a rotating apply chamber. An orifice has a discharge coefficient $C_d$
+and area $A_o$. Oil viscosity is $\nu$ (kinematic) and $\mu_{\mathrm{oil}}$ (dynamic), so that $\mu$ alone stays a
+friction coefficient; the effective bulk modulus is $\beta_{\mathrm{eff}}$, subscripted because $\beta$ is the helix
+angle. Jerk is $j$ and slip energy $E_s$ (\sheet{S12} writes $E$). Revision~A wrote $P_C$, $A_C$, $R_C$, $N_f$ and
+$W_f$; they are $p$, $A_p$, $r_m$, $n_f$ and $E_s$ here.
+
+\section{What the hydraulics must supply}
+\label{sec:hydsupply}
+
+Four consumers draw on the pump, and they want different things. The clutches want high pressure and, most of the
+time, almost no flow: only during a fill do they want a large flow for a fraction of a second. The torque converter
+and its lock-up clutch want moderate pressure and a continuous through-flow; Chapter~\ref{ch:converter} showed that
+the charge pressure is what keeps the converter from cavitating. Lubrication and cooling want a large flow at low
+pressure, all the time, and that flow also keeps a slipping clutch alive. The solenoids want a small flow at a
+pressure that does not move when line pressure moves; otherwise every clutch command would carry whatever the
+regulator happened to be doing.
+
+\sheet{S15} adds these up as a flow budget,
+\begin{equation}
+Q_{\mathrm{demand}} = \sum Q_{\mathrm{leak}} + Q_{\mathrm{lube}} + Q_{\mathrm{cool}} + Q_{\mathrm{TC}} + Q_{\mathrm{CVT}}
++ \frac{V_{\mathrm{fill}}}{t_{\mathrm{fill}}}
+\sheq{S15.1}
+\label{eq:hydbudget}
+\end{equation}
+with $Q_{\mathrm{CVT}}$ zero for a planetary automatic. The first five terms are steady. The last is the shift, written
+as a flow: the volume a clutch must swallow before it carries torque, divided by the time it is allowed to take.
+Revision~A listed the consumers and never summed them; the transient term is new.
+
+The one published split in the library comes from the oil supply of a hybrid transmission: about 7\,L/min for the
+high-pressure circuit and at least 14\,L/min for the low-pressure circuit, with the maximum demand met at about
+1800\,rpm \src{Huang 2021}{p.8}. The low-pressure circuit is twice the high-pressure one \rc{IV-14.01}, and it is the
+one that cannot be switched off. It is one unit's figure at one speed. It is not a six-speed idle demand, and
+\S\ref{sec:hydpump} shows what treating it as one would cost.
+
+The transient term is larger. Take the clutch of the worked example in \S\ref{sec:hydcap}: piston area 0.028\,m$^2$
+and six faces \src{Bond graph 2022}{Table~3, p.16}. With a running clearance of 0.25\,mm per face, the middle of
+\sheet{S12}'s typical 0.15 to 0.35\,mm, the fill volume $A_p n_f h_{\mathrm{gap}}$ is 42\,cm$^3$\,\rc{IV-14.82}
+(\sheq{S12.3}). Filled in 50 to 180\,ms, the total fill times an Ohio State thesis quotes from Cho's work
+\src{Watechagit 2004}{p.145}, that clutch needs 50\,\rc{IV-14.83} to 14\,L/min\,\rc{IV-14.84} while it fills, against the 7\,L/min of steady
+high-pressure flow above.
+
+\begin{keyidea}{The shift sizes the flow}
+The steady consumers set the average flow; the fill sets the peak. A 42\,cm$^3$ clutch filled in 50\,ms wants more flow
+than the rest of the transmission together. Either the pump is sized for it at the worst speed, or the fill time is
+whatever the pump can deliver at that speed. \sheet{S15} sizes at hot idle with a shift in progress for that reason.
+\end{keyidea}
+
+\section{The pump}
+\label{sec:hydpump}
+
+The pump is the largest parasitic load the hydraulics put on the engine, and it is sized by a condition that rarely
+occurs: hot, at idle, in gear, with a shift demanded. Engine speed is lowest and leakage highest there, so the pump must
+be large. At high engine speed the same pump makes far more flow than anything needs, and the surplus goes back to the
+sump across the regulator at line pressure.
+
+\subsection{Three displacement types}
+\label{sec:hydpumptypes}
+
+A computational comparison of three positive-displacement pumps at nearly equal displacement, run over 5 to 22.5\,bar
+\src{Lobsinger 2021}{pp.4--6, 11}, gives Table~\ref{tab:hydpumps}.
+
+\begin{table}[htbp]
+\centering
+\caption{Three transmission pumps in one CFD study \src{Lobsinger 2021}{Table~1, p.5; pp.4--6, 12}. Gaps are
+those of the model; cavitation onset is at the highest test pressure, 22.5\,bar.}
+\label{tab:hydpumps}
+\begin{tabular}{@{}lrllr@{}}
+\toprule
+Type & $V_d$ (cm$^3$/rev) & Elements & Gaps (\textmu m) & Onset (rpm)\\
+\midrule
+Vane & 14.8 & 12 vanes & 2 radial, 8 axial & about 4000\\
+Internal gear & 15.0 & pinion 15, ring 16 teeth & 5 radial, 5 axial & about 5000\\
+TMC (toothed-modulus) & 15.9 & rotor 8, stator 7 teeth & 10 & about 3500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Volumetric efficiency in the study's maps runs from about 68 to 98\,\% across the test envelope
+\src{Lobsinger 2021}{Fig.~14b, p.12}. The result that matters is the inlet limit at high pressure: the TMC pump
+cavitates first and the internal-gear pump last. What limits a transmission pump at speed is the suction side, not
+the discharge, which is the converter's lesson of Chapter~\ref{ch:converter} for the same reason: the static pressure
+falls where the oil accelerates. The study's text also gives flows at onset, about 60\,L/min for the TMC pump and
+80\,L/min for the internal-gear pump \src{Lobsinger 2021}{p.12}. Neither can be reached: at 3500 and 5000\,rpm the
+displacements of Table~\ref{tab:hydpumps} sweep only 55.7 and 75\,L/min \rc{IV-14.02}, \rc{IV-14.03}, and the paper's
+own figure reads about 73\,L/min at 5000\,rpm. Use the speeds, not the flows.
+
+\subsection{Sizing}
+\label{sec:hydpumpsize}
+
+\sheet{S15} sizes the displacement for the demand at the sizing speed and takes the power from the delivered flow:
+\begin{equation}
+V_{d,\mathrm{req}} = \frac{1.1\, Q_{\mathrm{idle}}}{n_{\mathrm{idle}}\, i_{\mathrm{pump}}\, \eta_{\mathrm{vol}}},
+\qquad
+P_{\mathrm{pump}} = \frac{p_{\mathrm{line}}\, Q_{\mathrm{pump}}}{600\, \eta_{\mathrm{mech}}}
+\sheq{S15.2}
+\label{eq:hydpump}
+\end{equation}
+with $V_d$ in L/rev, $Q$ in L/min, $p$ in bar and $P$ in kW; 1.1 is the sheet's margin and $i_{\mathrm{pump}}$ the drive
+ratio from the engine. The sheet carries no geometry. For an internal-gear pump the geometric displacement is
+$q_p = \pi m z b h$, with $m$ the module, $z$ the tooth count, $b$ the face width and $h$ the tooth height, and the
+delivery is $Q = q_p n \eta_{vp}/10^6$ in dm$^3$/min for $q_p$ in mm$^3$ \src{Dziubak 2023}{eqs.~3--4, p.7}. That is
+\eqref{eq:hydpump} in other units. The paper's numbers, $m = 4.5$, $z = 12$, $b = 12$\,mm, $h = 8.4$\,mm and
+$\eta_{vp} = 0.95$, give 17.1\,cm$^3$ per revolution \rc{IV-14.04} and 40.6\,dm$^3$/min\,\rc{IV-14.05} at 2500\,rpm, which
+the paper's delivery curve reproduces \src{Dziubak 2023}{Fig.~2b, p.7}. The same paper also prints 33.6\,dm$^3$/min at
+2500\,rpm: that is the plateau the pump capacity reaches in its vehicle-test leakage model \src{Dziubak 2023}{p.20},
+a different flow under different conditions. Revision~A set the two against each other and inferred a volumetric
+efficiency of 0.79 \rc{IV-14.07}; nothing in the paper supports that reading. \sheet{S15} uses $Q = V_d n \eta_{vol}$
+with $\eta_{\mathrm{vol}}$ 0.90 to 0.95 \calib{S15}{CAL_S15_eta_vol}.
+
+\begin{workedexample}{a pump sized from a published demand (\sheet{S15})}
+\textbf{Given.} The hybrid unit's demand of \S\ref{sec:hydsupply}, 7 + 14 = 21\,L/min at about 1800\,rpm
+\src{Huang 2021}{p.8}. Direct drive ($i_{\mathrm{pump}} = 1$), $\eta_{\mathrm{vol}} = 0.95$ warm and 0.90 hot
+\calib{S15}{CAL_S15_eta_vol}, $\eta_{\mathrm{mech}} = 0.85$ \calib{S15}{CAL_S15_eta_mech}. Idle at 700\,rpm, as in
+Chapter~\ref{ch:converter}.
+
+\textbf{Sized where the source meets its demand.} By \sheq{S15.2}, $V_{d,\mathrm{req}} = 1.1 \times 21/(1800 \times
+0.95)$\,L/rev $=$ 13.5\,cm$^3$/rev\,\rc{IV-14.85}, inside the 15\,cm$^3$ class of Table~\ref{tab:hydpumps}.
+
+\textbf{The same pump at hot idle.} At 700\,rpm and $\eta_{\mathrm{vol}} = 0.90$ it delivers 8.5\,L/min\,\rc{IV-14.114},
+40.5\,\%\,\rc{IV-14.117} of the demand. Meeting 21\,L/min at hot idle would need 36.7\,cm$^3$/rev\,\rc{IV-14.86}, larger than
+any pump in the CFD study, and a shift in progress adds the fill term of \eqref{eq:hydbudget} on top.
+
+\textbf{Power at a part-load point.} A 15\,cm$^3$ pump at 2000\,rpm delivers 28.5\,L/min\,\rc{IV-14.113}; against 10\,bar it
+absorbs 0.59\,kW\,\rc{IV-14.128} of shaft power, inside the 0.5 to 1.5\,kW plausibility band of \sheet{S15}'s benchmark
+section. Its drive torque is $V_d \Delta p/(2\pi \eta_{\mathrm{mech}}) =$ 0.28\,N\,m/bar\,\rc{IV-14.88}.
+
+\textbf{Power at speed.} At 6000\,rpm a 15.0\,cm$^3$ pump sweeps 90\,L/min \rc{IV-14.11} and delivers
+85.5\,L/min\,\rc{IV-14.120} at $\eta_{\mathrm{vol}} = 0.95$. Against 20\,bar that is 2.85\,kW\,\rc{IV-14.124} of hydraulic power
+and 3.53\,kW\,\rc{IV-14.125} at the shaft by \sheq{S15.2}, $P = pQ/(600\,\eta_{\mathrm{vol}}\eta_{\mathrm{mech}})$ with $Q$ the delivered flow
+(RULINGS 2026-11-07, Fable \S216(c)). That equals the geometric flow's 3.0\,kW over $\eta_{\mathrm{mech}}$, \rc{IV-14.129} 3.53\,kW: the
+leaked oil is pumped too, so the shaft pays for it. The drive torque above is unchanged, since $\eta_{\mathrm{vol}}$ cancels. The 6000\,rpm and
+20\,bar are an illustrative operating point, not a measurement.
+
+\textbf{Reading.} The demand a source prints at 1800\,rpm is not the sizing case. A fixed pump large enough for hot
+idle carries several kilowatts at speed, and almost all of it is regulated back to the sump. That is the case for a
+variable pump.
+\end{workedexample}
+
+\begin{caution}{Pump loss is line pressure times delivered flow}
+\sheet{S15} passes $P_{\mathrm{pump}}$ to \sheet{S18}, and the flow in it is what the pump delivers, not what the
+transmission needs: a fixed pump makes its full flow and the regulator dumps the surplus at line pressure. A loss
+model built on the demand underestimates the loss everywhere above idle.
+\end{caution}
+
+\subsection{Variable displacement}
+\label{sec:hydvarpump}
+
+A variable vane pump moves its cam ring, or slide, to change the eccentricity between rotor and ring and with it the
+swept volume, so it can stop making flow that would be dumped. The GM 6L family uses one; the parts list of its valve
+body names a pump slide spring \src{Sonnax}{p.1}. The prize is fuel. ZF credits reduced oil-pump losses together with
+the wider ratio spread with 1.4\,\% for its third-generation transmission, against 1.5\,\% in the EPA's model of the
+same change \src{EPA 2016}{p.6}; the pump's share is not separated. \sheet{S15} expects the pump to carry 15 to 25\,\%
+of the transmission's losses; a CVT study puts it at about 40\,\% \src{Huang 2021}{p.1}, where line pressure clamps a
+belt.
+
+\section{Clutch torque capacity}
+\label{sec:hydcap}
+
+Line pressure has to be high enough that no applied clutch slips at the worst combination of torque and friction, and
+no higher. So capacity comes first. Once stroked, a wet clutch is a Coulomb device (Chapter~\ref{ch:friction}):
+\begin{equation}
+T_c = n_f\, \mu_d\, \bigl(p A_p - F_{\mathrm{spring}} + F_{cf}\bigr)\, r_m,
+\qquad r_m = \frac{2}{3}\,\frac{r_o^3 - r_i^3}{r_o^2 - r_i^2}
+\sheq{S12.1}
+\label{eq:hydcap}
+\end{equation}
+with $r_m$ the mean radius for uniform pressure \src{Bond graph 2022}{eqs.~14--16, p.7}. The uniform-wear radius
+$(r_o + r_i)/2$ is slightly smaller and is the conservative choice for a worn pack; on the clutch below the two differ by
+1.0\,\% \rc{IV-14.49}. The return spring subtracts from the clamp load and the centrifugal pressure of the oil in a
+rotating apply chamber adds to it. Revision~A's equation had neither term and no face count, although its worked
+example multiplied by the face count.
+
+\sheet{S15} turns \eqref{eq:hydcap} round to get the pressure a clutch needs:
+\begin{equation}
+p_{\mathrm{req}} = \frac{S_T\, T_{\mathrm{req}}/(n_f\, \mu\, r_m) + F_{\mathrm{spring}} - F_{cf}}{A_p}
+\sheq{S15.4}
+\label{eq:hydpreq}
+\end{equation}
+with $S_T$ the capacity safety factor on the torque term only, 1.3 by \sheet{S12}'s rule for automatics, taken at the
+hot minimum friction coefficient \calib{S12}{CAL_S12_S_T_rule}. The
+largest $p_{\mathrm{req}}$ over the applied elements in each gear sets the line-pressure schedule of
+\S\ref{sec:hydline}.
+
+\emph{Centrifugal pressure.} Oil in a rotating apply chamber is pressurised by its own rotation, and the piston feels it
+whether or not the clutch is commanded. A clutch that should be open can drift towards contact at high speed, and an
+applied one gains clamp load. The usual cure is a balance chamber on the other side of the piston, filled with oil at
+low pressure so that the two centrifugal heads cancel. The GM 6L valve-body parts list includes a compensator feed regulator
+valve \src{Sonnax}{p.1}, by its name the supply to those chambers. The lock-up clutch of Chapter~\ref{ch:lockup} has the same problem with two rotating
+members on either side.
+
+\emph{Which centrifugal force (specification corrected 2026-11-02).} When this chapter was drafted, \sheq{S12.2} wrote the
+term three ways: an integral $\int \rho\omega^2 r \cdot 2\pi r\,dr$, which has the dimension of force per length because
+$\rho\omega^2 r$ is the pressure gradient, and two closed forms for different oil levels, $(\pi\rho\omega^2/4)(r_o^4 -
+r_i^4)$ for a chamber full from the axis and $(\pi\rho\omega^2/4)(r_o^2 - r_i^2)^2$ for an oil surface at the piston's
+inner radius. \sheet{S12} v0.4 now prints the general free-surface form. With the oil surface at radius $r_{\mathrm{fill}}$
+the pressure is $\rho\omega^2(r^2 - r_{\mathrm{fill}}^2)/2$ wherever there is oil, and the force on an annular piston from
+$r_i$ to $r_o$ is, with $r_f = \max(r_i, r_{\mathrm{fill}})$,
+\begin{equation}
+F_{cf} = \frac{\pi\rho\omega^2}{4}\Bigl[\bigl(r_o^2 - r_{\mathrm{fill}}^2\bigr)^2 - \bigl(r_f^2 - r_{\mathrm{fill}}^2\bigr)^2\Bigr]
+\sheq{S12.2}
+\label{eq:hydfcf}
+\end{equation}
+Both old closed forms are special cases: $r_{\mathrm{fill}} = 0$ gives the full chamber and $r_{\mathrm{fill}} = r_i$ the
+surface at the inner radius, smaller by the factor $(r_o^2 - r_i^2)/(r_o^2 + r_i^2)$. Two misreadings are to be avoided.
+With the oil standing inward of the piston, the surface-at-$r_i$ form understates the force, and its own surface radius
+substituted for $r_i$ overstates it by $(\pi\rho\omega^2/4)(r_i^2 - r_{\mathrm{fill}}^2)^2$; with the surface outside $r_i$,
+the second term must be dropped, which the $\max$ does. A balance chamber is
+handled by applying \eqref{eq:hydfcf} to each side with its own $r_f$ and subtracting. Revision~A used none of these forms.
+
+\emph{The friction coefficient.} The obvious model for $\mu$ against slip speed is the exponential Stribeck form. The
+Ohio State thesis gives it and then uses a fourth-order polynomial in slip speed fitted to the friction-material
+maker's data \src{Watechagit 2004}{eqs.~3.147--3.148, p.82}. \sheet{S12} does the same in table form: $\mu$ against
+slip speed is a measured table \calib{S12}{CAL_S12_mu_v_table}, with a default dynamic coefficient of 0.12, 0.10 hot
+\calib{S12}{CAL_S12_mu_d}. A production friction material is characterised by measurement on its own oil; the additive
+package, as Chapter~\ref{ch:friction} showed, sets the slope.
+
+\begin{workedexample}{sizing the first-gear reaction brake (\sheet{S12}, \sheet{S15})}
+\textbf{Given.} A complete clutch parameter set from a bond-graph model of a variable-speed gearbox: piston area
+$A_p = 0.028$\,m$^2$, $N_f = 6$, $r_i = 77.5$\,mm, $r_o = 110$\,mm, $\mu_c = 0.10$ dynamic and $\mu_s = 0.12$ static,
+maximum apply pressure 0.8\,MPa \src{Bond graph 2022}{Table~3, p.16}. The demand is the first-gear carrier reaction of
+the 6HP26 gear set at 400\,N\,m of turbine torque, 1058\,N\,m\,\rc{IV-13.84} (Chapter~\ref{ch:planetary}). The clutch and
+the gear set come from different machines; the example tests the method, not a design. The source gives no return
+spring and the clutch is a brake, so $F_{\mathrm{spring}}$ and $F_{cf}$ are set to zero.
+
+\textbf{Mean radius.} By \sheq{S12.1}, $r_m = \tfrac23 (110^3 - 77.5^3)/(110^2 - 77.5^2) =$ 94.7\,mm\,\rc{IV-14.42}.
+
+\textbf{Clamp load and capacity.} $F = 0.8 \times 10^6 \times 0.028 =$ 22\,400\,N\,\rc{IV-14.45} and
+$T_c = 6 \times 0.10 \times 22\,400 \times 0.0947 =$ 1273\,N\,m\,\rc{IV-14.46}.
+
+\textbf{Margin.} $1273/1058 =$ 1.203\,\rc{IV-14.47}. That fails \sheet{S12}'s rule of 1.3 \calib{S12}{CAL_S12_S_T_rule}.
+By \sheq{S15.4} the rule needs 0.865\,MPa\,\rc{IV-14.93}, 8\,\%\,\rc{IV-14.94} above the source's maximum pressure. The margin
+is gone if $\mu_d$ falls to 0.083\,\rc{IV-14.48}, which a glazed or contaminated plate can reach. Held, with $\mu_s =
+0.12$, the brake carries 1527\,N\,m\,\rc{IV-14.50}, a static margin of 1.44\,\rc{IV-14.90}.
+
+\textbf{Two checks the sheet will add.} The facing pressure at full apply is 1.17\,MPa\,\rc{IV-14.51} on the friction
+annulus, above \sheet{S12}'s 1.0\,MPa default for a slipping clutch \calib{S12}{CAL_S12_pf_max}: the clamp suits holding,
+not slipping. And the piston area is 1.46\,\rc{IV-14.52} times the friction annulus, which is possible with a stepped
+piston and worth confirming on the drawing.
+
+\textbf{Reading.} The result hangs on $N_f$. The source's table calls the six ``plates'' and its text calls them active
+friction surfaces. If six plates means twelve faces, capacity is 2545\,N\,m\,\rc{IV-14.91} and the margin
+2.41\,\rc{IV-14.92}. Revision~A called 1.20 ``tight by design''. By the sheet's rule it is a failure, and with twelve faces
+it is generous; the example cannot decide which until the face count is known. Count faces, not plates (\sheet{S12}
+pitfalls), and remember that capacity at maximum pressure is a sizing check: the capacity the controller commands in a
+shift is lower.
+\end{workedexample}
+
+\section{Line pressure, the regulator and the valve body}
+\label{sec:hydline}
+
+Line pressure is the highest pressure in the transmission and the reference for most of the others. It is made by a
+regulator valve: a spool that meters pump flow to the sump or to the secondary circuits until the forces on it balance.
+A lumped model of it is a mass--spring--damper driven by pressure-area forces on its lands, a spring preload and the
+steady flow force at the metering edge. The flow force is the reaction of oil turning as it accelerates through the
+opening; it acts to close the valve and is proportional to both the opening and the pressure \src{Watechagit 2004}{eq.~4.37,
+p.148}. It makes the valve's effective stiffness depend on pressure, so a regulator can be stable at one line pressure
+and hunt at another. Flow through each sharp metering edge and orifice follows the turbulent orifice law, the first term
+of \sheq{S15.3} (the laminar second term is the subject of \S\ref{sec:hydfill}),
+\begin{equation}
+Q = C_d A_o \sqrt{\frac{2\,\Delta p}{\rho}}
+\label{eq:hydorifice}
+\end{equation}
+The thesis uses $C_d = 0.61$ for its sharp-edged orifices \src{Watechagit 2004}{pp.134, 148} and notes that the value
+may not hold \src{Watechagit 2004}{p.161}; \sheet{S15} takes 0.65 \calib{S15}{CAL_S15_Cd}. At that value a 1\,mm orifice
+passes 1.05\,L/min\,\rc{IV-14.81} at 5\,bar with $\rho = 850$\,kg/m$^3$. A solenoid sets line pressure through the ratio of
+two reaction areas on the regulator, $p_{\mathrm{line}} = a\, p_{\mathrm{sol}}$ \src{Watechagit 2004}{}. In the
+thesis's four-speed a switch valve passes the overdrive clutch pressure to a second chamber of the regulator in third
+and fourth gear, which is how line pressure drops to its lower value in those gears \src{Watechagit 2004}{pp.150, 162}.
+
+\subsection{What the schedule looks like}
+\label{sec:hydschedule}
+
+Three line-pressure figures appear in the sources, and they are three operating points, not a disagreement:
+\begin{itemize}
+\item 150\,psi (\rc{IV-14.12} 10.3\,bar) in first and second and 90\,psi (\rc{IV-14.13} 6.2\,bar) in third and fourth:
+the supply-pressure look-up of the thesis's four-speed model \src{Watechagit 2004}{p.162};
+\item 20 to 25\,bar in first gear, measured in a car on a chassis dynamometer \src{EPA 2015a}{pp.5, 9};
+\item 5 and 10\,bar, the line pressures of the same transmission's bench spin-loss tests \src{EPA 2015a}{p.2}.
+\end{itemize}
+Line pressure is scheduled against torque demand, and first gear at full throttle in a car is a different demand from
+first gear on a bench with no output torque. The controller also drops pressure whenever it can: in the companion
+benchmark the highest first-gear line pressures came with the brake pedal released and the lowest with the brakes
+applied at zero speed, ``presumably to reduce parasitic load on the engine at idle'' \src{EPA 2015b}{p.7}. \sheet{S15}
+bounds the schedule at 4 to 6\,bar minimum and 18 to 25\,bar maximum, with a floor of 4.5\,bar
+\calib{S15}{CAL_S15_p_min}.
+
+\begin{keyidea}{The line-pressure trade in one number}
+On the bench, raising line pressure from 5 to 10\,bar added about 2\,N\,m of spin loss, \rc{IV-14.14} 0.4\,N\,m per bar
+\src{EPA 2015a}{pp.2, 6}. Dropping from 25 to 10\,bar when the torque allows saves 6\,N\,m\,\rc{IV-14.15}, \rc{IV-14.16} 4\,\% of
+an illustrative 150\,N\,m part-load engine torque. Two cautions come with the slope. The EPA notes that the
+extrapolation overcompensates first gear \src{EPA 2015a}{p.6}. And a 15\,cm$^3$ pump explains only 70\,\%\,\rc{IV-14.112} of
+it (worked example in \S\ref{sec:hydpumpsize}); \sheet{S18} must not book all of the slope to the pump.
+\end{keyidea}
+
+\subsection{The valve body}
+\label{sec:hydvalvebody}
+
+The GM 6L valve-body parts list names, among others: a converter feed limit valve, a TCC regulator valve, an actuator
+feed limit valve, a boost valve, the pressure regulator valve, a 4-5-6 clutch regulator valve, clutch boost valves,
+clutch select valves, a compensator feed regulator valve, the manual valve and a pressure switch assembly
+\src{Sonnax}{p.1}. It is a parts list, not a drawing of the stack. Two of the valves are easy to overlook. The actuator
+feed limit valve, by its name, limits the supply to the solenoids, which is what makes a solenoid's output independent
+of line pressure. The compensator feed regulator valve is the balance-chamber supply of \S\ref{sec:hydcap}; the parts list
+associates its wear with harsh shifts, downshift clunk, a 3-4 bump, bind-up and burnt clutches \src{Sonnax}{p.1},
+symptoms a workshop might put down to the clutch itself.
+
+\section{Solenoids and actuation delay}
+\label{sec:hydsol}
+
+Two kinds of solenoid do the work. Variable-force solenoids (VFS, also called pressure-control solenoids) are current
+controlled and give a continuous output pressure, usually one per controlled clutch. On--off solenoids select modes and
+lock-up where no modulation is needed. The Ohio State thesis gives the electrical figures for its unit: a PWM carrier of
+64\,Hz \src{Watechagit 2004}{p.136}, pull-in current 1.6 to 1.7\,A and hold current about 0.5\,A, with the current
+rising in about 2\,ms and decaying in about 4\,ms \src{Watechagit 2004}{pp.136--138}. The same pages give the carrier
+period as 16.32\,ms, which is \rc{IV-14.17} 61.3\,Hz; the two differ by about 4\,\% \rc{IV-14.18}. A bond-graph
+activity analysis of the solenoid and valve model puts 37.51\,\% and 25.02\,\% of the total activity in the solenoid's
+magnetic capacitance on two test trajectories \src{Watechagit 2004}{p.153}. The two are separate cases and do not add.
+
+Between a duty-cycle command and the clutch pressure the thesis finds a lag of about 30\,ms
+\src{Watechagit 2004}{p.163}, on a controller that steps every 16\,ms \src{Watechagit 2004}{p.173}. On an illustrative
+500\,ms shift that is \rc{IV-14.19} 6\,\% of the shift spent waiting, which is one reason so much of shift control is
+feedforward. Where the 30\,ms comes from is less clear than Revision~A said.
+
+\begin{conflict}{where does the 30\,ms come from?}
+The Ohio State thesis attributes its 30\,ms to the communication time from the transmission controller to the hydraulic
+system \src{Watechagit 2004}{p.163}. The MIT thesis models the pressure response as a first-order lag with a dead time
+and says the delay ``is a result of a VFS and regulator valve'' \src{Thornton 2013}{p.27}. Revision~A called it solenoid
+response. \sheet{S15} carries a solenoid response of 10 to 20\,ms and no communication term. All three can be true of
+different hardware, and they matter differently: a communication delay is fixed by the electronics, a solenoid and
+valve delay changes with oil temperature. For a delay budget, measure command to clutch pressure on the unit and do not
+assign it to a component without a test that separates them.
+\end{conflict}
+
+\section{Leakage}
+\label{sec:hydleak}
+
+Line pressure is scheduled above the clutch requirement partly because the valve body leaks, and it leaks more as it
+warms and as it wears. For a spool in its bore the laminar annular-gap law is
+\begin{equation}
+q = \frac{\Delta p\, \pi d\, c_r^3}{12\, \mu_{\mathrm{oil}}\, l_c}\left(1 + 1.5\,\frac{e^2}{c_r^2}\right)
+\label{eq:hydleak}
+\end{equation}
+with $d$ the spool diameter, $c_r$ the radial clearance, $l_c$ the land length and $e$ the eccentricity
+\src{Dziubak 2023}{eq.~7, p.10}. Leakage is linear in pressure and in fluidity and cubic in clearance. A 25\,\% larger
+clearance leaks 1.95 times as much \rc{IV-14.21}; a spool lying against one side of its bore leaks 2.5 times as much
+\rc{IV-14.22}; a 20\,\% lower viscosity leaks 25\,\% more \rc{IV-14.23} \src{Dziubak 2023}{p.1}. A bore worn oval is
+therefore repaired by resleeving, not by raising line pressure.
+
+The same paper models a whole electro-hydraulic controller in eight variants, new and worn, fresh and aged oil, from
+$-40$ to 100\,\textdegree C \src{Dziubak 2023}{Table~2, pp.18--19}, and Table~\ref{tab:hydleak} gives its results.
+
+\begin{table}[htbp]
+\centering
+\caption{Internal leakage of an automatic-transmission controller \src{Dziubak 2023}{Tables~2--3, pp.18--20}. Wear is
+the clearance increase. ``Share'' is the paper's maximum share of the pump flow, taken at the instant of maximum
+leakage; its denominator varies (\S\ref{sec:hydleak}). The paper does not print the shares of W6 and W7.}
+\label{tab:hydleak}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Variant & Condition & Temperature (\textdegree C) & Max.\ leakage (dm$^3$/min) & Share (\%)\\
+\midrule
+W1 & new, fresh oil & 80 & 2.16 & 8.89\\
+W2 & new, aged oil & 80 & 2.81 & 11.6\\
+W3 & 10\,\% wear & 80 & 3.64 & 14.9\\
+W4 & 50\,\% wear & 80 & 8.56 & 35.2\\
+W5 & 50\,\% wear & $-40$ & 0.021 & 0.086\\
+W6 & 50\,\% wear & 20 & 0.38 & --\\
+W7 & 50\,\% wear & 40 & 1.43 & --\\
+W8 & 50\,\% wear & 100 & 11.23 & 56.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three readings. First, the shares do not share a denominator. The pump flow at the instant of maximum leakage is about
+24.3\,dm$^3$/min for W1 \rc{IV-14.108} and 20.0 for W8 \rc{IV-14.109}, not the 33.6\,dm$^3$/min plateau of
+\S\ref{sec:hydpumpsize}; recomputing the shares from 33.6 gives different numbers for no physical reason
+(\rc{IV-14.24} to \rc{IV-14.29}). Second, the system is more sensitive to wear than the cube law of one spool:
+from W1 to W4 the effective clearance exponent is 3.4 and from W1 to W3 it is 5.5 (\rc{IV-14.31}, \rc{IV-14.32}). The
+cube holds per gap; a controller's gaps do not all wear alike. Third, temperature compounds wear: with 50\,\%
+wear, going from 80 to 100\,\textdegree C adds \rc{IV-14.116} 31\,\% to the leakage, and the paper's summary is that above
+80\,\textdegree C a worn controller leaks more than 50\,\% of the pump's flow \src{Dziubak 2023}{pp.1, 22}. The aged-oil
+variant does follow \eqref{eq:hydleak}: W2 over W1 is the ratio of the two oils' viscosities at 80\,\textdegree C
+\rc{IV-14.30}.
+
+\begin{caution}{Why a worn transmission shifts badly when hot}
+At 100\,\textdegree C and 50\,\% wear the controller of Table~\ref{tab:hydleak} loses more than half the pump's flow at
+the worst instant. Fill time, apply pressure and cooling flow all degrade together, and only when hot, which is the
+pattern a customer reports and a cold workshop cannot reproduce. Note which temperature is meant: the sump runs 20 to
+30\,K colder than the clutch pack (\sheet{S19} pitfalls), and leakage follows the oil in the gaps.
+\end{caution}
+
+The paper fits its oil as $\nu = 343.92\,e^{-0.043T}$\,mm$^2$/s and $\rho = -0.0007T + 0.8409$\,g/mL with $T$ in
+\textdegree C \src{Dziubak 2023}{p.19}. The viscosity fit does not match the paper's own table: it is 47\,\% high at
+40\,\textdegree C and 33\,\% low at 100\,\textdegree C (\rc{IV-14.36}, \rc{IV-14.37}). Revision~A's ``factor of thirty''
+over the operating range is the fit's ratio from 20 to 100\,\textdegree C, 31 \rc{IV-14.38}; the table gives 20.7
+\rc{IV-14.39}. Quote a viscosity ratio with its two temperatures and its source. The cold end matters more for the
+fill: the fit gives 813\,mm$^2$/s at $-20$\,\textdegree C \rc{IV-14.111}, below \sheet{S15}'s 2000 to
+10\,000\,mm$^2$/s, while the table has 1923 at $-40$\,\textdegree C.
+
+\sheet{S15} models leakage per element, 0.5\,L/min per clutch at 10\,bar and 100\,\textdegree C, scaled by 0.2 at
+20\,\textdegree C \calib{S15}{CAL_S15_leak_clutch}, plus a per-valve term \calib{S15}{CAL_S15_leak_valve}. The paper's
+20-to-80\,\textdegree C ratio for the worn controller is 0.044 \rc{IV-14.89}; the sheet's 0.2 is nearer its
+40\,\textdegree C point, 0.17 \rc{IV-14.110}. The default is cautious at 20\,\textdegree C, which is the safe side for a
+pump sized hot.
+
+\section{Filling a clutch}
+\label{sec:hydfill}
+
+A wet clutch does not carry torque when pressure is commanded. It carries torque when the piston has travelled far
+enough to close the clearance in the pack. Getting it there means filling a chamber whose volume is known only roughly,
+through passages whose flow depends on a viscosity that changes twentyfold between 20 and 100\,\textdegree C
+\rc{IV-14.39}, against a
+return spring, with no measurement of piston position and no speed difference to close a loop on. The fill runs open
+loop, and it is the largest source of shift-to-shift variation in a stepped automatic.
+
+\subsection{The four regions}
+\label{sec:hydregions}
+
+The MIT thesis divides the stroke into four regions \src{Thornton 2013}{pp.20--21}. With $x$ measured so that the
+return-spring force is $F_0 - Kx$ and $x_{\max}$ the released position, the quasi-static pressure in each is \src{Thornton 2013}{eqs.~2.5--2.7, 2.12}
+\begin{equation}
+\begin{aligned}
+&\text{R1, pressurise:} && p = (F_0 - K x_{\max})/A_p,\\
+&\text{R2, stroke:} && p = (F_0 - K x)/A_p,\\
+&\text{R3, compress the isolation spring:} && p = \bigl(F_0 + K_{is} x_{\mathrm{free}} - (K + K_{is})\,x\bigr)/A_p,\\
+&\text{R4, stroked:} && \text{plates in contact; capacity linear in } p,
+\end{aligned}
+\label{eq:hydregions}
+\end{equation}
+and the piston obeys
+\begin{equation}
+m_{\mathrm{pist}}\ddot x = p A_p + K x - F_0 - \chi\,(x_{\mathrm{free}} - x)\,K_{is} - c\,\dot x
+\label{eq:hydpiston}
+\end{equation}
+with $\chi$ switching on in R3 \src{Thornton 2013}{eq.~2.4}. In R1 the piston has not moved; oil is
+filling the passage. In R2 the chamber fills and the spring compresses. In R3 the piston reaches the pack and
+compresses the isolation spring through its free travel, and torque begins to build. R4 is the kiss point; from here
+\eqref{eq:hydcap} applies. Nothing in R1 to R3 is observable from speeds. Region 1 depends strongly on temperature,
+because it is set by how fast oil can be pushed down a long, narrow passage \src{Thornton 2013}{p.28}.
+
+The fill flow follows a mixed law,
+\begin{equation}
+Q = K_1\, \Delta p + K_2 \sqrt{\Delta p}
+\sheq{S15.3}
+\label{eq:hydk1k2}
+\end{equation}
+with separate coefficients for filling and emptying, because a check valve slows the release \src{Thornton 2013}{eq.~2.9}.
+The commanded-pressure response is a first-order lag with a dead time, $p/u = e^{-t_d s}/(1 + \tau_p s)$
+\src{Thornton 2013}{pp.26--28}.
+
+\sheet{S12} gives the fill volume, time and kiss pressure directly:
+\begin{equation}
+V_{\mathrm{fill}} = A_p n_f h_{\mathrm{gap}} + V_{\mathrm{dead}}, \qquad t_{\mathrm{fill}} = V_{\mathrm{fill}}/Q_{\mathrm{fill}},
+\qquad p_{\mathrm{kiss}} = (F_{\mathrm{spring}} + F_{\mathrm{seal}})/A_p
+\sheq{S12.3}
+\label{eq:hydfillvol}
+\end{equation}
+This agrees with \eqref{eq:hydregions} if $F_{\mathrm{spring}}$ is the return-spring force at the position where the
+plates touch, the end of R2; the R1 value, with the force at $x_{\max}$, is the lower pressure at which the piston
+starts to move. \sheet{S15} models the same step through the oil's compliance:
+\begin{equation}
+V_{\mathrm{fill}} = A_p s_{\mathrm{kiss}} + V_{\mathrm{dead}}, \qquad
+\frac{dp}{dt} = \frac{\beta_{\mathrm{eff}}}{V}\left(Q_{\mathrm{in}} - Q_{\mathrm{out}} - A_p \frac{ds}{dt}\right)
+\sheq{S15.3}
+\label{eq:hydcompliance}
+\end{equation}
+with $s$ the piston stroke and the spring force as a pressure floor during the stroke, $p \ge (F_{\mathrm{spring}}(s) +
+F_{\mathrm{seal}})/A_p$. The effective bulk modulus is a function of entrained air and pressure,
+$1/\beta_{\mathrm{eff}} = 1/\beta_{\mathrm{oil}} + x_{\mathrm{air},0}(p_0/p)^{1/n}/(p\,n)$, with $x_{\mathrm{air},0}$ the
+entrained air fraction at $p_0 = 1$\,bar, $p$ absolute, $n$ the polytropic exponent and $\beta_{\mathrm{oil}} = 16\,760$\,bar
+\calib{S15}{CAL_S15_beta_eff}; at 3\,\% air near atmospheric pressure it is about 33\,bar
+\src{Olivi 2013}{eqs.~4.4--4.5, p.57}, the source Chapter~\ref{ch:dctarch} works from.
+
+\emph{Two fill models in one law (specification corrected 2026-11-02).} \eqref{eq:hydregions} fixes the pressure by the
+springs and lets the flow law set the stroke speed; \eqref{eq:hydcompliance} makes the pressure rise with the oil's
+compliance. They describe different parts of the same fill, and \sheet{S15} v0.2 joined them by adding the spring floor
+above. While the piston moves, compressing 42\,cm$^3$ of air-free oil by 8\,bar takes 0.020\,cm$^3$\,\rc{IV-14.126}, and with
+3\,\% entrained air compressed isothermally from 1 to 9\,bar absolute about \rc{IV-14.121} 1.1\,cm$^3$ (1.0 at
+$n_{\mathrm{poly}} = 1.4$ \rc{IV-14.127}), still only \rc{IV-14.122} 2.7\,\% of the stroke volume: the spring balance
+governs. Once the plates close, $ds/dt$ is zero and the
+compliance governs the last rise to clamp pressure, which the air slows by the ratio of the two moduli. Chapter~\ref{ch:dctarch} reaches a larger
+figure, 10.1\,cm$^3$, by holding the 33\,bar of 1\,bar over the whole step. When this chapter
+was drafted, \sheet{S15} also took a fixed 7000\,bar, which gave 0.048\,cm$^3$ (rows IV-14.106 and IV-14.107), and its
+benchmark asked for a fill-time example in the Ohio State thesis, which states that it neglects the fill
+\src{Watechagit 2004}{pp.145--146}. The fill case is now the MIT model of \src{Thornton 2013}{}, and the pump checks on
+packs B3 and B4 are recorded as not run.
+
+The air term must use the air fraction at the pressure, not at 1\,bar: held at its 1\,bar value it overstates the
+compliance by $p/p_0$, and integrating it over this fill gives \rc{IV-14.123} 2.8\,cm$^3$ instead of 1.1. \sheet{S15} now
+writes it so, $1/\beta_{\mathrm{eff}} = 1/\beta_{\mathrm{oil}} + x_{\mathrm{air},0}(p_0/p)^{1/n}/(p\,n)$ with $p$ absolute
+(ruled 2026-11-02, round 6).
+
+\emph{Turbulent or mixed law.} The two terms of \sheq{S15.3} agree with the MIT fill law \eqref{eq:hydk1k2}, whose $K_2$
+is $C_d A_o\sqrt{2/\rho}$. Hot, thin oil at a large pressure drop runs on the turbulent term. Cold, the laminar term
+$K_1 \Delta p$ dominates the flow down a fill passage, and a purely turbulent model, which \sheet{S15} had until v0.2,
+overpredicts the cold fill flow and underpredicts the cold fill time, the case that matters most for shift quality.
+\sheet{S15} now takes $K_1$ from the passage geometry and $\nu(T)$ and asks for a cold fill at $-20$\,\textdegree C of
+three to eight times the hot value as a plausibility check.
+
+How long does a fill take? The Ohio State thesis quotes 50 to 180\,ms from Cho's 1987 thesis \src{Watechagit 2004}{p.145}
+and, later, 50 to 150\,ms from Cho's 1989 paper \src{Watechagit 2004}{p.233}; neither original is in the library. The
+range is a factor of about \rc{IV-14.41} 3.6. \sheet{S15} computes the time instead of adopting a number and expects a
+cold fill to take three to eight times a hot one.
+
+\subsection{The four numbers a calibrator turns}
+\label{sec:hydfillcal}
+
+Production calibration does not expose $K$, $F_0$ or $x_{\mathrm{free}}$. It exposes four parameters per clutch per
+shift \src{Lin 2024}{pp.5--7}, Table~\ref{tab:hydfillcal}. Their stated purpose is the physics above: ``to guarantee that
+the oncoming clutch cylinder is filled with oil and the clutch clearance is eliminated, allowing the clutch to approach
+the kiss point of transmitting torque'' \src{Lin 2024}{pp.5--7}.
+
+\begin{table}[htbp]
+\centering
+\caption{Fill calibration parameters \src{Lin 2024}{pp.5--7}, mapped onto the regions of \eqref{eq:hydregions}.}
+\label{tab:hydfillcal}
+\begin{tabular}{@{}llp{0.58\textwidth}@{}}
+\toprule
+Symbol & Name & What it does\\
+\midrule
+FP & fast-fill pressure & the pressure pulse that pushes oil down the passage (R1--R2)\\
+FT & fast-fill time & how long the pulse lasts: too long and the piston strokes hard into the plates, too short and
+the chamber is not full\\
+KP & kiss-point pressure & the pressure held after the pulse, meant to sit the piston at plate contact (R3--R4)\\
+KT & kiss-point time & how long to hold it before the torque phase begins\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fill dominates shift quality for three reasons. It runs open loop, because there is no speed difference yet. It
+depends on temperature through viscosity and on wear through leakage. And its error goes straight into the handover:
+an under-filled clutch arrives late and the engine flares, an over-filled one arrives early and the gear set ties up.
+Every later part of the shift can be observed and corrected; the fill cannot.
+
+\section{The four phases of a shift}
+\label{sec:hydphases}
+
+A clutch-to-clutch upshift runs in four phases: fill, torque phase, inertia phase and completion
+\src{Hermansson 2016}{}. Production software subdivides it further into FILL, TP (torque phase), SP (speed phase), SE
+(shift ending) and ER (end ramp) \src{Lin 2024}{pp.5--7}.
+
+\emph{Fill} is \S\ref{sec:hydfill}. As far as the driver is concerned the shift has not started.
+
+\emph{Torque phase.} The load passes from the offgoing element to the oncoming one. ``Proper clutch coordination is very
+important during this phase, and is particularly challenging since there is little variation in the measured speeds
+during this phase'' \src{Watechagit 2004}{}. The gear set still turns at first gear's speeds, so the speeds say nothing
+about how the handover is going. It is also not neutral: the oncoming element acts with less leverage on the output than
+the offgoing one, and as it takes the load the output torque falls. That is the torque hole.
+
+\emph{Inertia phase.} ``During this phase, the on-coming clutch makes the speed adjustments'' \src{Watechagit 2004}{}.
+Turbine speed falls from $\omega_{\mathrm{out}} i_1$ to $\omega_{\mathrm{out}} i_2$, and the torque released by
+decelerating the input adds to the output torque: the torque bump. Both happen in the same upshift: the output-torque
+trace of one strategy in a mining-truck double-transition shift shows both, with extremes of 638 and 930\,N\,m
+\src{Zhang 2020}{pp.10--11}. The start of the inertia phase is visible, because
+turbine speed begins to fall, which is why this phase and only this phase can run closed loop.
+
+\emph{Completion.} The oncoming pressure ramps to line pressure, the offgoing to zero. The end ramp exists because a
+partly applied clutch is a thermal liability, not because anything still needs control.
+
+\begin{workedexample}{how deep is the hole, and how high the bump? (\sheet{S14})}
+\textbf{Given.} A power-on 1--2 upshift with the GM six-speed ratios Chapter~\ref{ch:planetary} works with,
+$i_1 = 4.027$ and $i_2 = 2.364$; no held source prints them, and they are inputs here, as are the 400\,N\,m of turbine
+torque, held constant, and the 500\,rpm of output speed. The speed phase takes 250\,ms, the maximum in a published
+calibration \src{Lin 2024}{p.12}. With the converter locked, the decelerating inertia is the engine, 0.134\,kg\,m$^2$
+\src{Hermansson 2016}{p.59}, plus the whole converter, 0.0585\,kg\,m$^2$ \src{EPA 2015b}{p.5}: $J =$ \rc{IV-14.61}
+0.1925\,kg\,m$^2$.
+
+\textbf{Torque phase.} Before the shift the output carries $4.027 \times 400 =$ 1611\,N\,m\,\rc{IV-14.53}. With the load on
+second gear's path and the speeds still those of first, it carries $2.364 \times 400 =$ 946\,N\,m\,\rc{IV-14.54}: a drop of
+41\,\%\,\rc{IV-14.55}. None of that is a calibration defect; it is the ratio step, and every upshift has it. What
+calibration fights is any dip below 946\,N\,m from poor coordination.
+
+\textbf{Inertia phase.} Turbine speed falls from 2014\,\rc{IV-14.56} to 1182\,rpm\,\rc{IV-14.57}, 87.1\,rad/s\,\rc{IV-14.58}, so
+$\dot\omega_{\mathrm{tur}} =$ $-$348.3\,rad/s$^2$\,\rc{IV-14.59}. The reaction appears at the output through the new ratio:
+$\Delta T_{\mathrm{out}} = i_2 J |\dot\omega_{\mathrm{tur}}| = 2.364 \times 0.1925 \times 348.3 =$ 158.5\,N\,m\,\rc{IV-14.63},
+so the output carries 1104\,N\,m\,\rc{IV-14.95}, a bump of 16.8\,\%\,\rc{IV-14.96} above the post-shift level and still well
+below the 1611\,N\,m the driver had a moment ago.
+
+\textbf{Which engine?} The 0.134\,kg\,m$^2$ is an engine value from a DCT model; the EPA's own benchmark of the car
+whose converter is used gives 0.161\,kg\,m$^2$ for the engine \rc{IV-14.68} \src{EPA 2015b}{p.5}. With it, $J$ is
+\rc{IV-14.97} 0.2195\,kg\,m$^2$, the reaction 181\,N\,m\,\rc{IV-14.98} and the bump 19.1\,\%\,\rc{IV-14.99}.
+
+\textbf{Reading.} An upshift always feels like a drop in torque, because it is one; the inertia phase cannot fill a hole
+that is the ratio step. The bump scales with $J\dot\omega$: halve the speed phase and the bump doubles. That is the
+jerk-against-shift-time trade of \S\ref{sec:hydquality}, visible in one term.
+\end{workedexample}
+
+The inertia to be decelerated decides how hard the inertia phase is. The DCT model gives the combustion engine
+0.134\,kg\,m$^2$ and its electric machine $1 \times 10^{-4}$\,kg\,m$^2$ \src{Hermansson 2016}{p.59}, a ratio of
+\rc{IV-14.66} 1340. Shifting an electrified driveline is a different problem. The converter
+itself, 0.0585\,kg\,m$^2$ for a 12.568\,kg unit of 0.273\,m diameter, splits about two-thirds impeller and one-third
+turbine \src{EPA 2015b}{p.5}.
+
+\subsection{The two failure modes}
+\label{sec:hydfailure}
+
+\emph{Tie-up}, too much overlap: both elements carry at once, the gear set is momentarily over-constrained, the output
+torque dips sharply and the driver feels a grab. \emph{Flare}, too little overlap: neither element holds, turbine speed
+runs up and the oncoming clutch catches it with a bump. Flare can be seen, because turbine speed rising when it should be
+falling is unambiguous, and one controller uses it to switch phases: ``the inertia phase is activated whenever engine
+flare occurs, and activated by the shift phase signal if there is no engine flare'' \src{Watechagit 2004}{}. Tie-up
+leaves no such trace in the speeds; it shows only as the output torque dip.
+
+The asymmetry argues for a calibration that errs towards under-fill: the error it risks can be seen and corrected in the
+same shift, the other cannot. That is an argument from observability, not a published calibration practice.
+
+\section{Shift control}
+\label{sec:hydcontrol}
+
+\subsection{The four cases}
+\label{sec:hydcases}
+
+A shift is fixed by two facts: whether the ratio goes up or down, and whether the driveline carries power from the
+engine to the wheels (power on) or the other way (coast). The four cases behave differently enough to be calibrated
+separately.
+
+\emph{Power-on upshift} is the case of \S\ref{sec:hydphases}: the oncoming clutch takes over the torque and then
+decelerates the input, with a hole in the torque phase and a bump in the inertia phase. \emph{Power-on downshift} needs
+the input accelerated to the higher turbine speed of the lower gear. A friction element can only take kinetic energy out
+of the faster side, so the oncoming clutch cannot do it. The offgoing element is released and the engine spins the input
+up, while the oncoming clutch waits at the kiss point and closes once the speeds meet. A downshift is release
+controlled and an upshift apply controlled, which is why the two use different control laws on the same hardware.
+\emph{Coast upshift}: the transmitted torque has reversed, the holding element is back-driven, a one-way clutch if there
+is one simply overruns, and the feel is set by the moment the driveline lash takes up. \emph{Coast downshift} gives the
+worst clunk if the oncoming clutch is applied abruptly, because the inertia torque and the road torque add.
+
+A powershift is a ratio change in which the traction force is never interrupted. A planetary automatic with
+clutch-to-clutch control is a powershift transmission by construction, and so is a DCT; a synchromesh manual and a
+single-clutch automated manual are not, because they open the clutch and the torque goes to zero
+(Chapter~\ref{ch:clutch}).
+
+\subsection{Open loop where you must, closed loop where you can}
+\label{sec:hydloops}
+
+The two phases of a power-on upshift differ in what can be measured. In the torque phase both clutches slip or are about
+to, the speeds are still those of the old gear, and nothing measurable changes until the handover is nearly complete.
+The controller runs open loop on a pressure profile computed offline and adapted from earlier shifts. In the inertia
+phase turbine speed falls, and the transmission already has a sensor for it. The controller tracks a reference speed
+ramp, with a PI or sliding-mode law, by trimming the oncoming pressure.
+
+\begin{keyidea}{Half the shift is blind}
+The torque phase, where the hole forms and where tie-up and flare are decided, has no useful feedback signal. What makes
+it good is feedforward, or learning from the last execution of the same shift. That is why adaptive learning exists in
+transmission control: it is the only way to close a loop on a phase that cannot be observed while it happens.
+\end{keyidea}
+
+\subsection{Engine torque reduction}
+\label{sec:hydtorquered}
+
+The hole of \S\ref{sec:hydphases} came from a ratio change at fixed input torque. If the controller can ask the engine
+for less torque during the inertia phase, the bump shrinks and the oncoming clutch absorbs less energy. The literature
+names fuel cut and spark retard as the means, used ``to reduce output shaft torque overshoot'' \src{Cvok 2023}{p.2}.
+Spark retard is usually preferred because it acts within a combustion event, while throttle waits on the intake
+manifold \std. No held source gives a spark-retard magnitude, ramp or duration; treat any quoted figure as one vehicle's
+calibration.
+
+The one study in the library that gives magnitudes cuts motor torque instead. Torque-cut levels of 100, 70 and 50\,\% gave
+inertia phases of 0.60, 0.67 and 0.74\,s and squared-jerk integrals of 7.65, 6.24 and 3.40, and the calibration chose
+80\,\% \src{Kim 2024}{Table~3, p.21}. The deepest cut gave the shortest inertia phase and the largest jerk integral: the trade of
+\S\ref{sec:hydquality} again, moved to another actuator. An electric machine can also produce negative torque, so in an
+electrified automatic the bump becomes a calibration choice rather than a consequence of the inertia.
+
+\subsection{Adaptive learning}
+\label{sec:hydadapt}
+
+Because the fill runs open loop, the controller learns it. The MIT thesis is the most detailed open account
+\src{Thornton 2013}{pp.39--46}, and Revision~A misread it; this section follows the thesis. The adapted quantities are the
+lumped flow coefficients $K_1$ and $K_2$ of \eqref{eq:hydk1k2}, together with the preload $F_0$
+\src{Thornton 2013}{pp.44, 46}. They are updated by a Kalman-filter estimate of the model's Jacobian with an active-set
+solver \src{Thornton 2013}{pp.39--43}. Recursive least squares, with and without forgetting, appear only as comparison
+equations. Least mean squares was not used: the thesis notes that ``the convergence of the Jacobian is sensitive to proper
+selection of the learning rate'' \src{Thornton 2013}{p.41}.
+
+Each test started from 25 initial conditions. With nominal transmission parameters the scheme converged in 56\,\% of
+the runs \src{Thornton 2013}{p.44}; with the piston travel $x_{\max}$, the free travel $x_{\mathrm{free}}$ and the two
+spring rates $K$ and $K_{is}$ perturbed by $\pm 10$\,\%, in 57\,\% \src{Thornton 2013}{p.46}. $F_0$ ``did not converge to similar values in any runs and merely
+facilitated additional excitation'' \src{Thornton 2013}{p.46}. The thesis does not say why. A preload that only shifts
+the pressure at which the stroke starts is hard to separate from the flow coefficients in a fill that is short, which is
+one possible reading; it is this book's, not the thesis's.
+
+The pressure errors Revision~A quoted as the accuracy of the adaptation are the error of the fill model against
+measured pressure: 0.82, 2.32 and 3.60\,psi root mean square for 10\,\% pedal, 60\,\% pedal and a profile with 25\,\%
+over-boost and under-stroke \src{Thornton 2013}{Table~2.1, p.32}, \rc{IV-14.71} to \rc{IV-14.73}. They say the model is
+good enough to adapt; they do not say how well the adaptation did. Learning refines a calibration that is already close.
+With convergence in little more than half the runs, it does not rescue a poor one.
+
+\subsection{Estimating what is not measured}
+\label{sec:hydobserver}
+
+There is no pressure sensor in a production clutch. The controller commands solenoid current; the clutch sees the
+result of a solenoid, a regulator valve, a feed circuit and a piston. The Ohio State thesis reconstructs the clutch
+pressures from speed measurements and the hydraulic model with sliding-mode observers \src{Watechagit 2004}{}. In
+designing the observer gains it assumes maximum pressure-estimation errors of 54\,psi for the second clutch and 85\,psi
+for the overdrive clutch \src{Watechagit 2004}{pp.220, 227}. Those are design bounds that size the gains, not errors the
+observer produced. Revision~A reported them as observed errors and explained them by the overdrive clutch's distance
+from the pump; nothing in the thesis supports that explanation.
+
+\section{Measuring shift quality}
+\label{sec:hydquality}
+
+A calibration needs a number for how good a shift was. Four kinds of measure carry most of the information, and they pull
+against each other.
+
+\subsection{Jerk}
+\label{sec:hydjerk}
+
+Jerk is the rate of change of the car's longitudinal acceleration,
+\begin{equation}
+j = \frac{da}{dt} = \frac{1}{m_v}\frac{dF_{\mathrm{trac}}}{dt},
+\label{eq:hydjerk}
+\end{equation}
+with $m_v$ the vehicle mass. Occupants feel a change in acceleration as an event; they do not feel steady acceleration.
+The library's figures for a bad shift come from a 72\,t mining truck's double-transition shift: in the worst of the
+strategies compared the root-mean-square jerk exceeded 20\,m/s$^3$ with a peak of 32.5\,m/s$^3$ and 35.0\,kJ of slip energy; the
+best strategy reached a peak of $-14.2$\,m/s$^3$ with 27.1\,kJ in 1.0\,s \src{Zhang 2020}{pp.9--10}, and the Pareto
+front of the optimisation reaches a minimum root-mean-square jerk of 4.05\,m/s$^3$ at 22.4\,kJ \src{Zhang 2020}{p.14}.
+No held source gives a band for a good passenger-car shift; Revision~A's 0 to 6\,m/s$^3$ had none and is dropped.
+
+A multi-objective optimisation of a planetary machine-tool gearbox brought peak jerk from 10.2 to 8.9\,m/s$^3$ and slip
+energy from 480 to 420\,J, for a shift 3.5\,\% longer than its 1.05\,s baseline \src{Zhang and Liu 2022}{Table~1, p.5}.
+Those are reductions of 12.7 and 12.5\,\% \rc{IV-14.74}, \rc{IV-14.75}, not the 15.2 and 16\,\% the table prints, and
+the gearbox is not a vehicle transmission.
+
+\subsection{Slip energy}
+\label{sec:hydslip}
+
+The energy the oncoming clutch dissipates is
+\begin{equation}
+E_s = \int_{t_0}^{t_1} T_c(t)\, \Delta\omega(t)\, dt \;\approx\; \tfrac12\, T_c\, \Delta\omega_0\, t_s
+\sheq{S12.4}
+\label{eq:hydslip}
+\end{equation}
+with the approximation for a linear fall of slip speed from $\Delta\omega_0$ at constant torque. It sets the facing's
+flash temperature and the bulk temperature rise (\sheet{S12}), and through the number of shifts an hour it is a heat input
+of \sheet{S19}'s thermal model (\sheq{S19.1}). A durability engineer asks for it before anyone asks about jerk.
+
+\begin{workedexample}{slip energy of the 1--2 upshift (\sheet{S12})}
+\textbf{Given.} The upshift of \S\ref{sec:hydphases}. During the inertia phase only the oncoming clutch slips, so the
+energy it dissipates is the input energy minus the output energy, whatever the gear set. Referred to the turbine, the
+torque is $T_{\mathrm{tur}} + J|\dot\omega_{\mathrm{tur}}| = 400 + 0.1925 \times 348.3 =$ 467\,N\,m\,\rc{IV-14.101} and the
+slip speed falls from 87.1\,rad/s to zero; the output speed is taken as constant over the shift.
+
+\textbf{Energy.} By \sheq{S12.4}, $E_s = \tfrac12 \times 467 \times 87.1 \times 0.25 =$ 5080\,J\,\rc{IV-14.100}.
+
+\textbf{Faster.} With a 125\,ms speed phase, $|\dot\omega_{\mathrm{tur}}| =$ 697\,rad/s$^2$\,\rc{IV-14.102}, the bump of
+\S\ref{sec:hydphases} rises from 16.8 to 33.5\,\%\,\rc{IV-14.103} and the slip energy falls to 2910\,J\,\rc{IV-14.104},
+0.57\,\rc{IV-14.105} of the slower shift's.
+
+\textbf{Reading.} Halving the speed phase does not halve the energy, because the faster deceleration also raises the
+torque the clutch carries. The truck's 22 to 35\,kJ \src{Zhang 2020}{pp.10, 14} is the other end of the scale, which is why heavy-duty packs are sized
+on heat rather than torque. The sheet needs the oncoming element's own torque and slip from \sheet{S14} to place the
+energy in the right pack; the total does not depend on them.
+\end{workedexample}
+
+\begin{keyidea}{The trade that defines shift calibration}
+A faster shift dissipates less energy and jerks harder; a slower one is smoother and hotter. Both move on the same knob,
+the rate at which the oncoming pressure ramps, and the two worked examples above put numbers on it. Every production calibration is a chosen point on this trade, chosen differently for a
+luxury car and a mining truck.
+\end{keyidea}
+
+\subsection{Shift time}
+\label{sec:hydshifttime}
+
+Shift time splits as $t_s = t_{\mathrm{delay}} + t_{\mathrm{sp}}$. In the calibration study $t_{\mathrm{delay}}$ runs from
+the controller's shift demand to the start of the speed phase \src{Lin 2024}{p.6}, so it contains the command delay, the
+fill and the torque phase, not only latency and fill. The speed phase $t_{\mathrm{sp}}$ is held to at most 250\,ms
+\src{Lin 2024}{p.12}. Even the longest quoted fill, 180\,ms, is shorter than that \rc{IV-14.80}.
+
+\subsection{Speed-trace metrics}
+\label{sec:hydspeedtrace}
+
+Turbine speed is measured and vehicle jerk usually is not, so production calibration works on features of the speed trace
+that go with jerk \src{Lin 2024}{pp.5--7}. The offgoing overshoot is how far turbine speed rises above the old-gear value
+after the offgoing element releases; any overshoot is flare. The speed-phase peak-to-peak is the deviation of the turbine
+trajectory from the commanded ramp; a large value means the inertia-phase loop is not tracking. The output-shaft
+fluctuation is the nearest measured proxy for what the occupant feels, since output speed follows vehicle speed and its
+derivative, filtered by the driveline's compliance, is jerk.
+
+\subsection{Vibration dose value}
+\label{sec:hydvdv}
+
+A jerk peak captures the worst instant, not how long the disturbance lasted or how the body weights it. The vibration
+dose value, from whole-body vibration practice, integrates the fourth power of a frequency-weighted acceleration over the
+event, so it penalises both magnitude and duration and weights peaks heavily. A study summarised in the Chalmers thesis
+found that ``large ratio steps give high VDV whilst small ratio steps, and thus high speeds, give low VDV'' and that ``a
+longer shift time gives a lower VDV than a shorter shift time'' \src{Hermansson 2016}{p.25}. The same summary first
+reports no obvious and consistent trend with shift time, so the second finding is weaker than its wording. Small ratio
+steps, the fuel-economy argument for more gears in Chapter~\ref{ch:planetary}, also come out better here.
+
+\subsection{Composite indices}
+\label{sec:hydcomposite}
+
+Since no single measure suffices, calibration optimisation runs on a weighted composite of shift time against a target,
+the tracking error of the speed trace and jerk, with the weights set by the analytic hierarchy process, a pairwise
+comparison by experts \src{Lin 2024}{pp.5--7}.
+
+\begin{caution}{A weighted index is a statement of preference}
+A composite score does not measure shift quality objectively. Its weights encode a judgement of how much jerk a customer
+will accept for how much clutch life, and makers judge it differently, which is one reason two transmissions with
+similar hardware can feel different. Before comparing a composite score with anything, ask for the weights.
+\end{caution}
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 7}
+\emph{Sources.} The pump formula, its data and the 33.6\,dm$^3$/min were cited to the gerotor paper; they are in the
+internal-leakage paper \src{Dziubak 2023}{pp.7, 20}, and the ``displacement that does not close'' is two different flows
+(\S\ref{sec:hydpumpsize}). The 7 and 14\,L/min are a hybrid unit's high- and low-pressure circuits met at about 1800\,rpm,
+\src{Huang 2021}{p.8}, not a light-duty six-speed's actuation and lubrication met ``from about 1800\,rpm upward'' or ``from idle''. The
+summary's cavitation speeds named a ``gerotor'' at 3500\,rpm \src{Lobsinger 2021}{p.12}; that is the TMC pump, and the study has no separate gerotor.
+ZF's 1.4\,\% is for pump losses and ratio spread together \src{EPA 2016}{p.6}. The ``presumably'' quotation and the brake-pedal observation
+are from the ALPHA paper \src{EPA 2015b}{p.7}, not the dynamometer paper, and the bench and vehicle figures are the same
+transmission. The ``boost valve engaging when $p_{OD}A > p_{\mathrm{line}}A$'' is the thesis's switch valve, which lowers
+line pressure in third and fourth. The flow-force equation is eq.~4.37, not ``\S3''; the friction polynomial is eq.~3.148.
+
+\emph{Readings.} The 30\,ms is not solenoid response (\S\ref{sec:hydsol}), and the 2 and 4\,ms are current rise and decay.
+The leakage table's last row was labelled ``new, fresh ATF'' at $-40$\,\textdegree C; it is 50\,\% wear (W5), and W6 and
+W7 were left out. ``The pump was sized for 9\,\%'' was Revision~A's own reading of W1 and is dropped. ``Above 80\,\textdegree
+C raises it by more than 50\,\%'' is the worn controller's share of pump flow. Section 7.9.4 misread the MIT thesis on five
+counts: the update is a Kalman-filter Jacobian estimate, not recursive least squares; the adapted parameters are $K_1$,
+$K_2$ and $F_0$, not boost duration and stroke pressure; the $\pm 10$\,\% perturbations are on $x_{\max}$, $x_{\mathrm{free}}$,
+$K$ and $K_{is}$; the thesis does not call $F_0$ unobservable; and the root-mean-square pressures are model error, not
+adaptation accuracy. Only the 56 and 57\,\% stand \src{Thornton 2013}{pp.44, 46}. Section 7.9.5's 54 and 85\,psi
+\src{Watechagit 2004}{pp.220, 227} are assumed error bounds, not observer
+errors, and the explanation by the overdrive clutch's position was unsupported. The shift-quality figures 10.2/8.9\,m/s$^3$,
+480/420\,J, 3.5\,\% and 1.05\,s are from a machine-tool gearbox \src{Zhang and Liu 2022}{p.5}, not a passenger car or a
+heavy-duty shift; the 35.0\,kJ is the worst strategy of the truck study \src{Zhang 2020}{p.10}, and the ``seventy times'' \rc{IV-14.76}
+compared two machines.
+The torque bump is not the ``mirror image on a downshift'' of the hole; both occur in one upshift. $t_{\mathrm{delay}}$
+includes the torque phase.
+
+\emph{Numbers.} The bump is 16.8\,\%\,\rc{IV-14.96}, not 16.5: Revision~A rounded $J$ to 0.19 and $\dot\omega$ to 348 before
+multiplying \rc{IV-14.63}. The fill range is a factor of 3.6, not ``three and a half'' \rc{IV-14.41}. The ``factor of
+thirty'' in viscosity needs its range (\S\ref{sec:hydleak}). The summary's ``fill is longer than the inertia phase'' is
+wrong: 180\,ms is less than 250 \rc{IV-14.80}. Capacity equation (7.7) lacked the face count, and the example's clutch is
+the bond-graph model's, not the 6HP26's. The 0 to 6\,m/s$^3$ jerk band, the 0 to 20\,kJ slip-energy span and ``hundreds of
+joules light-duty'' had no source and are dropped. The 0.134\,kg\,m$^2$ engine inertia is a DCT-model value \src{Hermansson 2016}{p.59}; the EPA's is
+0.161 \src{EPA 2015b}{p.5}.
+\end{erratum}
+
+\begin{erratum}{seven slips in the hydraulic and shift literature}
+\emph{Shift-quality percentages.} The machine-tool gearbox study prints reductions of 15.2\,\% (peak jerk 10.2 to
+8.9\,m/s$^3$) and 16\,\% (slip energy 480 to 420\,J) \src{Zhang and Liu 2022}{Table~1, p.5}. Its own pairs give 12.7 and
+12.5\,\% \rc{IV-14.74}, \rc{IV-14.75}. Use the pairs.
+
+\emph{A unit conversion.} The Ohio State thesis gives its 54\,psi bound as 0.41\,MPa \src{Watechagit 2004}{p.227}; 54\,psi
+is \rc{IV-14.69} 0.372\,MPa. The 85\,psi is printed as 0.58\,MPa, correctly rounded from \rc{IV-14.115} 0.586.
+
+\emph{One thesis, two fill ranges.} The same thesis quotes 50 to 180\,ms and 50 to 150\,ms, from two works of Cho
+\src{Watechagit 2004}{pp.145, 233}.
+
+\emph{A carrier and its period.} 64\,Hz and 16.32\,ms differ by about 4\,\% \rc{IV-14.18} \src{Watechagit 2004}{pp.136--138}.
+
+\emph{A viscosity fit and its table.} The leakage paper's fit is 47\,\% high at 40\,\textdegree C and 33\,\% low at
+100\,\textdegree C against its own Table~2, and it gives W7's leakage as 1.43\,dm$^3$/min in Table~3 and 1.41 in the text
+\src{Dziubak 2023}{pp.19--21}.
+
+\emph{Flows that exceed the displacement.} The pump CFD study's 60 and 80\,L/min at cavitation onset exceed what its
+displacements sweep at those speeds, 55.7 and 75\,L/min \rc{IV-14.02}, \rc{IV-14.03}, and its own figure
+\src{Lobsinger 2021}{p.12}.
+
+\emph{Plates or faces.} The bond-graph paper calls its $N_f = 6$ ``plates'' in Table~3 and active friction surfaces in the
+text \src{Bond graph 2022}{pp.7, 16}, a factor of two in capacity.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item The gear set is passive; every shift is a hydraulic act, and the fill, the last link, runs open loop.
+\item \sheq{S15.1} sums the steady flows and the fill as $V_{\mathrm{fill}}/t_{\mathrm{fill}}$. A 42\,cm$^3$ clutch filled in
+50 to 180\,ms wants 14 to 50\,L/min, more than the steady high-pressure demand.
+\item The pump is sized at hot idle with a shift in progress (\sheq{S15.2}). A pump that meets a 21\,L/min demand at 1800\,rpm
+delivers 8.5\,L/min at hot idle, and a pump large enough for idle carries kilowatts at speed. Its loss is line pressure times
+delivered flow.
+\item Capacity is $T_c = n_f \mu_d (pA_p - F_{\mathrm{spring}} + F_{cf}) r_m$ (\sheq{S12.1}); \sheq{S15.4} inverts it for the
+line pressure. Count faces, not plates. The worked reaction brake has a margin of 1.20 and fails \sheet{S12}'s 1.3 rule if its
+six are faces.
+\item Line pressure is scheduled against torque. Each bar costs about 0.4\,N\,m of spin loss on the EPA bench, of which a
+15\,cm$^3$ pump explains about 70\,\%.
+\item The 30\,ms from command to clutch pressure is attributed by one thesis to controller communication and by another to
+the solenoid and regulator valve. Measure it; do not assume it.
+\item Leakage is cubic in clearance per gap and steeper for a whole controller; a worn controller at 100\,\textdegree C loses
+more than half the pump's flow at the worst instant.
+\item The fill has four regions set by the return and isolation springs; compliance matters only after the plates close.
+Calibration sees it as fast-fill pressure and time and kiss-point pressure and time.
+\item A power-on upshift has a torque hole equal to the ratio step, $-41$\,\% in the example, and an inertia-phase bump,
+$+16.8$\,\%, that doubles if the speed phase halves.
+\item The torque phase cannot be observed and the inertia phase can: feedforward and learning for the first, closed-loop speed
+tracking for the second. Published learning schemes converge in about half their runs.
+\item A faster shift lowers slip energy and raises jerk: 5.1\,kJ and 16.8\,\% against 2.9\,kJ and 33.5\,\% in the example.
+Every calibration is a declared point on that trade, and a composite score is a statement of its weights.
+\end{enumerate}

@@ -1,0 +1,166 @@
+r"""Appendix A from 03_Sheets/NOTATION.md (lane C's generated file). Lane B, 2026-11-07, round 11.
+
+    python 01_Book/RevB/tools/notation_to_tex.py
+
+Writes 01_Book/RevB/appendices/appA_notation_body.tex. The conversion is mechanical and lossless:
+headings, paragraphs and pipe tables only; every non-ASCII character is mapped explicitly and the
+script stops, naming the character, if one is left. Do not edit the output by hand; rerun this
+script when lane C regenerates NOTATION.md.
+"""
+import os
+import re
+import sys
+import unicodedata
+
+T = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+SRC = os.path.join(T, "03_Sheets", "NOTATION.md")
+OUT = os.path.join(T, "01_Book", "RevB", "appendices", "appA_notation_body.tex")
+
+GREEK = {
+    "α": r"\alpha", "β": r"\beta", "γ": r"\gamma", "δ": r"\delta", "ε": r"\varepsilon", "ζ": r"\zeta",
+    "η": r"\eta", "θ": r"\theta", "κ": r"\kappa", "λ": r"\lambda", "μ": r"\mu", "µ": r"\mu", "ν": r"\nu",
+    "ξ": r"\xi", "π": r"\pi", "ρ": r"\rho", "σ": r"\sigma", "τ": r"\tau", "φ": r"\varphi", "χ": r"\chi",
+    "ψ": r"\psi", "ω": r"\omega", "Γ": r"\Gamma", "Δ": r"\Delta", "Λ": r"\Lambda", "Σ": r"\Sigma",
+    "Φ": r"\Phi", "Ω": r"\Omega",
+}
+SINGLE = {
+    "–": "--", "—": "---", "²": r"\textsuperscript{2}", "³": r"\textsuperscript{3}", "¹": r"\textsuperscript{1}",
+    "°": r"\textdegree{}", "§": r"\S{}", "·": r"\ensuremath{\cdot}", "−": r"\ensuremath{-}", "×": r"\ensuremath{\times}",
+    "…": r"\dots{}", "⁻": r"\textsuperscript{\ensuremath{-}}", "ö": r"\"o", "á": r"\'a", "ó": r"\'o",
+    "√": r"\ensuremath{\surd}", "≤": r"\ensuremath{\le}", "≥": r"\ensuremath{\ge}", "≈": r"\ensuremath{\approx}",
+    "±": r"\ensuremath{\pm}", "→": r"\ensuremath{\rightarrow}", "∝": r"\ensuremath{\propto}", "′": r"\ensuremath{'}",
+    "½": r"\ensuremath{\tfrac12}", "₹": "INR~",
+}
+for d, c in zip("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"):
+    SINGLE.setdefault(c, r"\textsuperscript{%s}" % d)
+for d, c in zip("0123456789", "₀₁₂₃₄₅₆₇₈₉"):
+    SINGLE[c] = r"\textsubscript{%s}" % d
+COMBINING = {"̂": r"\hat", "̃": r"\tilde", "̇": r"\dot", "̈": r"\ddot", "̄": r"\bar"}
+PRECOMPOSED = {"ṙ": ("r", r"\dot")}
+SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
+           "~": r"\textasciitilde{}", "^": r"\textasciicircum{}", "$": r"\$"}
+
+
+def conv(text):
+    """Escape LaTeX specials, then map every non-ASCII character; stop on any unmapped one."""
+    out, i = [], 0
+    text = unicodedata.normalize("NFC", text)
+    while i < len(text):
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < len(text) else ""
+        if nxt in COMBINING:
+            base = GREEK.get(ch, ch if ch.isascii() else None)
+            if base is None:
+                sys.exit(f"unmapped base {ch!r} before a combining mark")
+            out.append(r"\ensuremath{%s{%s}}" % (COMBINING[nxt], base))
+            i += 2
+            continue
+        if ch in PRECOMPOSED:
+            b, acc = PRECOMPOSED[ch]
+            out.append(r"\ensuremath{%s{%s}}" % (acc, b))
+        elif ch in SPECIAL:
+            out.append(SPECIAL[ch])
+        elif ch in GREEK:
+            out.append(r"\ensuremath{%s}" % GREEK[ch])
+        elif ch in SINGLE:
+            out.append(SINGLE[ch])
+        elif ord(ch) > 127:
+            sys.exit(f"unmapped character {ch!r} U+{ord(ch):04X}")
+        else:
+            out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def inline(text):
+    """Markdown inline: **bold**, `code`; everything else through conv()."""
+    parts = re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text)
+    res = []
+    for p in parts:
+        if p.startswith("**") and p.endswith("**") and len(p) > 4:
+            res.append(r"\textbf{%s}" % conv(p[2:-2]))
+        elif p.startswith("`") and p.endswith("`") and len(p) > 2:
+            res.append(r"\texttt{%s}" % conv(p[1:-1]))
+        else:
+            res.append(conv(p))
+    return "".join(res)
+
+
+def cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+WIDTHS = {2: [0.30, 0.66], 3: [0.22, 0.52, 0.22], 4: [0.17, 0.53, 0.12, 0.14], 5: [0.14, 0.36, 0.14, 0.16, 0.16]}
+
+
+def table(rows):
+    head, body = cells(rows[0]), [cells(r) for r in rows[2:]]
+    n = len(head)
+    w = WIDTHS.get(n, [0.96 / n] * n)
+    spec = "".join(r">{\raggedright\arraybackslash}p{%.2f\linewidth}" % x for x in w)
+    lines = [r"{\footnotesize\setlength{\tabcolsep}{3pt}", r"\begin{longtable}{@{}%s@{}}" % spec, r"\toprule",
+             " & ".join(inline(h) for h in head) + r" \\", r"\midrule\endhead"]
+    for b in body:
+        b = (b + [""] * n)[:n]
+        lines.append(" & ".join(inline(c) for c in b) + r" \\")
+    lines += [r"\bottomrule", r"\end{longtable}}", ""]
+    return lines, len(body)
+
+
+def main():
+    src = open(SRC, encoding="utf-8").read().splitlines()
+    version = next((l for l in src if l.startswith("Version")), "")
+    out = ["% GENERATED by 01_Book/RevB/tools/notation_to_tex.py from 03_Sheets/NOTATION.md -- do not edit by hand.",
+           "% Source line: " + version.encode("ascii", "replace").decode().replace("%", "pct"), ""]
+    md_rows = sum(1 for l in src if l.startswith("|") and not re.match(r"^\|\s*-", l))
+    n_tables, emitted, i = 0, 0, 0
+    para = []
+
+    def flush():
+        if para:
+            out.append(inline(" ".join(para)))
+            out.append("")
+            para.clear()
+
+    while i < len(src):
+        l = src[i]
+        if l.startswith("|"):
+            flush()
+            block = []
+            while i < len(src) and src[i].startswith("|"):
+                block.append(src[i])
+                i += 1
+            lines, n = table(block)
+            out += lines
+            emitted += n + 1
+            n_tables += 1
+            continue
+        m = re.match(r"^(#+)\s+(.*)", l)
+        if m:
+            flush()
+            level = len(m.group(1))
+            if level == 1:
+                i += 1
+                continue  # the chapter title is set in appA_notation.tex
+            cmd = "section" if level == 2 else "subsection"
+            out.append(r"\%s*{%s}" % (cmd, inline(m.group(2))))
+            out.append(r"\addcontentsline{toc}{%s}{%s}" % (cmd, inline(m.group(2))) if level == 2 else "")
+        elif not l.strip():
+            flush()
+        else:
+            para.append(l.strip())
+        i += 1
+    flush()
+    if emitted != md_rows:
+        sys.exit(f"row count mismatch: {md_rows} in NOTATION.md, {emitted} emitted")
+    text = "\n".join(out) + "\n"
+    bad = [c for c in text if ord(c) > 127]
+    if bad:
+        sys.exit(f"non-ASCII left in output: {sorted(set(bad))}")
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, "w", encoding="utf-8", newline="\n").write(text)
+    print(f"{n_tables} tables, {emitted} table lines (headers included) from {md_rows}; {version[:40]}")
+
+
+if __name__ == "__main__":
+    main()

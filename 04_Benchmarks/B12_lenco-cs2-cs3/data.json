@@ -1,0 +1,708 @@
+{
+  "code": "B12",
+  "name": "Lenco CS2 (CS3 secondary)",
+  "variants": [
+    "CS2 2-speed",
+    "CS2 3-speed",
+    "CS2 4-speed",
+    "CS2 5-speed",
+    "CS3 (discontinued, boat)"
+  ],
+  "type": "Stackable planetary drag-racing transmission, sprag + wet clutch per section, longitudinal",
+  "pack_version": "0.1",
+  "built_utc": "2026-10-31T00:00:00Z",
+  "values": {
+    "designation": {
+      "value": "Lenco CS2 (New Generation 'big case', 3/4 in planetary gear sets), stackable planetary drag-racing transmission",
+      "unit": "-",
+      "source": "B12-S01",
+      "confidence": "High",
+      "note": "CS3 (1/2 in gear sets) is listed 'discontinued' in the parts list (S06) and offered only as a boat transmission (S13)."
+    },
+    "supplier": {
+      "value": "Lenco Racing Transmissions, 1326 E. Francis St, Ontario, California, USA",
+      "unit": "-",
+      "source": "B12-S14,B12-S06",
+      "confidence": "High",
+      "note": "Company started 1970 by Leonard Abbott (Sure-Shift two-speed)."
+    },
+    "variants_current_range": {
+      "value": [
+        "CS1 (1 in)",
+        "CS1N",
+        "CS2 (3/4 in)",
+        "CS4 (5/8 in)",
+        "ST1200 (3/4 in, street/strip)",
+        "Lencodrive (converter driven)",
+        "CS3 (1/2 in, discontinued except boat)"
+      ],
+      "unit": "-",
+      "source": "B12-S03,B12-S06,B12-S13",
+      "confidence": "High",
+      "note": ""
+    },
+    "speeds_available": {
+      "value": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": "-",
+      "source": "B12-S01",
+      "confidence": "High",
+      "note": "CS2 pages: 2-, 3-, 4-, 5-speed plus add-on section; reverse unit optional. 6 speeds only on ST1200."
+    },
+    "sections_per_speed_count": {
+      "value": {
+        "2-speed": 1,
+        "3-speed": 2,
+        "4-speed": 3,
+        "5-speed": 4
+      },
+      "unit": "cases",
+      "source": "B12-S01,B12-S04",
+      "confidence": "High",
+      "note": "Each case holds one planetary set giving an underdrive ratio and a 1:1 lock-up; 'a five speed requires four cases'."
+    },
+    "planetary_set_options_CS2": {
+      "value": [
+        {
+          "stated": 1.16,
+          "variant": "",
+          "planets": [
+            21,
+            36
+          ],
+          "sun": 22,
+          "ring": 79,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.1624,
+          "geom_centre_distance_sun_side": 29.0,
+          "geom_centre_distance_ring_side": 29.0,
+          "diff": 0.002
+        },
+        {
+          "stated": 1.19,
+          "variant": "",
+          "planets": [
+            21,
+            33
+          ],
+          "sun": 22,
+          "ring": 76,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.1842,
+          "geom_centre_distance_sun_side": 27.5,
+          "geom_centre_distance_ring_side": 27.5,
+          "diff": -0.006
+        },
+        {
+          "stated": 1.2,
+          "variant": "",
+          "planets": [
+            22,
+            32
+          ],
+          "sun": 22,
+          "ring": 76,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.199,
+          "geom_centre_distance_sun_side": 27.0,
+          "geom_centre_distance_ring_side": 27.0,
+          "diff": -0.001
+        },
+        {
+          "stated": 1.21,
+          "variant": "",
+          "planets": [
+            21,
+            31
+          ],
+          "sun": 24,
+          "ring": 76,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.2139,
+          "geom_centre_distance_sun_side": 27.5,
+          "geom_centre_distance_ring_side": 27.5,
+          "diff": 0.004
+        },
+        {
+          "stated": 1.22,
+          "variant": "",
+          "planets": [
+            21,
+            30
+          ],
+          "sun": 24,
+          "ring": 75,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.224,
+          "geom_centre_distance_sun_side": 27.0,
+          "geom_centre_distance_ring_side": 27.0,
+          "diff": 0.004
+        },
+        {
+          "stated": 1.23,
+          "variant": "",
+          "planets": [
+            21,
+            30
+          ],
+          "sun": 25,
+          "ring": 76,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.2303,
+          "geom_centre_distance_sun_side": 27.5,
+          "geom_centre_distance_ring_side": 27.5,
+          "diff": 0.0
+        },
+        {
+          "stated": 1.24,
+          "variant": "",
+          "planets": [
+            26,
+            31
+          ],
+          "sun": 23,
+          "ring": 80,
+          "layout": "compound planet (second number meshes sun, first meshes ring)",
+          "calc": 1.2411,
+          "geom_centre_distance_sun_side": 27.0,
+          "geom_centre_distance_ring_side": 27.0,
+          "diff": 0.001
+        },
+        {
+          "stated": 1.2,
+          "variant": "",
+          "planets": [
+            40
+          ],
+          "sun": 21,
+          "ring": 102,
+          "layout": "single planet",
+          "calc": 1.2059,
+          "geom_Zr-Zs-2Zp": 1,
+          "diff": 0.006
+        },
+        {
+          "stated": 1.22,
+          "variant": "",
+          "planets": [
+            38
+          ],
+          "sun": 22,
+          "ring": 98,
+          "layout": "single planet",
+          "calc": 1.2245,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.004
+        },
+        {
+          "stated": 1.25,
+          "variant": "Small shaft gearset",
+          "planets": [
+            32
+          ],
+          "sun": 22,
+          "ring": 86,
+          "layout": "single planet",
+          "calc": 1.2558,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.006
+        },
+        {
+          "stated": 1.25,
+          "variant": "Large shaft gearset",
+          "planets": [
+            36
+          ],
+          "sun": 25,
+          "ring": 98,
+          "layout": "single planet",
+          "calc": 1.2551,
+          "geom_Zr-Zs-2Zp": 1,
+          "diff": 0.005
+        },
+        {
+          "stated": 1.28,
+          "variant": "",
+          "planets": [
+            32
+          ],
+          "sun": 25,
+          "ring": 89,
+          "layout": "single planet",
+          "calc": 1.2809,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.001
+        },
+        {
+          "stated": 1.31,
+          "variant": "",
+          "planets": [
+            27
+          ],
+          "sun": 25,
+          "ring": 80,
+          "layout": "single planet",
+          "calc": 1.3125,
+          "geom_Zr-Zs-2Zp": 1,
+          "diff": 0.002
+        },
+        {
+          "stated": 1.35,
+          "variant": "",
+          "planets": [
+            26
+          ],
+          "sun": 28,
+          "ring": 80,
+          "layout": "single planet",
+          "calc": 1.35,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.0
+        },
+        {
+          "stated": 1.38,
+          "variant": "",
+          "planets": [
+            23
+          ],
+          "sun": 28,
+          "ring": 74,
+          "layout": "single planet",
+          "calc": 1.3784,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": -0.002
+        },
+        {
+          "stated": 1.41,
+          "variant": "",
+          "planets": [
+            23
+          ],
+          "sun": 32,
+          "ring": 79,
+          "layout": "single planet",
+          "calc": 1.4051,
+          "geom_Zr-Zs-2Zp": 1,
+          "diff": -0.005
+        },
+        {
+          "stated": 1.44,
+          "variant": "",
+          "planets": [
+            22
+          ],
+          "sun": 35,
+          "ring": 79,
+          "layout": "single planet",
+          "calc": 1.443,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.003
+        },
+        {
+          "stated": 1.46,
+          "variant": "",
+          "planets": [
+            22
+          ],
+          "sun": 37,
+          "ring": 80,
+          "layout": "single planet",
+          "calc": 1.4625,
+          "geom_Zr-Zs-2Zp": -1,
+          "diff": 0.002
+        },
+        {
+          "stated": 1.48,
+          "variant": "",
+          "planets": [
+            22
+          ],
+          "sun": 40,
+          "ring": 83,
+          "layout": "single planet",
+          "calc": 1.4819,
+          "geom_Zr-Zs-2Zp": -1,
+          "diff": 0.002
+        },
+        {
+          "stated": 1.5,
+          "variant": "",
+          "planets": [
+            22
+          ],
+          "sun": 44,
+          "ring": 88,
+          "layout": "single planet",
+          "calc": 1.5,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.0
+        },
+        {
+          "stated": 1.56,
+          "variant": "",
+          "planets": [
+            22
+          ],
+          "sun": 55,
+          "ring": 98,
+          "layout": "single planet",
+          "calc": 1.5612,
+          "geom_Zr-Zs-2Zp": -1,
+          "diff": 0.001
+        },
+        {
+          "stated": 1.68,
+          "variant": "",
+          "planets": [
+            15
+          ],
+          "sun": 62,
+          "ring": 91,
+          "layout": "single planet",
+          "calc": 1.6813,
+          "geom_Zr-Zs-2Zp": -1,
+          "diff": 0.001
+        },
+        {
+          "stated": 1.73,
+          "variant": "",
+          "planets": [
+            14
+          ],
+          "sun": 76,
+          "ring": 104,
+          "layout": "single planet",
+          "calc": 1.7308,
+          "geom_Zr-Zs-2Zp": 0,
+          "diff": 0.001
+        }
+      ],
+      "unit": "-",
+      "source": "B12-S03",
+      "confidence": "High",
+      "note": "23 per-case ratio options with tooth counts (as published); 'calc' is derived. Stated ratios appear with a stray '%' sign on the site; read as ratios."
+    },
+    "planetary_ratio_options_CS2": {
+      "value": [
+        1.16,
+        1.19,
+        1.2,
+        1.21,
+        1.22,
+        1.23,
+        1.24,
+        1.2,
+        1.22,
+        1.25,
+        1.25,
+        1.28,
+        1.31,
+        1.35,
+        1.38,
+        1.41,
+        1.44,
+        1.46,
+        1.48,
+        1.5,
+        1.56,
+        1.68,
+        1.73
+      ],
+      "unit": "-",
+      "source": "B12-S03",
+      "confidence": "High",
+      "note": "23 per-case underdrive ratios published for CS2 (some values repeat with different gearsets). Brief expected 1.21 to 1.64; site shows 1.16 to 1.73."
+    },
+    "first_gear_ratio_options_count": {
+      "value": {
+        "stated_on_CS2_page": 12,
+        "stated_on_CS1_page": 19,
+        "per_case_options_in_table": 23
+      },
+      "unit": "-",
+      "source": "B12-S01,B12-S09,B12-S03",
+      "confidence": "Medium",
+      "note": "CS2 page says 'up to five speeds and 12 first gear ratios' but the Technical Information table lists 23 per-case ratios: conflict kept in note and report."
+    },
+    "gear_ratio_rule": {
+      "value": "Gear k ratio = product of the underdrive ratios of the sections not yet shifted to 1:1; top gear 1:1; step between gears equals the ratio of the section that is shifted; overall spread = first-gear ratio",
+      "unit": "-",
+      "source": "B12-S01,B12-S04",
+      "confidence": "High",
+      "note": "Lenco's example: 1.37, 1.37, 1.31 gives 2.46 (page S01) or 2.47 (S04) first gear; computed 2.459, second 1.795 (derived), third 1.31. S01 and S04 disagree (2.46 vs 2.47)."
+    },
+    "planetary_kinematics_derived": {
+      "value": {
+        "single_planet": "i = (Zr+Zs)/Zr : ring input, carrier output, sun held by sprag",
+        "compound_planet": "i = 1 + (Zs*Zb)/(Za*Zr) with Za meshing sun, Zb meshing ring",
+        "max_abs_diff_vs_stated_CS2": 0.006,
+        "rows_with_diff_gt_0.007_CS2": [],
+        "rows_with_diff_gt_0.007_CS3": [
+          [
+            1.368,
+            [
+              21
+            ],
+            25,
+            74,
+            -0.03
+          ],
+          [
+            1.566,
+            [
+              18
+            ],
+            45,
+            81,
+            -0.01
+          ]
+        ]
+      },
+      "unit": "-",
+      "source": "B12-S03",
+      "confidence": "Medium-high",
+      "note": "Derived in Python from the published tooth counts; matches all 23 CS2 rows to within 0.006. Mismatches in the CS3 table (1.368 row, 1.566 row) look like errors on the web page."
+    },
+    "compound_planet_centre_distance_check": {
+      "value": "Sun-side (Zs+Za)/2 equals ring-side (Zr-Zb)/2 for all seven compound sets, confirming that the second listed planet meshes the sun",
+      "unit": "-",
+      "source": "B12-S03",
+      "confidence": "Medium-high",
+      "note": "Derived in Python; centre distances 27 to 29 module units."
+    },
+    "power_rating_max": {
+      "value": 2610,
+      "unit": "kW",
+      "source": "B12-S01",
+      "confidence": "High",
+      "note": "Site: 'engineered for race cars producing up to 3500 HP' (all CS2 speeds); 3500 hp x 0.7457 = 2610 kW (derived). CS1 'up to 4000+ HP' (S09), CS4 1800 HP (S10), ST1200 1200 HP/900 lb-ft (S11)."
+    },
+    "max_input_torque": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not published for CS2; only HP is rated. Sister unit ST1200 rated 900 lb-ft (1220 Nm) (S11)"
+    },
+    "sister_unit_torque_rating_ST1200": {
+      "value": 1220,
+      "unit": "Nm",
+      "source": "B12-S11",
+      "confidence": "High",
+      "note": "900 lb-ft converted at 1.35582; 1200 HP."
+    },
+    "vehicle_weight_rating": {
+      "value": {
+        "CS4": "up to 2700 lb vehicles"
+      },
+      "unit": "-",
+      "source": "B12-S10",
+      "confidence": "High",
+      "note": "Only CS4 states a vehicle weight; CS2 is for 'heavier Pro Mod cars, pullers and mud bog machines' (qualitative)."
+    },
+    "max_input_speed": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "planetary_gear_width_nominal": {
+      "value": 19.05,
+      "unit": "mm",
+      "source": "B12-S01",
+      "confidence": "High",
+      "note": "Site gives '3/4 in' planetary gear size for CS2 (converted 0.75 x 25.4)."
+    },
+    "mass": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not published for CS2 (Lencodrive only: 2-speed with reverse and bellhousing approx 108 lb, 3-speed approx 135 lb, S12)"
+    },
+    "length_diameter": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not published; reverse unit case is 5.5 in (139.7 mm) long (S01); each section adds one case"
+    },
+    "reverse_unit_length": {
+      "value": 139.7,
+      "unit": "mm",
+      "source": "B12-S01",
+      "confidence": "High",
+      "note": "Billet aluminium reverse case '5 1/2 in long, manual shift only'."
+    },
+    "case_material": {
+      "value": "Billet aluminium cases (one per section); text on CS2 pages also says 'Cast magnesium case is standard'",
+      "unit": "-",
+      "source": "B12-S01,B12-S06",
+      "confidence": "Medium",
+      "note": "Pages conflict: product text says magnesium standard, parts-list and page bullet say billet aluminium cases; kept both."
+    },
+    "shaft_material": {
+      "value": "Marage or 300M steel shafts",
+      "unit": "-",
+      "source": "B12-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "gear_material": {
+      "value": "Race units use 9310 steel; ST1200 uses 8620",
+      "unit": "-",
+      "source": "B12-S11",
+      "confidence": "Medium",
+      "note": "CS2 gear steel not stated explicitly; 9310 named for Pro Stock/Pro Mod class torque."
+    },
+    "shift_elements": {
+      "value": "Per section: planet set, sprag (overrunning clutch) holding the sun gear for underdrive, multi-plate wet clutch pack that locks the sun assembly to give 1:1, plus a shift fork/servo; reverse unit separate (no sprag)",
+      "unit": "-",
+      "source": "B12-S01,B12-S03,B12-S05",
+      "confidence": "High",
+      "note": "Driver shifts without disengaging the engine clutch (all shifting under power)."
+    },
+    "sprag_types": {
+      "value": {
+        "small": "discontinued",
+        "large": "standard in most new units",
+        "large strips and clips": "for tyre-shake conditions",
+        "double large": "boat units and some cars"
+      },
+      "unit": "-",
+      "source": "B12-S03",
+      "confidence": "High",
+      "note": ""
+    },
+    "clutch_pack_data": {
+      "value": {
+        "disc_thickness_new_in": [
+          0.058,
+          0.061
+        ],
+        "replace_at_or_below_in": 0.052,
+        "pack_clearance_in": [
+          0.08,
+          0.12
+        ],
+        "disc_colours": [
+          "green (two sizes)",
+          "blue",
+          "tan"
+        ]
+      },
+      "unit": "in",
+      "source": "B12-S03",
+      "confidence": "High",
+      "note": "Inches as published; converts to 1.47-1.55 mm new, 1.32 mm limit, 2.03-3.05 mm clearance (derived)."
+    },
+    "input_shaft_clearance": {
+      "value": [
+        1.524,
+        2.286
+      ],
+      "unit": "mm",
+      "source": "B12-S03,B12-S08",
+      "confidence": "High",
+      "note": "0.060-0.090 in between pilot-bearing face and start of clutch spline; up to 0.100 in shim allowed."
+    },
+    "actuation": {
+      "value": "Air (CO2) servo or manual lever; shift pressure adjustable per case; small servo 2.5 in piston, large servo 3 in piston used on CS2 large-case units",
+      "unit": "-",
+      "source": "B12-S03,B12-S05",
+      "confidence": "High",
+      "note": "Pressure/volume of air not published."
+    },
+    "servo_piston_diameter": {
+      "value": [
+        63.5,
+        76.2
+      ],
+      "unit": "mm",
+      "source": "B12-S03",
+      "confidence": "High",
+      "note": "2.5 in and 3 in; the 3 in is for 'CS-2 large case' and Lencodrive."
+    },
+    "fluid": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not published on pages read; parts list shows oil fill/drain plug on all cases only"
+    },
+    "service_interval": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not published"
+    },
+    "efficiency": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "shift_time": {
+      "value": null,
+      "unit": "ms",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "cost_teardown": {
+      "value": null,
+      "unit": "USD",
+      "source": "",
+      "confidence": "",
+      "note": "no teardown or cost study public"
+    },
+    "patents": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not retrieved: Abbott/Lenco patent numbers not located; see pack_report"
+    },
+    "nhra_use": {
+      "value": "Top Dragster, supercharged alcohol and gasoline cars, Pro Mod, pullers, mud bog, boats; 5-speed for Pro Stock / Comp Eliminator / 10.5 tyre cars",
+      "unit": "-",
+      "source": "B12-S01",
+      "confidence": "Medium",
+      "note": "Manufacturer's market statements; NHRA class rule text not fetched."
+    },
+    "production_years": {
+      "value": "Company from 1970; CS2 introduction year not stated",
+      "unit": "-",
+      "source": "B12-S14",
+      "confidence": "Medium",
+      "note": ""
+    },
+    "alternatives_Liberty_Bruno": {
+      "value": {
+        "Liberty's Gears": "dual-countershaft 'clutchless' dog-engagement units (Equalizer 5-speed ~1,100 hp at 3,000 lb) and Extreme-T 2- to 10-speed; not planetary",
+        "Bruno's Automotive BRT": "converter drive in front of a planetary or clutchless box, air transbrake, planetary versions use a sprag"
+      },
+      "unit": "-",
+      "source": "B12-S15,B12-S16",
+      "confidence": "Medium",
+      "note": "Brief expected Liberty to be a Lenco-style planetary; public pages show it is a dog-type box."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Drag racing (Top Dragster, supercharged alcohol/gasoline, Pro Mod, pullers, mud bog, boats)",
+      "engine": "up to 3500 hp",
+      "engine_torque_Nm": null,
+      "source": "B12-S01",
+      "note": "No individual vehicle data public."
+    }
+  ],
+  "sources_file": "sources.csv"
+}

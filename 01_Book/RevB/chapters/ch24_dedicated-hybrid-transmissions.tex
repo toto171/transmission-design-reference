@@ -1,0 +1,715 @@
+% Chapter 24 -- Dedicated hybrid transmissions
+% Part VII (new in Revision B; no Revision A text). Writer lane B, 2026-11-02.
+% Evidence: 05_Evidence/PartVII/ch24_notes.md. Checks: tools/partVII_checks/ch24_bookrows.py (rows VII-24.01 upward).
+% The power-split eCVT is Chapter 21 (ch:powersplit); this chapter points back to it and does not repeat it.
+\chapter{Dedicated hybrid transmissions}
+\label{ch:dht}
+
+Give a power-split hybrid four fixed gears behind its ring gear and it needs 80\,kW of electric machines instead of
+190\,kW to meet the same C-segment requirements \src{MDPI-Vehicles-DHT}{Fig.~10, p.112; p.113}. That one simulation
+result organises this chapter. A dedicated hybrid transmission (DHT) is a gearbox that cannot drive the car without its
+electric machines. How many of its operating states are fixed gear ratios decides how large those machines must be, and
+the machines, with their inverters, are most of what a hybrid transmission costs (\S\ref{sec:dhtcost}).
+
+ICCT's definition is the working one: DHTs ``use at least two sources of propulsion, an ICE and at least one electric
+motor. Without either of these sources, they are not fully functional. Because DHTs have the electric motor fully
+integrated into the transmission, they are different from parallel hybrids where the electric motor is an add-on
+component to the drive train. DHTs maintain a simple architecture and do not require an additional launch element to
+switch between modes'' \src{Yang 2018}{p.8}. Chapter~\ref{ch:powersplit} treated the best-known DHT, Toyota's power
+split, in depth: the torque split fixed by the tooth counts, the mechanical point, the electrical fraction and
+recirculation, the compound split and the GM two-mode. This chapter covers the class around it. It places the DHT among
+the hybrid architectures (\S\ref{sec:dhtclass}), states the machine-power result and its limits (\S\ref{sec:dhtpower}),
+takes apart a series--parallel DHT with one clutch, the Honda Accord of 2014 (\S\ref{sec:dhtsp}), counts and selects the
+modes of multi-mode DHTs with clutches, brakes and dogs (\S\ref{sec:dhtmm}), sizes the machines and states the
+efficiency of each mode (\S\ref{sec:dhtsize}), works a fully printed two-mode case (\S\ref{sec:dhtwe}), prices the
+hardware from the teardowns the library holds (\S\ref{sec:dhtcost}) and ends with what a designer chooses and what the
+sheets still lack (\S\ref{sec:dhtchoose}).
+
+Sheet \sheet{S14} (planetary synthesis) computes the kinematics and statics of every mode of a planetary DHT with its
+matrix method (steps~3 and 4) and the mechanical points and electrical power (step~9). \sheet{S01} supplies the road
+load and the traction and top-speed targets, \sheet{S18} the gear losses and an electrical-branch loss term, and
+\sheet{S10} the dog-engagement check. \sheet{S17} is at v0.1 and says it ``also covers the dedicated-hybrid (power-split)
+ratio choices via S14''; it has no DHT method of its own, and \S\ref{sec:dhtchoose} lists what is missing. The single-speed
+reducer and the e-axle are Chapter~\ref{ch:evreducer}, the two-speed EV gearbox Chapter~\ref{ch:twospeed}, and
+high-speed bearings, lubrication and NVH of electric drives Chapter~\ref{ch:evbearnvh}.
+
+\emph{Notation in this chapter.} The planetary algebra is Chapter~\ref{ch:planetary}'s: speeds $\omega_s$, $\omega_r$,
+$\omega_c$, tooth counts $z_s$, $z_r$, and the signed basic ratio $i_0$ of \sheet{S14}. The worked example keeps its
+source's symbols so that its equations can be checked against the paper: $k_1$ and $k_2$ are the ring-to-sun tooth ratios
+of its two single-star sets, $k = z_r/z_s = -i_0$, $k_f$ its final-drive ratio and $k_{G1}$, $k_{G2}$ its two fixed
+engine-to-wheel ratios. Machines are MG1 and MG2 as in Chapter~\ref{ch:powersplit}; where a source writes EM1 and EM2, P1
+or P3, the text says which machine is meant. $\Sigma P_{EM}$ is the installed electric-machine power, the sum of the
+machines' peak ratings, and $P_{ICE}$ the engine's maximum power; their quotient $\Sigma P_{EM}/P_{ICE}$ is used to compare
+architectures across vehicle segments. $n_e$ is engine speed (NOTATION), $T_w$ the torque at the driven wheels and
+$\eta_{el}$, as in Chapter~\ref{ch:powersplit} and \sheet{S18}, the efficiency of an electrical path from one machine
+through two inverters to the other. A \emph{mode} is one combination of applied shift elements together with the role the
+engine and machines play in it; a \emph{fixed} or \emph{parallel} mode is one with a constant engine-to-wheel ratio.
+
+\section{Where the machines go: a classification}
+\label{sec:dhtclass}
+
+Two classifications are in use and a designer needs both. The first asks how the engine reaches the wheels. ICCT names
+three types: a \emph{series} hybrid, in which ``the vehicle is propelled only by a traction EM, while the ICE is only used
+to power a separate generator''; a \emph{parallel} hybrid, in which ``both the ICE and the EM are connected to the drive
+shaft and can power the vehicle individually or simultaneously''; and a \emph{power-split} hybrid, in which the engine and
+machines ``are connected to a planetary gear system, which acts as a power split device'' and two machines are
+needed \src{ICCT}{p.6}. The series hybrid needs ``at least two EMs'' and pays conversion losses from mechanical to
+electrical energy and back \src{ICCT}{p.6}.
+
+The second classification is the position of a single machine in a parallel hybrid, P0 to P5 (Table~\ref{tab:dhtppos}).
+It describes add-on hybrids, in which a machine is fitted to a conventional driveline, and it is the vocabulary the DHT
+literature borrows when it names the machines inside a DHT: the CEVT DHT of \S\ref{sec:dhtsp} has a ``P1'' machine on
+the engine and a ``P3'' machine on the output \src{Piracha 2024}{p.19}, and a 2026 study of DHT whine calls its unit a
+``P1--P3 motor architecture'' \src{Wang 2026}{p.3}. A transmission is \emph{dedicated} when it is designed for the machines
+and does not work without them; an add-on hybrid keeps a conventional gearbox \srcs{\one{MDPI-Vehicles-DHT}{pp.100--101};
+\one{Yang 2018}{p.8}}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Machine positions in a parallel hybrid and the functions each allows \srcs{\one{ICCT}{pp.7--8 (positions)};
+\one{ICCT}{Table~2, p.9 (functions)}}. Full: possible; reduced: possible but less efficient; --: not possible.}
+\label{tab:dhtppos}
+\begin{tabularx}{\textwidth}{@{}lXccc@{}}
+\toprule
+Position & Where the machine is & Engine start/stop & Pure electric drive & Recuperation\\
+\midrule
+P0 & Belt-driven in the front-end accessory drive; cannot be decoupled from the engine & full & -- & reduced\\
+P1 & On the crankshaft, ahead of the clutch; permanently coupled to the engine & full & reduced & reduced\\
+P2 & Behind a clutch that separates it from the engine, at the transmission input (coaxial, or off-axis by belt or chain) & full coaxial, reduced off-axis & full & full\\
+P3 & On the transmission output, permanently connected to the wheels & -- & full & full\\
+P4 & On the axle the engine does not drive (``e-axle''), giving all-wheel drive & n/a & full & full\\
+P5 & Two machines in the hubs of the axle the engine does not drive & n/a & full & full\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A P2 machine works through the gearbox's ratios; a P3 or P4 machine ``cannot benefit from the variable transmission gear
+ratio to optimize the EM operating point and amplify the EM torque'', and a P4 machine usually needs a clutch to decouple it
+at high road speed or a two-speed gear of its own \src{ICCT}{p.8}. A machine on one of the two input shafts of a dual-clutch
+transmission, with no clutch between it and the engine shaft, is the special case ICCT calls P2.5 \src{ICCT}{p.7, note 4}.
+These sentences are the whole of the DHT argument in miniature: a machine with one fixed ratio to the wheels must be large
+enough to do everything at that ratio.
+
+\begin{conflict}{the same letters for different places, and ``series--parallel'' for two architectures}
+ICCT puts P3 on the transmission output and P4 on the axle the engine does not drive \src{ICCT}{p.8}, as Sieg and
+K\"u\c{c}\"ukay's rear-axle ``P4'' does \src{MDPI-Vehicles-DHT}{p.102}. Norman's Chalmers thesis connects the P3 machine
+``to the transmission'' and the P4 machine ``to the output from the transmission, before the differential''
+\src{Norman 2019}{p.2}, which is ICCT's P3. The names also split the other way. Wang et al.'s review writes ``power-split
+(also called series-parallel)'' \src{MDPI-Energies-Architectures}{p.1}, and Chen et al. call Toyota's system a ``one-mode
+power-split series-parallel hybrid synergy drive'' \src{Chen 2020}{p.2}; Sieg and K\"u\c{c}\"ukay use
+\emph{series--parallel DHT} for a different machine, two electric machines and a clutch with no planetary set, and keep
+\emph{power-split DHT} for Toyota's \src{MDPI-Vehicles-DHT}{pp.103--104}. This book follows ICCT for P0 to P5 and
+Sieg and K\"u\c{c}\"ukay for the DHT types. Read the figure in any source before trusting its letters.
+\end{conflict}
+
+Sieg and K\"u\c{c}\"ukay sort DHTs into series--parallel, power-split and multi-mode (MM-DHT) types and count each
+concept's \emph{mechanical effort} as its number of relevant mechanical components: gears, shift elements, planetary sets
+and final drives \src{MDPI-Vehicles-DHT}{pp.102--106}. The count is crude, and the authors say a different parameter
+should be found \src{MDPI-Vehicles-DHT}{p.114}, but it puts the concepts on one axis (Table~\ref{tab:dhtconcepts}). The
+series--parallel and plain power-split DHTs score 4; a P2 hybrid with an eight-speed DCT scores 11.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The seven concepts of Sieg and K\"u\c{c}\"ukay's benchmark: planetary sets (PGS), shift elements, operating modes
+and mechanical effort \src{MDPI-Vehicles-DHT}{pp.102--107, Tables~1--4}. Shift elements include one-way clutches. ``Modes''
+counts the rows of each published shift matrix.}
+\label{tab:dhtconcepts}
+\begin{tabularx}{\textwidth}{@{}Xcccc@{}}
+\toprule
+Concept (production example named by the source) & PGS & Shift elements & Modes & Mechanical effort\\
+\midrule
+P2 hybrid, eight-speed wet DCT & 0 & DCT + disconnect clutch & 8 hybrid + 8 electric & 11\\
+P1P4 hybrid, eight-speed DCT, rear-axle machine & 0 & DCT + disconnect & 16 hybrid + 1 electric & 13\\
+Series--parallel DHT, two machines, one clutch & 0 & 1 & 3 & 4\\
+Power-split DHT (fourth-generation Prius structure) & 1 & 1 (OWC) & 2 & 4\\
+Power-split DHT with four-speed gearbox & 3 & 5 & 8 & 9\\
+Multi-mode DHT, 2 PGS (Chevrolet Volt, second generation) & 2 & 3 & 5 & 6\\
+Multi-mode DHT, 3 PGS (Cadillac CT6 PHEV) & 3 & 5 & 11 & 9\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+How common is the class? ICCT's 2018 China paper quotes IHS: DHTs ``accounted for 75\% of hybrid vehicle transmissions''
+in 2016 and are predicted to account for ``50\% of the hybrid fleet---and 5\% of the entire fleet---by 2028''
+\src{Yang 2018}{p.9}. Those are a market analyst's figures, reported second-hand, and this book uses them only to say that
+the DHT is not a niche.
+
+\section{Fixed gears cut installed machine power}
+\label{sec:dhtpower}
+
+Sieg and K\"u\c{c}\"ukay set one list of requirements per segment and searched each concept's ratios for the variants
+that met it with the least installed machine power. The requirements are stated per battery state. With the battery
+discharging, the car must reach the traction limit of the loaded vehicle up to 10\,km/h, have engine power plus a boost
+at 80\,km/h (100 + 40\,kW in the C segment) and reach 200\,km/h; with the battery charging, the same with 10\,kW of the
+engine's power held back; in electric driving, the traction limit, an acceleration at 80\,km/h equivalent to 60--100\,km/h
+in 6\,s, and 135\,km/h so that the whole WLTC can be driven electrically \src{MDPI-Vehicles-DHT}{Table~6, p.109;
+pp.109--110}. The C-segment car weighs 1600\,kg with a 100\,kW engine; the E-segment car 1900\,kg with 225\,kW
+\src{MDPI-Vehicles-DHT}{Table~5, p.107}. Table~\ref{tab:dhtpower} gives the result.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Minimum installed machine power $\Sigma P_{EM}$ that meets the segment's requirements, and its ratio to the
+engine's power \srcs{\one{MDPI-Vehicles-DHT}{Fig.~10, p.112}; \one{MDPI-Vehicles-DHT}{Table~5, p.107 ($P_{ICE}$)}}.
+Ratios: \rc{VII-24.01} to \rc{VII-24.14}.}
+\label{tab:dhtpower}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$\Sigma P_{EM}$ (kW)} & \multicolumn{2}{c}{$\Sigma P_{EM}/P_{ICE}$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Concept & C (100\,kW) & D (150\,kW) & E (225\,kW) & C & E\\
+\midrule
+P2 hybrid & 80 & 100 & 140 & 0.80 & 0.62\\
+P1P4 hybrid & 125 & 145 & 165 & 1.25 & 0.73\\
+Series--parallel DHT & 270 & 350 & 580 & 2.70 & 2.58\\
+Power-split DHT & 190 & 230 & 440 & 1.90 & 1.96\\
+Power-split DHT + four-speed & 80 & 100 & 170 & 0.80 & 0.76\\
+Multi-mode DHT, 2 PGS & 120 & 140 & 270 & 1.20 & 1.20\\
+Multi-mode DHT, 3 PGS & 80 & 100 & 150 & 0.80 & 0.67\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the right-hand columns. The concepts with one fixed path from a machine to the wheels need between 1.9 and 2.7 times
+the engine's power in machines and keep that ratio as the car grows. The concepts with several ratios need 0.6 to 0.8 of it.
+The four-speed behind the power split cuts the E-segment requirement by \rc{VII-24.65} 61\,\%; the third planetary set of the
+multi-mode DHT cuts it by \rc{VII-24.66} 33\,\% in the C segment and \rc{VII-24.67} 44\,\% in the E segment.
+
+The authors give the mechanism in their summary: ``a reduction in the number of mechanical components requires
+comparatively high EM power. Responsible for this is a constant gear ratio between the EM, which in most situations operates
+as a motor. This EM must, on the one hand, reach the maximum speed of the vehicle in hybrid operation and, on the other hand,
+enable reaching the traction force limit both in hybrid operation and electric driving'' \src{MDPI-Vehicles-DHT}{p.124}. It
+is the single-speed ratio window of \sheq{S17.1} seen from the other side. A traction machine with one ratio must turn no
+faster than its limit at top speed, which caps the ratio, and must reach the traction limit at launch, which then demands
+torque; torque and speed together are power \nosrc. In the plain power-split DHT, MG2 takes 130\,kW of the 190\,kW because
+it must reach the traction limit in electric and in hybrid driving \src{MDPI-Vehicles-DHT}{p.113}; with the four-speed both
+machines need only 40\,kW \src{MDPI-Vehicles-DHT}{Table~7, p.116}, a traction machine \rc{VII-24.15} 3.25 times smaller.
+
+The series path adds a second rule. In a series mode the generator takes the engine's whole output, so ``the power of EM1
+is directly dependent on the power of the ICE'' \src{MDPI-Vehicles-DHT}{p.113}, and the traction machine must be at least
+as large again. The series--parallel DHT's selected generator is 110\,kW against a 100\,kW engine
+\src{MDPI-Vehicles-DHT}{Table~7, p.116}, a ratio of \rc{VII-24.16} 1.1. Chen et al. say the same of Honda's system: its
+``traction motor has to be sized to provide full traction torque and power requirements. Moreover, its generator motor must
+be sized to match completely with its engine rating'' \src{Chen 2020}{p.2}. The power split avoids part of this because a
+share of the engine power reaches the wheels mechanically even while it charges \src{MDPI-Vehicles-DHT}{p.113}.
+
+\begin{keyidea}{Every fixed ratio is a machine you do not have to buy}
+A machine geared to the wheels at one ratio must meet top speed and the traction limit alone, and a series path needs a
+generator as large as the engine. Each fixed engine-to-wheel ratio, and each extra ratio for the traction machine, takes one
+of those duties off the machines. In Sieg and K\"u\c{c}\"ukay's benchmark that halves the installed power or better
+(Table~\ref{tab:dhtpower}). The price is shift elements, planetary sets and mode logic.
+\end{keyidea}
+
+The result depends on the requirements, and the paper says so: the suitability of a concept ``depends on the underlying
+requirements to a considerable extent'', and a lower requirement for hybrid driving with a charging battery ``would lead to
+significantly reduced EM power. Especially concepts with low mechanical effort would benefit''
+\src{MDPI-Vehicles-DHT}{p.114}. The strictest of them is reaching the traction limit of the loaded car between 0 and
+10\,km/h with the battery charging or in electric driving; it is what makes the simple DHTs large, and ``it can be assumed
+that different results are obtained if the driving performance requirements are reduced'' \src{MDPI-Vehicles-DHT}{p.119}.
+A programme whose requirements differ must rerun the search, not scale this table \nosrc.
+
+More modes also make the car behave the same whatever the battery holds. The difference between the 0--100\,km/h times with
+a full and an empty battery is over 4\,s for the P1P4 hybrid, between 3 and 4\,s for the series--parallel and power-split
+DHTs, under 3\,s for the two-set multi-mode DHT and about 1.5 to a little over 2\,s for the three-set one
+\src{MDPI-Vehicles-DHT}{pp.120--121}. With the battery empty, the engine's power has to reach the wheels; fixed ratios and
+extra split modes let more of it do so mechanically \src{MDPI-Vehicles-DHT}{p.121}. Chapter~\ref{ch:powersplit}
+(Table~\ref{tab:pspdht}) gives the same benchmark's CO$_2$ and transmission efficiencies and the slips in its text.
+
+\begin{erratum}{the selected machine powers in the DHT benchmark's p.119}
+To explain the electric acceleration times, p.119 says the power-split and series--parallel DHT variants have ``total
+outputs of 170\,kW--190\,kW and 270\,kW--290\,kW'' \src{MDPI-Vehicles-DHT}{p.119}. The paper's own selection, three pages
+earlier, is 190--210\,kW and 270--280\,kW \src{MDPI-Vehicles-DHT}{Table~7, p.116}, and its minimum for the power-split
+DHT is 190\,kW \src{MDPI-Vehicles-DHT}{Fig.~10, p.112}. Use Table~7. The growth figures in the text check: 230 over
+190\,kW is \rc{VII-24.68} 21\,\%, 80 over 270\,kW \rc{VII-24.69} 29.6\,\% and 140 over 120\,kW \rc{VII-24.70} 16.7\,\%
+\src{MDPI-Vehicles-DHT}{pp.113--114}.
+\end{erratum}
+
+\section{The series--parallel DHT with an engine clutch}
+\label{sec:dhtsp}
+
+The simplest DHT has two machines, a handful of gears and one clutch. The engine drives a generator; a
+traction motor drives the wheels through a fixed reduction; a clutch, when closed, connects the engine to the wheels
+through a second fixed ratio. Sieg and K\"u\c{c}\"ukay's version counts two reduction gears, the clutch and the final drive
+and offers three modes: electric, serial hybrid and parallel \src{MDPI-Vehicles-DHT}{Table~1, p.103}. Honda's i-MMD is the
+production example the literature names \src{Chen 2020}{p.2; Fig.~1b, p.3}, and Oak Ridge took apart the 2014 Accord.
+
+\subsection{The 2014 Accord transaxle, as Oak Ridge found it}
+\label{sec:dhtaccord}
+
+The transaxle weighs about 113.5\,kg, against 108\,kg for the 2007 Camry's power-split unit, and has no torque converter;
+it bolts to a flywheel on the engine \src{Burress 2015}{p.16}. Three sections sit side by side: the gears and differential
+next to the engine, then the traction motor, then the generator at the far end \src{Burress 2015}{p.16}. The motor is
+rated 124\,kW in both the hybrid and the plug-in version; the engine 105\,kW; the battery 1.3\,kWh (hybrid) or 6.7\,kWh
+(plug-in), each with a published maximum output of 41\,kW; the system 146\,kW, ``the sum of the maximum engine power and the
+maximum battery power'' \src{Burress 2015}{p.16}. A boost converter raises the battery voltage to as much as 700\,V
+\src{Burress 2015}{p.18}.
+
+The engine shaft carries a 66-tooth gear that drives a 34-tooth gear on a long shaft running through the hollow motor rotor
+to the generator, so the generator turns \rc{VII-24.19} 1.94 times as fast as the engine. Between that shaft and the
+generator sits a clutch with no hydraulic actuation, ``used only as a torque limiter, most likely to mitigate transients and
+peak conditions when the generator is used to start the engine'' \src{Burress 2015}{pp.16--17}. The motor's 20-tooth
+pinion drives a 49-tooth gear; a 19-tooth pinion on the 49-tooth gear's shaft drives the 65-tooth differential gear; and
+the ``overdrive'' clutch connects to the engine a 61-tooth gear that meshes with the 49-tooth gear, so that the engine drives
+the wheels directly \srcs{\one{Burress 2015}{p.17; Fig.~2-15, p.18}; \one{Burress 2016}{p.30}}. Table~\ref{tab:dhtaccord} gives the ratios.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gear ratios of the 2014 Honda Accord hybrid transaxle from the counted teeth
+\srcs{\one{Burress 2015}{p.17; Fig.~2-15, p.18}; \one{Burress 2016}{p.30}}. Recomputed: \rc{VII-24.17} to \rc{VII-24.19}.}
+\label{tab:dhtaccord}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Path & Gear train & Ratio & Printed\\
+\midrule
+Motor to differential & $(49/20)(65/19)$ & 8.382 & 8.38\\
+Engine to differential, clutch closed & $(49/61)(65/19)$ & 2.748 & 2.748\\
+Engine to generator (speed-up) & $66/34$ & 1.941 & 1.94\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+``During normal operation, the Accord hybrid system operates as a series hybrid, in which power from the engine is absorbed
+by the generator and passed to the battery and the electric motor for vehicle propulsion. However, at high speeds, the
+overdrive clutch engages the engine to the drive wheels through a fixed gear ratio'' \src{Burress 2015}{p.17}. The report's
+conclusions widen the window: ``In some low to medium road load conditions and at high speeds, a clutch locks the engine
+into the drivetrain with a fixed gear ratio'' \src{Burress 2015}{p.21}.
+
+Three design facts follow from the table. The motor reaches the wheels through 8.38 and nothing else, so it carries the
+whole of launch and gradeability; at 14\,000\,rpm it corresponds to about 128\,mph (\rc{VII-24.28} 206\,km/h)
+\src{Burress 2015}{p.17}. This is the machine \S\ref{sec:dhtpower} described, and 124\,kW against a 105\,kW engine is a
+ratio of \rc{VII-24.30} 1.18. The single engine ratio of 2.748 is tall: at 4000\,rpm it gives \rc{VII-24.25}
+112\,mph (\rc{VII-24.26} 180\,km/h), as ORNL prints, so the clutch is useful only above town speeds, and everything slower
+is series operation \nosrc. And the generator and the motor share a lamination, with the generator's stack \rc{VII-24.81} 0.61 of
+the motor's length \src{Burress 2015}{p.18}; the generator is sized to the engine, the motor to the traction duty \nosrc.
+
+\begin{erratum}{the Accord road speeds and the driven-gear count in ORNL's FY2014 report}
+ORNL's text gives the counted teeth as ``the differential gear has 65 teeth, the driven gear has 39, the drive gear has 49''
+\src{Burress 2015}{p.17}. The labelled photograph on the next page and the 2016 slides give a 19-tooth pinion, and only 19
+reproduces the printed 8.38 and 2.748 \srcs{\one{Burress 2015}{Fig.~2-15, p.18}; \one{Burress 2016}{p.30}}; with 39 the
+motor-to-axle ratio would be \rc{VII-24.20} 4.08. Read 19.
+
+Both documents also say that ``engine speeds of 2000\,rpm and 4000\,rpm correlate with a vehicle speed of 66\,MPH and
+112\,MPH''. With their own ratio of 2.748 and their own axle speed of about 13\,rpm per mph (\rc{VII-24.21} 13.05 from
+14\,000\,rpm at 128\,mph), 4000\,rpm gives \rc{VII-24.25} 112\,mph, but 2000\,rpm gives \rc{VII-24.23} 56\,mph
+(\rc{VII-24.24} 90\,km/h), not 66. The 112 and the ratio agree; the 66 is the slip. The same axle factor puts the motor at
+\rc{VII-24.27} 6560\,rpm at 60\,mph, which matches the slide's 6536 and the report's ``about 6500''
+\srcs{\one{Burress 2015}{p.17}; \one{Burress 2016}{p.30}}.
+\end{erratum}
+
+What the series path costs is set by two machines and two inverters in a row. ORNL measured the Accord's inverter above
+99\,\% and motor plus inverter above 94\,\% at 700\,V \src{Burress 2016}{pp.16--17}. If the generator path matched the
+motor's best, a series round trip at the two best points would be \rc{VII-24.29} 0.88 \nosrc, against about
+\rc{VII-24.71} 0.97 for the clutch-closed path's two external meshes at \sheet{S14}'s default efficiency
+\calib{S14}{CAL_S14_eta_mesh} before bearings and churning. That gap, wider still away from the
+machines' best points, is the reason the clutch exists. Continuous tests at 7000\,rpm held the motor at about
+105\,$^\circ$C at 25\,kW and 130\,$^\circ$C at 50\,kW \src{Burress 2016}{p.18}, which is the thermal side of the same sizing.
+
+\begin{caution}{what the library does not hold on the Accord}
+ORNL's 2016 slides show the Accord's efficiency maps only as contour plots \src{Burress 2016}{pp.16--17}; the library holds
+no numeric map, no clutch specification and no account of how the controller chooses between series and parallel. Honda's
+own descriptions of i-MMD (the Ide and Kuroki papers that Chen et al. cite, \src{Chen 2020}{refs.~7--8}) are not held. The
+statements here are what a teardown and a dynamometer show.
+\end{caution}
+
+\subsection{Switching series to parallel: speed match, then a dog}
+\label{sec:dhtswitch}
+
+The Accord closes its overdrive clutch. Piracha's Chalmers thesis describes a series--parallel DHT that closes a dog
+clutch instead, a concept chosen at China Euro Vehicle Technology (CEVT): the engine drives a P1 machine through a dual-mass
+flywheel; the P1 machine is on the primary side of the dog clutch; the secondary side carries the P3 machine and goes to the
+wheels through a fixed ratio. It drives in three modes, pure electric, series hybrid and parallel hybrid
+\src{Piracha 2024}{p.19}. The battery is deliberately small, so the battery's power limit is below the P3 machine's
+\src{Piracha 2024}{p.20}.
+
+Above a speed $v_1$ the car should be in parallel ``for the sake of efficiency'' \src{Piracha 2024}{p.20}. Before the dog can
+close, the two sides must be at the same speed. The P1 machine does it by braking the engine to the wheel-side speed, which
+is ``much more controllable'' than cutting fuel and letting friction slow it \src{Piracha 2024}{pp.21--22}. While it does so
+the P3 machine carries the whole demand, and after the dog closes the P1 braking torque is ramped out so the wheel torque stays
+smooth \src{Piracha 2024}{pp.22--23}. The thesis draws the consequence for design: ``the first phase in the mode switch (speed
+synchronization) is not time-critical'', so ``unlike transmissions in conventional powertrains, in which speed
+synchronization during mode switch is a time-critical problem (in terms of meeting the torque request), the controller design
+\ldots{} will focus on speed synchronization and dog clutch engagement without noise and wear'' \src{Piracha 2024}{p.23}.
+
+The engagement tests give the window. Engaged on a rig at different measured relative speeds, the dog made no clonk between
+about $+5$ and $-20$\,rpm \src{Piracha 2024}{Fig.~32, p.23; p.24}. The centre is offset because the speed was measured before
+the impact and drag changed it in the interval \src{Piracha 2024}{p.24}. \sheet{S10}'s engagement-window and impact relations
+\sheq{S10.1} \sheq{S10.2} are the place to size such a dog, with the controller's speed error as $\Delta\omega$; a DHT dog
+engages with a machine synchronising and the traction motor holding the torque, not with a racing driver's ignition cut.
+
+\begin{keyidea}{A DHT can use a dog where a gearbox needs a synchroniser}
+In a DHT the traction machine keeps the wheels driven while the engine side is brought to speed, and a machine, not a cone,
+does the synchronising. Shift time stops being the constraint, and a plain dog clutch replaces a synchroniser or a wet
+clutch. What it needs instead is speed control to within a few tens of rpm \src{Piracha 2024}{p.24} and an engagement
+check (\sheet{S10}).
+\end{keyidea}
+
+\section{Multi-mode DHTs: counting and choosing modes}
+\label{sec:dhtmm}
+
+A multi-mode DHT adds shift elements so that the same machines and sets give several operating modes.
+Chapter~\ref{ch:powersplit} counted the design space of three-set power splits and showed that each extra mode of a compound
+split adds a mechanical point (\S\ref{sec:psparch}, \S\ref{sec:pspspace}). Here the question is the designer's: which modes,
+how many, and what it takes to move between them.
+
+\subsection{What the shift matrices show}
+\label{sec:dhtmatrix}
+
+Three published matrices illustrate the range (Table~\ref{tab:dhtmodes}). The power split with a four-speed puts two
+planetary sets and four elements between MG2 and the final drive: four input-split eCVT modes and four electric modes; it
+``influences the power flow between the energy converters but does not add an output-split or compound-split operating
+mode'' \src{MDPI-Vehicles-DHT}{p.104}. The two-set multi-mode DHT of the second-generation Volt has a one-way clutch, a clutch
+C and a brake B and gives two electric modes, an input split, a compound split and one parallel mode
+\src{MDPI-Vehicles-DHT}{p.105; Table~3, p.106}. The three-set version of the Cadillac CT6 has five elements and 11 modes:
+four electric, four eCVT and three parallel \src{MDPI-Vehicles-DHT}{p.106; Table~4, p.107}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mode content of three multi-mode DHTs \src{MDPI-Vehicles-DHT}{Tables~2--4, pp.105--107}. ``Elements'' counts the
+shift elements with the one-way clutch (OWC).}
+\label{tab:dhtmodes}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Concept & Elements & Electric & eCVT & Fixed & Total\\
+\midrule
+Power split + 4-speed & OWC, B1, B2, C1, C2 & 4 & 4 input & 0 & 8\\
+Multi-mode, 2 PGS (Volt II) & OWC, B, C & 2 & 1 input, 1 compound & 1 & 5\\
+Multi-mode, 3 PGS (CT6) & OWC, B1, B2, C1, C2 & 4 & 4 input/compound & 3 & 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two rules for reading such a matrix come out of it. A parallel mode needs one more element applied than the eCVT mode it
+neighbours: in the three-set unit ``parallel 1st'' is ``eCVT 1st'' plus C1 and ``parallel 2nd'' is ``eCVT 2nd'' plus C2
+\src{MDPI-Vehicles-DHT}{Table~4, p.107}, because locking one more degree of freedom turns a variable ratio into a fixed one
+\nosrc. And the count of modes is far below the count of element combinations: five elements have \rc{VII-24.80} 32 on/off
+states, of which the designers used 11. \sheet{S14} step~4 enumerates combinations and discards singular ones for an
+automatic; for a DHT the same enumeration has to keep combinations with one or two degrees of freedom as eCVT and electric
+modes, which step~4 as written does not do (\S\ref{sec:dhtchoose}).
+
+\subsection{Dog-clutch multi-mode DHTs}
+\label{sec:dhtdog}
+
+Not every multi-mode DHT uses wet clutches and brakes. Wang et al.'s review records a four-set IVT ``developed by Renault,
+which differs from the GM designs that dog clutches are employed to realize two modes''
+\src{MDPI-Energies-Architectures}{p.17}. The same review gives the price of the wet alternative: in multi-mode systems ``the
+additional wet clutches or brakes is required, leading to more complexity, cost and energy losses for the system''
+\src{MDPI-Energies-Architectures}{p.7}. The library holds no document on Renault's production E-Tech DHT and none on any other
+production dog-clutch multi-mode DHT, so its ratios, dog geometry and mode table cannot be given here. What the held sources do
+support is the engagement method of \S\ref{sec:dhtswitch}: a machine brings the dog to speed while another machine carries the
+wheel torque.
+
+\begin{conflict}{the brief asks for Renault E-Tech; the library has one sentence on a Renault IVT}
+The writer brief names ``multi-mode/dog-clutch DHTs (e.g. Renault E-Tech)'' as chapter content. The one held reference to
+Renault is the review's sentence on a four-planetary IVT with dog clutches, citing a paper the library does not hold
+\src{MDPI-Energies-Architectures}{pp.16--17}. It is not the E-Tech and gives no numbers. The chapter therefore states the
+dog-clutch DHT's engagement from the CEVT thesis (\S\ref{sec:dhtswitch}) and leaves the E-Tech's architecture, ratios and dog
+design open. Sourcing item for the library: a primary description of the E-Tech gearbox (SAE, ATZ or patent).
+\end{conflict}
+
+\subsection{Mode selection and shift logic}
+\label{sec:dhtlogic}
+
+Which mode runs at a given speed and demand is a supervisory decision, and the held sources describe three ways of making it.
+Sieg and K\"u\c{c}\"ukay use a locally optimal equivalent-consumption minimisation strategy (ECMS) for all concepts
+\src{MDPI-Vehicles-DHT}{pp.111, 116}: at each instant the controller minimises a weighted sum of engine power and battery
+power \src{Upendra 2014}{p.28}, so mode selection falls out of the optimisation. Chen et al. use rules on the battery's state
+of charge and the demand: electric mode whenever the charge is above 40\,\% and no charging is requested; charging requested
+below 30\,\% and cancelled above 55\,\%; the compound-split eCVT2 for light-to-medium demand with charging; and the input split
+eCVT1 ``only applied occasionally whenever the driver load request exceeds the eCVT2 traction capability''
+\src{Chen 2020}{p.16}. On the WLTC the second fixed mode, PH2, carries highway driving with MG2 held at zero speed
+\src{Chen 2020}{p.18}. Piracha's DHT goes to parallel above $v_1$ for efficiency and is otherwise series or electric
+\src{Piracha 2024}{pp.19--20}.
+
+Two points of shift logic are specific to DHTs. First, a mode change at a mechanical point is free of speed steps for the
+engine: in Chen's two-mode the first mechanical point is common to both split modes, so ``MP1 can be used as the smooth
+switching point between eCVT1 and eCVT2'' \src{Chen 2020}{pp.10--11}. Second, the machines' speeds are not continuous
+across such a change, because the member a closing clutch couples to the engine may be turning at a quite different speed
+(\S\ref{sec:dhtwe} computes it). A machine that is also the speed controller can be brought to synchronism before the element
+closes, as in \S\ref{sec:dhtswitch}; the element's slip energy and the machine's speed limit at the change are the design
+checks \nosrc.
+
+\begin{caution}{fixed modes still cost machine losses}
+At a mechanical point the reacting machine carries no power but still holds torque. In Chen's PH1 mode MG1 ``still has to
+provide a balanced split torque'', which ``will unavoidably cause extra losses including motor winding copper loss and motor
+inverter loss''; the paper advises a low machine speed rather than zero to balance the heat between the stator windings and
+the inverter phases \src{Chen 2020}{p.8}. A parallel mode made by locking a clutch, as in the Accord or the three-set CT6
+unit, has no such reaction torque. Which kind of ``fixed'' mode a DHT has matters for its efficiency map \nosrc.
+\end{caution}
+
+\section{Sizing the machines and what each mode costs in efficiency}
+\label{sec:dhtsize}
+
+Chen et al. give the one complete sizing rule in the library for a DHT whose engine reaches the wheels through planetary
+sets. The wheel needs a maximum torque $T_{w,\max}$ and a maximum power $P_{w,\max}$. The engine supplies its maximum
+torque through the first fixed ratio $k_{G1}$ from standstill, because the reacting machine MG1 holds its share whatever
+the speed (eq.~13); the traction machine MG2, geared by $k_2 k_f$, supplies the rest:
+\begin{equation}
+T_{MG2,\max} = \frac{T_{w,\max}}{k_2 k_f} - \frac{k_1 + 1}{k_1 k_2}\,T_{ICE,\max}, \qquad
+P_{MG2,\max} \approx k_2 k_f\,T_{MG2,\max}\,\frac{P_{w,\max}}{T_{w,\max}}
+\label{eq:dhtmg2}
+\end{equation}
+\src{Chen 2020}{eqs.~39--41, p.13}. The reacting machine holds the engine torque divided by its set's tooth ratio, and its
+power follows from the split modes it serves:
+\begin{equation}
+T_{MG1,\max} = \frac{T_{ICE,\max}}{k_1}, \qquad
+P_{MG1,\max} \approx \frac{k_1 + k_2 + 1}{(k_2 + 1)(k_1 + 1)}\,P_{w,\max}
+\label{eq:dhtmg1}
+\end{equation}
+\src{Chen 2020}{eqs.~42, 45, p.13}. The first term of \eqref{eq:dhtmg2} is what a machine alone would need; the second is
+what the engine's mechanical path takes off it. ``Due to the support of ICE torque through its mechanical path with the
+first-gear ratio, the maximum torque and power demand by MG2 can be dramatically reduced'' \src{Chen 2020}{p.13}. For a
+series--parallel DHT the corresponding rules are the two of \S\ref{sec:dhtpower}: the traction machine meets the traction
+limit and top speed at its single ratio, and the generator matches the engine \srcs{\one{Chen 2020}{p.2};
+\one{MDPI-Vehicles-DHT}{p.113}}. For the single-set input split, Chapter~\ref{ch:powersplit} gave MG1's power limit in terms
+of the electrical fraction (\S\ref{sec:pspprius}).
+
+Machine peak ratings are not continuous ratings, and a DHT works its machines continuously. Chen et al. give each machine a
+peak and a nominal rating, 65 and 35\,kW for MG1, 70 and 40\,kW for MG2, and note that the continuous rating ``has
+significant impact on the vehicle continuous gradeability'' \src{Chen 2020}{Table~3, p.15; p.14}. ORNL's continuous tests
+of the Accord motor are the measured counterpart (\S\ref{sec:dhtaccord}).
+
+\subsection{Efficiency by mode}
+\label{sec:dhteff}
+
+Each kind of mode has its own loss path, and a DHT's cycle efficiency is the time-weighted mix of them
+(Table~\ref{tab:dhteff}). The structure is the book's; the numbers are the held measurements and the sheet defaults
+\nosrc.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Where the power goes in each kind of DHT mode. Values are best-point figures; \sheet{S18} (gear, bearing, churning
+and an electrical-branch term from $\eta_{el}$) and \sheet{S17}'s machine loss map \calib{S17}{CAL_S17_motor_loss_map} give
+the map.}
+\label{tab:dhteff}
+\begin{tabularx}{\textwidth}{@{}lX>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Mode & Loss path & Best-point figure\\
+\midrule
+Electric & battery, inverter, traction machine, its fixed gears & motor + inverter above 94\,\% (Accord) \src{Burress 2016}{p.17}\\
+Series & generator, two inverters, traction machine, gears & \rc{VII-24.29} 0.88 if both machines reach 0.94\\
+Parallel, clutch closed & gear meshes, bearings, churning; machines spin unloaded & \rc{VII-24.71} 0.97 for two meshes at 0.985\\
+Parallel at a mechanical point & as above, plus the reacting machine's copper and inverter loss at zero speed & no held value\\
+Split (eCVT) & gears plus $\chi_{el}(1 - \eta_{el})$ of the engine power & Chapter~\ref{ch:powersplit}, \eqref{eq:psptr}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two cautions apply to the table. The machines' loss is lowest near their best points and rises at part load, and a DHT
+whose machines are sized for launch runs them at part load most of the time; Sieg and K\"u\c{c}\"ukay find that the
+powerful machines of the simple DHTs ``operate at low average loads and have a low average efficiency''
+\src{MDPI-Vehicles-DHT}{p.118}. And a transmission efficiency averaged over a cycle does not rank DHTs: the
+series--parallel DHT's is low because ``the conversion losses in the EM are taken into account in the transmission
+efficiency in case of serial operation'' \src{MDPI-Vehicles-DHT}{p.122}, while the power-split DHT has the best average
+efficiency and the worst CO$_2$. Chapter~\ref{ch:powersplit} sets out that inversion (Table~\ref{tab:pspdht}).
+
+What the gears see also changes. A hybrid reducer is loaded by the engine, by either machine or by combinations of them, and
+Li et al. compile its load spectrum from road data sorted into five categories ``according to the state of the power
+source'' before rainflow counting \src{Li 2022}{p.1}. Their programmed eight-level spectrum predicted a fatigue life
+26\,\% away from the one computed with the measured load \src{Li 2022}{p.1}. \sheet{S02}'s spectrum format has a gear index
+but no mode or power-source index, which a DHT's rating needs (\S\ref{sec:dhtchoose}). The orders a DHT's machines excite
+in its housing are Chapter~\ref{ch:evbearnvh}'s subject; one held study traces a DHT's whine in electric mode to the P3
+machine's 8th and 24th orders exciting the local modes of the motor controller's cover plates \src{Wang 2026}{p.1}.
+
+\section{Worked example: a two-mode DHT with two fixed engine ratios}
+\label{sec:dhtwe}
+
+Chen et al. publish every input and the resulting speeds and torques of a two-motor, two-set DHT for an HEV pickup truck
+\src{Chen 2020}{Tables~2--4, pp.14--16}. It has the parts this chapter is about: an input split, a compound split, two
+fixed engine ratios from mechanical points, and a clutch and a brake to choose between them. The engine drives the ring R1
+of set PG1, MG1 its sun S1; MG2 drives the sun S2 of set PG2; the carrier C1 and ring R2 are joined and drive the final drive
+$k_f$; clutch CL1 joins R1 to the carrier C2, and brake BK1 holds C2 \src{Chen 2020}{p.4}. Table~\ref{tab:dhtchenmodes}
+gives the modes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Modes of Chen et al.'s two-mode DHT \src{Chen 2020}{Table~1, p.4}. PH1 and PH2 are the mechanical points of the
+two split modes, with MG1 (PH1) or MG2 (PH2) held at zero speed \src{Chen 2020}{pp.8, 11}.}
+\label{tab:dhtchenmodes}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Mode & CL1 & BK1 & Function\\
+\midrule
+EV1 & open & closed & MG2 alone drives\\
+EV2 & closed & closed & MG1 and MG2 drive\\
+eCVT1 & open & closed & input split, MG1 controls engine speed\\
+PH1 & open & closed & engine at the fixed ratio $k_{G1}$, MG1 at zero speed\\
+eCVT2 & closed & open & compound split\\
+PH2 & closed & open & engine at the fixed ratio $k_{G2}$, MG2 at zero speed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{workedexample}{Chen et al.'s two-mode DHT through \sheet{S14} and \sheet{S01}}
+\textbf{Given} \src{Chen 2020}{Tables~2--3, pp.14--15}. Sets $k_1 = z_r/z_s = 1.92$ and $k_2 = 2.60$ (so $i_0 = -1.92$ and
+$-2.60$ in \sheet{S14}'s convention); $k_f = 4.10$. Engine 264\,N\,m at 3600\,rpm, 110\,kW. MG1 peak 140\,N\,m, 65\,kW,
+10\,000\,rpm; MG2 peak 220\,N\,m, 70\,kW, 10\,000\,rpm. Average mechanical efficiency 0.95. Tyre radius 0.376\,m, half-load
+mass 2357\,kg, rolling resistance 0.0075. Requirements: more than 3600\,N\,m at the wheels, 120\,kW, 35\,\% grade, 160\,km/h,
+105\,km/h electric.
+
+\textbf{Fixed engine ratios.} In eCVT1 the engine is on R1 and the output on C1, so with MG1 stopped the Willis equation
+\sheq{S14.1} gives engine over output $(k_1 + 1)/k_1$ \src{Chen 2020}{eq.~18, p.8}; with the final drive,
+$k_{G1} = \pend{S14}{6.235}$ (row VII-24.31). In eCVT2 with MG2 stopped, $k_{G2} = k_f k_2/(k_2 + 1) = \pend{S14}{2.961}$
+(VII-24.32) \src{Chen 2020}{eq.~34, p.11}. Both match the printed 6.235 and 2.961. The step is \pend{S14}{2.11} (VII-24.33).
+The engine reaches the wheels at $k_{G1}$ in the input split whatever MG1's speed, because MG1 holds a fixed share of its
+torque \src{Chen 2020}{eq.~13, p.7}: this, not a gear in the usual sense, is the DHT's first gear.
+
+\textbf{Speeds.} At 160\,km/h the wheels turn at \pend{S01}{1129\,rpm} (VII-24.34; printed 1130). In PH2 the engine runs at
+\pend{S14}{3342\,rpm} and MG1, by \src{Chen 2020}{eq.~20, p.9}, at \pend{S14}{7096\,rpm} (VII-24.35, VII-24.36; printed 3340
+and 7100). In EV1 at 105\,km/h MG1 turns at \pend{S14}{8868\,rpm} and MG2 at \pend{S14}{7896\,rpm} in reverse (VII-24.37,
+VII-24.38; printed 8870 and 7900). The 10\,000\,rpm sun limit therefore caps electric driving at \pend{S14}{118\,km/h} on
+MG1 (VII-24.39), and MG2 would reach it at \pend{S14}{133\,km/h} (VII-24.73): MG1, which carries no torque in EV1, sets the
+electric top speed.
+
+\textbf{Wheel torques.} Lossless, the engine alone gives \pend{S14}{1646\,N\,m} in the first ratio and \pend{S14}{782\,N\,m}
+in the second (VII-24.40, VII-24.42); both machines in EV2 give \pend{S14}{4021\,N\,m} by \src{Chen 2020}{eq.~8, p.6}, and
+engine plus MG2 in eCVT1 \pend{S14}{3991\,N\,m} (VII-24.44, VII-24.46). Times the 0.95 mechanical efficiency these are
+\rc{VII-24.41} 1564, \rc{VII-24.43} 743, \rc{VII-24.45} 3820 and \rc{VII-24.47} 3792\,N\,m, which are the paper's ``about
+1560, 740, 3820 and 3790'' \src{Chen 2020}{Table~4, p.16}: the published table includes the efficiency, though the paper does
+not say so \nosrc. Holding a 35\,\% grade at 2357\,kg needs \pend{S01}{2934\,N\,m} at the wheels by \sheq{S01.2} (VII-24.54),
+\rc{VII-24.74} 1.88 times what the engine gives in first, so the grade is climbed in eCVT1 with MG2 adding torque \nosrc.
+
+\textbf{Machine sizes.} By \eqref{eq:dhtmg1} MG1 must hold \pend{S14}{137.5\,N\,m} (VII-24.48); 140 was chosen. By
+\eqref{eq:dhtmg2} for 3600\,N\,m MG2 needs \rc{VII-24.49} 183\,N\,m lossless or \rc{VII-24.83} 201\,N\,m with the 0.95; 220
+was chosen. Its power by \eqref{eq:dhtmg2} is \rc{VII-24.50} 65\,kW and MG1's by \eqref{eq:dhtmg1} \rc{VII-24.51} 63\,kW,
+against 70 and 65\,kW chosen. Without the engine's mechanical path MG2 would need \rc{VII-24.52} 338\,N\,m at the same ratio;
+the first fixed ratio removes \rc{VII-24.53} 46\,\% of the traction machine's torque.
+
+\textbf{The mode change.} The paper changes from eCVT1 to eCVT2 at 105\,km/h, the input split's speed limit
+\src{Chen 2020}{p.19}, and recommends doing it at MP1, which both split modes share \src{Chen 2020}{pp.10--11}. At 105\,km/h
+the output turns at \pend{S14}{3037\,rpm} and the engine at MP1 at \pend{S14}{4619\,rpm} (VII-24.61, VII-24.62). The engine and
+MG1 keep their speeds across the change, but the carrier C2 goes from the brake (zero) to engine speed, and MG2 with it: from
+$-7896$\,rpm to \pend{S14}{8732\,rpm} by \src{Chen 2020}{eq.~21, p.9} (VII-24.63), a swing of \pend{S14}{16\,628\,rpm}
+(VII-24.64). That is $(k_2 + 1)$ times the engine speed, whatever the road speed. The change is a clutch-to-clutch handover,
+BK1 off and CL1 on, in which MG2's rotor inertia is reversed through 16\,600\,rpm; the speeds stay inside the 10\,000\,rpm
+limit, but the slip energy in CL1 and BK1 and the time MG2 needs are \sheet{S12} and controller questions that the paper does
+not address.
+
+\textbf{Reading.} The installed machine power is (65 + 70)/110 = \rc{VII-24.77} 1.23 times the engine's, for a 2.4\,t truck
+that must deliver 3600\,N\,m. The mechanical path, not a larger MG2, carries the launch torque. The cost is a clutch, a brake
+and a mode change that throws one machine through 16\,600\,rpm.
+\end{workedexample}
+
+\begin{erratum}{the tyre radius in Chen et al.'s Table~2}
+The vehicle table prints the tyre radius as ``0.376\,mm'' \src{Chen 2020}{Table~2, p.14}. It is 0.376\,m: with that radius
+160\,km/h gives \pend{S01}{1129\,rpm} at the wheel, the table's own ``1130\,rpm@160\,km/h'', and every speed in Table~4
+follows (rows VII-24.34 to VII-24.38).
+\end{erratum}
+
+\textbf{The B8 reference point.} The 2010 Prius power split (Chapter~\ref{ch:powersplit}, \S\ref{sec:pspprius}) is the
+one-mode case of the same algebra. Its engine is on the carrier, so its single fixed engine ratio is an overdrive: the ring
+takes $z_r/(z_s + z_r)$ of the engine torque at every speed \eqref{eq:psptorque}, which through the counter and final gears is
+an engine-to-differential gain of \rc{VII-24.55} 2.360, the same number as the mechanical-point ratio \nosrc. MG2 alone,
+through \rc{VII-24.56} 8.615, carries launch, and the installed machine power is (42 + 60)/73 = \rc{VII-24.76} 1.40 of the
+engine's \src{Burress 2011}{Table~2.1, p.6; p.3}. Chen's two-mode puts its engine on the ring of the first set, which turns
+the input split's fixed ratio into an underdrive (6.235 at the wheel), and adds a second one (2.961) for cruising. That
+difference, which member the engine drives, is the first decision in laying out a planetary DHT \nosrc.
+
+\section{Cost: machines against gears}
+\label{sec:dhtcost}
+
+The library holds one teardown of a DHT, FEV's costing of the 2010 Ford Fusion hybrid's power-split eCVT for the EPA, and
+ICCT's European extension of it. Both say the same thing about where the money is. FEV costs the Fusion's eCVT, with its
+79\,kW motor \src{FEV 2011}{Table~D-3, p.56}, at \$2216 against \$1047 for the six-speed automatic it replaces, a net
+increment of \$1169 for the transmission system \src{FEV 2011}{Table~D-5, pp.81--82}. ``More than 70\,\% (\$1,602.54) of the eCVT
+costs are associated with electric motor and controls subsystem'' \src{FEV 2011}{p.79}, \rc{VII-24.57} 72\,\% exactly; within
+it the traction motor and generator are \$607 and the control modules \$533 \src{FEV 2011}{Table~D-6, p.83}. The eCVT's gear
+train costs \$52 \emph{less} than the automatic's, and deleting the automatic's internal clutches, mechanical and electrical
+controls and control module saves \rc{VII-24.58} \$572 \src{FEV 2011}{Table~D-5, p.82}. For the whole mid-size car the power-split hardware
+adds \$3435, of which more than 95\,\% is the transmission (34\,\%) and the electrical power supply (63\,\%)
+\src{FEV 2011}{Table~A-1, p.5; p.57}.
+
+ICCT's European figures for a 2010 large car at 450\,000 units a year put the power split's integrated machines, sensors and
+controls at \texteuro1084 against \texteuro482 for a P2 hybrid's, \rc{VII-24.59} 2.25 times as much; the ``power
+transmission/clutch system'' is \texteuro434 against \texteuro214 \src{ICCT}{Table~8, p.25}. Chapter~\ref{ch:powersplit}
+gives the totals and the credits (\S\ref{sec:pspdht}).
+
+What a gearset costs next to a kilowatt of machine is the comparison \S\ref{sec:dhtpower} needs, and the library holds it
+only in rough form. Upendra's Chalmers thesis prices a motor with its controller at \$20/kW from Argonne data and, from EPA
+teardowns, a simple planetary set at \$170, a Ravigneaux-plus-underdrive gear train at \$220 and an automatic's five-element
+clutch pack at \$202 \src{Upendra 2014}{Table~5.2, p.31}; it calls the result ``a very rough estimate aimed to find the
+relative differences'' that ``should not be used as a value for real cost'' \src{Upendra 2014}{p.30}. At those prices the
+\rc{VII-24.78} 110\,kW that the four-speed saves the C-segment power split (Table~\ref{tab:dhtpower}) is worth
+\rc{VII-24.60} \$2200, and a gear train and clutch pack of automatic-transmission size about \rc{VII-24.75} \$422. The
+mixing of 2010 teardown prices with 2012--13 machine prices makes this indicative only \nosrc; its direction is the
+FEV teardown's.
+
+\begin{keyidea}{In a DHT the gears are the cheap part}
+FEV's teardown puts 72\,\% of a power-split transmission's cost in its machines and controls and finds its gear train cheaper
+than the automatic's. Adding fixed ratios to a DHT spends on the cheap part to save on the dear one. The limit is the shift
+elements, the actuation and the controls they bring, which FEV's automatic shows at \$572.
+\end{keyidea}
+
+\section{Choosing a DHT, and what the sheets still lack}
+\label{sec:dhtchoose}
+
+The held evidence supports a short decision path for a designer starting a DHT \nosrc:
+\begin{enumerate}
+\item Fix the requirements per battery state first (Sieg and K\"u\c{c}\"ukay's form, \S\ref{sec:dhtpower}): traction limit
+at low speed with the battery charging or in electric driving, mid-speed power with and without boost, top speed in hybrid and
+electric driving. The machine sizes follow from these more than from the architecture.
+\item For a small car with modest traction demands, a series--parallel DHT with one engine clutch is the simplest
+transmission; budget a traction machine near the engine's power and a generator as large as the engine
+(\S\ref{sec:dhtaccord}; $\Sigma P_{EM}/P_{ICE} = 2.7$ in Table~\ref{tab:dhtpower} under strict requirements).
+\item For heavier vehicles or strict low-speed traction, give the engine a mechanical path from standstill (engine on a
+member that yields an underdrive, as in \S\ref{sec:dhtwe}) or give the traction machine more than one ratio. Expect
+$\Sigma P_{EM}/P_{ICE}$ near 0.8.
+\item Choose each fixed mode's kind: a locked clutch (no reaction loss) or a mechanical point held by a machine at zero speed
+(reaction copper loss, \S\ref{sec:dhtlogic}).
+\item Check every mode change for machine speed swings and element slip energy (\S\ref{sec:dhtwe}), and size dogs with the
+synchronising machine's speed error (\S\ref{sec:dhtswitch}).
+\item Rank on the cycle with both machines' loss maps, not on an averaged transmission efficiency (\S\ref{sec:dhteff}).
+\end{enumerate}
+
+\begin{conflict}{\sheet{S17} says it covers DHT ratio choices through \sheet{S14}; neither sheet sizes a DHT}
+\sheet{S17} v0.1 states in its purpose that it ``also covers the dedicated-hybrid (power-split) ratio choices via S14'' and
+in its benchmark case that ``B8 (THS): handled by S14's power-split check''. \sheet{S14} step~9 computes a single-mode
+THS-type split, its mechanical point and $P_{el}$. Neither sheet has: a machine-sizing step for a DHT
+(\eqref{eq:dhtmg2}--\eqref{eq:dhtmg1}, or the series rule that the generator matches the engine); a mode enumeration that keeps
+the one- and two-degree-of-freedom combinations as eCVT and electric modes (\sheet{S14} step~4 discards them as singular for an
+automatic); a mode-change check of machine speed swing and element slip energy; or any method for a non-planetary
+series--parallel DHT such as the Accord's. \sheet{S18}'s electrical-branch term takes $\eta_{el}$ ``from S17'', but
+\sheet{S17} lists no $\eta_{el}$ output and holds one machine loss map, \calib{S17}{CAL_S17_motor_loss_map}, where a DHT needs
+two. This chapter's worked example is computed with \sheet{S14}'s kinematics and statics, which do apply, and the sizing rows
+carry \verb|\rc| marks until a sheet owns them. Spec items in the notes file.
+\end{conflict}
+
+Three further gaps sit with other sheets. \sheet{S02}'s load spectrum is indexed by gear but not by power source or mode,
+which Li et al. show a hybrid reducer's spectrum needs \src{Li 2022}{p.1}. \sheet{S10}'s benchmark is a racing sequential
+with an ignition cut; a DHT dog is synchronised by a machine, and Piracha's $+5$ to $-20$\,rpm no-clonk window is a held
+measurement it could be checked against \src{Piracha 2024}{Fig.~32, p.23; p.24}. And \sheet{S18} has no term for the copper and
+inverter loss of a machine holding reaction torque at zero speed in a mechanical-point mode; its value is requested as a
+calibration mark \calib{S18}{}.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A DHT is a transmission that does not work without its electric machines and needs no separate launch element; an
+add-on hybrid fits a machine at P0 to P5 to a conventional gearbox. The letters P3 and P4 and the term ``series--parallel'' are
+used for different things in different sources.
+\item In Sieg and K\"u\c{c}\"ukay's benchmark the concepts with one fixed path from a machine to the wheels need 1.9 to 2.7
+times the engine's power in machines; those with several ratios need 0.6 to 0.8.
+\item A four-speed behind a power-split DHT cuts its installed machine power from 190 to 80\,kW in the C segment and from 440
+to 170\,kW in the E segment; a third planetary set in a multi-mode DHT cuts it by 33 to 44\,\%.
+\item The cause is a traction machine at a single ratio that must meet both top speed and the low-speed traction limit, and a
+series path whose generator must match the engine (110\,kW for a 100\,kW engine).
+\item The result is requirement-dependent: the strict traction-at-launch requirement with a charging battery is what makes
+simple DHTs large. Rerun the search for a programme's own requirements.
+\item The 2014 Accord DHT drives as a series hybrid with one clutch that locks the engine to the wheels at 2.748; its
+motor drives through 8.38 and its generator turns 1.94 times engine speed. ORNL's ``66\,mph at 2000\,rpm'' should read 56.
+\item A series round trip at two best points of about 0.94 is about 0.88; two gear meshes are about 0.97. That gap is why a
+series DHT has an engine clutch.
+\item A DHT can close a plain dog when a machine synchronises the speeds while the other machine carries the wheel torque;
+the measured no-clonk window was $+5$ to $-20$\,rpm, and the switch is not time-critical.
+\item A parallel mode needs one more applied element than its neighbouring eCVT mode; the CT6-type three-set DHT uses 11 of the
+32 states of its five elements.
+\item With the engine on the ring of the first set, Chen's two-mode DHT gets two fixed engine-to-wheel ratios, 6.235 and
+2.961, and the engine's first-ratio path cuts the traction machine's torque by 46\,\%.
+\item Its mode change at 105\,km/h swings MG2 through $(k_2 + 1)$ times engine speed, 16\,600\,rpm, while the engine and MG1
+keep theirs: check machine speeds and element slip energy at every mode change.
+\item A fixed mode held at a mechanical point still costs the reacting machine's copper and inverter loss; a locked clutch does
+not.
+\item In FEV's teardown of the Fusion eCVT, 72\,\% of the transmission's \$2216 is machines and controls, and its gear train
+costs less than the automatic's. Adding gears to a DHT spends on the cheap part to save on the dear one.
+\item \sheet{S17} and \sheet{S14} do not yet size a DHT's machines, enumerate its modes or check its mode changes; until they
+do, the sizing numbers here are recomputations, not sheet results.
+\end{enumerate}

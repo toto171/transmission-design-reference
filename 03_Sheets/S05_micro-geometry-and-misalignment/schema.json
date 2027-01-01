@@ -1,0 +1,290 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S05_micro-geometry-and-misalignment/schema.json",
+ "title": "S05 Micro-geometry and misalignment — transmission design calculation sheet",
+ "version": "0.3.1",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pair": {
+     "type": "object",
+     "description": "S03 GearPair",
+     "x-source": "S03"
+    },
+    "budget": {
+     "type": "object",
+     "properties": {
+      "T_max": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "maximum pinion torque [Nm]",
+       "x-symbol": "T_max"
+      },
+      "slopes": {
+       "type": "array",
+       "description": "[(T Nm, θ_t µrad, θ_r µrad)] relative shaft slope at the mesh (S06)",
+       "x-symbol": "θ_sh,1 − θ_sh,2"
+      },
+      "side": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "flank side of the plane of action for the radial component (+1/−1)",
+       "x-symbol": "—"
+      },
+      "tors_um_at_Tmax": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "pinion torsional wind-up over b at T_max [µm]",
+       "x-symbol": "δ_tors"
+      },
+      "f_housing": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "housing term over 25 mm at T_max [µm] (CAL_S05_f_housing)",
+       "x-symbol": "f_housing"
+      },
+      "f_thermal": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "thermal parallelism [µm] (CAL_S05_thermal_parallel)",
+       "x-symbol": "f_th"
+      },
+      "f_ma": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "tolerance term from S23, RSS [µm] (required, ruling §95)",
+       "x-symbol": "f_ma,rss"
+      },
+      "f_ma_wc": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "tolerance term from S23, worst case [µm] (required, ruling §95)",
+       "x-symbol": "f_ma,wc"
+      },
+      "f_Hb1": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "helix slope deviation pinion [µm] (crown lower bound)",
+       "x-symbol": "f_Hβ"
+      },
+      "f_Hb2": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "helix slope deviation wheel [µm]",
+       "x-symbol": "f_Hβ"
+      },
+      "end_effect": {
+       "type": [
+        "null",
+        "string"
+       ],
+       "description": "CAL_S05_end_effect face-end stiffness weight w(z/b); null = off (ruling §120)"
+      },
+      "f_pt": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "single pitch deviation [µm]",
+       "x-symbol": "f_pt"
+      },
+      "T_design": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "design torque [Nm] (CAL_S05_T_design)",
+       "x-symbol": "T_design"
+      },
+      "dT_housing": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "housing temperature rise [K] (S19)",
+       "x-symbol": "ΔT_housing"
+      }
+     },
+     "x-source": "S06, S07, S22, S23, S19, S02"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "F_bx": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "effective mesh misalignment per torque, RSS and worst case",
+     "x-symbol": "F_βx",
+     "x-source": "S05.1",
+     "x-confidence": "High"
+    },
+    "f_hc": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "helix correction amount at T_design (pinion, over b)",
+     "x-symbol": "—",
+     "x-source": "S05 step 2",
+     "x-confidence": "High"
+    },
+    "C_beta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "lead crown [µm]",
+     "x-symbol": "C_β",
+     "x-source": "S05.2",
+     "x-confidence": "High"
+    },
+    "B1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "crowning factor for S04",
+     "x-symbol": "B_1",
+     "x-source": "ISO 6336-1 via S05 step 3",
+     "x-confidence": "High"
+    },
+    "C_a": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "tip relief amount [µm]",
+     "x-symbol": "C_a",
+     "x-source": "S05.3; L07-032 eq. 2",
+     "x-confidence": "High"
+    },
+    "L_a": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "relief roll length short/long [mm]",
+     "x-symbol": "L_a",
+     "x-source": "S05 step 4",
+     "x-confidence": "High"
+    },
+    "c_prime": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "single-pair stiffness [N/(mm µm)]",
+     "x-symbol": "c′",
+     "x-source": "ISO 6336-1 via s04_factors (L07-084)",
+     "x-confidence": "Medium-high"
+    },
+    "TE_pp": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "peak-to-peak loaded TE at 25/50/75/100 % T_max [µm]",
+     "x-symbol": "TE_pp",
+     "x-source": "S05.4",
+     "x-confidence": "Medium"
+    },
+    "K_Hb_strip": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "strip-model face load factor",
+     "x-symbol": "K_Hβ",
+     "x-source": "S05.5",
+     "x-confidence": "Medium-high"
+    },
+    "edge_check_Tmax": {
+     "type": "object",
+     "description": "worst-case strip model at T_max: K_Hβ, contact extent, edge pressure ratio (ruling §95)",
+     "x-symbol": "K_Hβ",
+     "x-source": "S05.1/S05.5, ruling §95",
+     "x-confidence": "Medium-high"
+    },
+    "k_chart": {
+     "type": "object",
+     "description": "micro-geometry per gear (crown, helix modification, tip relief, root relief)",
+     "x-symbol": "—",
+     "x-source": "S05 step 8",
+     "x-confidence": "High"
+    },
+    "s04_inputs": {
+     "type": "object",
+     "description": "f_ma, f_sh, C_β, C_a, B_1, B_2 for S04",
+     "x-symbol": "—",
+     "x-source": "S05 §4"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S05_f_housing",
+   "default": 10.0,
+   "unit": "um over 25 mm face",
+   "basis": "die-cast Al under load, typical from open housing-deflection studies (SPEC §6); scaled with b/25 and with T/T_max (builder)",
+   "fills_with": "housing FE (S22) or contact-pattern test at load",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S05_end_effect",
+   "default": null,
+   "unit": "-",
+   "basis": "optional face-end stiffness correction of the S05.4 slice model (ruling §120); default off — a held model fills it",
+   "fills_with": "loaded-TE case with complete gear data (library sweep)",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S05_T_design",
+   "default": 0.6,
+   "unit": "x T_max",
+   "basis": "NVH-driven practice (SPEC §6)",
+   "fills_with": "measured customer torque distribution (S02)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S05_cprime",
+   "default": "ISO formula",
+   "unit": "N/(mm um)",
+   "basis": "ISO 6336-1 (SPEC §6): c' from s04_factors.c_prime (L07-084 q')",
+   "fills_with": "measured mesh stiffness (TE test)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S05_thermal_parallel",
+   "default": 0.0,
+   "unit": "um",
+   "basis": "SPEC §6 default 0",
+   "fills_with": "thermal test with pattern check",
+   "added_by_builder": false
+  }
+ ]
+}

@@ -1,0 +1,699 @@
+% Chapter 12 -- Lock-up, dampers and shudder
+% Rebuilt from Revision A Part II chapter 5, with the June torque-converter study guide's lock-up, damper,
+% pendulum and shudder material merged. Evidence: partIV brief ch12 (2026-11-02); recomputations in
+% tools/partIV_checks/ch12_recompute.py (rows IV-12.01 to IV-12.79, the evidence agent's) and
+% tools/partIV_checks/ch12_bookrows.py (rows IV-12.80 upward, numbers this text adds).
+\chapter{Lock-up, dampers and shudder}
+\label{ch:lockup}
+
+Chapter~\ref{ch:converter} ended on an awkward fact: the converter is efficient only where it carries almost nothing.
+Below its coupling point the example converter of Table~\ref{tab:tcchar} loses at least 15\,\% of the power passing
+through it (at the coupling point, SR 0.85, its efficiency is 85.0\,\%\,\rc{IV-12.80}, row IV-12.80), and at stall it
+loses all of it.
+The remedy, in production since 1949 \src{Li and Sunden 2016}{p.19}, is a clutch that bolts the pump to the turbine
+once the fluid's torque multiplication is no longer wanted.
+
+That sounds trivial, and it is not, because the fluid was doing two jobs. It multiplied torque, and it damped torsional
+vibration through the slope of its own map (\S\ref{sec:whycoupling}). Locking the clutch removes the need for the
+first and removes the second with it: the engine's combustion pulses now reach the gear set through steel. Everything
+in this chapter follows from that trade. The clutch itself (\S\ref{sec:luclutch}), the small slip held across it
+(\S\ref{sec:luslip}), the shudder that slip makes possible (\S\ref{sec:lushudder}), the spring damper behind the
+clutch and the nonlinear trap it sets (\S\ref{sec:ludamper}, \S\ref{sec:lusubharm}) and the centrifugal pendulum now
+fitted inside converter housings (\S\ref{sec:lupendulum}) are parts of one argument about where to put the engine's
+torsional energy once the fluid that used to absorb it has been bypassed.
+
+\emph{Notation in this chapter.} Pump and turbine torques and speeds are $T_{\mathrm{imp}}$, $T_{\mathrm{tur}}$,
+$n_{\mathrm{imp}}$, $n_{\mathrm{tur}}$ and $\omega_{\mathrm{imp}}$, $\omega_{\mathrm{tur}}$, as in
+Chapter~\ref{ch:converter}; the front cover turns with the pump. SR $= \omega_{\mathrm{tur}}/\omega_{\mathrm{imp}}$ is
+the quantity the Japanese papers cited here call $e$. For the lock-up clutch, $\mu_{\mathrm{lu}}$ is the facing's
+friction coefficient, $v_s$ its sliding velocity at the mean friction radius $r_m$ (Revision~A's $R$), $\mu_1 =
+-\mathrm{d}\mu_{\mathrm{lu}}/\mathrm{d}v_s$ the magnitude of a falling friction slope in s/m (\sheet{S12} writes the
+slope as $\mathrm{d}\mu/\mathrm{d}v$), $F_n$ the clamp load (\sheet{S11}'s symbol; NOTATION keeps $F_a$ for the axial
+mesh force) and $A_p$ the piston area. Damping-matrix elements are $c_{ij}$, so that $C$ keeps its bearing meaning.
+For the torsional damper, $\theta_d$ is the twist, $k_1$, $k_2$, $k_3$ the stage rates and $k_{\mathrm{eff}}$ the
+secant stiffness in use (NOTATION, \sheet{S11}); $\delta_k$ is a stage stiffness ratio, because \sheet{S11} uses
+$\delta$ for a diameter ratio. For the pendulum, $R_{\mathrm{pd}}$ is the radius of the pendulum's pivot on its carrier
+and $r_{\mathrm{pd}}$ the effective radius of its path (\sheet{S12} uses $r_p$ for a piston radius), $\Omega$ the
+carrier speed, $n_{\mathrm{ord}}$ an engine or absorber order (\sheet{S21} writes $k_{\mathrm{order}}$; a bare $n$ would
+read as a speed) and $z_{\mathrm{cyl}}$ the number of cylinders ($i$ is kept for gear ratios). $J_d$ and $\zeta_d$ are a
+dynamic absorber's inertia and damping ratio, and $D_{\mathrm{gap}}$ is a gap in a test rig's springs (not the
+converter diameter $D$).
+
+\emph{What the sheets compute (specification corrected 2026-11-02).} When this chapter was drafted, \sheet{S13} stopped at
+\sheq{S13.3}: lock-up appeared only as a schedule in step~4 and an absorber ``tuned to order 2'' in step~8, with no lock-up
+torque criterion, rotation bias, shudder test, damper or pendulum relation, and NOTATION's $k_{\mathrm{eff}}$ had no formula
+in \sheet{S11}. This chapter proposed the secant stiffness \eqref{eq:lukeff} with its stage rule, the path ratio
+$R_{\mathrm{pd}}/r_{\mathrm{pd}} = n_{\mathrm{ord}}^2$ of \eqref{eq:lupend}, and a two-cavity apply law for the converter
+clutch (\S\ref{sec:luclutch}). \sheet{S13} v0.2 adopted them (ERRATA, 2026-11-02): step~8 now carries the lock-up capacity
+by the \sheet{S12} form with the converter's rotation-bias pressure, a shudder screen by \sheet{S12}'s $\mathrm{d}\mu/\mathrm{d}v$
+rule at the lock-up slip, the secant $k_{\mathrm{eff}} = T(\theta)/\theta$ (also \sheet{S11}) and $R/r = n^2$, each with an
+acceptance case on \src{Stuhldreher 2020}{} or \src{Li and Sunden 2016}{}. The method text of step~8 has not caught up with
+the header yet, so the numbers in this chapter that the sheet will produce keep their recomputation marks until it does;
+they then become \sheet{S13} (and, for $k_{\mathrm{eff}}$, \sheet{S11}) pending results.
+
+\section{Why lock at all}
+\label{sec:luwhy}
+
+The direct argument is the loss. A converter cruising at SR 0.95 still slips 5\,\% \rc{IV-12.01}, and the loss is
+spent continuously, at motorway power, for nothing. Ejiri and colleagues give the purpose of the lock-up clutch in
+those terms: fuel economy in the high-speed-ratio range, by letting input and output turn together with only a small
+slip \src{Ejiri 2017}{p.1}.
+
+The systems argument is less obvious. Without lock-up, engine speed is tied to vehicle speed through the converter's
+own characteristic, which the calibration engineer cannot choose. Diachuk and Easa point out that a large part of the
+engine map is then never reached by the converter's operating modes, so the engine's speed range is under-used in the
+region where the converter no longer multiplies \src{Diachuk and Easa 2022}{}. With the clutch locked, engine speed
+becomes a free variable that the gear choice can place where the fuel map is best. This book's reading is that the
+freedom matters more than the recovered slip, and that it is why the number of gears and the reach of lock-up grew
+together. One modelled case puts numbers on part of it. In the EPA's model of a second-generation eight-speed
+automatic, a 2.2\,\% combined-cycle fuel reduction splits into 0.6\,\% attributed to creep and ``the remaining 1.6\,\%
+due to earlier torque converter lockup, and a small amount of engine speed reduction'' \src{EPA SAE 2016-01-1142}{p.7}.
+The paper does not separate slip recovery from engine-speed placement, so the reading above stays an argument.
+
+\begin{keyidea}{Locking trades isolation for efficiency}
+The clutch recovers the converter's slip loss and frees the engine's operating point, and it removes the fluid's
+damping at the same moment. Lock-up is decided by asking where the fluid's isolation is worth more than its loss;
+every inhibit in a lock-up schedule answers that question for one condition.
+\end{keyidea}
+
+\section{When to lock}
+\label{sec:luwhen}
+
+The classic production strategy is a map in turbine speed (or road speed) and selected gear, with throttle position,
+brake and, in off-road machines, steering acting as inhibits. The boundary inside the map can be constructed rather
+than guessed. At a given throttle, plot two curves of turbine-shaft torque against turbine speed. The hydraulic curve
+is what the converter delivers unlocked, at the operating point where pump absorption meets the engine,
+\begin{equation}
+T_{\mathrm{tur,h}} = \mathrm{TR}(\mathrm{SR})\, T_{\mathrm{imp}}, \qquad T_{\mathrm{imp}} = \lambda(\mathrm{SR})\,\rho\,
+\omega_{\mathrm{imp}}^2 D^5 = T_e(n_{\mathrm{imp}}),
+\label{eq:luhyd}
+\end{equation}
+with the capacity law of \sheq{S13.1}. The mechanical curve is what the locked clutch delivers, $T_{\mathrm{tur,m}} =
+T_e(n_{\mathrm{tur}})$, with pump and turbine at one speed and a torque ratio of one. At low turbine speed the hydraulic
+curve is higher, because the converter multiplies; at high turbine speed the mechanical curve is higher, because the
+converter has become a lossy coupling. The lock-up point is the intersection,
+\begin{equation}
+T_{\mathrm{tur,h}}(n_{\mathrm{tur}}) = T_{\mathrm{tur,m}}(n_{\mathrm{tur}}),
+\label{eq:luboundary}
+\end{equation}
+and below it locking gives up torque while above it not locking does. Zhao and colleagues build their boundary this
+way for a wheel loader, with the capacity law written in pump speed for a 0.397\,m converter
+\src{Zhao 2018}{eq.~(1), p.2}.
+
+Around the boundary sits a layer of rules that exist for reasons other than torque. The same wheel-loader study
+publishes its set \src{Zhao 2018}{p.2}: first gear never locks; second gear locks only above 20\,\% throttle; third
+gear always locks; the clutch is released for every shift; and it is released while steering below 20\,\% throttle.
+Each rule keeps the fluid in the path where one of its two jobs is worth more than its loss: multiplication and slip
+heat capacity at launch, isolation during a shift and at light load.
+
+A passenger car has the same shape and reaches further down. \sheet{S13} step~4 states the rule as locking in all
+gears above about 15 to 25\,km/h once the slip loss exceeds what NVH allows, and leaves the schedule to calibration,
+20\,km/h in second gear and above by default \calib{S13}{CAL_S13_lockup_schedule}. The EPA paper above reports
+lock-up as early as 5\,mph (\rc{IV-12.81} 8.0\,km/h) in a Mazda transmission and about 13\,mph (\rc{IV-12.82}
+20.9\,km/h) in its ALPHA model of a third-generation transmission \src{EPA SAE 2016-01-1142}{p.6}.
+
+\begin{conflict}{a torque intersection or a calibrated map?}
+Revision~A and the wheel-loader study place the lock-up point at the intersection \eqref{eq:luboundary}, a criterion
+of output torque at one throttle. \sheet{S13} places it on a map set by slip loss and NVH and calibrated, and says
+nothing of the intersection; the car data above are points on such maps. The two are compatible. The intersection
+says where locking stops costing torque at a given throttle; the map adds fuel and NVH and is tuned on the vehicle. A
+map point that locks below the intersection gives up turbine torque, which a calibration may accept at light throttle
+and not where the driver asks for full torque. This book
+presents the intersection as the torque bound and the map as the calibrated result.
+\end{conflict}
+
+\section{The lock-up clutch as a submerged clutch}
+\label{sec:luclutch}
+
+The torque-converter clutch is usually a single friction interface whose geometry is set by what is already there.
+The piston is an annular plate carrying a friction facing, and the mating surface is the inside of the front cover, the
+steel wall welded to the pump shell and bolted to the flexplate. On the clutch studied in most detail in the open
+literature the turbine's blade outer diameter is 250\,mm and the clutch's outer diameter 260\,mm
+\src{Ejiri 2017}{p.3}. The layout needs no housing and no bearing of its own, and the cover is a large, stiff heat sink.
+It also creates the control problem: the clutch runs submerged in the working fluid, and both faces of its piston see
+pressures that depend on rotation.
+
+\subsection{Apply is differential}
+\label{sec:luapply}
+
+The piston is applied by making the pressure on one side higher than on the other. The apply cavity lies between the
+piston and the turbine and is open to the torus; the release cavity is the thin gap between the piston and the cover. A
+valve set by the transmission controller sets the two supply pressures (Chapter~\ref{ch:hydraulics}). The torque the
+clutch carries is
+\begin{equation}
+T_{\mathrm{lu}} = n_f\, \mu_{\mathrm{lu}}\, F_n\, r_m, \qquad F_n = \left(\bar p_{\mathrm{apply}} - \bar
+p_{\mathrm{release}}\right) A_p,
+\label{eq:lucap}
+\end{equation}
+with $n_f = 1$ for a single facing and $\bar p$ the pressure averaged over the piston area. \sheet{S12}'s clutch law
+\sheq{S12.1}, $T_c = n_f \mu_d (p A_p - F_{\mathrm{spring}} + F_{\mathrm{cf}}) r_m$, has the same shape but one pressure
+behind the piston and a separate centrifugal term. In a converter the centrifugal effects sit inside both averages,
+because each cavity's oil rotates at its own speed, and the averages are what has to be modelled.
+
+The release side is where the subtlety lies. The oil in the gap between piston and cover is dragged by both walls, so
+it rotates at roughly the mean of the cover and turbine speeds, while the oil on the turbine side of the piston turns
+with the turbine. Ejiri writes the rotation-corrected pressure as
+\begin{equation}
+p^{*} = p + \tfrac12 \rho\, \omega^{*2} \left(r_t^2 - r^2\right), \qquad
+\omega^{*} = \tfrac12\left(\omega_{\mathrm{imp}} + \omega_{\mathrm{tur}}\right)\ \text{(cover side)},\quad
+\omega^{*} = \omega_{\mathrm{tur}}\ \text{(turbine side)},
+\label{eq:luejiri}
+\end{equation}
+with $r_t$ the paper's reference radius \src{Ejiri 2006}{eq.~(11), p.7; p.9}. With $\omega_{\mathrm{imp}} \ge
+\omega_{\mathrm{tur}}$, as in drive, the cover-side film carries the larger rotation term, so its pressure is the lower
+one. Without through-flow the piston would be drawn towards the cover, that is, towards engagement; in reality the
+through-flow loses pressure across the clutch facing, which raises the pressure on the inner side and holds the piston
+off, and it floats where the two effects balance \src{Ejiri 2006}{p.9}.
+
+\sheet{S13} turns that picture into a force. Take the oil in the piston chamber at $\bar\omega = (\omega_e + \omega_t)/2$ and the
+turbine-side oil at $\omega_t$, and let the two regions be equal in pressure at the piston's outer radius $r_o$, as the paper has
+them \src{Ejiri 2006}{p.9}. The pressure difference at radius $r$ is then $\tfrac12\rho(\bar\omega^2 - \omega_t^2)(r_o^2 - r^2)$, and
+integrated over the annulus from $r_i$ to $r_o$ it gives
+\begin{equation}
+F_{\mathrm{bias}} = \frac{\pi\rho}{4}\left(\bar\omega^2 - \omega_t^2\right)\left(r_o^2 - r_i^2\right)^2,\qquad
+\bar\omega = \tfrac12\left(\omega_e + \omega_t\right),
+\label{eq:lubias}
+\sheq{S13.6}
+\end{equation}
+positive towards the cover when $\omega_e > \omega_t$, and added to the apply force, $F_{a,\mathrm{eff}} = F_a + F_{\mathrm{bias}}$, in
+the \sheq{S12.1} balance. It is an upper bound. The form assumes no through-flow, and through-flow brings the piston towards zero
+thrust, so read $F_{\mathrm{bias}}$ as the most the rotation can add, not as the force on a running piston (RULINGS 2026-11-07,
+Fable \S216(a)). The earlier form, with both chambers full to an axis datum and $(r_o^4 - r_i^4)$, is superseded: its datum gives the
+opposite sign to the paper's direction (ERRATA 2026-11-07).
+
+\begin{keyidea}{A submerged clutch is biased before it is commanded}
+Both faces of the lock-up piston see pressures that depend on rotation, and the two films rotate at different speeds.
+An apply model that treats the two cavities as static pressure vessels predicts the wrong clamp load, and it misses the
+through-flow losses that decide where the released piston floats.
+\end{keyidea}
+
+\begin{workedexample}{the rotation bias and the running clearance}
+\textbf{Given.} The rotation terms of \eqref{eq:luejiri} on the two sides of the piston, at Ejiri's two test points,
+SR 0.7 and SR 0.874 \src{Ejiri 2006}{p.9}.
+
+\textbf{Ratio of the rotation terms.} With $\omega_{\mathrm{tur}} = \mathrm{SR}\cdot\omega_{\mathrm{imp}}$, the ratio
+of the cover-side term to the turbine-side term is $((1 + \mathrm{SR})/2)^2/\mathrm{SR}^2$: 1.474 at SR 0.7
+\rc{IV-12.04} and 1.149 at SR 0.874 \rc{IV-12.05}. The pull towards the cover grows with slip. At the same pump speed the difference
+between the two terms at SR 0.874 is 0.49 of its value at SR 0.7 \rc{IV-12.94}.
+
+\textbf{What was measured.} The piston floats where its net axial force is zero, and that sets a running clearance.
+At an inlet pressure of about 400\,kPa gauge \src{Ejiri 2006}{p.5}, the measured stable clearance was 0.20\,mm at SR 0.7,
+where the computation gave about 0.14\,mm, 30\,\% low \rc{IV-12.06}; at SR 0.874 it was 1.00\,mm, inside a computed
+range of 0.3 to 1.5\,mm \src{Ejiri 2006}{p.9}. The clearance grew five-fold \rc{IV-12.07} as the converter approached
+coupling.
+
+\textbf{Reading.} Between the two points the rotation pull towards the cover halves and the clearance grows five-fold:
+the weaker the pull, the farther the through-flow holds the piston off. The pull is not the whole balance, which is why
+the paper needs its flow computation, and that computation brackets the measured 1.00\,mm. The consequence for control
+is that the piston backs away from the cover as the converter nears the coupling point, where the controller wants to
+engage it. For scale, the 2006 test rig had a 2.0\,mm piston stopper \src{Ejiri 2006}{p.9}.
+\end{workedexample}
+
+\emph{The centrifugal force on a piston.} When this chapter was drafted, \sheq{S12.2} printed three forms for one step: a
+garbled integral, a free oil surface at the piston's inner radius, and a pressure datum on the axis. For inner-to-outer
+radius ratios of 0.3, 0.5 and 0.7 the axis-datum form exceeds the free-surface form by factors of 1.20 \rc{IV-12.77},
+1.67 \rc{IV-12.78} and 2.92 \rc{IV-12.79}. \sheet{S12} now uses the general free-surface form, which
+Chapter~\ref{ch:hydraulics} prints and discusses (\S\ref{sec:hydcap}). It still describes one film at one speed. A
+converter clutch has two films rotating at different speeds, with each datum set by where its cavity is fed, so this
+chapter applies Ejiri's relation \eqref{eq:luejiri} region by region, which is also the route \sheet{S13} v0.2 takes
+for the lock-up capacity. \sheet{S12}'s pitfall list makes the related point that the centrifugal head is taken from
+the chamber radii, not the facing radii.
+
+\subsection{Apply dynamics}
+\label{sec:ludynamics}
+
+Ejiri, Takeuchi and Okada solved the piston's travel as a transient flow problem: from an initial clearance of 1.4\,mm,
+at SR 0.8, 1.0 and 1.2, in a continuously-variable-transmission oil at 80\,\textdegree C ($\rho = 808$\,kg/m$^3$, $\nu =
+10.8$\,mm$^2$/s, so a dynamic viscosity of 8.73\,mPa\,s \rc{IV-12.08}), with a 2.45\,kg clutch and a time step of $2
+\times 10^{-5}$\,s \src{Ejiri 2017}{pp.3, 5}. The computation stops at 0.2\,mm of clearance and extrapolates to contact
+\src{Ejiri 2017}{p.8}.
+
+Two results carry over to design. The flow through the clutch reverses during engagement, from outward to inward. At
+SR 0.8 the clutch began to move at about 1.0\,s on the pressure schedule's clock and the flow reversed at about
+1.1\,s; at SR 1.2 the clutch began to move later, at about 1.3\,s, and the flow was already inward
+\src{Ejiri 2017}{p.6}. The clutch is not only closing a gap; it is reversing a pumping action. And the closer the
+converter is to coupling, the later the clutch moves, which is the wrong way round for a controller that wants to
+lock near coupling.
+
+\begin{caution}{Quasi-steady apply analysis runs four to five times too fast}
+The same study also ran the quasi-steady version of the problem, the analysis a designer would do first. At SR 0.8
+it finished engagement in a quarter to a fifth of the unsteady time (factors of \rc{IV-12.09} 4 and \rc{IV-12.10} 5);
+at SR 1.0 it placed the neutral point, which the unsteady solution puts at $t = 1.12$\,s, earlier than that. The
+authors attribute the failure mainly to the neglect of the clutch's 2.45\,kg mass \src{Ejiri 2017}{p.9; conclusion~(4),
+p.10}. A slip controller tuned on a plant four to five times too fast is tuned on the wrong dominant time constant.
+Solve the apply transient unsteady, with the piston's mass in it.
+\end{caution}
+
+\section{Controlled slip}
+\label{sec:luslip}
+
+Full lock and full release are not the only states, and a modern converter clutch spends much of its time in neither.
+The controller holds a small, deliberate slip and regulates it in closed loop on the pump--turbine speed difference.
+\sheet{S13} sets the slip at 20 to 50\,rpm, 30\,rpm by default \calib{S13}{CAL_S13_lockup_slip}; the study guide says
+``a few tens of rpm''. At 2000\,rpm pump speed, 30\,rpm is a slip of 1.5\,\% \rc{IV-12.83}. The clutch carries
+essentially all the torque, and the slip power is $P = T_{\mathrm{lu}}\,\Delta\omega$, 314\,W for every 100\,N\,m
+carried \rc{IV-12.84}. Over a drive cycle that power becomes the slip energy of \sheq{S12.4}, $E = \int T_c\,\Delta\omega
+\,\mathrm{d}t$, which \sheet{S13} hands to \sheet{S12} for the facing's specific-power check (1.5\,W/mm$^2$ by default,
+\calib{S12}{CAL_S12_e_q_limits}).
+
+Two other numbers in circulation are not slip settings. The ``less than 5\,\%'' of one powertrain model is the speed
+difference at which its clutch starts to engage \src{Diachuk and Easa 2022}{p.14}. The 60 to 100\,rpm of the shudder
+literature is the slip at which shudder was observed \src{Rosbi 2014}{p.2}, the range a controller has to avoid or
+damp, not one it should aim for.
+
+The reason slip helps is in the friction law. A clutch that keeps slipping in one direction transmits $\mu_{\mathrm{lu}}
+F_n r_m$ whatever the speed fluctuation across it, so with a constant friction coefficient the engine's torque pulses
+do not cross the interface; only the clamp load and the friction coefficient set the torque. The study guide adds that
+the closed slip loop itself damps torsionals. The same law also shows the risk: if $\mu_{\mathrm{lu}}$ changes with
+sliding speed, the speed fluctuation does cross, through the slope.
+
+\begin{keyidea}{Shudder is the failure mode of slip control}
+A locked clutch has no sliding velocity and therefore no friction dynamics. A released clutch has no friction
+contact. Controlled slip holds the interface at low sliding speed, in boundary and mixed lubrication
+(Chapter~\ref{ch:friction}, \S\ref{sec:boundary}), which is the one regime where the sign of
+$\mathrm{d}\mu/\mathrm{d}v$ decides stability.
+\end{keyidea}
+
+\section{Shudder}
+\label{sec:lushudder}
+
+Shudder is a low-frequency fore-and-aft oscillation felt through the seat, appearing just after the lock-up clutch
+begins to take torque. In the case studied most fully, a six-speed automatic in fifth gear, it ran at 32.7\,Hz with the
+pump--turbine slip at 60 to 100\,rpm, and grew at about 4.0 per second; the authors note that shudder near 10\,Hz occurs
+occasionally \src{Rosbi 2014}{p.2}. It is a self-excited instability, not a forced response.
+
+\subsection{Negative damping from a falling friction slope}
+\label{sec:lunegdamp}
+
+Model the facing's friction as falling linearly with sliding speed,
+\begin{equation}
+\mu_{\mathrm{lu}} = \mu_0 - \mu_1 v_s, \qquad v_s = r_m\left(\dot\theta_1 - \dot\theta_2\right),
+\label{eq:lumu}
+\end{equation}
+with $\theta_1$ and $\theta_2$ the rotations of the two members the facing separates. Substituted into the equations of
+motion of the clutch and its neighbouring inertias, the slope enters the damping matrix directly
+\src{Rosbi 2014}{eq.~(15), p.4}:
+\begin{equation}
+c_{11} = a_1 - \mu_1 F_n r_m^2, \qquad c_{22} = c_1 - \mu_1 F_n r_m^2, \qquad c_{12} = c_{21} = \mu_1 F_n r_m^2,
+\label{eq:ludamp}
+\end{equation}
+where $a_1$ and $c_1$ are the mechanical damping terms of the paper's model at those two coordinates. A diagonal damping
+term with the wrong sign feeds energy into an oscillation instead of removing it. The clamp load multiplies it, so the
+instability grows as the clutch is applied harder, which is what the controller does when it wants less slip.
+
+The friction part of \eqref{eq:ludamp} is $-\mu_1 F_n r_m^2$ times the matrix with rows $(1, -1)$ and $(-1, 1)$. Its
+eigenvalues are 0, for the two members moving together, and $-2\mu_1 F_n r_m^2$ \rc{IV-12.17}, for their relative
+motion. The negative damping acts on the slip coordinate and nowhere else. The $2 \times 2$ block of
+\eqref{eq:ludamp} stays positive-definite only while $\mu_1 F_n r_m^2 < a_1 c_1/(a_1 + c_1)$, which is half of $c_1$
+when $a_1 = c_1$ \rc{IV-12.18}. That is a bound on one block, not a stability condition: whether the driveline is
+stable is decided by the eigenvalues of the whole model.
+
+\begin{workedexample}{the unstable mode of a real driveline}
+\textbf{Given.} Rosbi and colleagues' twelve-degree-of-freedom model of a six-speed automatic in fifth gear, with
+$\mu_1 = 0.011$\,s/m \src{Rosbi 2014}{p.5}. The paper tabulates five of the twelve modes: undamped natural frequencies
+of 13.8, 35.0, 48.0, 51.4 and 75.8\,Hz; damped frequencies of 12.71, 34.63, 47.98, 51.43 and 74.10\,Hz; real parts of
+$-14.49$, $+3.94$, $-3.02$, $-4.82$ and $-63.11$ per second; and a sensitivity index $H$ of 114.12, 3056.75, 0.0, 11.02
+and 52.11 \src{Rosbi 2014}{Tables~1--3, p.5}.
+
+\textbf{The unstable mode.} Exactly one mode, the second, has a positive real part. Its amplitude grows by a factor $e$
+every 0.254\,s \rc{IV-12.11}, about 8.8 cycles at 34.63\,Hz \rc{IV-12.12}: fast enough that the driver feels it
+arrive. Its sensitivity index is 26.8 times that of the next mode \rc{IV-12.15} and 58.7 times that of mode~5
+\rc{IV-12.16}.
+
+\textbf{Against the vehicle.} The model's 34.63\,Hz is 5.9\,\% above the measured 32.7\,Hz \rc{IV-12.13}. Its growth
+rate, 3.94 per second against the measured 4.0, differs by 1.5\,\% \rc{IV-12.14}, but that is not a check: the damping
+$c_1$ was chosen so that the second mode's real part came out at 4.0 \src{Rosbi 2014}{p.5}. The frequency is the only
+independent comparison. The paper does not print the model's inertias, stiffnesses or damping, so the example can be
+quoted but not rerun.
+
+\textbf{Reading.} Shudder is a modal problem. Of five candidate modes one goes unstable, and which one depends on the
+whole driveline, not on the clutch. The diagnosis is a linear eigenvalue analysis, available before hardware exists,
+provided someone has measured $\mu_1$ for the actual fluid and facing.
+\end{workedexample}
+
+\subsection{The fluid's job}
+\label{sec:lufluid}
+
+Automatic transmission fluid is a chemistry problem and not only a viscosity grade because of \eqref{eq:lumu}.
+Friction modifiers exist to give a rising slope, $\mathrm{d}\mu/\mathrm{d}v \ge 0$; with it, $\mu_1$ changes sign in
+\eqref{eq:ludamp} and the same terms that destabilised the driveline now damp it. \sheet{S12} screens a friction pair on
+exactly that sign: $\mathrm{d}\mu/\mathrm{d}v \ge 0$ over the slip window \sheq{S12.6}, with the threshold at 0\,s/m by
+default \calib{S12}{CAL_S12_dmu_dv_min} and any negative-slope region flagged. The friction curve itself is a measured
+table \calib{S12}{CAL_S12_mu_v_table}, taken on a low-velocity friction apparatus, not looked up.
+
+How long a fluid keeps that sign in service is the anti-shudder durability of an ATF. One held study measures it
+directly. Di and colleagues rate anti-shudder performance by the sign of $\mathrm{d}\mu/\mathrm{d}v$ at 0.3 and
+0.9\,m/s, following JASO M349:2001 \S5.1; their fluid ATF-A gave a positive slope new and after 24\,h of ageing, a
+slightly negative one after 48\,h and a negative one after 72\,h \src{Di 2019}{p.3}, and the paper relates the
+anti-shudder behaviour to calcium phosphate tribofilms on the friction surfaces \src{Di 2019}{p.1}. That is the ageing
+failure in numbers: a slope that drifts negative with service. The SAE anti-shudder durability test J3210 is not in the
+library.
+
+\begin{conflict}{three tests for one instability}
+Three criteria for shudder are in use in this book and its sheets.
+(a) \sheet{S12}'s sign test, $\mathrm{d}\mu/\mathrm{d}v \ge 0$ over the slip window \sheq{S12.6}, with the threshold
+\calib{S12}{CAL_S12_dmu_dv_min} at zero. It gives the driveline no damping credit; the study guide and the JASO rating
+used by Di and colleagues are the same test.
+(b) The damping balance of Rosbi and colleagues: the friction term $\mu_1 F_n r_m^2$ of \eqref{eq:ludamp} set against
+the mechanical damping of the mode it acts on, decided by the eigenvalues of the driveline model. On this criterion a
+slipping converter clutch with real damping in its driveline can tolerate a small negative slope.
+(c) The dry-clutch judder criterion of Chapter~\ref{ch:clutch} (\S\ref{sec:judder}), the same balance written per
+radian of slip speed for a disc whose own damping is close to zero, so that it reduces to the sign test. Note the units
+when comparing: $\mathrm{d}\mu/\mathrm{d}\omega = r_m\, \mathrm{d}\mu/\mathrm{d}v$.
+The three agree on the physics and differ in how much damping they credit. This book uses (a) as the screen, as the
+sheet does, and (b) to judge a friction pair that fails it; (c) is (b) without damping.
+\end{conflict}
+
+\subsection{Fixing it mechanically}
+\label{sec:lufix}
+
+If the fluid cannot change, the structure can, and the same study tried two candidates. External damping at the
+turbine, the effect of a more viscous fluid, had no effect on the unstable second mode, though it did damp the first
+\src{Rosbi 2014}{conclusion~3, p.8}. Bulk fluid damping acts on the wrong coordinate.
+
+A dynamic absorber on the clutch piston, with 3\,\% of the piston's inertia in the analysis and tuned to the shudder
+frequency \src{Rosbi 2014}{p.6}, ``completely suppresses'' the shudder; the hardware was a steel ring on rubber with an
+inertia ratio of 10\,\% and a damping ratio of about 0.1 \src{Rosbi 2014}{p.7}. A very small part solves a very
+expensive problem, and the modal picture says why: the instability lives in one mode, that mode moves the piston, and
+an absorber at a coordinate that moves, tuned to the mode's frequency, drains it.
+
+\section{The torsional damper}
+\label{sec:ludamper}
+
+Behind the lock-up clutch, in series between the piston and the turbine hub, sits a spring damper. It has to be soft
+at small twist, to isolate combustion pulses, and stiff at large twist, to pass full engine torque without reaching its
+stops. The answer is a piecewise-linear rate: several sets of springs of different free lengths, engaging in sequence,
+with friction built into the spring seats as the device's only damping. Without that hysteresis the damper is a
+lossless spring that moves a resonance instead of removing it.
+
+The library holds no stage data for a lock-up damper; it holds single rates, 15\,N\,m per degree for a conventional
+lock-up damper against 45 for a turbine-side two-mode damper on five rear-drive cars \src{Middelmann 1998}{pp.143--144}. It
+does hold a complete set for a three-stage clutch-disc damper,
+from a car with a four-cylinder diesel and a six-speed \emph{manual} transmission \src{Qu 2022}{p.7}, whose clutch has a
+friction radius of 124.6\,mm and a friction coefficient of 0.28 \src{Qu 2022}{p.16}. Table~\ref{tab:ludamper} rebuilds
+it. It is used here because the spring law is the same piecewise-linear law a lock-up damper has; the numbers belong
+to that clutch disc.
+
+\begin{table}[htbp]
+\centering
+\caption{A three-stage clutch-disc torsional damper from a manual-transmission car \src{Qu 2022}{pp.16--17, Table~A1}.
+Stiffness is given per degree in the source; the per-radian column is converted (\rc{IV-12.19}, \rc{IV-12.20},
+\rc{IV-12.21}).}
+\label{tab:ludamper}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & 1 & 2 & 3\\
+\midrule
+Stiffness (N\,m/\textdegree) & 0.5 & 56 & 291\\
+Stiffness (N\,m/rad) & 28.65 & 3209 & 16\,673\\
+Hysteresis torque (N\,m) & 4 & 36 & 94\\
+End of stage, drive (\textdegree) & 5 & 16 & --\\
+End of stage, coast (\textdegree) & 5 & 12 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The third stage is 582 times stiffer than the first \rc{IV-12.22}, and the hysteresis rises with stage. The frequency
+band the damper must handle is set by the driveline: Qu and colleagues, quoting earlier work, place the torsional
+resonance among the driveline's natural frequencies between 25 and 100\,Hz \src{Qu 2022}{p.1}. On the second order of a
+four-cylinder engine that band runs from 750\,rpm \rc{IV-12.56} to 3000\,rpm \rc{IV-12.57}, the whole of the useful
+speed range.
+
+A piecewise-linear damper has no single stiffness. What a resonance at a given amplitude sees is the secant
+stiffness, the torque at that twist over the twist,
+\begin{equation}
+k_{\mathrm{eff}}(\theta_d) = \frac{T_d(\theta_d)}{\theta_d}, \qquad
+T_d(\theta_d) = \begin{cases}
+k_1 \theta_d, & \theta_d \le \theta_1,\\
+k_1 \theta_1 + k_2 (\theta_d - \theta_1), & \theta_1 < \theta_d \le \theta_2,\\
+k_1 \theta_1 + k_2 (\theta_2 - \theta_1) + k_3 (\theta_d - \theta_2), & \theta_d > \theta_2,
+\end{cases}
+\label{eq:lukeff}
+\end{equation}
+with $\theta_1$ and $\theta_2$ the ends of the first and second stages, hysteresis left out. This is the relation
+proposed for \sheet{S11}. For Table~\ref{tab:ludamper} on the drive side, $T_d$ is 618.5\,N\,m at the end of the
+second stage \rc{IV-12.98}, and the secant stiffness at 10, 13, 16, 20 and 25\textdegree{} is 28.25, 34.65, 38.66,
+89.13 and 129.5\,N\,m/\textdegree{} (\rc{IV-12.23}, \rc{IV-12.24}, \rc{IV-12.25}, \rc{IV-12.26}, \rc{IV-12.27}).
+
+\begin{workedexample}{retuning a damper, and why the answer looks backwards}
+\textbf{Given.} Qu and colleagues retuned the damper of Table~\ref{tab:ludamper}: the second-stage rate came down from
+56 to 42\,N\,m/\textdegree{} and the end of the second drive stage moved in from 16 to 13\textdegree; the parts as
+manufactured measured 40.6\,N\,m/\textdegree{} and 12.9\textdegree{} \src{Qu 2022}{Table~1, p.14}. The third-stage rate
+is taken as unchanged at 291\,N\,m/\textdegree. At the gearbox, the second-order speed fluctuation fell from
+159.15 to 91.86\,rpm, by 42.28\,\% \rc{IV-12.53}, and the critical speed moved from 1630\,rpm (54.33\,Hz on second
+order \rc{IV-12.55}) to 1748\,rpm (58.27\,Hz \rc{IV-12.54}) \src{Qu 2022}{pp.8, 15}, 7.2\,\% higher \rc{IV-12.93}.
+
+\textbf{The puzzle.} Softening a spring lowers a natural frequency. The retune softened the second stage and raised
+the critical speed.
+
+\textbf{Secant stiffness on the design values.} With \eqref{eq:lukeff}, the retuned damper reaches 338.5\,N\,m at
+13\textdegree{} \rc{IV-12.99}, against the baseline's 618.5\,N\,m at 16\textdegree:
+
+\smallskip
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Twist (\textdegree) & Baseline $k_{\mathrm{eff}}$ (N\,m/\textdegree) & Retuned $k_{\mathrm{eff}}$ (N\,m/\textdegree) & Ratio\\
+\midrule
+10 & 28.25 & 21.25 & 0.75\\
+13 & 34.65 & 26.04 & 0.75\\
+16 & 38.66 & 75.72 & 1.96\\
+20 & 89.13 & 118.78 & 1.33\\
+25 & 129.5 & 153.22 & 1.18\\
+\bottomrule
+\end{tabular}
+
+{\footnotesize\raggedright Retuned column \rc{IV-12.28}, \rc{IV-12.29}, \rc{IV-12.30}, \rc{IV-12.31}, \rc{IV-12.32}; ratios
+\rc{IV-12.85}, \rc{IV-12.86}, \rc{IV-12.87}, \rc{IV-12.88}, \rc{IV-12.89}.\par}
+\smallskip
+
+\textbf{Reading.} Below 13\textdegree{} the retuned damper is a quarter softer, as intended. Beyond 16\textdegree{} the
+stiff third stage, brought in three degrees early, carries a constant extra 593\,N\,m \rc{IV-12.49}, so the damper is
+stiffer at every large twist: at 20\textdegree{} the secant stiffness is up 33\,\% \rc{IV-12.90} and the frequency, as
+its square root, up 15\,\% \rc{IV-12.91}. The as-manufactured values (40.6\,N\,m/\textdegree, 12.9\textdegree) give
+the same picture, with a 607\,N\,m offset \rc{IV-12.50}. The paper's simulation shows the hardening: the optimised
+damper's critical speed lies at 55.60\,Hz, above its linear eigenvalue of 47.71\,Hz by a factor of 1.165
+\src{Qu 2022}{p.14}, \rc{IV-12.58}. The retune is soft where the excitation is small and stiff where it is large:
+isolation at light load, the resonance pushed up at heavy load. Read only the stage-two rate and the design intent is
+invisible.
+\end{workedexample}
+
+\begin{keyidea}{A multi-stage damper has one natural frequency per amplitude}
+``The damper resonance is at so many hertz'' is incomplete unless it names the twist. Judge a retune on the secant
+stiffness across the working range of twist, not on one stage rate.
+\end{keyidea}
+
+For the frequency itself, \sheet{S11}'s two-inertia relation \sheq{S11.5} (Chapter~\ref{ch:clutch},
+\eqref{eq:dmf}) applies with $k$ replaced by $k_{\mathrm{eff}}(\theta_d)$, the cover-and-piston inertia on one side and
+the turbine on the other, and a damping ratio of 0.1 by default \calib{S11}{CAL_S11_zeta_DMF}. That gives the mode with
+the gearbox side free. In gear the turbine side carries the reflected driveline, and the low modes come from it: the
+shudder model above has its first two at 13.8 and 35.0\,Hz \src{Rosbi 2014}{Table~1, p.5}. A multi-inertia eigen
+solution per gear, \sheet{S21}'s job, is needed there.
+
+At the heavy-duty end the same function is packaged as a dual-mass flywheel. Wramner's thesis describes a straight-spring
+heavy-duty flywheel for 3500\,N\,m \src{Wramner PhD}{p.17} and measured $\pm 60$\textdegree{} of deflection on a
+straight-spring unit; in arc-spring designs the spring's centrifugal friction against its channel provides the
+hysteresis, which therefore rises with engine speed \src{Wramner PhD}{p.21}.
+
+\section{The order-one-half trap}
+\label{sec:lusubharm}
+
+A piecewise-linear spring is a nonlinearity, and a nonlinear system driven periodically can respond at frequencies
+the excitation does not contain. The hazard in a locked converter is a subharmonic of order one-half: a response at half
+the excitation frequency. In Rosbi and colleagues' study of a three-stage lock-up damper it appears in every gear with
+the clutch locked, near the switch between the second and third stages \src{Rosbi 2015}{p.3}.
+
+It concentrates there because the natural frequencies jump at a switching point. Their model has natural frequencies
+of 7.88, 24.5, 95.3 and 671\,Hz on the first stage, 9.95, 26.97, 97.1 and 671\,Hz on the second, and 13.07, 39.80,
+112 and 671\,Hz on the third \src{Rosbi 2015}{Table~1, p.6}. At the worst operating point an excitation at 60.7\,Hz
+produced a response at 30.4\,Hz (half of 60.7 is 30.35 \rc{IV-12.61}) \src{Rosbi 2015}{p.8}, with a peak-to-peak
+angular displacement of 0.029\,rad, 1.66\textdegree{} \rc{IV-12.62}, at the turbine runner \src{Rosbi 2015}{p.7}. The
+response frequency lies between the second mode's 26.97\,Hz below the switch and its 39.80\,Hz above it: an oscillation
+that crosses the switching point spends part of each cycle on each stage.
+
+The published criterion is a stiffness ratio. ``Subharmonic vibrations occur easily when the stiffness ratio $\delta$
+is larger than 2'', Takino and colleagues write of an actual machine, citing earlier work that is not in the library
+\src{Takino 2018}{p.4}. Their rig is a 0.75\,kg mass on leaf springs, run between 14 and 18\,Hz \src{Takino 2018}{pp.3--4};
+its two-stage stiffness ratio is $\delta_k = 2$ \rc{IV-12.64}, and its stage frequencies of 6.6 and 9.3\,Hz stand in
+the ratio 1.41 \rc{IV-12.65}, $\sqrt2$ as a stiffness ratio of two requires.
+
+Two countermeasures are reported, and both are counter-intuitive. On the rig, a gap $D_{\mathrm{gap}}$ in the spring
+arrangement of 0.2\,mm still gave the subharmonic, and 0.5\,mm suppressed it \src{Takino 2018}{pp.4--5}. In the lock-up
+damper model, a dynamic absorber with $J_d$ equal to 0.3 times the model's inertia $J_2$ and $\zeta_d = 0.1$ was run at tuning ratios of 0.8, 0.9 and
+1.0; the subharmonic amplitude was 0.018, 0.007 and 0.018\,rad, so the best tuning cut it from 0.029 to 0.007\,rad,
+by 75.9\,\% \rc{IV-12.63}. The authors conclude that the optimum absorber for a subharmonic is ``completely different''
+from the design for a linear system \src{Rosbi 2015}{p.9}.
+
+\begin{conflict}{one damper, two criteria taken from different hardware}
+For Table~\ref{tab:ludamper}, $\delta_k = 291/56 = 5.2$ \rc{IV-12.59}, and the retune of the worked example raises it
+to 6.9 on the design values \rc{IV-12.92} and 7.2 as manufactured \rc{IV-12.60}, while moving the switching point from
+16 to 13\textdegree, deeper into the working range. On the face of it, the change that cut the second-order response
+by 42\,\% moved the damper towards the subharmonic. Revision~A presented this as two papers in disagreement. It is not:
+the stiffness rates come from a clutch-disc damper in a manual-transmission car, and the $\delta > 2$ criterion and
+the subharmonic data come from a lock-up damper and a laboratory rig. No source tested the Table~\ref{tab:ludamper}
+damper for the order-one-half response, and the cross-application is Revision~A's and this book's inference. The
+advice stands without it: a damper retune checked only on the order it aimed at has not been checked. Run the
+order-one-half case for any retune that raises a stage stiffness ratio. \sheet{S21} now has that check: its
+rattle and clunk screen flags a torsional mode within the coincidence band of half the excitation order
+\calib{S21}{CAL_S21_subharmonic}.
+\end{conflict}
+
+\section{The centrifugal pendulum absorber}
+\label{sec:lupendulum}
+
+A spring damper has a natural frequency, and an engine's excitation frequency is proportional to its speed, so a
+spring damper can be right at one speed only. A centrifugal pendulum absorber is tuned to an order, and an order tracks
+speed.
+
+Take a mass free to swing on a path of effective radius $r_{\mathrm{pd}}$, pivoted at radius $R_{\mathrm{pd}}$ on a
+carrier turning at $\Omega$. The restoring field is centrifugal and so proportional to $\Omega^2$, and the linearised
+pendulum equation gives
+\begin{equation}
+\omega_{\mathrm{pd}} = \sqrt{\frac{R_{\mathrm{pd}}}{r_{\mathrm{pd}}}}\;\Omega = n_{\mathrm{ord}}\,\Omega, \qquad
+\frac{R_{\mathrm{pd}}}{r_{\mathrm{pd}}} = n_{\mathrm{ord}}^2
+\label{eq:lupend}
+\end{equation}
+\src{Ryu 2021}{eq.~(4), pp.3--4}. The absorber's natural frequency is an order. A four-stroke engine with
+$z_{\mathrm{cyl}}$ cylinders fires $z_{\mathrm{cyl}}/2$ times per revolution, so its main excitation is also an order,
+and Ryu and colleagues set $n_{\mathrm{ord}} = z_{\mathrm{cyl}}/2$ so that the absorber's frequency and the excitation
+stay matched as speed rises \src{Ryu 2021}{eq.~(1), p.3}. \sheet{S13} step~8 states the same as an absorber tuned to
+order 2 for a four-cylinder, at $f = n_{\mathrm{ord}}\, n/60$ (\sheq{S21.1}).
+
+The path ratio follows from \eqref{eq:lupend}: 4 for a four-cylinder \rc{IV-12.66}, 2.25 for a three-cylinder
+\rc{IV-12.67}, 9 for a V6 \rc{IV-12.68} and 16 for a V8 \rc{IV-12.69}. High orders need short paths, and Ryu and
+colleagues note that the space inside a converter is severely restricted \src{Ryu 2021}{p.2}. The epicycloidal path is
+widely used because it linearises the pendulum's equation \src{Ryu 2021}{p.2}. No path stays tuned at large amplitude.
+For their slider-crank absorber, Ryu and colleagues find that an amplitude of $\varphi_0 = 1.35$\,rad, 77\textdegree{}
+\rc{IV-12.70}, reaches their criterion of 4\,\% average detuning \src{Ryu 2021}{p.9}. The absorber is most needed when
+the excitation is largest, which is when it swings furthest, so amplitude-dependent detuning is the central limit of
+the device.
+
+\begin{workedexample}{a downsized engine on the same driveline (\sheq{S21.1})}
+\textbf{Given.} Ryu and colleagues' driveline model has natural frequencies of 9.71, 32.6, 81.8 and 240\,Hz, and they
+evaluate it from 900 to 2000\,rpm \src{Ryu 2021}{Table~1, p.7}.
+
+\textbf{Four cylinders.} On second order, $n = 30 f$: the four modes are excited at 291\,\rc{IV-12.71},
+978\,\rc{IV-12.72}, 2454\,\rc{IV-12.73} and 7200\,rpm\,\rc{IV-12.74}, and the evaluation range covers 30\,\rc{IV-12.75} to
+66.7\,Hz\,\rc{IV-12.76}. The 32.6\,Hz mode sits inside it, near its lower end.
+
+\textbf{Three cylinders and cylinder deactivation.} On order 1.5 the same mode is excited at 1304\,rpm\,\rc{IV-12.95}; a
+four-cylinder running on two, order 1, excites it at 1956\,rpm\,\rc{IV-12.96}. Each step down in order moves the crossing
+further into the speed range where a car runs locked, and the excitation per firing event grows as the cylinders
+become fewer.
+
+\textbf{The absorber.} The path ratios are 4, 2.25 and 1 (\rc{IV-12.66}, \rc{IV-12.67}, \rc{IV-12.97}). A spring damper
+placed for the four-cylinder is wrong for both of the others. A pendulum tuned to order 1.5 is right at every speed for
+the three-cylinder; but $R_{\mathrm{pd}}/r_{\mathrm{pd}}$ is fixed in the hardware, so an engine that deactivates
+cylinders presents a second order that the same pendulum does not track.
+\end{workedexample}
+
+The engine is what changed. Ryu and colleagues open with the reduction from four to three and even two cylinders, and
+with cylinder deactivation, and say that fewer cylinders and lock-up at low speed bring new resonance problems because
+the excitation frequency falls \src{Ryu 2021}{pp.2--3}. Wramner reaches the same point from heavy trucks: ``when engines
+are down-sized or cylinders deactivated'', the ``resonance speeds are shifted'' \src{Wramner PhD}{p.31}. In
+dual-mass flywheels the pendulum usually sits on the secondary flywheel \src{Wramner PhD}{pp.19--20}; the thesis itself
+leaves the pendulum out, and its finding that down-speeding by 100\,rpm is feasible concerns a dual-mass flywheel with
+a clutch \src{Wramner PhD}{p.30}.
+
+\begin{keyidea}{A spring absorber is tuned in hertz, a pendulum in orders}
+Every combustion excitation is an order and every structural resonance is a frequency. The pendulum is the passive
+device that stays matched to the source across the speed range, which is what makes low-speed lock-up, down-speeding
+and fewer cylinders compatible with an acceptable driveline.
+\end{keyidea}
+
+The pendulum is not the whole answer. Automatic transmissions with pendulum absorbers already exist, and Ryu and colleagues
+start from the observation that they still fall short for the engines now coming \src{Ryu 2021}{p.2}. The damper of
+\S\ref{sec:ludamper}, the subharmonic check of \S\ref{sec:lusubharm} and the slip control of \S\ref{sec:luslip} remain in
+the design, with the pendulum added to them.
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 5}
+\emph{Numbers.} The retune table mixed the manufactured second-stage rate (40.6\,N\,m/\textdegree) with the design
+breakpoint (13\textdegree); on the stated design values the retuned column is 21.25, 26.04, 75.72, 118.78 and
+153.22\,N\,m/\textdegree{} and the offset beyond 16\textdegree{} is 593\,N\,m, not 582 (\rc{IV-12.28}, \rc{IV-12.29},
+\rc{IV-12.30}, \rc{IV-12.49}). ``Within 1\,\% on growth rate'' is 1.5\,\% \rc{IV-12.14}, and a fit, not a check. The
+model has twelve degrees of freedom, not thirteen (thirteen with the absorber) \src{Rosbi 2014}{pp.4--6}. At SR 0.8 the
+flow reversal came about 0.1\,s after the clutch began to move, not 1.1\,s \src{Ejiri 2017}{p.6}. The shudder band
+``10 to 40\,Hz'' had no source and is dropped. The 60 to 100\,rpm offered as a controlled-slip setting is the slip at
+which shudder occurred; the setting is \sheet{S13}'s 30\,rpm. The 0.029\,rad subharmonic amplitude is a peak-to-peak
+displacement of the turbine runner, not driveline wind-up, and ``1840 to 2000\,rpm'' was read off a figure's axes;
+dropped. Revision~A's Part~V stated the shudder condition as $\mu_1 F_n r_m^2$ exceeding $c_1$; that is not even the
+block bound \rc{IV-12.18}.
+
+\emph{Attributions.} Revision~A read the larger rotation term of the cover-side film as ``a built-in release bias'';
+the paper says the lower cover-side pressure would draw the piston towards the cover, and that through-flow losses hold
+it off \src{Ejiri 2006}{p.9}. The 250 and 260\,mm diameters are from \src{Ejiri 2017}{p.3}, not the 2006 paper. ``A 1.4\,mm
+stroke'' joined two machines: 1.4\,mm is the 2017 computation's initial clearance; the 2006 rig had a 2.0\,mm stopper.
+The quasi-steady failure is attributed by its authors to the neglected clutch mass, not to a squeeze film, and the fluid
+was a CVT oil. ``Eliminating the peak at 1050\,rpm'' quoted the lock-up forced-response case, which has no peak there and
+on which the absorber has no effect \src{Rosbi 2014}{p.7}; shudder suppression is a different figure, and in slip the
+absorber does reduce the forced response. Table~5.1 is a clutch-disc damper from a manual-transmission car, not a
+lock-up damper, and the 25 to 100\,Hz band is that paper quoting another. The subharmonic numbers are
+\src{Rosbi 2015}{pp.6--9}, not \src{Takino 2018}{}, and Revision~A omitted the absorber's $J_d = 0.3\,J_2$ and
+$\zeta_d = 0.1$. Wramner's 100\,rpm down-speeding concerns a dual-mass flywheel with a clutch, not a pendulum, and the
+3500\,N\,m and $\pm 60$\textdegree{} belong to straight-spring, not arc-spring, flywheels. The 4\,\% detuning at
+1.35\,rad is the slider-crank absorber at an average-detuning criterion. Revision~A's quotation marks around Ryu's
+sentences enclosed translations from the Japanese; they are paraphrased here. ``No source quantifies additive chemistry
+against the $\mu$--$v$ slope'' is contradicted by \src{Di 2019}{p.3}. The comparison with Part~III's $-0.005$\,s/m
+critical gradient is withdrawn with that value (\S\ref{sec:judder}). The V6 and V8 path ratios, tagged ``standard
+practice'', now follow from \eqref{eq:lupend}.
+
+\emph{Relabelled.} Two items of Revision~A's errata appendix were not errata in the literature. ``Quasi-steady analysis
+of clutch apply'' is its authors' own finding, now a method caution (\S\ref{sec:ludynamics}). ``The fix for one problem
+makes the other worse'' was Revision~A's inference across two different dampers, now the conflict box of
+\S\ref{sec:lusubharm}.
+\end{erratum}
+
+\begin{erratum}{a speed in a pendulum paper's table}
+Ryu and colleagues' Table~1 prints 986\,rpm as the second-order engine speed of the 32.6\,Hz mode
+\src{Ryu 2021}{Table~1, p.7}. At two excitations per revolution, $n = 30 f$ gives 978\,rpm\,\rc{IV-12.72}, 0.8\,\% lower
+(row IV-12.72); the table's other three entries agree within 0.2\,\%. The difference does not change the paper's
+argument, but a value copied from the table into a Campbell diagram will sit 8\,rpm off.
+\end{erratum}
+
+\begin{erratum}[the torque-converter study guide]{what changed in the merge}
+The June study guide's lock-up, damper, pendulum and shudder statements carry no citations; they are rebuilt here on
+held sources. \emph{Kept:} the lock-up clutch bolting cover to turbine, with controlled slip of ``a few tens of rpm''
+(\S\ref{sec:luslip}, \sheet{S13}'s 30\,rpm); the strategy of locking early and much of the time in controlled slip
+(\S\ref{sec:luwhen}, \src{EPA SAE 2016-01-1142}{pp.6--7}); springs and a pendulum as necessary for three-cylinder and
+down-speeded engines (\S\ref{sec:lupendulum}); order tuning of the pendulum (\src{Ryu 2021}{eq.~(1), p.3}); the
+friction-slope condition for shudder and its link to ATF chemistry (\S\ref{sec:lufluid}, \src{Di 2019}{pp.1--3}); and
+the slip-energy integral, which is \sheq{S12.4}. \emph{Corrected:} the guide states $\mathrm{d}\mu/\mathrm{d}v > 0$ as a
+law of stability; it is the conservative screen, and a damped driveline can tolerate a small negative slope
+(\S\ref{sec:lushudder}). It calls the pendulum the enabling technology and half the answer; the held sources do
+not support that, and the held study starts from pendulum-equipped converters that still fall short
+(\S\ref{sec:lupendulum}). \emph{Dropped:} a locked efficiency of ``98\,\%+'', unsourced (the B3 pack's figure of over
+95\,\% in all gears with the converter locked is for the whole transmission); lock-up ``at about 1100\,rpm'', unsourced;
+neutral idle and creep, which belong to Chapters~\ref{ch:converter} and~\ref{ch:hydraulics}; the converter as the
+dominant heat source, which Chapter~\ref{ch:converter} and \sheet{S19} carry; and the duplicated judder paragraph. The
+guide has no lock-up worked example. It is frozen and is not edited; its errata are applied here.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Locking the converter recovers its slip and frees the engine's operating point, and it removes the fluid's
+torsional damping at the same moment. Every inhibit in a lock-up schedule weighs isolation against loss.
+\item The torque bound for locking is the intersection of the unlocked and locked turbine-torque curves at a given
+throttle; car schedules are calibrated maps. The earliest published lock-up is about 8\,km/h, and \sheet{S13}'s default
+is 20\,km/h in second gear and above.
+\item The lock-up clutch is submerged. The film between piston and cover turns at about the mean of pump and turbine
+speed, so its pressure is lower and draws the piston towards the cover; through-flow losses hold it off. The running
+clearance grew five-fold, 0.20 to 1.00\,mm, as one converter approached coupling.
+\item Solve the apply transient unsteady, with the piston's mass: a quasi-steady model finished engagement four to five
+times too fast.
+\item Controlled slip of a few tens of rpm (\sheet{S13}: 30\,rpm) keeps most of the efficiency of lock and much of the
+isolation of release. The 60 to 100\,rpm of the literature is where shudder was seen, not a setting.
+\item A falling friction slope enters the damping matrix as $-\mu_1 F_n r_m^2$ on the slip coordinate; the clamp load
+multiplies it, and typically one driveline mode goes unstable.
+\item \sheet{S12} screens the friction pair on the sign of $\mathrm{d}\mu/\mathrm{d}v$ with no damping credit; the
+eigenvalue analysis judges a pair that fails. ATF anti-shudder ageing is measurable as a slope that turns negative
+with service hours.
+\item Bulk fluid damping does not reach the shudder mode; a small absorber on the piston, tuned to the mode, does.
+\item A multi-stage damper has one natural frequency per amplitude. Judge a retune on the secant stiffness
+$k_{\mathrm{eff}}(\theta_d)$ across the working twist: a ``softer'' second stage made one damper stiffer at large twist.
+\item Piecewise-linear stiffness can produce an order-one-half response near a switching point when the stage stiffness
+ratio exceeds about 2. Run that check on any retune that raises a stiffness ratio.
+\item A centrifugal pendulum is tuned in orders, $R_{\mathrm{pd}}/r_{\mathrm{pd}} = n_{\mathrm{ord}}^2$, and tracks the
+firing order at every speed. Amplitude-dependent detuning limits it, and fewer cylinders move the excitation into the
+locked speed range.
+\end{enumerate}

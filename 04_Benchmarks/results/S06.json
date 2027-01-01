@@ -1,0 +1,349 @@
+{
+ "sheet": "S06",
+ "runs": [
+  {
+   "benchmark": "B1/B2",
+   "application": "SPEC §7(b): S_D of input/output shafts in 1.2-2.5, mesh slope < 1 mrad at rated torque",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "S_D and slope plausibility",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "packs B1/B2 hold no shaft diameters or bearing spans (cutaway or service manual needed; BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S06",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "C07-028 DIN 743 shoulder d 32 / D 38 / r 3, 34CrNiMo6 (Childs' example)",
+   "inputs": {
+    "values": {
+     "d": 32.0,
+     "D": 38.0,
+     "r": 3.0,
+     "Rz": 5.0,
+     "K1": 0.9,
+     "KV": 1.0,
+     "sigma_B": 1000.0,
+     "sigma_S": 770.0,
+     "M_b_Nm": 158.8,
+     "T_Nm": 84.9
+    },
+    "source": "C07-028 (Tavares & de Castro 2017, open PDF, read 2026-11-02)",
+    "confidence": "Medium-high"
+   },
+   "outputs": {
+    "alpha_b": 1.6562541673690196,
+    "beta_b": 1.5818450720048465,
+    "K_sigma": 1.8631577097516883,
+    "K_tau": 1.4883504071296043,
+    "sigma_bADK": 233.09519891735795,
+    "tau_tADK": 177.8889309037381,
+    "S_D": 4.722072597317148
+   },
+   "checks": [
+    {
+     "name": "alpha_b within 2 %",
+     "ours": 1.6562541673690196,
+     "public": 1.656,
+     "deviation": 0.0002,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "G_b within 2 %",
+     "ours": 0.8944444444444445,
+     "public": 0.895,
+     "deviation": -0.0006,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "n_b within 2 %",
+     "ours": 1.04703943305261,
+     "public": 1.047,
+     "deviation": 0.0,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "beta_b within 2 %",
+     "ours": 1.5818450720048465,
+     "public": 1.581,
+     "deviation": 0.0005,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "K2_b within 2 %",
+     "ours": 0.9031400172128022,
+     "public": 0.903,
+     "deviation": 0.0002,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "KF_s within 2 %",
+     "ours": 0.8995532902111034,
+     "public": 0.9,
+     "deviation": -0.0005,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "K_sigma within 2 %",
+     "ours": 1.8631577097516883,
+     "public": 1.863,
+     "deviation": 0.0001,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "alpha_t within 2 %",
+     "ours": 1.3285177547606373,
+     "public": 1.329,
+     "deviation": -0.0004,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "G_t within 2 %",
+     "ours": 0.3833333333333333,
+     "public": 0.383,
+     "deviation": 0.0009,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "n_t within 2 %",
+     "ours": 1.0307945375159133,
+     "public": 1.03078,
+     "deviation": 0.0,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "beta_t within 2 %",
+     "ours": 1.2888288658981448,
+     "public": 1.289,
+     "deviation": -0.0001,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "KF_t within 2 %",
+     "ours": 0.9422431418713844,
+     "public": 0.942,
+     "deviation": 0.0003,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "K_tau within 2 %",
+     "ours": 1.4883504071296043,
+     "public": 1.488,
+     "deviation": 0.0002,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "sigma_mv within 2 %",
+     "ours": 54.39728333257755,
+     "public": 54.39,
+     "deviation": 0.0001,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "tau_mv within 2 %",
+     "ours": 31.406286175247995,
+     "public": 31.41,
+     "deviation": -0.0001,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "sigma_bWK within 2 %",
+     "ours": 241.52544770886496,
+     "public": 241.6,
+     "deviation": -0.0003,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "tau_tWK within 2 %",
+     "ours": 181.4088931656325,
+     "public": 181.4,
+     "deviation": 0.0,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "psi_b within 2 %",
+     "ours": 0.15497554795090818,
+     "public": 0.155,
+     "deviation": -0.0002,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "psi_t within 2 %",
+     "ours": 0.11207827128151662,
+     "public": 0.112,
+     "deviation": 0.0007,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "C07-028 section 4.2"
+    },
+    {
+     "name": "sigma_bADK within 2 % (sheet: DIN 743-1 sigma_mv/tau_mv)",
+     "ours": 233.09519891735795,
+     "public": 233.95,
+     "deviation": -0.0037,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "paper's component-mean reading gives 233.875"
+    },
+    {
+     "name": "tau_tADK within 2 % (sheet: DIN 743-1 sigma_mv/tau_mv)",
+     "ours": 177.8889309037381,
+     "public": 179.9,
+     "deviation": -0.0112,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "paper's component-mean reading gives 179.930"
+    },
+    {
+     "name": "S_D within 2 % (sheet: DIN 743-1 sigma_mv/tau_mv)",
+     "ours": 4.722072597317148,
+     "public": 4.74,
+     "deviation": -0.0038,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "paper's component-mean reading gives 4.738"
+    },
+    {
+     "name": "sigma_ba = 32 M_b/(pi d^3) (printed 43.36 = misprint for 49.36)",
+     "ours": 49.362900318345666,
+     "public": 49.36,
+     "deviation": 0.0001,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "Printed sigma_b 43.36 MPa is a misprint for 49.36 (32 x 158.8e3/(pi 32^3) = 49.36; S = 4.74 and sigma_mv = 54.39 both need 49.36). The paper's ADK use the component means (sigma_bm = sigma_ba for bending, tau_tm for torsion) instead of DIN 743's sigma_mv/tau_mv, and puts a bending mean on a shaft it calls rotating (R = -1)."
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S06",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-054 NTN example 4: spur-gear shaft on two taper rollers, reaction split",
+   "inputs": {
+    "values": {
+     "Dp": 150.0,
+     "alpha": 20.0,
+     "H_kW": 150.0,
+     "n": 2000.0,
+     "a_I": 70.0,
+     "a_II": 100.0
+    },
+    "source": "L07-054 p. A-46",
+    "confidence": "High"
+   },
+   "outputs": {
+    "F_rI": 5978.1751336087955,
+    "F_rII": 4184.72259352111
+   },
+   "checks": [
+    {
+     "name": "K_t (19.1e6 H/(Dp n))",
+     "ours": 9550.0,
+     "public": 9550.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "K_r",
+     "ours": 10162.89772714496,
+     "public": 10160.0,
+     "deviation": 0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_r,I (beam model, rigid supports)",
+     "ours": 5978.1751336087955,
+     "public": 5980.0,
+     "deviation": -0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_r,II",
+     "ours": 4184.72259352111,
+     "public": 4180.0,
+     "deviation": 0.0011,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S06",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "SPEC §7(c): DIN 7190 press-fit example from an open guide to 1 %",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "press-fit example",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no open numeric DIN 7190 example held (L07-014 §10.3 prints no pressure); Lame special case passes in tests/ (BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S06",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

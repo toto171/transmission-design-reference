@@ -1,0 +1,400 @@
+% Chapter 10 -- Dry clutch, dual-mass flywheel and AMT
+% New in Revision B (charter section 5, Part III). Evidence brief and recomputations: CHANGES_PartIII.md,
+% tools/recompute_partIII.py (rows III-10.*).
+\chapter{Dry clutch, dual-mass flywheel and AMT}
+\label{ch:clutch}
+
+The dry clutch is sized on its worst day: worn, hot, and slipping on a hill with a full load. On that day it has to
+carry the engine's torque with margin, absorb the launch as heat without cooking its facing, and do it again a few
+seconds later. This chapter works through those three demands with sheet \sheet{S11}: capacity
+(\sheq{S11.1}), the diaphragm spring and release path (\sheq{S11.2}, \sheq{S11.3}), launch energy and temperature
+(\sheq{S11.4}). It then takes the facing's wear life, judder, the dual-mass flywheel (\sheq{S11.5}) and the clutch's
+part in gear rattle, and ends with what changes when an actuator replaces the driver's foot in an automated manual
+transmission.
+
+A caution on sources before the numbers. The standard text behind \sheet{S11}, Naunheimer's chapters on the clutch
+and flywheel, is cited in the specification but not held in the library. The supplier's symposium papers on the
+clutch, the self-adjusting clutch and the dual-mass flywheel are now held \srcs{\one{Albers 1994}{}; \one{Reik 1998}{};
+\one{Schaeffler 2010a}{}}; they give ranges and test results, not worked design sets. The relations themselves rest on
+lecture notes, theses and journal papers that reproduce them. Three of the papers cited below
+are held under institutional access and are cited for statements only.
+
+\emph{Notation in this chapter} (\sheet{S11}): $T_c$ clutch torque capacity; $n_f$ friction faces; $\mu$ facing
+friction; $F_n$ clamp load; $r_m$ mean friction radius; $D_o$, $D_i$ facing outer and inner diameters; $p_f$ facing
+pressure; $E_s$ slip energy (the sheet writes $E_{\mathrm{launch}}$); $J_1$, $J_2$ primary and secondary flywheel
+inertias; $k$ the dual-mass flywheel's spring rate; $\theta_g$ road gradient.
+
+\section{Capacity: new, hot and worn}
+\label{sec:clutchcap}
+
+A single-plate dry clutch has two friction faces, one on each side of the driven plate. Its capacity is
+\begin{equation}
+T_c = n_f\, \mu\, F_n\, r_m, \qquad r_m = \frac{D_o + D_i}{4}
+\sheq{S11.1}
+\label{eq:clutchcap}
+\end{equation}
+with the mean radius taken for uniform wear, the state a facing reaches after running in
+\src{Kulkarni 2021}{eq.~(8), pp.9296--9297}. A new facing carries nearer uniform pressure, for which
+$r_m = (D_o^3 - D_i^3)/(3(D_o^2 - D_i^2))$; that radius is larger, so a capacity calculated on it overstates a worn
+clutch. Uniform wear also sets the best inner diameter: for maximum torque at a given outer diameter and pressure,
+$D_i/D_o = 1/\sqrt3 = 0.577$ \src{Gopinath and Mayuram}{} \rc{III-10.03b}.
+
+Capacity has to hold in the clutch's worst state, which is hot and worn: friction falls with temperature and the
+diaphragm spring's clamp load moves as the facing thins (\S\ref{sec:clutchspring}). Sheet \sheet{S11} therefore checks
+the torque safety $T_c/T_{e,\max}$ new, hot and worn, against a minimum set by the programme, and the facing pressure
+$p_f = F_n/A_f$ against the facing's limit. A clutch supplier gives the usual reserve of a fully closed clutch as 1.5 to
+2.5 times the engine's peak torque \src{Fischer and Berger 1998}{p.98}, above \sheet{S11}'s typical 1.2 to 1.5 (a conflict
+logged for the sheet); the pressure limit has no held source beyond the examples below. Both remain programme inputs.
+
+\begin{workedexample}{Sizing a dry clutch for 550\,N\,m (\sheet{S11})}
+An IIT Madras lecture example \src{Gopinath and Mayuram}{example~1} sizes a two-face clutch with uniform wear.
+
+\textbf{Inputs.} $T = 550$\,N\,m, so 275\,N\,m per face; $\mu = 0.25$; permissible pressure 0.5\,N/mm$^2$; outer
+radius 125\,mm.
+
+\textbf{Inner radius.} With uniform wear the pressure is highest at the inner radius, and per face
+$T = \pi \mu p_a r_i (r_o^2 - r_i^2)$. Solving for $r_i$ gives 87.08\,mm, as printed \rc{III-10.01}; the lecture takes
+87\,mm. This inverse sizing from a permissible pressure is the lecture's; \sheet{S11} works the other way, computing
+capacity and facing pressure from given diameters, and checks rather than sizes.
+
+\textbf{Clamp load.} $F_n = 2\pi p_a r_i (r_o - r_i) = 10\,386$\,N \rc{III-10.02}; the lecture prints 10\,390\,N,
+the same within rounding.
+
+\textbf{Check} with \eqref{eq:clutchcap}: $2 \times 0.25 \times 10\,386 \times (125 + 87)/2 = 550.5$\,N\,m\,\rc{III-10.03}.
+
+\textbf{What the example does not do.} It sizes one state. A design run of \sheet{S11} repeats it with the hot and
+the worn friction coefficient and the clamp load at the worn position of the spring curve, and the smallest of the
+three capacities is the one compared with the engine.
+\end{workedexample}
+
+\begin{conflict}{uniform wear or uniform pressure?}
+Rupnar and colleagues size the clamp load on the uniform-pressure radius \src{Rupnar 2016}{p.27}; the lecture example and
+\sheet{S11} use uniform wear, which is the state of a clutch after running-in. The uniform-pressure radius is larger,
+so it overstates capacity, by an amount that depends on the diameter ratio: 3.7\,\% at $D_i/D_o = 0.5$, 2.1\,\% at 0.6,
+1.5\,\% at 0.65 and 0.2\,\% at 0.85 \rc{III-10.04}. \sheet{S11} quotes the first and third of these in its pitfalls; its
+first version said ``about 3 to 5\,\%''. For the ratios car clutches use the error is nearer 1.5\,\% than 4\,\%. Use
+uniform wear for the worn check, and quote the overstatement for the actual ratio when a source sized on uniform
+pressure.
+\end{conflict}
+
+\section{The facing's friction, and why the kiss point moves}
+\label{sec:clutchmu}
+
+Sizing papers take the organic facing's friction near 0.25 to 0.30 (0.25 in the lecture example; 0.27
+\src{Rupnar 2016}{p.27}; 0.30 \src{Faidh-Allah 2018}{Table~1, p.96}). Supplier data for two paper-based facings give
+static friction of 0.41 and 0.30 and dynamic friction of 0.36 and 0.40, fade temperatures of 395\,\textdegree C and
+423\,\textdegree C, continuous limits of 360\,\textdegree C, and an allowable pressure of 1.034\,MPa
+\src{Kulkarni 2021}{Table~2, p.9296}. Sheet \sheet{S11} defaults an organic facing to 0.30 nominal, 0.25 hot and 0.27
+worn, and a sintered one to 0.40 \calib{S11}{CAL_S11_mu}, with a temperature limit of 300\,\textdegree C for organic
+facings \calib{S11}{CAL_S11_T_limit}. A survey of dry-clutch modelling puts the change in friction above
+200\,\textdegree C and permanent facing damage at 250\,\textdegree C to 300\,\textdegree C
+\src{Della Gatta 2018}{p.66}; in normal driving the clutch stays near 100\,\textdegree C and under heavy load reaches
+400\,\textdegree C \src{Kulkarni 2021}{p.9292}.
+
+Temperature moves more than the friction level. It moves the kiss point, the actuator position where the clutch
+starts to carry torque. In Pica and colleagues' torque model the normalised torque at one throw-out position, 0.33,
+is 0.00 at 20\,\textdegree C, 0.01 at 144\,\textdegree C and 0.09 at 243\,\textdegree C \src{Pica}{Table~1,
+p.139}: a hot clutch bites earlier. A driver adapts without noticing; an automated clutch has to learn it
+(\S\ref{sec:amt}).
+
+\section{The diaphragm spring and the release path}
+\label{sec:clutchspring}
+
+The clamp load comes from a diaphragm spring, a slotted Belleville washer whose outer part clamps the pressure plate
+and whose fingers form the release lever. Sheet \sheet{S11} computes its load--deflection curve by Almen and László,
+\begin{equation}
+F = \frac{4 E_{\mathrm{mod}} h}{(1 - \nu^2) K_1 D_e^2}\Bigl[(h_0 - h)\bigl(h_0 - \tfrac{h}{2}\bigr) t + t^3\Bigr],
+\qquad
+K_1 = \frac{1}{\pi}\,\frac{\bigl(\frac{\delta - 1}{\delta}\bigr)^2}{\frac{\delta + 1}{\delta - 1} - \frac{2}{\ln\delta}},
+\quad \delta = \frac{D_e}{D_i}
+\sheq{S11.2}
+\label{eq:almen}
+\end{equation}
+with $E_{\mathrm{mod}}$ Young's modulus, $t$ the thickness, $h_0$ the free cone height, $h$ the deflection and $D_e$, $D_i$ the spring's
+outer and inner diameters \src{Bergqvist and Abrahamsson 2022}{eq.~(3.1), p.19}; the source's further constant $C_2$ is not adopted.
+Rupnar and colleagues print $K_1 = 0.3133$ for
+$\delta = 1.2208$ \src{Rupnar 2016}{p.28}, which the formula reproduces. The curve rises, peaks and falls: designed
+right, the operating point sits near the peak so that the clamp load changes little as the facing wears and the
+spring extends \std. The fingers add the lever ratio between release bearing and clamp load.
+
+The release path carries the bearing force back to the pedal through the fork, a hydraulic pair and the pedal
+lever:
+\begin{equation}
+F_{\mathrm{pedal}} = \frac{F_{\mathrm{release}}}{i_{\mathrm{pedal}}\, i_{\mathrm{hyd}}\, i_{\mathrm{fork}}\, \eta} - F_{\mathrm{assist}}.
+\sheq{S11.3}
+\end{equation}
+No held document prints a pedal ratio for a car. A light-commercial clutch control has been modelled with its
+over-centre assist spring and hydraulic cylinders \src{Donatelli 2021}{pp.28--79}, but its results are curves. A
+supplier's vehicle test of a self-adjusting clutch with a mechanical central release reached about 70\,N maximum pedal
+load with 25\,\% friction in the cable \src{Kooy 1994}{p.83}, and a hydraulic release system lost 30\,\% of the pedal travel
+cold and 55\,\% warm at full release force \src{Zink and Shead 1998}{pp.50--51}, far above \sheet{S11}'s 10\,\% compliance
+default \calib{S11}{CAL_S11_pedal_compliance}. The pedal targets in \sheet{S11} remain programme inputs.
+
+\section{Launch: energy and temperature}
+\label{sec:clutchlaunch}
+
+During a launch the clutch slips while the engine side turns at $\omega_e$ and the driven side accelerates from rest.
+The energy it turns into heat is the clutch torque times the slip speed, integrated over the slip:
+\begin{equation}
+E_s = \int_0^{t_{\mathrm{slip}}} T_c(t)\,\bigl[\omega_e(t) - \omega_c(t)\bigr]\,\mathrm{d}t,
+\qquad m c_p \frac{\mathrm{d}T}{\mathrm{d}t} = P_{\mathrm{fric}} - h A (T - T_{\mathrm{amb}}).
+\sheq{S11.4}
+\label{eq:launch}
+\end{equation}
+With the engine held at constant speed, a constant clutch torque and a constant load torque, the slip speed falls
+linearly, $t_{\mathrm{slip}} = J_{\mathrm{ref}}\,\omega_e/(T_c - T_{\mathrm{load}})$, and the integral is
+$E_s = \tfrac12 T_c\, \omega_e\, t_{\mathrm{slip}}$ \srcs{\one{Bergqvist and Abrahamsson 2022}{eq.~(3.3), p.20};
+\one{Faidh-Allah 2018}{eqs.~(3)--(5), p.95}}.
+
+\emph{What goes into the launch energy.} The energy dissipated in the clutch is the clutch torque times the slip speed;
+the work done against the load is delivered to the vehicle, not to the facing. The load enters only through the slip
+time. With a linear fall of slip speed the closed form is $\tfrac12 T_c \omega_e t_{\mathrm{slip}}$, which \sheet{S11}
+uses. A numerical integration of \eqref{eq:launch} at 0.01\,s steps agrees with it to 0.07\,\% in the example below.
+The first version of the specification added a second term, $T_{\mathrm{load}}\,\omega_e\, t_{\mathrm{slip}}/2$, which
+made the energy 1.79 times larger there \rc{III-10.26}.
+
+Most of the heat goes into the steel. For semi-infinite bodies in contact the heat divides in proportion to
+$\sqrt{K \rho c}$ of each side \src{Faidh-Allah 2018}{eq.~(6), p.95}; with that paper's facing and steel properties
+the facing takes 6.6\,\% and the pressure plate and flywheel the rest \rc{III-10.07}. How the steel's share splits
+between pressure plate and flywheel is a calibration, half and half by default
+\calib{S11}{CAL_S11_energy_split}; Sherza and colleagues measured the pressure-plate interface hotter than the
+flywheel's \src{Sherza 2022}{p.3920}. Repeated launches stack up: in Faidh-Allah's model of six engagements of
+0.5\,s slip and 2\,s rest, the surface rise grows from 39\,K at the first to 68.9\,K at the sixth
+\src{Faidh-Allah 2018}{p.98}. Between launches the plate cools by convection, 40\,W/m$^2$K by default
+\calib{S11}{CAL_S11_h_conv}, close to the 40.89 the same paper uses \src{Faidh-Allah 2018}{p.96}.
+
+\begin{workedexample}{A 20\,\% hill start at gross mass (\sheet{S11})}
+This is the \sheet{S11} acceptance case: a start on a 20\,\% gradient at gross mass, engine held at 2000\,rpm, with
+the plate's temperature rise required to stay below 150\,K. Vehicle data are from the B1 pack; the target
+acceleration of 0.5\,m/s$^2$, a mass factor of 1.1 and a pressure-plate mass of 2.5\,kg are example inputs.
+
+\textbf{Vehicle.} Gross mass 2400\,kg (Tremec's reference figure), $r_{\mathrm{dyn}} = 0.3398$\,m, first 2.66 and final
+drive 3.73, so 9.922 overall; rolling coefficient 0.010 \calib{S01}{CAL_S01_f0_f1}; driveline efficiency 0.95
+\calib{S01}{CAL_S01_eta_dl}; engine peak 617\,N\,m (pack B1).
+
+\textbf{Torques at the clutch.} Holding the car on $\theta_g = 11.3^\circ$ takes
+$T_{\mathrm{load}} = 174.8\unit{N\,m}\,\rc{III-10.20}$; accelerating it at 0.5\,m/s$^2$ adds 47.6\,N\,m, so the clutch
+carries $T_c = 222.4\unit{N\,m}\,\rc{III-10.21}$, 36\,\% of the engine's peak.
+
+\textbf{Slip.} The vehicle reflected to the clutch is $J_{\mathrm{ref}} = 3.26\unit{kg\,m^2}\,\rc{III-10.22}$, so the
+clutch side takes $t_{\mathrm{slip}} = 3.26 \times 209.4/(222.4 - 174.8) = 14.3\unit{s}\,\rc{III-10.23}$ to reach engine
+speed.
+
+\textbf{Energy.} $E_s = \tfrac12 \times 222.4 \times 209.4 \times 14.3 = 334\unit{kJ}\,\rc{III-10.24}$; integrating
+\eqref{eq:launch} at 0.01\,s steps gives 334.3\,kJ.
+
+\textbf{Temperature.} Half the energy into a 2.5\,kg steel pressure plate at 480\,J/(kg\,K)
+\src{Faidh-Allah 2018}{Table~1} raises it by 139\unit{K}\,\rc{III-10.27} if no heat escapes; convection over the 14\,s
+removes under 1\,\% of the energy for an exposed area up to 0.08\,m$^2$ at the sheet's 40\,W/(m$^2$\,K) and the mean
+rise \rc{III-10.40}.
+
+\textbf{Reading the result.} The case passes the 150\,K limit, just. But a slip of 14\,s with a third of the engine's
+torque at the clutch is an abuse case, not a start: almost all the clutch torque goes to holding the car on the hill,
+and only a fifth accelerates it. The energy is set by the small difference $T_c - T_{\mathrm{load}}$, which is why a
+driver who launches a laden car on a steep hill with little throttle does the most damage.
+\end{workedexample}
+
+\section{How long the facing lasts}
+\label{sec:clutchwear}
+
+Facing wear is proportional to the energy dissipated. Bergqvist and Abrahamsson take a wear rate of 10\,mm$^3$/MJ,
+within a normal 8 to 12 and a published range of 8 to 25 \src{Bergqvist and Abrahamsson 2022}{Table~3.3, p.20; p.21};
+in another unit, 10\,mm$^3$/MJ is 36\,mm$^3$/kWh \rc{III-10.08}, against 53 and 30\,mm$^3$/kWh for the two supplier
+facings above \src{Kulkarni 2021}{Table~2}. A single-plate dry clutch wears about 2\,mm axially over its life
+\src{Bergqvist and Abrahamsson 2022}{p.19}, and a 230\,mm facing's groove depth sets the same 2\,mm as its wear limit
+\src{Kulkarni 2021}{p.9303}. The life calculation multiplies the energy per event by the number of events of each
+kind, which the duty-cycle sheet \sheet{S02} supplies.
+
+\begin{workedexample}{Wear life from the energy per shift}
+Bergqvist and Abrahamsson work a small multi-plate dry clutch (outer diameter 150\,mm, inner 120\,mm) through seven
+shift types \src{Bergqvist and Abrahamsson 2022}{Tables~3.3--3.4, pp.20--21}. Each row is
+$E = M\,\omega_{\mathrm{rel}}\,\Delta t/2$, then $V = \varepsilon E n$. The first row, a light upshift at 80\,km/h with
+350\,N\,m, a relative speed of 2425\,rpm and 100\,ms of slip, gives 4.44\,kJ per shift; over 60\,000 shifts that is
+2667\,mm$^3$. The seven rows sum to 12\,308\,mm$^3$ \rc{III-10.09}, and over the friction area of 6362\,mm$^2$ and the
+active share of 0.86 the paper states, that is an axial wear of 2.25\,mm \rc{III-10.10}. The heavy shifts are few: the
+three upshift rows at 80\,km/h carry three-quarters of the volume because they are frequent, not because they are
+severe.
+\end{workedexample}
+
+\section{Judder}
+\label{sec:judder}
+
+Judder is a self-excited torsional vibration of the driveline during slip, in a band of about 5\,Hz to 20\,Hz
+\src{Tentarelli 2023}{p.1}. Its classic cause is the sign of the friction--velocity slope met in
+Chapter~\ref{ch:friction} (\S\ref{sec:boundary}): if friction falls as slip speed rises, the slipping clutch adds
+negative damping. A dry clutch has almost no damping of its own to absorb it. In a four-degree-of-freedom judder model
+the driven disc's damping ``nearly approaches zero'', so stability needs $c + (\mathrm{d}\mu/\mathrm{d}\omega)\, z R_m F
+> 0$ with $c \approx 0$, and any negative slope is unstable \src{Li 2018}{eqs.~(15)--(17), p.338}. Sheet \sheet{S11}
+flags the sign of the slope (step 5) and nothing finer: for a dry disc it states the threshold as zero, for the reason
+above, and notes that a positive slope does not exclude parametric judder.
+
+Revision~A carried a critical slope of $-0.005$\,s/m, a wet-clutch figure without a source, which the wet-clutch sheet
+\sheet{S12} has since replaced by the sign condition (\S\ref{sec:boundary}).
+
+\begin{conflict}{is any negative slope unstable?}
+A clutch supplier finds the dry-clutch facings it tests between 0 and $-0.015$\,s/m, calls $-0.002$\,s/m not critical in a
+driveline with damping, and finds driveline damping and excitation near equilibrium at $-0.005$\,s/m in simulation; it gives
+the first driveline frequency during slip as 8 to 12\,Hz \src{Albers and Herbst 1998}{pp.23, 30, 33}. The four-degree-of-
+freedom model above makes any negative slope unstable because it gives the disc no damping. The two differ in what damps
+the driveline, not in the physics. \sheet{S11} keeps the sign test, which is the stricter; a programme that accepts a small
+negative slope needs the driveline's own damping measured, and the supplier's figure is the only held one.
+\end{conflict} A positive slope is not sufficient either:
+Tentarelli and colleagues show judder in a clutch with a positive friction gradient, excited parametrically by the
+dither of its pressure-control solenoid \src{Tentarelli 2023}{p.1}. Check the sign on the friction pair's measured
+curve, and check the actuator's excitation separately.
+
+\section{The dual-mass flywheel}
+\label{sec:dmf}
+
+A dual-mass flywheel splits the flywheel into a primary inertia on the crankshaft and a secondary inertia carrying
+the clutch, joined by long-travel arc springs. Its job is to put the first torsional mode of the powertrain below the
+engine's firing frequency at idle, so that the engine crosses the resonance only while starting and stopping and the
+springs isolate everywhere above \src{Wramner licentiate 2018}{pdf p.14} \std. For two inertias joined by a spring, with
+the gearbox side free, \sheet{S11} computes
+\begin{equation}
+f_{\mathrm{res}} = \frac{1}{2\pi} \sqrt{\frac{k (J_1 + J_2)}{J_1 J_2}}, \qquad
+TR(f) = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}}, \quad r = \frac{f}{f_{\mathrm{res}}},
+\sheq{S11.5}
+\label{eq:dmf}
+\end{equation}
+where $TR$ is the transmissibility and $\zeta$ the damping ratio, 0.1 by default \calib{S11}{CAL_S11_zeta_DMF}.
+Isolation needs $r > \sqrt2$. At a 700\,rpm idle the second engine order of a four-cylinder is 23.3\,Hz, so the
+resonance must sit below 16.5\,Hz \rc{III-10.16}; the second order is the main excitation of a four-cylinder engine
+\src{Chen 2019}{pp.8--9}.
+
+\emph{Place the spring rate from the rule.} The stage-1 spring rate is not a typical value to look up; it follows from
+the inertias and the idle speed. At $J_1 = 0.1$ and $J_2 = 0.05$\,kg\,m$^2$ and a 700\,rpm idle the rule needs a spring
+rate below 358\,N\,m/rad\,\rc{III-10.17}, 6.25\,N\,m per degree\,\rc{III-10.17b}. A rate of 5 to 15\,N\,m per degree
+on the same inertias gives 14.8\,\rc{III-10.18} to 25.6\,Hz\,\rc{III-10.18b}. At 500\,N\,m/rad the resonance is
+19.5\,Hz\,\rc{III-10.15}, above the 16.5\,Hz the rule allows, and at the 23.3\,Hz idle excitation the transmissibility
+is 2.3\,\rc{III-10.19} undamped and 2.1\,\rc{III-10.19b} at $\zeta = 0.1$: it amplifies the idle excitation instead of isolating
+it. \sheet{S11} ties the stage-1 rate to the rule and keeps that 500\,N\,m/rad case as a deliberate placement failure in
+its acceptance tests; its first version listed 5 to 15\,N\,m per degree as typical.
+
+The two-inertia formula describes the flywheel with the gearbox side free: neutral, or the clutch open. In gear the
+driveline's compliance enters, and the low mode comes from it.
+
+\begin{workedexample}{A dual-mass flywheel in neutral and in gear (\sheet{S11})}
+Bourgois's parametric study gives a complete truck-size set \src{Bourgois 2016}{Table~3.5, p.43; pp.32, 37}:
+$J_1 = 1.8$ and $J_2 = 0.6$\,kg\,m$^2$, a DMF spring of 20\,000\,N\,m/rad with damping 30\,N\,m\,s/rad, and a
+driveline spring of 11\,000\,N\,m/rad to the vehicle with damping 1\,N\,m\,s/rad.
+
+\textbf{In gear.} The two-degree-of-freedom model's damped eigenvalues are 58.63\,\rc{III-10.12} and 243.44\,rad/s\,\rc{III-10.13},
+9.33\,Hz and 38.74\,Hz, exactly as printed; \eqref{eq:dmf} is the neutral mode only, and the
+in-gear modes belong to the NVH sheet.
+
+\textbf{In neutral.} The same flywheel with the gearbox side free gives, from \eqref{eq:dmf}, 33.55\,Hz\,\rc{III-10.14}.
+
+\textbf{Reading the result.} The in-gear low mode, 9.3\,Hz, is not the flywheel's 33.6\,Hz moved down by a heavier
+secondary; it is a different mode, set mostly by the driveline spring. A rig measurement on a truck dual-mass flywheel
+with shaft and torque-meter inertia added found its resonance near 15\,Hz \src{Wramner 2018}{p.1940}. Use
+\eqref{eq:dmf} for neutral and a multi-inertia eigen solution for each gear; the NVH sheet \sheet{S21} carries the
+latter.
+\end{workedexample}
+
+Two further checks belong to the flywheel. Its springs end on stops, and \sheet{S11} sizes the travel so that the
+spring torque at the stop exceeds both 1.1 times the engine's peak and the clutch-dump peak of the \sheet{S02} duty cycle,
+1.5 to 2.5 times engine torque (\calib{S02}{CAL_S02_impact_factor}, 1.8 by default): the static margin alone would make
+the stop a hard impact in that event.
+
+\begin{conflict}{how far should the arc springs reach?}
+A flywheel supplier puts the typical end of the characteristic at about 1.3 times engine torque, reports impacts of up to
+20 times engine torque on a fast clutch engagement, and shows that even an infinitely long characteristic sees more than
+twice engine torque; its remedy is a peak-torque limiter or a slower release, not spring travel alone
+\src{Reik 1998}{pp.82--84}. The same paper gives engagement times of 15 to 20\,ms for a mechanical release with a steel
+pedal and 30 to 70\,ms for a warm hydraulic one, 400 to 1000\,ms cold. \sheet{S11}'s rule, a stop above the larger of 1.1
+times engine torque and the clutch-dump peak, asks the springs to do what the supplier does with a limiter. Logged for
+the sheet.
+\end{conflict} And the start-up crossing of the resonance has to be quick, which is the starter's
+and the engine control's job.
+
+\section{The clutch's part in rattle}
+\label{sec:clutchrattle}
+
+Rattle (\S\ref{sec:rattle}) is excited by the engine and filtered by whatever sits between the crankshaft and the
+gearbox. With a single-mass flywheel that is the torsional damper in the clutch disc. Shangguan and colleagues'
+driveline model finds rattle rising with the damper's torsional stiffness, its hysteresis and the inertia of the
+driving disc, with the stiffness of the first, idle stage as the most effective lever. That stiffness is chosen from
+the idle excitation frequency against the driveline's first natural frequency, and the angular travel at idle has to
+stay within the first stage, or the damper hits its stop on both sides \src{Shangguan 2018}{p.149}. A dual-mass flywheel
+takes the isolation over from the disc damper. The B2 Civic Type R does without one: its pack records a single-mass
+flywheel, with the clutch inertia cut by a quarter from its predecessor (pack B2).
+
+\section{The automated manual transmission}
+\label{sec:amt}
+
+An automated manual transmission keeps the dry clutch and the synchronised gearbox and replaces the driver's foot and
+hand with actuators. The clutch actuator has to supply the release force and position the kiss point; the shift
+actuator supplies the sleeve force that \sheet{S09} computes (Chapter~\ref{ch:synchro}), now as a controlled quantity
+rather than a knob force. Bergqvist and Abrahamsson size an electromechanical clutch actuator for a plate force of
+5620\,N and a shift-time requirement of 600\,ms \src{Bergqvist and Abrahamsson 2022}{pp.31, 35}.
+
+What the driver feels in an AMT is the torque interruption. A shift goes torque-down, clutch open, neutral,
+synchronise, engage, clutch closed, torque-up, and every phase costs time. In a heavy truck AMT the torque-down ramp
+was 0.5\,s and the torque-up 0.3\,s \src{Jacobson and Spickenreuter 2003}{Table~4, App.~A}. A clutchless AMT that
+synchronises with an electric machine still interrupted torque for 160\,ms on its best shift (third to fifth),
+220\,ms on first to third and 270\,ms at worst, and fixed waiting times of 20\,ms in neutral and 40\,ms at engagement
+wasted up to 110\,ms of that \src{Reinholds and Andreasson 2013}{pdf pp.3, 52, 58}. Removing the waiting times is
+calibration; removing the interruption itself is what the dual-clutch transmission does (\partref{V}), or a torque-gap
+filler such as Galvagno and colleagues' torque-assist AMT \src{Galvagno 2011}{}.
+
+\begin{keyidea}{An AMT is a torque-interruption budget}
+In an AMT the synchroniser's tenth of a second is the small part of the shift. The rest is torque ramps, actuator
+travel and waiting, and the driver feels the whole interruption. Budget it phase by phase, as \sheet{S09} budgets the
+knob force, and the calibration targets follow.
+\end{keyidea}
+
+Launch is the AMT's other task, and it is the clutch-control problem of \S\ref{sec:clutchlaunch} in closed loop. A
+Hyundai patent describes the structure: a feed-forward clutch torque from the target rate of engine speed and the
+engine torque, a feedback term on the engine-speed error, and a compensation torque, summed and sent to the clutch
+actuator \src{Kim 2016 patent}{}. Because the kiss point moves with temperature (\S\ref{sec:clutchmu}) and with wear,
+the controller has to relearn it in service.
+
+The library holds no document on the small-car AMTs common in India and no numerical kiss-point adaptation method. A
+supplier's forecast held world AMT production flat at about one million a year from 2009 to 2018, against about six million
+DCTs by 2018 (read from \src{Schaeffler 2010a}{Fig.~3, p.11}), and the same supplier judged the hydraulic clutch actuator
+considerably dearer than the electric-motor one, though faster in principle \src{Fischer and Berger 1998}{p.99}. The other
+two are gaps, logged for the library.
+
+\begin{erratum}{a spare factor in \sheq{S11.2}, and five slips in clutch papers}
+\emph{\sheq{S11.2}.} Up to v0.3.3 the specification, and this chapter, printed a leading $t$ outside the bracket of \eqref{eq:almen}.
+Bergqvist and Abrahamsson's eq.~3.1 has no such $t$ \src{Bergqvist and Abrahamsson 2022}{p.19}. With it the result is in N\,mm and
+reads 16.7\,kN against 6.2\,kN at 2.75\,mm on their Table~3.2 spring, $+169$\,\%; without it all 15 points digitised from their
+Fig.~3.26 fall within 0.8\,\% \src{Bergqvist and Abrahamsson 2022}{pp.18--19}. Units and the fit decide it (ERRATA 2026-11-07;
+RULINGS 2026-11-07, Fable \S199(a)). \sheq{S11.2} as printed here is the ruled form.
+
+\begin{itemize}
+\item \src{Rupnar 2016}{p.27} prints the mean radius as 114.7407\,mm (correct for uniform pressure), then uses 112.72\,mm
+in the slip-torque line. With 112.72\,mm the clamp mass would be 535.9\,kg; the printed 526\,kg is right for
+114.74\,mm \rc{III-10.05}. The 112.72 is a misprint.
+\item \src{Bergqvist and Abrahamsson 2022}{Tables~3.3, 3.4, pp.20--21} state an active friction share of 0.86, but the
+printed wear column, which sums to the 2.15\,mm life wear used throughout the thesis, is reproduced only with 0.90;
+0.86 gives 2.25\,mm \rc{III-10.10}. Every other column reproduces.
+\item \src{Faidh-Allah 2018}{Table~1, p.96} lists a torque of 840\,N\,m with $p_{\max} = 0.255$\,MPa, $\mu = 0.3$, radii
+75 and 150\,mm and two faces. Those give 608\,N\,m under uniform wear and 946\,N\,m under uniform pressure; 840\,N\,m
+needs 0.352\,MPa under uniform wear \rc{III-10.06}. The printed temperature rise matches the 840\,N\,m heat flux, so
+the pressure entry is the likely error.
+\item \src{Kulkarni 2021}{Table~1, p.9295} prints a mean radius of 89\,mm; its own eq.~(8) with radii 115 and 65\,mm
+gives 90\,mm.
+\end{itemize}
+A fifth, smaller one: \src{Sherza 2022}{p.3920} gives the test speed as 690\,rpm and two lines later as 680\,rpm; its
+Table~1 has 680.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Clutch capacity is $n_f \mu F_n r_m$ with the uniform-wear radius \sheq{S11.1}, checked hot and worn. The
+uniform-pressure radius overstates by about 1.5\,\% at the diameter ratios cars use, not 3 to 5\,\%.
+\item Facing friction and the kiss point both move with temperature; facings change friction above 200\,\textdegree C
+and are damaged from 250\,\textdegree C to 300\,\textdegree C.
+\item Launch energy is $\tfrac12 T_c \omega_e t_{\mathrm{slip}}$ for a linear slip \sheq{S11.4}; the work against the load
+goes to the vehicle. A 20\,\% hill start at gross mass is an abuse case: 14\,s of slip and 334\,kJ.
+\item Facing wear follows energy at about 10\,mm$^3$/MJ; a car clutch has about 2\,mm to wear.
+\item A dry disc has almost no damping, so any negative friction slope can judder, and a positive slope does not rule
+out judder excited by the actuator.
+\item The dual-mass flywheel's resonance must sit below the idle firing frequency divided by $\sqrt2$; \sheq{S11.5}
+gives the neutral mode only, and the in-gear low mode comes from the driveline.
+\item An AMT is a torque-interruption budget; the synchroniser is the small part of it.
+\end{enumerate}

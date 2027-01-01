@@ -1,0 +1,116 @@
+% revb.sty -- house style for Automotive Transmissions, Revision B
+% Transmission design reference. Lane B, 2026-10-31.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{revb}[2026/10/31 Revision B house style]
+
+\RequirePackage[a4paper,top=25mm,bottom=27mm,inner=27mm,outer=25mm,headheight=14pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{mathptmx}
+\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array,multirow}
+\RequirePackage{longtable}
+\RequirePackage{enumitem}
+\RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage[font=small,labelfont=bf,labelsep=colon]{caption}
+\RequirePackage{fancyhdr}
+\RequirePackage{textcomp}
+\RequirePackage{ifthen}
+\RequirePackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.55\baselineskip}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% ---------- colours ----------
+\definecolor{kiblue}{HTML}{1F4E79}
+\definecolor{weGreen}{HTML}{2E6B30}
+\definecolor{cfGrey}{HTML}{5A5A5A}
+\definecolor{erRed}{HTML}{A4161A}
+\definecolor{pendOrange}{HTML}{B35C00}
+\definecolor{srcGrey}{HTML}{6E6E6E}
+\definecolor{calViolet}{HTML}{5B3A8C}
+
+% ---------- running heads ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\sffamily\leftmark}
+\fancyhead[RO]{\small\sffamily\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- the four box types (charter section 5) ----------
+\tcbset{revbbase/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=2.2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=black,attach title to upper={\par\smallskip},
+  fontupper=\small}}
+\newtcolorbox{keyidea}[1]{revbbase,colback=kiblue!6,colframe=kiblue,title={\color{kiblue}#1}}
+\newtcolorbox{workedexample}[1]{revbbase,colback=weGreen!5,colframe=weGreen,
+  title={\color{weGreen}Worked example: #1}}
+\newtcolorbox{conflict}[1]{revbbase,colback=black!5,colframe=cfGrey,
+  title={\color{cfGrey}Where the sources disagree: #1}}
+% erratum: optional argument names whose error it is (default: the literature)
+\newtcolorbox{erratum}[2][the literature]{revbbase,colback=erRed!5,colframe=erRed,
+  title={\color{erRed}Erratum in #1: #2}}
+% caution: a titled aside that is neither a key idea nor a conflict (Rev A used these)
+\newtcolorbox{caution}[1]{revbbase,colback=white,colframe=black!45,title={#1}}
+
+% ---------- citations to the library ----------
+% \src{key}{locator}: key is the short label used in the text; citations.tex maps it to a
+% library ID with \defsrc{key}{ID}. Unmapped keys print in red so they cannot be missed.
+\newcommand{\defsrc}[2]{\expandafter\gdef\csname revbsrc@\detokenize{#1}\endcsname{#2}}
+\newcommand{\srcid}[1]{\ifcsname revbsrc@\detokenize{#1}\endcsname\csname revbsrc@\detokenize{#1}\endcsname\else\textcolor{red}{ID?}\fi}
+\newcommand{\src}[2]{{\color{srcGrey}\footnotesize[#1, \srcid{#1}\ifx\relax#2\relax\else, #2\fi]}}
+% several sources in one bracket: \srcs{\one{key}{loc}; \one{key}{loc}}
+\newcommand{\one}[2]{#1, \srcid{#1}\ifx\relax#2\relax\else, #2\fi}
+\newcommand{\srcs}[1]{{\color{srcGrey}\footnotesize[#1]}}
+\newcommand{\nosrc}{{\color{red}\footnotesize[source? none given in Rev A]}}
+\newcommand{\std}{{\color{srcGrey}\footnotesize[standard practice]}}
+
+% ---------- sheet equation IDs and pending sheet results ----------
+\newcommand{\sheq}[1]{\ifmmode\qquad\text{\normalfont\footnotesize\color{srcGrey}[#1]}\else\mbox{\normalfont\footnotesize\color{srcGrey}[#1]}\fi}
+\newcommand{\sheet}[1]{\textsf{#1}}
+% \pend{S01}{1.16}: a number the sheet will produce. Draft mode (default) prints the value
+% carried from Rev A and rechecked in tools/recompute_partI.py, then the marker. Strict mode
+% (\revbstricttrue) prints the marker alone. Every use is logged to \jobname.pnd.
+\newif\ifrevbstrict \revbstrictfalse
+\newwrite\revbpnd
+\AtBeginDocument{\immediate\openout\revbpnd=\jobname.pnd}
+\newcommand{\pend}[2]{\ifrevbstrict\else#2\,\fi\mbox{\normalfont\scriptsize\color{pendOrange}[#1: pending]}%
+  \immediate\write\revbpnd{#1\string|\detokenize{#2}\string|\thepage\string|\thesection}}
+
+% \calib{S01}{CAL_S01_mu_max}: the value is a calibration input of the named sheet (the
+% sheet's CALIBRATE mark). An empty second argument means the mark is requested from the
+% specification owner (BACKLOG). Every use is logged to \jobname.cal.
+\newwrite\revbcal
+\AtBeginDocument{\immediate\openout\revbcal=\jobname.cal}
+\newcommand{\calib}[2]{\mbox{\normalfont\scriptsize\color{calViolet}[CALIBRATE: #1\ifx\relax#2\relax\else, \texttt{\detokenize{#2}}\fi]}%
+  \immediate\write\revbcal{#1\string|\detokenize{#2}\string|\thepage\string|\thesection}}
+% \rc{I-1.25}: a number recomputed in the part's register; the row id points into tools/Part*_recompute.csv.
+% Two meanings, told apart by the row's `sheet` column. 'rc': arithmetic on printed literature values that no
+% sheet will produce. A sheet id (S<nn>): that sheet's equation evaluated on the book's own inputs by the
+% recompute scripts (tools/recompute_part*.py, tools/part*_checks/); the sheet module itself was not run on those
+% inputs (exception: S26's test reads ch35's 16 S26 values and reproduces them with the module). The second
+% meaning dates from round 12 (audit F1 on Parts I-V; Part X), BACKLOG 317(b).
+\newcommand{\rc}[1]{\mbox{\normalfont\scriptsize\color{srcGrey}[recomputed, #1]}}
+
+% ---------- cross-references to parts not yet written ----------
+\newcommand{\partref}[1]{Part~#1}
+
+% ---------- figures carried from Revision A ----------
+\newcommand{\revAfig}[2]{\includegraphics[width=#2\textwidth]{figures/revA/#1}}
+
+% ---------- misc ----------
+\newcommand{\ie}{that is}
+\newcommand{\unit}[1]{\ensuremath{\,\mathrm{#1}}}
+\newcommand{\sixsp}{\hspace{0.1667em}}
+\endinput

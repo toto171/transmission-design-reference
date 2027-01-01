@@ -1,0 +1,417 @@
+% Chapter 9 -- Synchronisers
+% New in Revision B (charter section 5, Part III), with the synchroniser study guide (06_Guides, frozen,
+% 26 Sep 2026) merged. Evidence brief and recomputations: CHANGES_PartIII.md, tools/recompute_partIII.py
+% (rows III-9.*).
+\chapter{Synchronisers}
+\label{ch:synchro}
+
+How much sleeve force does a second-gear synchroniser need to finish a 1--2 upshift in a quarter of a second?
+Take a gearbox with a 3.5 first gear and a 2.0 second, shifting at 5000\,rpm, an input-side inertia of
+0.008\,kg\,m$^2$ and one cone of FZG's EK73 test synchroniser, 72.3\,mm mean diameter at a 7.5\textdegree{}
+half-angle. The answer is 519\,N at the sleeve, and with the input-side drag counted it is 446\,N. This chapter
+builds that number step by step, shows where it breaks (blocking at worst-case friction, cold drag, the lining's
+limits), and ends with the full calculation as a worked example.
+
+Chapter~\ref{ch:hardware} (\S\ref{sec:synchro}) introduced the cone as a torque amplifier, the self-locking
+condition, the blocking condition with its half-angle trap, and the shift-force trace. This chapter does not repeat
+them. It adds the parts of the unit, the shift phase by phase, the reflected inertia and speed difference per gear,
+worst-case blocking, drag and energy with the signs settled, the lining, and the failure modes. It merges the
+synchroniser study guide of September 2026 with that guide's two notation errata applied (free
+travel for its ``free flight''; $\mu_z$ and $\mu_c$ for its $\mu_D$ and $\mu$) and every number traced to a held
+document, recomputed, or marked as a calibration. The sheet is \sheet{S09}.
+
+\emph{Notation in this chapter} (\sheet{S09}): $\alpha$ cone half-angle; $n_c$ number of cones; $d_c$ mean cone
+diameter; $\mu_c$ cone friction; $\beta_{ch}$ included chamfer (roof) angle of the blocker teeth, which
+\sheet{S09} writes $\beta$ locally; $d_z$ chamfer pitch diameter; $\mu_z$ chamfer friction; $F_s$ sleeve force;
+$J_{\mathrm{red}}$ inertia reflected to the synchronised gear; $E_s$ slip energy; $e = E_s/A$ specific friction work
+and $q = E_s/(A\,t_s)$ mean specific power over the cone area $A$.
+
+\section{What is in the unit}
+\label{sec:syncparts}
+
+Nearly every car synchroniser is a blocker-ring unit. From the shaft outward, the hub is splined to the shaft and
+the sleeve slides on the hub; the sleeve's internal teeth have roof-shaped chamfered ends. Three spring-loaded
+struts centre the sleeve in neutral and push the blocker ring onto the cone as a shift starts. Then come the blocker
+ring, with an internal friction cone and external chamfered teeth that bar the sleeve until the speeds match; the
+engagement ring fixed to the gear, carrying the mating cone and the dog teeth; the free gear on its needle
+bearing; and the fork in the sleeve groove. The list is the study guide's, after supplier literature \std.
+
+Three details carry design weight. The axial gap between the blocker ring and the engagement ring is the wear
+reserve: as the cone wears, the ring creeps toward the gear, and once the gap closes the flat faces take the load,
+the wedge is lost and the synchroniser clashes \src{Stockinger 2020}{p.247}. At a 7.5\textdegree{} half-angle each
+0.1\,mm of radial wear moves the ring $0.1/\tan 7.5^\circ = 0.76$\,mm axially \rc{III-9.50}; a synchroniser supplier
+divides by $\sin\alpha$ instead, wear normal to the cone, and quotes about 0.8\,mm \src{INA 2007}{p.19}, under 1\,\%
+apart at this angle. State which wear is meant. The gap has to be sized for the life's wear
+at that rate (\sheet{S09}, step 8). Back tapers on the sleeve and engagement teeth hold the gear in under load.
+Double and triple cones add an inner ring locked to the blocker ring and an intermediate ring locked to the gear;
+each adds a cone surface for the same sleeve force.
+
+Table~\ref{tab:synctypes} places the blocker-ring unit among the alternatives.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synchroniser types. Mechanisms after \src{Wazir 2013}{pp.424--427}; uses after \src{INA 2007}{pp.11, 20} and the
+study guide \std. Performance figures the guide quotes from supplier literature not held in the library are left out.}
+\label{tab:synctypes}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Type & How it works & Use and trade-off\\
+\midrule
+Constant-load & A spring or ball detent loads the cone; nothing blocks the sleeve & Earliest form; the driver can overpower the detent and clash\\
+Blocker ring, strut type, single cone & Cone friction holds the ring's chamfers in the sleeve's path until speeds match & Passenger-car standard; limited capacity in a tight space\\
+Multi-cone (double, triple) & Extra rings add cone surfaces in parallel & First and second gears; more parts, more drag\\
+Pin type & Chamfered pins hold the sliding member off until cone torque falls & Medium-duty trucks; high capacity, less positive feel\\
+Multi-plate & Plates replace the cone & Large inertias; needs a wider case\\
+Self-energising & A mechanism turns part of the friction torque into extra axial force & High-effort gearboxes\\
+None (dog clutch) & Speeds matched by the driver or by a controller & Racing and many heavy trucks; electric drives can match speed with the motor (\partref{IX}, \partref{VII})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The shift, phase by phase}
+\label{sec:syncphases}
+
+A synchronised shift does two jobs in a fixed order: the cone brakes the speed difference to zero while the
+blocker ring holds the sleeve back, and only then does the sleeve pass through and mesh with the dog teeth.
+Table~\ref{tab:syncphases} follows the sleeve from neutral into gear in the seven phases of the study guide. Other
+sources cut the same process into five phases \src{Medleri Hire Math 2018}{pp.3--5}, after Lechner and Naunheimer,
+or eight \src{Bedmar 2013}{p.8}, after Lovas; say which count a force trace is being read against. The held sources
+call the first and fifth phases ``free fly'' or ``free flight''; this book says free travel.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The seven phases of a synchronised shift, after the study guide.}
+\label{tab:syncphases}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}X>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+ & Phase & What happens & Force at the sleeve\\
+\midrule
+1 & Free travel & The fork moves the sleeve off neutral, carrying the struts & Low\\
+2 & Pre-synchronisation & Struts press the ring onto the cone; the small friction torque turns the ring within its hub-notch clearance until its chamfers face the sleeve's (indexing) & Detent force only\\
+3 & Main synchronisation & Sleeve chamfers press on ring chamfers; the full force loads the cone; cone torque holds the ring in the way while the speed difference falls to zero & Highest and longest: the plateau\\
+4 & Unblocking & At zero slip the friction torque vanishes; the chamfer force turns the ring back and the sleeve passes & Drops quickly\\
+5 & Second free travel & The sleeve moves on toward the dog teeth; drag can re-open a small speed difference & Low\\
+6 & Second bump & Sleeve chamfers meet dog chamfers and turn the gear to line teeth up with gaps & A second, shorter peak\\
+7 & Engaged & The sleeve slides fully on; back tapers hold it in gear & Falls to zero\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two effects run through every phase. The cone does not grip at once: the oil has to be squeezed out, so the cone
+passes through viscous, mixed and boundary friction, and the threads and grooves on the cone exist to clear the oil
+faster. In Bedmar's model the cone coefficient rises from 0.02 at the start of the mixed stage to 0.09 at its end
+\src{Bedmar 2013}{App.~7.1, p.53}, after Paffoni. And drag never switches off. Net drag on the input side helps an
+upshift, which has to slow that side down, and fights a downshift, which has to speed it up
+\src{Bedmar 2013}{eq.~(2.3), p.12}; it can also re-open a speed difference after unblocking, which is the root of
+the second bump \src{Medleri Hire Math 2018}{pp.3--5}.
+
+\section{Inertia and speed difference, per gear}
+\label{sec:syncinertia}
+
+Everything on the input side that turns with the gear being synchronised has to change speed: the clutch driven
+plate, the input shaft, the countershaft and every free gear geared to them. Sheet \sheet{S09} refers each part to
+the synchronised member through the square of its speed ratio,
+\begin{equation}
+J_{\mathrm{red},k} = \sum_{\mathrm{parts}} J_p \left(\frac{\omega_p}{\omega_{\mathrm{sleeve},k}}\right)^2,
+\sheq{S09.1}
+\label{eq:jred}
+\end{equation}
+so for a synchroniser on the output shaft an input-side inertia $J_{\mathrm{in}}$ appears as
+$J_{\mathrm{in}}\, i_k^2$ at gear $k$ \src{Wazir 2013}{p.423}. That square is why first and second gear dominate a
+synchroniser programme: the same 0.008\,kg\,m$^2$ on the input shaft is 0.032\,kg\,m$^2$ at second gear and
+0.098\,kg\,m$^2$ at a 3.5 first.
+
+The speed difference comes from the ratios. On a 1--2 upshift at 5000\,rpm with ratios 3.5 and 2.0, the output
+turns at 1429\,rpm and the second-gear wheel, still driven from the input, at 2500\,rpm; the synchroniser has to pull
+the wheel down by 1071\,rpm\,\rc{III-9.01}, 112.2\,rad/s\,\rc{III-9.02}.
+
+\emph{Which shaft.} Sheet \sheet{S09} writes the speed step at the input shaft, $\Delta\omega_k =
+\omega_{\mathrm{in,before}}(1 - i_{k+1}/i_k)$ \sheq{S09.2}, 224.4\,rad/s in the example, and states the synchroniser's
+own shaft as the reference for \eqref{eq:jred} and the cone torque: for a synchroniser on the output shaft
+$\Delta\omega_{\mathrm{gear}} = \omega_{\mathrm{out}}(i_k - i_{k+1})/i_{k+1}$, the 112.2\,rad/s above. Keep all four
+quantities (inertia, speed difference, drag and cone torque) on one shaft. Mixing the input-shaft $\Delta\omega$ with
+the gear-referred $J_{\mathrm{red}}$ doubles the synchronisation time in this example, 0.50\,s instead of 0.25\,s; in
+general it is wrong by the factor $i_{k+1}$. The first version of the specification left the shaft unstated.
+
+\section{Cone torque and how many cones}
+\label{sec:synccone}
+
+The cone torque is \sheq{S09.3}, $T_c = \sum_i \mu_c F_s d_{c,i}/(2 \sin\alpha)$ \src{Stockinger 2020}{eq.~1,
+p.246}. Its $1/\sin\alpha$ is the cone's mechanical advantage, and the self-locking limit, $\tan\alpha$ above the
+static cone friction, is what stops $\alpha$ going lower (\S\ref{sec:synchro}). Table~\ref{tab:alphatrade} shows how
+little room there is.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cone half-angle against torque gain and release limit \rc{III-9.32}.}
+\label{tab:alphatrade}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\alpha$ & 6\textdegree & 6.5\textdegree & 7\textdegree & 7.5\textdegree & 12\textdegree\\
+\midrule
+$1/\sin\alpha$ (torque gain) & 9.57 & 8.83 & 8.21 & 7.66 & 4.81\\
+$\tan\alpha$ (static friction must stay below) & 0.105 & 0.114 & 0.123 & 0.132 & 0.213\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A multi-cone unit adds torque in proportion to the sum of its cone diameters, not to the number of cones. FZG's
+test synchronisers of one outer size, single (EK73; the later FZG report calls the same unit EK72
+\src{Stockinger 2023}{Table~4.1}), double (DK73) and triple (TK73), have mean cone diameters of
+72.3\,mm; 73.0 and 66.9\,mm; and 73.0, 66.9 and 61.7\,mm \src{Stockinger 2020}{Table~1, p.248}. At equal friction and
+angle their capacities stand at 1 : 1.94 : 2.79 \rc{III-9.34}. In the worked example the double cone does the same
+job at 268\,N\,\rc{III-9.07} instead of 519\,N\,\rc{III-9.05}.
+
+\section{Blocking at worst-case friction}
+\label{sec:syncblock}
+
+Blocking holds while the blocking safety $S_b = T_c/T_z$ from \sheq{S09.4} exceeds one, or equivalently while the cone
+friction stays above $\mu_{\mathrm{lock}}$ (\S\ref{sec:synchro}, eq.~\eqref{eq:mulock}). The sleeve force cancels, so
+$S_b$ is pure geometry and friction. The design question is which pair of friction values makes it smallest.
+
+The cone side is clear: the lowest credible $\mu_c$, from a worn lining, hot thin oil or cold oil that has not yet
+cleared from the cone, with the default minima in \calib{S09}{CAL_S09_mu_c}. The chamfer side is where the sources
+part.
+
+\emph{Which chamfer friction.} \sheet{S09} evaluates blocking at the lowest chamfer friction and unblocking at the
+highest (\calib{S09}{CAL_S09_mu_z}: 0.06 and 0.12). The reason is in \sheq{S09.4}: the indexing torque $T_z$ falls as
+$\mu_z$ rises, because chamfer friction resists the ring turning back; with $\mu_z = 0$ it reaches its maximum,
+$F_s (d_z/2)\cot(\beta_{ch}/2)$. So $S_b$ rises with $\mu_z$. For the specification's benchmark design
+($\alpha = 6.5^\circ$, $\beta_{ch} = 110^\circ$, $\mu_c = 0.09$, $d_z/d_c = 1.1$), $S_b$ is 1.18\,\rc{III-9.35a}, 1.29\,\rc{III-9.35b} and 1.35\,\rc{III-9.35c} at $\mu_z$
+of 0.06, 0.10 and 0.12. The highest $\mu_z$ belongs to the unblocking and second-bump
+checks, where a high chamfer friction makes the ring hard to turn back. The study guide reasoned the same way; the first
+version of the specification did not. That benchmark design passes the specification's formula check at
+$\mu_z = 0.10$ and, at the 0.06 blocking default, falls below its 1.25 pass line, which the specification now records
+as an expected design failure rather than a pass.
+
+With the lowest chamfer friction the margins thin quickly. In the worked example (\S\ref{sec:syncexample}) a single
+cone at $\beta_{ch} = 120^\circ$ blocks at nominal friction with $S_b = 1.46$, but at $\mu_c = 0.08$ and the study
+guide's worst-case $\mu_z = 0.05$, below the sheet's default minimum, its $\mu_{\mathrm{lock}}$ is 0.0777\,\rc{III-9.09}, a margin of
+1.03\,\rc{III-9.09b}. The margin needs $\beta_{ch}$ of at least 118.7\textdegree\,\rc{III-9.12a} to exist at all,
+123.1\textdegree\,\rc{III-9.12b} for 10\,\% and 126.9\textdegree\,\rc{III-9.12c} for 20\,\%. At the sheet's 0.06 the
+margins are 1.055\,\rc{III-9.52-120} at 120\textdegree{} and 1.181\,\rc{III-9.52-125} at 125\textdegree{}, and a margin
+of one needs 117.5\textdegree\,\rc{III-9.53}. A larger roof angle has a cost on the other side: less turning force to swing the ring
+back once speeds match, and so a harder unblocking. The double cone, with $n_c$ and both diameters working for it,
+reaches $\mu_{\mathrm{lock}} = 0.040\,\rc{III-9.11}$ at 120\textdegree, a margin of 1.99\,\rc{III-9.11b}.
+
+Two notes on reading other sources. FZG estimates $\mu_{\mathrm{lock}}$ for its single, double and triple test units
+at 0.083, 0.069 and 0.049 from the same relation at constant chamfer friction \src{Stockinger 2020}{p.249}; these are
+estimates, not measurements. And two of the held papers give the chamfer as a half-angle of 60\textdegree{} used with
+$\tan\beta$, the same physical chamfer as $\beta_{ch} = 120^\circ$ here \srcs{\one{Bedmar 2013}{eq.~(2.5), p.13};
+\one{Irfan 2018}{Table~2}}. Chapter~\ref{ch:hardware} shows what mixing the two conventions does.
+
+\section{Time, energy and drag}
+\label{sec:syncenergy}
+
+With a constant sleeve force the synchronisation time and the energy the cone dissipates are \sheq{S09.5}, upper
+sign for an upshift:
+\begin{equation*}
+t_s = \frac{J_{\mathrm{red}}\,\Delta\omega}{T_c \pm T_{\mathrm{drag}}}, \qquad
+E_s = \tfrac12 J_{\mathrm{red}}\,\Delta\omega^2\, \frac{T_c}{T_c \pm T_{\mathrm{drag}}}.
+\end{equation*}
+The time is \src{Bedmar 2013}{eq.~(2.3), p.12}'s ``assisted upshift, resisted downshift''. The energy is the cone
+torque times the slip angle, $\int T_c\,|\omega_g - \omega_r|\,\mathrm{d}t$ \src{Zhang 2022}{eqs.~(4), (6), p.5}. No held
+source prints the closed form, but the study guide's
+$W = \tfrac12 (J_{\mathrm{red}}\Delta\omega \mp T_{\mathrm{drag}} t_s)\Delta\omega$ is the same expression. Drag that
+shortens an upshift also absorbs part of the kinetic energy, so the cone dissipates less; on a downshift the cone also
+does the work against drag and dissipates more.
+
+The sign matters by tens of per cent. At 519\,N with 2\,N\,m of drag at the cone, the example's upshift dissipates
+177\,J\,\rc{III-9.22} and its 3--2 downshift 115\,J\,\rc{III-9.25}, against 201\,J\,\rc{III-9.14} and 99\,J\,\rc{III-9.51}
+without drag: the
+upshift energy lies below $\tfrac12 J\Delta\omega^2$ and the downshift above it. The form Revision~A and the first draft of this book printed,
+$\tfrac12 J\Delta\omega^2(1 \pm T_{\mathrm{drag}}/T_c)$, gives 229\,J and 85\,J: 30\,\% high on the upshift and
+26\,\% low on the downshift \rc{III-9.26, III-9.27}. Sheet \sheet{S09} now carries the exact form, with an
+acceptance test that the upshift energy lies below $\tfrac12 J\Delta\omega^2$ and the downshift energy above it.
+
+The force for a target time follows by inverting the two relations (\sheet{S09}, step 6):
+$F_{s,\mathrm{req}} = 2\sin\alpha\,[J_{\mathrm{red}}\Delta\omega/t_s \mp T_{\mathrm{drag}}]/(n_c \mu_c d_c)$, minus
+for an upshift. Drag is a calibration, 1\,N\,m to 2\,N\,m hot at low gears and six times that at $-20$\,\textdegree C
+\calib{S09}{CAL_S09_T_drag}. With the cold value the example's 3--2 downshift at 519\,N stretches from 0.20\,s to
+1.06\,s\,\rc{III-9.30}, and holding 0.25\,s would take 796\,N\,\rc{III-9.31}. If cold drag reaches the cone
+torque, the downshift does not complete at all; \sheet{S09} flags that case. The library holds no measured cold drag
+at a synchroniser, so the factor of six is the sheet's estimate until a cold-chamber test replaces it.
+
+\begin{keyidea}{Size on the case drag hurts, and check the case drag helps}
+Drag makes downshifts the force case and upshifts the energy-relief case, and cold oil multiplies both effects. A
+synchroniser sized on a hot upshift with drag neglected can be short of force on a cold downshift and is
+over-credited with energy on the upshift. Run every load case in both directions, hot and cold.
+\end{keyidea}
+
+\section{The lining, and the limits nobody agrees on}
+\label{sec:synclining}
+
+The mating cone on the gear is case-hardened steel at about 60\,HRC \src{Wazir 2013}{p.427}. The ring side is the
+choice: special brass or bronze with a thread-cut cone for passenger-car single cones; a steel ring with a
+molybdenum layer for commercial vehicles; sintered bronze layers for commercial vehicles and multi-cone units; carbon
+linings for high-load units \src{Wazir 2013}{pp.424--427}. Carbon tolerates higher pressure and friction work but
+conducts heat poorly. In FZG's tests the lining surface reached local hot spots above 200\,\textdegree C, and carbon
+linings degrade from about 230\,\textdegree C to 250\,\textdegree C \src{Stockinger 2020}{p.247}, after Häggström.
+Raising the oil from 80\,\textdegree C to 95\,\textdegree C cut the cycles to failure by a factor of four for a double
+cone at one load stage, and from 95\,\textdegree C to 110\,\textdegree C from 14\,785 to 7285 cycles
+\src{Stockinger 2020}{p.251}. Every FZG unit failed the same way: the friction at the start of engagement fell too
+low, while axial wear stayed under 0.4\,mm \src{Stockinger 2020}{p.249}. The failure is loss of friction, not wear.
+
+The library holds few friction values by lining. A carbon-resin ring patent measured dynamic friction of 0.102 to
+0.125 after 200 cycles and 0.088 to 0.110 after 10\,000, against static values of 0.072 to 0.091 and 0.080 to 0.103,
+on a steel cone in 80\,\textdegree C gear oil \src{Kawai 1996}{Table~2}. A multibody model takes 0.10 for carbon,
+0.09 for molybdenum and 0.08 for sintered brass as inputs \src{Farokhi Nejad 2019}{Table~3.5, p.69}, which are model
+choices, not measurements. The \sheet{S09} defaults, 0.09 for brass, 0.10 for molybdenum and 0.11 for carbon with
+minima 0.02 lower \calib{S09}{CAL_S09_mu_c}. The brass default sits at the bottom of the one held supplier curve: a
+brass ring on a case-hardened cone ran at about 0.10 to 0.13 in a base oil and 0.08 to 0.09 with a friction modifier
+added (read from \src{INA 2007}{Figs.~22--23, p.24}); a production five-speed was designed with 0.10
+\src{Yang 2014}{Table~6, p.10}. The molybdenum and carbon defaults have no held source. A design
+coefficient comes from the lining supplier, measured in the programme's oil; the additive package changes it.
+
+\begin{conflict}{what load can a lining take?}
+Four sets of numbers for the permissible specific friction work, and no two agree:
+\begin{itemize}
+\item 0.09\,J/mm$^2$ and 0.45\,W/mm$^2$, which one paper attributes to Naunheimer, and a mean cone pressure of
+3\,N/mm$^2$, a sliding speed of 5\,m/s and a product $pv$ of 15\,000\,N/(mm\,s), which it attributes to a gearbox
+maker's recommendation quoted through Naunheimer; lining not stated \src{Zhang 2022}{pp.5--6}. \sheet{S09} carries the
+pressure, speed and $pv$ limits as \calib{S09}{CAL_S09_p_perm};
+\item the \sheet{S09} calibration defaults, brass 0.15\,J/mm$^2$ and 0.8\,W/mm$^2$, carbon 0.4\,J/mm$^2$ and
+2.0\,W/mm$^2$ \calib{S09}{CAL_S09_q_perm}, from supplier papers not held;
+\item 0.3 to 0.45\,J/mm$^2$ at 3 to 4.5\,N/mm$^2$ as ``typical to high'' for sinter linings, from a patent the study
+guide cites and the library does not hold;
+\item 0.7 to 1.1\,J/mm$^2$ at 4.0\,N/mm$^2$ for carbon, the FZG load stages \src{Stockinger 2020}{Table~2, p.248},
+which were set deliberately above lifetime loads to force failure and are not limits. The later FZG report says so in
+as many words: its endurance tests ran at about 4\,N/mm$^2$ mean pressure with friction work above the levels release
+tests usually check, to provoke damage \src{Stockinger 2023}{pp.41--42}. The carbon damage tests it builds on run in at
+3\,N/mm$^2$ and 0.1 to 0.2\,J/mm$^2$ and load at 5\,N/mm$^2$ with 0.5 to 1.2\,J/mm$^2$ \src{Stockinger 2023}{Table~2.1}.
+\end{itemize}
+These are test levels, not permissible values, and they sit above the 3\,N/mm$^2$ design figure. One reason a unit fails
+by friction loss at a nominal 4\,N/mm$^2$: under load the ring deforms and the contact shrinks towards the large cone
+diameter, and a finite-element model of the single-cone unit gives a local peak of 9.6\,N/mm$^2$ isothermal and
+10.4\,N/mm$^2$ with heat input, 2.4 to 2.6 times nominal \src{Stockinger 2023}{Fig.~8.4}, \rc{III-9.57}.
+The worked example's 0.111\,J/mm$^2$ is 23\,\% over the first figure, and its 0.443\,W/mm$^2$ is 98\,\% of that
+figure's power limit \rc{III-9.36}; against the study guide's patent figure it looked comfortable. Quote limits with
+their lining and their source, and take the design limit from the lining supplier.
+\end{conflict}
+
+\section{Failure modes and how they are proven}
+\label{sec:syncfail}
+
+Most synchroniser complaints trace to one of the relations above (Table~\ref{tab:syncfail}). The mechanisms follow
+from \sheq{S09.3} to \sheq{S09.5}; the causes and fixes are the study guide's, from supplier literature, and are
+practice rather than measurement \std.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synchroniser failure modes, after the study guide.}
+\label{tab:syncfail}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}X@{}}
+\toprule
+Symptom & What is happening & Usual causes and fixes\\
+\midrule
+Clash, grinding, cold clash & Blocking lost: the sleeve reaches the dog teeth with speed difference left & Cone friction too low or falling over life; cold oil; wear gap closed; drag re-opening the speed difference. Raise $S_b$, improve grooves, enlarge the wear gap\\
+Hard shift & Cone torque short of demand & Undersized cone, cold oil and drag. Larger $d_c$, more cones, higher $\mu_c$ or smaller $\alpha$, keeping release\\
+Second bump & Sleeve must turn the gear to find tooth gaps after unblocking & High drag, especially cold; linkage friction; clutch not fully open. Lower-viscosity oil, lower-friction bearings, smaller dog chamfer angle while blocking holds\\
+Jump-out & Sleeve walks off the dog teeth under load & Back taper too small; run-out\\
+No engagement at standstill & Ring stuck to the cone & Self-locking: static friction above $\tan\alpha$\\
+Constant drag, early wear & A ring stays loaded & Badly centred struts; too little running clearance\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Synchronisers are proven on component rigs before the gearbox. FZG's work uses the ZF/FZG SSP-180: two
+synchronisers on either side of one sleeve, one gear held still and the other driven, a flywheel on the hub shaft
+setting the friction work per shift, oil sprayed at a controlled 80\,\textdegree C and 5\,l/min, and a vibration
+monitor that ends the test at the first clash \src{Stockinger 2020}{p.248}. The rig measures friction through each
+engagement and its drift over the cycles; that drift, not wear, decides the life.
+
+One published check of the time relation exists. Farokhi Nejad and Chiandussi computed 0.595\,s for a single-cone
+unit with 0.17\,kg\,m$^2$, 1000\,rpm, a friction coefficient of 0.06, 1400\,N and a 74\,mm cone, and measured
+0.69\,s \src{Farokhi Nejad and Chiandussi 2017}{Tables~I--II, pp.234--235}. The paper does not print the cone angle;
+\sheq{S09.5} reproduces 0.595\,s at 5.96\textdegree, so about 6\textdegree{} is implied \rc{III-9.38}. The calculation
+falls 14\,\% short of the measurement. One likely reason: the closed form has no pre-synchronisation phase and assumes
+full cone friction from the first instant; the cone angle and the friction coefficient are both inputs the comparison
+had to infer or assume.
+
+\section{Worked example}
+\label{sec:syncexample}
+
+\begin{workedexample}{Sizing a second-gear synchroniser (\sheet{S09})}
+This is the study guide's example, recomputed (rows III-9.01 to III-9.31). Ratios, shift speed, inertia and target
+time are assumed round numbers; the cone is FZG's EK73 \src{Stockinger 2020}{Table~1, p.248}.
+
+\textbf{Inputs.} First gear 3.5, second 2.0, third 1.4; 1--2 upshift at 5000\,rpm; input-side inertia 0.008\,kg\,m$^2$;
+target 0.25\,s. Cone $d_c = 72.3$\,mm, width 8.0\,mm, $\alpha = 7.5^\circ$. Cone friction 0.10, worst case 0.08;
+chamfer friction 0.10, worst case 0.05; $d_z = 84$\,mm; $\beta_{ch} = 120^\circ$ as a first try. Drag 1.0\,N\,m at the
+input shaft, 2.0\,N\,m at the gear.
+
+\textbf{Speed and inertia.} $\Delta\omega = 112.2$\,rad/s; $J_{\mathrm{red}} = 0.008 \times 2.0^2 = 0.032$\,kg\,m$^2$
+\sheq{S09.1}.
+
+\textbf{Cone torque and force, drag neglected.} $T_c = 0.032 \times 112.2/0.25 = 14.36\unit{N\,m}\,\rc{III-9.04}$, so
+$F_s = 2 \sin 7.5^\circ \times 14.36/(0.10 \times 0.0723) = 519\unit{N}\,\rc{III-9.05}$, with 3973\,N normal to the cone
+\sheq{S09.3}. The double cone needs 268\unit{N}\,\rc{III-9.07}.
+
+\textbf{Blocking.} Nominal $S_b = 1.46\,\rc{III-9.08}$ \sheq{S09.4}. Worst case ($\mu_c = 0.08$, $\mu_z = 0.05$):
+$\mu_{\mathrm{lock}} = 0.0777\,\rc{III-9.09}$, margin 1.03. At $\beta_{ch} = 125^\circ$: $\mu_{\mathrm{lock}} =
+0.0696\,\rc{III-9.10}$, margin 1.15, nominal $S_b$ 1.65. Release: $\tan 7.5^\circ = 0.132$, 1.32 times the design friction.
+
+\textbf{Energy and lining, drag neglected.} $A = \pi \times 72.3 \times 8.0 = 1817$\,mm$^2$;
+$E_s = \tfrac12 \times 0.032 \times 112.2^2 = 201\unit{J}\,\rc{III-9.14}$; $e = 0.111\unit{J/mm^2}\,\rc{III-9.15}$;
+$q = 0.443\unit{W/mm^2}\,\rc{III-9.16}$; mean cone pressure $p_c = 2.19\unit{N/mm^2}\,\rc{III-9.17}$; peak sliding speed
+$v_s = 4.11\unit{m/s}\,\rc{III-9.18}$ at the largest cone diameter; $p_c v_s = 9.0 \times 10^3\,\rc{III-9.56}$\,N/(mm\,s). Against
+\calib{S09}{CAL_S09_p_perm} those are 73\,\%\,\rc{III-9.54}, 82\,\%\,\rc{III-9.55} and 60\,\%\,\rc{III-9.56} of 3\,N/mm$^2$, 5\,m/s and
+15\,000\,N/(mm\,s), while the specific work is 23\,\% over its limit: the single cone is
+energy-limited, not pressure-limited. The input side loses 739\,J of kinetic energy; the cone turns 201\,J into heat
+and the rest goes on to the output.
+
+\textbf{With drag, at 519\,N} \sheq{S09.5}. Upshift: $t_s = 0.219\unit{s}\,\rc{III-9.21}$, $E_s = 177\unit{J}\,\rc{III-9.22}$.
+Downshift 3--2, $\Delta\omega = 78.5$\,rad/s: $t_s = 0.203\unit{s}\,\rc{III-9.24}$, $E_s = 115\unit{J}\,\rc{III-9.25}$. For
+0.25\,s exactly, the upshift needs 446\unit{N}\,\rc{III-9.28} and the downshift 435\unit{N}\,\rc{III-9.29}: the upshift is
+only just the sizing case, and above about 1.08\,N\,m of input-side drag the downshift takes over.
+
+\textbf{Reading the result.} The single cone meets the time with a force of 446 to 519\,N, above the 150 to 400\,N
+\sheet{S09} gives as the range for a car's sleeve force; the double cone's 268\,N is inside it. The single cone's worst-case blocking
+margin is three per cent until the roof angle opens to 125\textdegree, and its specific work is over the most
+conservative published limit. The double cone halves the force and doubles the blocking margin. That is the trade a
+second-gear synchroniser usually ends on.
+\end{workedexample}
+
+\begin{erratum}{four printed slips in synchroniser papers}
+\begin{itemize}
+\item \src{Stockinger 2020}{Table~3, p.250} gives the specific heat as ``kJ/(kg\,K)'' with steel at 540 and carbon at
+1500. Steel is about 0.54\,kJ/(kg\,K); the unit is J/(kg\,K).
+\item \src{Li 2019}{eq.~(2), p.4} writes the cone torque as $\mu F_a R/(2\sin\alpha)$ with $R$ defined as the mean
+cone \emph{radius}. With a radius the torque is $\mu F_a R/\sin\alpha$ (\sheq{S09.3} with $d_c = 2R$); the printed
+form gives half.
+\item \src{Bedmar 2013}{p.33} prints a ``linkage efficiency of 0,6\,\%''. Its code and its fork force,
+$35 \times 0.6 \times 7 = 147$\,N \rc{III-9.37}, use 60\,\%.
+\item \src{Farokhi Nejad and Chiandussi 2017}{pp.234--235} print the analytic error against test as 12\,\% and the
+multibody error as 1.8\,\%; from the paper's own Table~II they are 13.8\,\% and 2.9\,\% \rc{III-9.39}.
+\end{itemize}
+\end{erratum}
+
+\begin{erratum}[the synchroniser study guide]{what changed in the merge}
+The guide, frozen at its September 2026 text, is merged here with these corrections. Its ``free flight''
+is free travel, and its $\mu$, $\mu_D$ and $\beta$ are $\mu_c$, $\mu_z$ and $\beta_{ch}$. Its headline 519\,N
+neglects drag; with the guide's own 2\,N\,m at the gear the upshift needs 446\,N. Its judgement that the example's
+lining loads are ``about 37\,\% of typical-to-high'' rests on a patent the library does not hold; against the one
+quoted limit the library does hold, the specific work is 23\,\% over. Supplier figures it quotes from documents not
+held are left out of this chapter (detent forces, fork tolerances). Three are now held: a triple cone cuts the shift
+force by about 40\,\% against a single cone at the supplier's test conditions \src{INA 2007}{p.14}; brass cones carry
+about 40 grooves per inch and lined ones about 20 \src{INA 2007}{p.12}; and a self-energising truck unit synchronised in
+0.28\,s with a peak shift force of 843\,N, against 0.44\,s and 1686\,N with the mechanism removed, in a validated simulation
+\src{Li 2017}{Table~4, p.13}. Its history and modern-drivetrain sections are dropped; the
+second belongs to \partref{V} and \partref{VII}. Every number in its worked example reproduces.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Input-side inertia reaches the synchroniser multiplied by the square of the gear ratio \sheq{S09.1}, so first
+and second gears set the programme. Keep inertia, speed difference, drag and cone torque at the same shaft.
+\item Cone capacity grows with the sum of cone diameters, 1 : 1.94 : 2.79 for FZG's single, double and triple units.
+\item Evaluate blocking at the lowest credible cone friction \emph{and} the lowest chamfer friction; the roof angle
+then has to open, 120\textdegree{} to 125\textdegree{} in the example, or a second cone added.
+\item Drag shortens an upshift and lowers its slip energy; it lengthens a downshift and raises it \sheq{S09.5}. The
+old $(1 \pm T_{\mathrm{drag}}/T_c)$ form has both signs wrong, by 30\,\% and 26\,\% in the example.
+\item Cold drag can make the downshift the force case, and if it reaches the cone torque the shift does not finish.
+\item Lining friction, not wear, decides the life on FZG's rig; oil temperature cuts it steeply. Published lining
+limits disagree by an order of magnitude; take the limit from the lining supplier with its lining named.
+\end{enumerate}

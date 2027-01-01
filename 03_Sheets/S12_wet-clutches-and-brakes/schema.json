@@ -1,0 +1,744 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S12_wet-clutches-and-brakes/schema.json",
+ "title": "S12 Wet clutches and brakes — transmission design calculation sheet",
+ "version": "0.2.1",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "r_o": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "friction outer radius [mm]",
+     "x-symbol": "r_o"
+    },
+    "r_i": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "friction inner radius [mm]",
+     "x-symbol": "r_i"
+    },
+    "N_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "number of friction plates (input; SPEC v0.6.0 §3, Fable-2 §243)",
+     "x-symbol": "N_p"
+    },
+    "faces_per_plate": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "friction faces per plate, default 2: steel/friction stack with both faces lined (the stack convention); n_f = faces_per_plate N_p is derived and S12.1 uses it",
+     "x-symbol": "–"
+    },
+    "A_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "piston area [mm2]",
+     "x-symbol": "A_p"
+    },
+    "F_spring": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "return-spring preload [N]",
+     "x-symbol": "F_spring"
+    },
+    "r_o_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "apply-chamber outer radius [mm]",
+     "x-symbol": "r_o,p"
+    },
+    "r_i_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "apply-chamber inner radius [mm]",
+     "x-symbol": "r_i,p"
+    },
+    "r_fill": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "free-surface (fill) radius [mm]",
+     "x-symbol": "r_fill"
+    },
+    "balance": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "balance chamber (r_o, r_i, r_fill) [mm]"
+    },
+    "h_gap": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clearance per face [mm]",
+     "x-symbol": "h_gap"
+    },
+    "T_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "element torque [Nm] (S14/S01)",
+     "x-symbol": "T_req"
+    },
+    "p_line": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "line pressure [bar] (S15)",
+     "x-symbol": "p_line"
+    },
+    "omega": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clutch speed [rad/s] (S14)",
+     "x-symbol": "ω_cl"
+    },
+    "Q_fill": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fill flow [L/min] (S15)",
+     "x-symbol": "Q_fill"
+    },
+    "Q_cool": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cooling flow [L/min] (S15)",
+     "x-symbol": "Q_cool"
+    },
+    "events": {
+     "type": "array",
+     "description": "events {T_c, d_omega, t_s} (S02)"
+    },
+    "mu_v": {
+     "type": "array",
+     "description": "measured mu(v) table"
+    },
+    "omega_idle": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "idle-shaft speed [rad/s] (S09, imported)",
+     "x-symbol": "ω_idle shaft"
+    },
+    "p_park": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "parked pressure of an open clutch [bar]",
+     "x-symbol": "p_park"
+    },
+    "application": {
+     "type": "string",
+     "description": "automatic or ev_dht: selects CAL_S12_t_shift (step 9)"
+    },
+    "role": {
+     "type": "string",
+     "description": "slipping, static, coupling_modulating or coupling_locked: selects CAL_S12_pf_max"
+    },
+    "exhaust": {
+     "type": "object",
+     "description": "d_ex_mm exhaust orifice, C_d (S15), step 8"
+    },
+    "T_react": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "torque the one-way clutch reacts at the design torque [Nm] (S14.1 statics), step 10",
+     "x-symbol": "T_react"
+    },
+    "owc_rating": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "supplier rating of the one-way clutch [Nm]; no default, NOT_RUN if empty, step 10",
+     "x-symbol": "—"
+    },
+    "T_c_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "AWD coupling torque demand [Nm] (S01/S08 load-transfer case); no default, step 11, BACKLOG 222",
+     "x-symbol": "T_c,req"
+    },
+    "G": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "ball-ramp or pilot gain (L09-068 pdf pp. 25-26); no default, step 11, BACKLOG 222",
+     "x-symbol": "G"
+    },
+    "thresholds": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "thermal protection thresholds (L09-080 cols 3-4); no default, step 11, BACKLOG 222"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "n_f": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "friction faces, derived: n_f = 2 N_p for a steel/friction stack with both faces lined (the stack convention); S12.1 uses n_f",
+     "x-symbol": "n_f",
+     "x-source": "SPEC v0.6.0 §3; Fable-2 §243",
+     "x-confidence": "High"
+    },
+    "T_c": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "capacity at p_line, hot minimum mu [Nm]",
+     "x-symbol": "T_c",
+     "x-source": "S12.1",
+     "x-confidence": "High"
+    },
+    "S_T": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "safety T_c/T_req",
+     "x-symbol": "S_T",
+     "x-source": "S12.1; CAL_S12_S_T_rule",
+     "x-confidence": "High"
+    },
+    "p_req": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "pressure for T_req [bar] (to S15)",
+     "x-symbol": "p_req",
+     "x-source": "S12.1",
+     "x-confidence": "High"
+    },
+    "n_f_req": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "faces at the facing-pressure limit",
+     "x-symbol": "n_f,req",
+     "x-source": "S12.1",
+     "x-confidence": "High"
+    },
+    "F_cf": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "net centrifugal piston force [N]",
+     "x-symbol": "F_cf",
+     "x-source": "S12.2 (RULINGS §112c)",
+     "x-confidence": "High"
+    },
+    "p_kiss": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "kiss pressure [bar]",
+     "x-symbol": "p_kiss",
+     "x-source": "S12.3",
+     "x-confidence": "High"
+    },
+    "V_fill": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "fill volume [cm3]",
+     "x-symbol": "V_fill",
+     "x-source": "S12.3",
+     "x-confidence": "High"
+    },
+    "t_fill": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "fill time [s]",
+     "x-symbol": "t_fill",
+     "x-source": "S12.3",
+     "x-confidence": "High"
+    },
+    "parked_ok": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "p_park + p_cf < p_kiss",
+     "x-symbol": "p_park",
+     "x-source": "S12.3 (RULINGS §113c); L02-057 p. 92",
+     "x-confidence": "High"
+    },
+    "E": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "slip energy per event [J]",
+     "x-symbol": "E_s",
+     "x-source": "step 4 (RULINGS §98c)",
+     "x-confidence": "High"
+    },
+    "e": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "specific energy [J/mm2]",
+     "x-symbol": "e",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "q": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "specific power [W/mm2]",
+     "x-symbol": "q_A",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "dT_bulk": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "bulk steel-plate rise [K]",
+     "x-symbol": "ΔT_bulk",
+     "x-source": "S12.4",
+     "x-confidence": "Medium-high"
+    },
+    "dT_surf": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "surface flash rise [K]",
+     "x-symbol": "ΔT_surf",
+     "x-source": "S12.4",
+     "x-confidence": "Medium-high"
+    },
+    "T_drag": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "open-clutch drag [Nm] (to S18)",
+     "x-symbol": "T_drag",
+     "x-source": "S12.5 Yuan form via L02-007",
+     "x-confidence": "Medium"
+    },
+    "friction_ok": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "end-point test mu_d >= mu_s (governs); slope screen secondary",
+     "x-symbol": "dμ/dv",
+     "x-source": "S12.6 (RULINGS §113b); L02-024",
+     "x-confidence": "High"
+    },
+    "shift_event": {
+     "type": "object",
+     "description": "t_fill, t_tp (jerk-bounded, S12.7 with i_fd eta_fd), t_ip (= CAL_S12_t_shift by application or from T_c,ip), T_c,ip, T_e,red, E_shift = 1/2 T_c dw_0 (t_tp + t_ip), both jerks (S12.7 is the acceptance quantity) [s, Nm, J, m/s3]",
+     "x-source": "step 9, S12.7-S12.10 (round 8 §183, round 7 §157(a))",
+     "x-confidence": "Medium-high"
+    },
+    "p_f": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "facing pressure at p_line [MPa]",
+     "x-symbol": "p_f",
+     "x-source": "S12.1",
+     "x-confidence": "High"
+    },
+    "pf_ok": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "p_f within the role's CAL_S12_pf_max",
+     "x-symbol": "p_f,max",
+     "x-source": "S12.1, §6",
+     "x-confidence": "High"
+    },
+    "F_cf_over_spring": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "F_cf at n_max over F_spring",
+     "x-symbol": "F_cf",
+     "x-source": "step 2",
+     "x-confidence": "High"
+    },
+    "s_kiss": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "stroke to the kiss point [mm]",
+     "x-symbol": "s_kiss",
+     "x-source": "S12.3",
+     "x-confidence": "High"
+    },
+    "E_cum": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "cumulative slip energy over CAL_S12_launches_life [J] (S25)",
+     "x-symbol": "E_s",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "T_peak": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "peak steel-plate temperature [degC]",
+     "x-symbol": "T_steel",
+     "x-source": "S12.4",
+     "x-confidence": "Medium-high"
+    },
+    "omega_peak": {
+     "type": "object",
+     "description": "drag-peak speeds: Yuan onset and Leister at Q* = CAL_S12_Qstar_crit [rad/s, rpm]",
+     "x-source": "S12.5 (§129, §157(b)); L02-019 eq. 36",
+     "x-confidence": "Medium"
+    },
+    "friction_status": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "end-point status PASS, INFO or FAIL (mu_d/mu_s >= 1.0, 0.95-1.0, < 0.95)",
+     "x-symbol": "μ_d/μ_s",
+     "x-source": "S12.6 (§124(c))",
+     "x-confidence": "High"
+    },
+    "spline_p": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "plate-spline tooth pressure [MPa]",
+     "x-symbol": "p_ch",
+     "x-source": "step 7 (S06.5 form)",
+     "x-confidence": "High"
+    },
+    "coning_ok": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "dT_plate <= CAL_S12_buckling",
+     "x-symbol": "ΔT_plate",
+     "x-source": "step 7",
+     "x-confidence": "High"
+    },
+    "t_release": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "release time from the spring and the exhaust orifice, preload only [s]",
+     "x-symbol": "t_release",
+     "x-source": "step 8, builder reading (BACKLOG)",
+     "x-confidence": "Medium"
+    },
+    "residual_trap_ok": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "p_cf below the spring pressure with the line exhausted",
+     "x-symbol": "p_cf",
+     "x-source": "step 8, builder reading (BACKLOG)",
+     "x-confidence": "Medium"
+    },
+    "owc": {
+     "type": "object",
+     "description": "OWC demand against the entered rating; status NOT_RUN without a rating [Nm]",
+     "x-source": "step 10 (round 8 §183)",
+     "x-confidence": "Medium"
+    },
+    "awd": {
+     "type": "object",
+     "description": "AWD coupling step: inputs echoed, status NOT_RUN until BACKLOG 222 is answered",
+     "x-source": "step 11 (Fable 203(c))",
+     "x-confidence": "Low"
+    },
+    "spring_in_band": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "preload in 150-2,700 N (INFO)",
+     "x-symbol": "F_spring",
+     "x-source": "RULINGS §112e",
+     "x-confidence": "High"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S12_mu_d",
+   "default": {
+    "paper": 0.12,
+    "paper_hot_min": 0.1,
+    "carbon": 0.1
+   },
+   "unit": "-",
+   "basis": "literature (SPEC §6)",
+   "fills_with": "SAE No. 2 test in the programme fluid",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_mu_v_table",
+   "default": [
+    [
+     0.0,
+     0.12
+    ],
+    [
+     3.0,
+     0.12
+    ]
+   ],
+   "unit": "m/s, -",
+   "basis": "flat 0.12 (SPEC §6)",
+   "fills_with": "LVFA (low-velocity friction) test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_dmu_dv_min",
+   "default": 0.0,
+   "unit": "s/m",
+   "basis": "stability requirement, no damping credit (SPEC v0.2; Rev A -0.005 withdrawn)",
+   "fills_with": "LVFA slope at operating temperature",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_pf_max",
+   "default": {
+    "slipping": 1.0,
+    "static": 2.5,
+    "coupling_modulating": 1.2,
+    "coupling_locked": 2.0
+   },
+   "unit": "MPa",
+   "basis": "supplier ranges (SPEC §6); coupling role Low, basis the AWD guide's example (Fable 203(a))",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_e_q_limits",
+   "default": {
+    "e": 1.5,
+    "q": 1.5
+   },
+   "unit": "J/mm2, W/mm2",
+   "basis": "supplier/literature, paper (SPEC §6)",
+   "fills_with": "clutch rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_eta_steel",
+   "default": 0.9,
+   "unit": "-",
+   "basis": "thermal literature, paper facings (SPEC §6)",
+   "fills_with": "thermocouple plate test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_h_oil",
+   "default": 2000.0,
+   "unit": "W/m2K",
+   "basis": "SPEC §6: 1,000-3,000 W/m2K at 5 L/min, mid value",
+   "fills_with": "rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_drag_coeffs",
+   "default": {
+    "groove_area_ratio": 1.0,
+    "mist": 0.0,
+    "mist_viscosity_ratio": 0.0011111111111111111
+   },
+   "unit": "-",
+   "basis": "Yuan-model defaults (SPEC §6): plain plates (gamma = A_ng/A_tot = 1, L02-007 eq. 2.49), mist term off (Shoaib's extension; 1/900 viscosity ratio from L02-007 p. 15 when on)",
+   "fills_with": "drag rig per pack",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_S_T_rule",
+   "default": {
+    "S_T": 1.3,
+    "mu": 0.1
+   },
+   "unit": "-",
+   "basis": "practice; at p_line with the hot minimum mu (SPEC v0.4)",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_T_steel_max",
+   "default": 250.0,
+   "unit": "degC",
+   "basis": "practice (RULINGS round 5 §98a); feeds the step-4 thermal screen",
+   "fills_with": "supplier/clutch rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_launches_life",
+   "default": 300000,
+   "unit": "-",
+   "basis": "from S02 (SPEC step 4); stand-in value = S02 SPEC step 6 typical lifetime launches until a programme S02 run is wired",
+   "fills_with": "S02 duty cycle of the programme",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_buckling",
+   "default": 100.0,
+   "unit": "K",
+   "basis": "steel-plate coning screen: temperature difference across the plate <= 100 K (practice, RULINGS §98a)",
+   "fills_with": "plate coning/buckling test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_jerk_max",
+   "default": 8.0,
+   "unit": "m/s3",
+   "basis": "practice, band 5-10 m/s3 (RULINGS round 6 §124b)",
+   "fills_with": "seat-rail accelerometer",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_t_shift",
+   "default": {
+    "automatic": 0.4,
+    "ev_dht": 0.15
+   },
+   "unit": "s",
+   "basis": "target inertia-phase time: automatic band 0.3-0.6 s (RULINGS round 6 §124b); EV/DHT band 0.10-0.21 s, default 0.15 s, Medium (L10-017 Table 1; Fable 193(a))",
+   "fills_with": "shift-quality measurement",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_Qstar_crit",
+   "default": 0.15707963267948966,
+   "unit": "-",
+   "basis": "Leister's aeration-onset value of Q* (L02-019 eq. 36, pp. 12-13); the drag-peak speed is where Q* = Q*_crit; L02-052 implies 0.23-0.31, the logged FAIL stays with its cause (RULINGS round 7 §157(b), §173(b))",
+   "fills_with": "the digitised L02-052 peak",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S12_F_seal",
+   "default": 0.0,
+   "unit": "N",
+   "basis": "S12.3 seal friction: no held value; 0 = kiss pressure from the spring only",
+   "fills_with": "kiss-point measurement",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S12_steel_props",
+   "default": {
+    "k": 46.0,
+    "rho": 7850.0,
+    "c_p": 460.0
+   },
+   "unit": "W/mK, kg/m3, J/kgK",
+   "basis": "plain carbon steel handbook values (c_p 460 J/kgK as in the AWD guide §9)",
+   "fills_with": "plate material data sheet",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S12_rho_oil",
+   "default": 850.0,
+   "unit": "kg/m3",
+   "basis": "hot ATF (SPEC step 2: ~850)",
+   "fills_with": "S20 fluid data",
+   "added_by_builder": true
+  }
+ ]
+}

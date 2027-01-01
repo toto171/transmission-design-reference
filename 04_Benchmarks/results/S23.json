@@ -1,0 +1,402 @@
+{
+ "sheet": "S23",
+ "runs": [
+  {
+   "benchmark": "B1/B3/B5/B6",
+   "application": "backlash spec 0.10-0.20 mm reproduced from a cd25-type allowance with Q6 position tolerances (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "backlash spec 0.10-0.20 mm reproduced from a cd25-type allowance with Q6 position tolerances (SPEC §7)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "the DIN 3967 cd25 allowances are not held (BACKLOG); the case uses illustrative allowances, so the band is reported INFO only"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S23",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B1/B3/B5/B6",
+   "application": "service-manual shim ranges and preload specs for axles (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "service-manual shim ranges and preload specs for axles (SPEC §7)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held manual lists the housing/bearing tolerances of its carrier loop"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S23",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B1/B3/B5/B6 stand-in",
+   "application": "carrier shim range and classes (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "differential-carrier taper pair, die-cast tolerances (as-cast ±200 µm mid-band, S24 text): worst-case shim range in 1-2 mm (SPEC §7)",
+     "ours": 0.8,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1.0, 2.0]",
+     "status": "FAIL",
+     "note": "800 µm, 16 classes at 0.05 mm; the loop is a stand-in (not a service manual): contributors ±200 as-cast, 2 × ±25 faces, ±50 carrier, 2 × T +100/0 (L07-051 class N)"
+    },
+    {
+     "name": "... classes 20-40 at 0.05 mm steps (SPEC §7)",
+     "ours": 16,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[20, 40]",
+     "status": "FAIL",
+     "note": "worst-case column"
+    },
+    {
+     "name": "statistical (MC P1/P99) shim classes",
+     "ours": 10,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "486 µm range"
+    }
+   ],
+   "status": "FAIL",
+   "sheet": "S23",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "ISO 286 j, J, p, P",
+   "application": "table check of the tabulated deviations (j5/j6, J6/J7, p; ranges 18-180 mm)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "table check of the tabulated deviations (j5/j6, J6/J7, p; ranges 18-180 mm)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held catalogue page was resolved to cite; CAL_S23_iso286_tables stays unverified"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S23",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "missions",
+   "application": "illustrative case figures",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "backlash band cold j_n [mm]: min / max",
+     "ours": 0.013602976573379777,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "0.0136-0.2264 mm with illustrative allowances −40/−80 µm per gear, ±25 µm positions and F_r 15 µm per gear; hot 0.0640-0.2768 mm (S19 temperatures)"
+    },
+    {
+     "name": "backlash band cold j_bn [mm]: min / max",
+     "ours": 0.01278261670672856,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "0.0128-0.2127 mm; hot 0.0601-0.2601 mm"
+    },
+    {
+     "name": "backlash band cold j_t,w [mm]: min / max",
+     "ours": 0.013602976573379777,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "0.0136-0.2264 mm; hot 0.0640-0.2768 mm (spur pair, α_wt = α_n: j_t,w = j_n)"
+    },
+    {
+     "name": "f_ma,rss / f_ma,wc [µm over b]",
+     "ours": 12.727922061357855,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "wc 24.0"
+    },
+    {
+     "name": "capability flags",
+     "ours": 4,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "bore-to-bore length (carrier loop): marginal; face position: marginal; carrier width: ok; bearing seat size 90 H7/J6: marginal; centre distance: marginal; carrier loop total (±): ok"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S23",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S23.1-S23.3 table values, hand values and SPEC §8 acceptance checks",
+   "inputs": {
+    "tables": {
+     "value": "ISO 286-1 Tables 1-3",
+     "unit": "µm",
+     "source": "bearing catalogues, collection 07 (page IDs not resolved)",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "IT5/IT6/IT7 for 18-30 mm against ISO 286-1 Table 1 (9, 13, 21) [max |Δ| µm]",
+     "ours": 0.15162666445750617,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "SPEC §8 and §7 (within 1 µm): 9.15, 13.07, 20.92"
+    },
+    {
+     "name": "IT5/IT6/IT7 for 30-50 mm against ISO 286-1 Table 1 (11, 16, 25) [max |Δ| µm]",
+     "ours": 0.38757000364806515,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "SPEC §8 and §7 (within 1 µm): 10.93, 15.61, 24.98"
+    },
+    {
+     "name": "IT5/IT6/IT7 for 120-180 mm against ISO 286-1 Table 1 (18, 25, 40) [max |Δ| µm]",
+     "ours": 0.34782743263359706,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "SPEC §8 and §7 (within 1 µm): 17.65, 25.22, 40.35"
+    },
+    {
+     "name": "k6 at 30-50 mm: deviations (+18, +2) µm [max |Δ| µm]",
+     "ours": 0.35755244875057457,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (+17.64, +2.03)"
+    },
+    {
+     "name": "m6 at 30-50 mm: deviations (+25, +9) µm [max |Δ| µm]",
+     "ours": 0.3674579978111616,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (+24.98, +9.37)"
+    },
+    {
+     "name": "n6 at 30-50 mm: deviations (+33, +17) µm [max |Δ| µm]",
+     "ours": 0.33426846287710177,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (+32.95, +17.33)"
+    },
+    {
+     "name": "K6 at 30-50 mm: deviations (+3, -13) µm [max |Δ| µm]",
+     "ours": 0.34628855599191155,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (+2.65, -12.96)"
+    },
+    {
+     "name": "K7 at 30-50 mm: deviations (+7, -18) µm [max |Δ| µm]",
+     "ours": 0.35755244875057457,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (+7.34, -17.64)"
+    },
+    {
+     "name": "M6 at 30-50 mm: deviations (-4, -20) µm [max |Δ| µm]",
+     "ours": 0.6837289989055808,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (-4.68, -20.30)"
+    },
+    {
+     "name": "N6 at 30-50 mm: deviations (-12, -28) µm [max |Δ| µm]",
+     "ours": 0.650539463971521,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (-12.65, -28.26)"
+    },
+    {
+     "name": "H7 at 30-50 mm: deviations (+25, +0) µm [max |Δ| µm]",
+     "ours": 0.020112005836903535,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours (+24.98, +0.00)"
+    },
+    {
+     "name": "H7/k5 at 50 mm: H7 +25/0, k5 +13/+2 [max |Δ| µm] (SPEC §7)",
+     "ours": 0.0412814476561536,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1.0]",
+     "status": "PASS",
+     "note": "ours H7 +24.98/+0.00, k5 +12.96/+2.03"
+    },
+    {
+     "name": "thermal centre-distance growth, a = 80 mm, ΔT = 100 K: 88 µm (SPEC step 4)",
+     "ours": 88.0,
+     "public": 88.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "(23e-6 − 12e-6) × 80 × 100 × 1000"
+    },
+    {
+     "name": "hot backlash gain j_t = 2 Δa_th tan 20° ≈ 64 µm (SPEC step 4)",
+     "ours": 64.05876123085162,
+     "public": 64.0,
+     "deviation": 0.0009,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "64.06 by hand"
+    },
+    {
+     "name": "zero tolerances: j_n from the tooth-thickness allowances only, Σ|E_sn| = 80 µm (SPEC §8, S23.3 v0.2.5)",
+     "ours": 80.00000000000001,
+     "public": 80.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "no division by cos α_n (fable-4 §279); v0.1.0 gave 80/cos 20° = 85.13 µm"
+    },
+    {
+     "name": "j_t,w hot − cold with zero allowances, a = 80 mm, ΔT = 100 K, α_wt 20°: 2 Δa_th tan 20° = 64.06 µm (step 4, §4 j_t row)",
+     "ours": 64.05876123085162,
+     "public": 64.05876123085162,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S23.3 helical hand value: j_n = Σ|E_sn| + 2 Δa sin α_wt cos β_b/cos α_n (β_b 18°, α_wt 21.5°, Δa 30, E −40/−60 µm)",
+     "ours": 122.25600407172236,
+     "public": 122.25600407172234,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "j_n 122.256, j_bn 114.883, j_t,w 129.829 µm"
+    },
+    {
+     "name": "... j_t,w = j_bn/(cos α_wt cos β_b) (L07-014 p. 392, round 12 §289)",
+     "ours": 129.82902201710723,
+     "public": 129.8290220171072,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S23.3 j_bn equals S03.9 j_bn (S03 geometry(), z 23/51, m_n 2, β 25°, a 83 mm, Δa 35 µm, E −45/−65 µm)",
+     "ours": 129.59339287116188,
+     "public": 129.59339287116188,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "S03 129.5934 µm; α_wt 24.0948°, α_t 21.8802°"
+    },
+    {
+     "name": "symmetric normal stack: WC ≥ RSS ≥ (P99 − P1)/2 (SPEC §8)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "WC 250.0, RSS 111.8, MC 86.8 µm"
+    },
+    {
+     "name": "RSS of five equal ±50 µm contributors = 50 √5 = 111.8 µm",
+     "ours": 111.80339887498948,
+     "public": 111.80339887498948,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "shim classes = range / step rounded up: 975 µm / 50 µm = 20 (SPEC §8)",
+     "ours": 20,
+     "public": 20,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": "19.5 rounds up"
+    },
+    {
+     "name": "exact multiple does not round up: 1,000 µm / 50 µm = 20",
+     "ours": 20,
+     "public": 20,
+     "deviation": 0.0,
+     "tolerance": "±0 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "thermal fit sign: Al housing grows, the outer fit loosens hot (c_min 120 °C > c_min 20 °C > c_min −30 °C) (SPEC §8)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "f_ma,rss = √(3² + 8² + 8² + 5²) = 12.73; f_ma,wc = 24 µm (S23.2, hand)",
+     "ours": 12.727922061357855,
+     "public": 12.727922061357855,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S23",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

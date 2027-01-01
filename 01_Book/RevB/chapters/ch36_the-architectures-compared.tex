@@ -1,0 +1,117 @@
+% Chapter 36 -- The architectures compared, and what electrification does to each (the synthesis chapter)
+% New in Revision B; the synthesis chapter Revision A promised (ch01, front/howto.tex). Lane B, 2026-11-07, round 10 stage 3.
+% Evidence: 05_Evidence/PartX/ch36_notes.md; rows in tools/partX_checks/ch36_bookrows.py (X-36.01 upward).
+% Reuses the row ids of Parts VII, IX and X where it repeats a number; new sources: L12-012 (EPA Trends 2025) only.
+% Round 12 [B], 2026-11-08: S25, S26 and S27 built (v0.1.0); S27 is a register with no computed values, cited here by its row ids
+% (TRD-, OQ-, GAP-; mapping in 03_Sheets/S27_technology-roadmap-tracker/CHANGES.md, BACKLOG 295). No \pend in this chapter.
+% Round 12 release pass [B], 2026-11-08: synthesis review applied (BACKLOG 318; ERRATA 2026-11-08 on L04-060 p. 86); CHANGES_PartX.md R12-X-12 to 18.
+\chapter{The architectures compared, and what electrification does to each}
+\label{ch:synthesis}
+
+Give a power-split hybrid four fixed gears behind its ring gear and it needs 80\,kW of electric machines instead of 190\,kW to meet the same C-segment requirements \src{MDPI-Vehicles-DHT}{Fig.~10, p.112; p.113}, \rc{X-36.01} 42\,\% of it. That result, from Chapter~\ref{ch:dht}, is the shortest statement of what electrification does to a transmission. With an engine, a ratio places the engine's narrow band of good operation on the road speed the car needs; that was Part~\ref{part:I}'s starting point. With a machine, a ratio buys machine size. Electrification has not removed the ratio problem. It has moved it into the cost and mass of the motor and inverter, and the gearbox now has to earn its own mass and losses against those.
+
+This chapter is the synthesis that Part~\ref{part:I} promised. It sets the architectures of Parts~III to IX side by side on what each uses to change ratio, what it launches with, and what the benchmark packs say it weighs, then follows each through electrification. It ends on what the reference does not yet settle. Every number in it is in an earlier chapter, with that chapter's source, or comes from \sheet{S27}'s register or from the one new document read here, the US EPA's Automotive Trends report for model year 2024 \src{EPA Trends 2025}{pp.~77--79}. The fleet statements are also rows of \sheet{S27}'s register, and the text names the row.
+
+\section{Seven answers to one problem}
+\label{sec:synanswers}
+
+Each architecture answers the same question, how to change the ratio and how to start from rest, with a different element, and pays for it somewhere else. Table~\ref{tab:synarch} lists them with their benchmark unit and the torque density of Chapter~\ref{ch:benchband}, each on its own basis.
+
+\begin{table}[h]
+\centering\small
+\caption{The architectures of this reference. Densities from Table~\ref{tab:bbdens}, on the basis stated there; they compare within a row, not across rows.}
+\label{tab:synarch}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.2\textwidth}p{0.15\textwidth}p{0.2\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Architecture & Ratio changed by & Launch element & $\rho_T$ (N\,m/kg), pack & Chapters \\
+\midrule
+Manual (B1, B2) & sleeve and synchroniser, by the driver & dry clutch & 8.8--13.3, input, wet (B1) & Part~\ref{part:III} \\
+Converter automatic (B3, B4) & clutches and brakes on planetary sets, under load & torque converter & 8.05 (B3), 8.19 (B4), input & Part~\ref{part:IV} \\
+Dual clutch (B5, B6) & two clutches over preselected layshafts & one of the two clutches & 3.91, input, wet (B5, Low) & Part~\ref{part:V} \\
+Belt CVT (B7) & pulley radii, continuously & torque converter & 2.66, input, wet with converter & Part~\ref{part:VI} \\
+Power-split eCVT (B8) & machine speed on one planetary set & none (the machines) & no rating; transaxle 78.4\,kg & Ch.~\ref{ch:powersplit} \\
+EV reducer and two-speed (B9, B10) & none, or a dog or clutch shift & none (the motor) & 40.3, axle, 3-in-1 (B9) & Part~\ref{part:VII} \\
+Racing sequential (B13) & dogs on a barrel, with a torque cut & racing clutch & 10.5--14.8, input & Part~\ref{part:IX} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three costs run through the parts. The first is the launch. A converter multiplies torque at stall by about two, and removing it, as a dual clutch does, gives up that multiplication and puts the launch energy into a clutch (Chapter~\ref{ch:dctarch}, \src{Li and Sunden 2016}{p.18}). The second is the shift under load. A planetary automatic and a dual clutch hand the torque from one friction element to another, a manual and a sequential interrupt it, and a seamless sequential keeps it on at a price: on Chapter~\ref{ch:dogs}'s shift the dog's peak rises from \rc{IX-31.01} 944 to \rc{IX-31.07} 1544\,N\,m (Chapter~\ref{ch:seamless}). The third is the losses of whatever holds the ratio when nothing is changing, the open clutches and the pump of an automatic, the clamping of a belt. Part~\ref{part:VI} and \sheet{S18} carry those.
+
+\begin{keyidea}{A ratio buys an operating point, or a machine}
+Behind an engine, the number of ratios is set by how narrow the engine's good band is and how wide the car's speed range is. Behind a traction machine whose speed range is wide, one ratio can do: the Model~3 rear unit runs one reduction of 9.04 to a motor limit of 18\,100\,rpm, and its controller, not its gearbox, limits the launch (Chapter~\ref{ch:evreducer}). A second ratio then has to pay for itself by shrinking the machine or by moving it to a better part of its map, and the answer depends on which of the two the design is allowed to do.
+\end{keyidea}
+
+\section{What electrification does to each}
+\label{sec:synelectric}
+
+The US fleet of model year 2024 shows where each architecture stands. Diesel engines were mostly paired with a ten-speed automatic with lock-up, gasoline engines with everything from CVTs to ten-speeds, mild hybrids most often with an eight- or nine-speed, strong hybrids most often with a hybrid CVT, plug-in hybrids with conventional automatics, CVTs and single speeds, and battery-electric vehicles with a single speed, ``however, a limited number of high-performance EVs do have a 2-speed transmission''. Manual transmissions were in almost 35\,\% of new vehicles in 1980 and have been below 1\,\% of production since model year 2021 \src{EPA Trends 2025}{pp.~77--79}. By speed count, six-speed transmissions peaked at 60\,\% of production in model year 2013 and were down to 8\,\% by 2024, when eight-speeds were the largest group at 33\,\% \src{EPA Trends 2025}{p.~76}. \sheet{S27} holds these as rows TRD-001 (speed counts), TRD-002 (pairings), TRD-003 (manuals) and TRD-006 (single- and two-speed EVs). They are US figures. For India the register holds two statements, both in row TRD-010: the CAFE 2027 draft's credit for a six-speed or higher transmission, and an ICCT note that names automated manual and continuously variable transmissions among the near-term efficiency measures \srcs{ICCT India 2026, L13-029, p.~7}. No held source gives the Indian split, and the register records it as gap GAP-04.
+
+\emph{The converter automatic} survives the first step: in the EPA data a mild hybrid is most often paired with an eight- or nine-speed. The gearset and its rating chain are those of Part~\ref{part:IV}; what the machine does to the converter and the launch is not in the material read for this chapter.
+
+\emph{The dual clutch} gains a machine on one input shaft, and the machine takes over the job the synchroniser did. Piracha's hybrid DCT makes the speed change with the machine and keeps the synchroniser for the cases where the battery cannot supply the power, at low temperature \src{Piracha 2024}{p.9}. Chapter~\ref{ch:twospeed} shows why: a synchroniser that slowed a traction rotor alone would turn about \rc{VII-23.104} 160 times the energy of a passenger-car shift into heat.
+
+\emph{The manual} has nearly gone from the US fleet. Its problem has not: matching the speeds of two shafts before teeth engage is exactly the motor-synchronised dog of a two-speed EV, \sheet{S10} step~9, and the open items there, ramp durations, the engagement depth and the dog alignment, are the synchroniser's old questions asked of a motor (Chapters~\ref{ch:twospeed} and~\ref{ch:dogs}).
+
+\emph{The power split} is the strong hybrid's transmission in the EPA data. Chapter~\ref{ch:dht} shows its weakness: one fixed path from a machine to the wheels makes the machines carry both the top speed and the low-speed traction, which costs 1.9 to 2.7 times the engine's power in machines against 0.6 to 0.8 for the concepts with several ratios \src{MDPI-Vehicles-DHT}{Fig.~10, p.112}. That is the argument for the multi-speed DHT.
+
+\emph{The belt CVT} has no electrified role in the material read for this chapter. The EPA keeps hybrid CVTs in a category of their own because they ``are generally very different mechanically from traditional CVTs'' \src{EPA Trends 2025}{p.~76}. Part~\ref{part:VI} treats the variator on its own terms.
+
+\emph{The EV reducer} is the end of the line for most battery-electric cars, and the two-speed the exception at the performance end, as the EPA reports and pack B10 shows. Its gearbox questions move from ratio count to speed and noise: bearings at motor speeds, and gear whine that the engine no longer masks, because that masking noise ``vanishes completely in the case of an electric driveline'' \src{Mueller and Gorgels 2023}{p.58} (Chapter~\ref{ch:evbearnvh}).
+
+\begin{conflict}{does an electric car need a second ratio?}
+The sources answer different questions.
+
+\emph{Same motor, measured car.} Rosenberger's Taycan study, read in Chapter~\ref{ch:twospeed}: on the WLTC the two-speed's extra mass costs about \rc{VII-23.66} 1.0\,\% more energy than the second ratio saves; on the HWFET the ratio's 3.11\,\% exceeds a WLTC-sized mass penalty by \rc{VII-23.95} 1.8\,\% \src{Rosenberger 2025}{pp.~20--22}. That comparison is this book's reading of two different calculations in the paper.
+
+\emph{Downsized motor, simulated car.} Eaton's DOE report also simulated a passenger car, a BYD e6 of 2380\,kg with a 90\,kW motor. A motor of the same power and half the torque, 225 instead of 450\,N\,m, behind a two-speed with a final drive of 3.5 and a first gear of 2.2, cut motor losses by 45\,\% and saved 9\,\% of energy, because the transmission's losses took the rest \src{Eaton/DOE final report}{pp.85--86}. The car accelerated worse than the baseline. The report names cost and weight among the benefits of downsizing and quantifies neither. In the DHT benchmark, ratios more than halve the installed machine power \src{MDPI-Vehicles-DHT}{Fig.~10, p.112; p.113}.
+
+\emph{Fleet.} Volume EVs are single-speed, and two-speeds are confined to a few high-performance cars \src{EPA Trends 2025}{p.~78}.
+
+The three agree once the question is fixed. With the motor held, a second ratio is worth a percent or two either way, depending on the cycle, and does not pay for its mass on a gentle one. With the motor allowed to shrink, the ratio buys machine size: 80 instead of 190\,kW of machines in the DHT benchmark, and 9\,\% of energy at half the motor torque in Eaton's simulated car, which gave up acceleration to get it. No held source puts a price on the smaller machine. A programme should decide which question it is asking before it runs \sheet{S17}: compare at equal machine, then at equal performance with the machine resized, and cost both with \sheet{S26}.
+\end{conflict}
+
+\begin{workedexample}{reading the fleet against the benchmark set}
+\emph{Data.} The charter's benchmark set B1--B13 (charter~\S5) and the EPA's model year 2024 pairings \src{EPA Trends 2025}{pp.~77--79}.
+
+\emph{Step 1, coverage.} The EPA's categories, ten-speed lock-up automatics (B4), eight-speeds (B3), CVTs (B7), hybrid CVTs (B8), single speeds (B9), two-speeds (B10) and manuals (B1, B2), each have a benchmark. Dual clutches appear only as ``a small number of non-lockup transmissions (likely DCTs)'': the EPA does not identify them (p.~78). B5 and B6 rest on supplier and press data, not on fleet data, and \sheet{S27} records the US DCT share as gap GAP-01 (row TRD-004).
+
+\emph{Step 2, what is missing.} The DHT with several fixed ratios has no benchmark unit, and neither has the P2 hybrid. In Chapter~\ref{ch:dht}'s benchmark the two need the same installed machine power in the C and D segments, 80 and 100\,kW, and the P2 hybrid needs less in the E segment, 140 against 170\,kW (Table~\ref{tab:dhtpower}): ``in all segments, the P2 HEV requires the lowest total electrical power'' \src{MDPI-Vehicles-DHT}{p.114}. Chapter~\ref{ch:dht} works from simulations and a teardown of a production hybrid. No multi-speed heavy-duty truck or bus transmission is benchmarked either.
+
+\emph{Reading.} The benchmark set fits the US fleet of 2024 and leaves out the two architectures the electrification argument points to, the multi-speed DHT and the P2 hybrid. \sheet{S27} now carries the gap as open question OQ-001, ``add a multi-speed DHT benchmark (a B-code at v1.1)?'', owned by the reasoning agent and due for review on 8 November 2027, beside the DHT result as row TRD-009 (BACKLOG~265).
+\end{workedexample}
+
+\section{What the register has to carry}
+\label{sec:synregister}
+
+\sheet{S27} is the dated register behind statements like those above: trends per architecture with their leaders and years, the standards each sheet implements against the editions in force, the regulation calendar that sets the cycles and targets, a patent watch and the open questions, each row with a date, a source ID and a confidence tag (\sheet{S27} \S5). It has no calculation and no calibration marks. Its value is the diff: a refinement pass reads what changed since the last version before it reads anything else. Version 0.1.0 holds 137 rows: 10 trends, 14 regulations, 9 target periods across India, the EU, the US and China, 3 patents, 8 open questions and 93 pairs of sheet and standard, with 16 declared gaps. The standards rows include JASO M349, MIL-HDBK-338B, MIL-STD-1629A, the AIAG-VDA FMEA handbook and the API GL-4 and GL-5 gear-oil categories. JASO M349 and the two API categories still have no held text and no edition (BACKLOG~315). The fleet split of this section, the US pairing of 2024, is its row TRD-002, and it will be out of date by the next EPA report. Regulation rows are never overwritten: the Indian CAFE 2027 draft stays a draft, with its later history added to the row. The current edition of each standard is left blank, because the ISO, DIN, AGMA and SAE catalogues could not be reached when the register was built, and the register says so instead of guessing.
+
+\begin{erratum}[the S27 specification]{example rows without sources}
+\sheet{S27} \S5 requires each trend row to cite at least one source ID, ``no figure without a source''. The first example row the same step says the register must contain carries figures and no ID: ``speed counts plateaued (8--10 AT, 7--8 DCT)''.
+
+The register as built does not copy the example. \sheet{S27} v0.1.0 writes rows TRD-001 to TRD-004 from the EPA report, an ICCT note and packs B5 and B6, and TRD-001 gives the shares quoted above instead of a plateau. The DCT figure has no source: automaker submissions to the EPA do not identify DCTs, the report calls the non-lock-up category ``likely DCTs'' \src{EPA Trends 2025}{p.~78}, and the register records the share as gap GAP-01. The Indian example fared worse than the first draft of this chapter said. The SIAM data it points to is not held: the SIAM annual report in collection~13 has no transmission table and SIAM's statistical profile is cited, not held, so row TRD-010 states the CAFE 2027 draft's six-speed credit and the ICCT note naming AMTs and CVTs, and the share is gap GAP-04. The erratum is closed for the register; the example wording stays in the specification text, ruled ``as built'' (BACKLOG~265, 295).
+\end{erratum}
+
+\section{What this reference does not settle}
+\label{sec:synopen}
+
+All four sheets of this part are built and reviewed: \sheet{S02} at v0.4.6, and \sheet{S25}, \sheet{S26} and \sheet{S27} at v0.1.0. The review of Parts~VI to XI is deferred to v1.1, except for this chapter, which was reviewed for v1.0. The open questions that most limit a design decision are these.
+
+A validation plan's sample sizes rest on Weibull shapes that are calibration marks, and the one held gear fit says the failure-free life is not zero (Chapter~\ref{ch:dvp}, BACKLOG~259). \sheet{S25} keeps $t_0$ = 0, and its own rig-time check on the reference car fails for a bending-only compression.
+
+A torque density or a cost compares two designs only on one basis, and the packs do not share one (Chapter~\ref{ch:benchband}). \sheet{S26} now enforces that: it places a design only within the group that shares its class, torque basis and mass basis.
+
+The cost the public studies give is an increment against a predecessor, not a price. \sheet{S26} reproduces the US increment of the 8HP70 over the 6HP28 to the cent, but no held report gives the part masses that would test its bottom-up mass.
+
+Whether a second ratio pays in an electric drive depends on whether the machine is resized, and the reference holds no benchmark for the multi-speed DHT or the P2 hybrid that would test it (\sheet{S27} OQ-001). Start the next pass there.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Behind an engine a ratio places the engine's operating point; behind a traction machine it buys machine size. A four-speed behind a power-split hybrid cuts the machines from 190 to 80\,kW.
+\item The architectures differ in what changes the ratio and what launches the car; their pack densities sit on different bases and compare only within a row.
+\item In the US fleet of model year 2024, mild hybrids keep eight- and nine-speed automatics, strong hybrids use the power split, battery-electric cars a single speed, a few high-performance EVs a two-speed; manuals are below 1\,\%.
+\item At equal motor a second EV ratio is worth a percent or two either way, depending on the cycle: \rc{VII-23.66} 1.0\,\% lost on the WLTC, \rc{VII-23.95} 1.8\,\% gained on the HWFET. With the motor allowed to shrink it buys machine size; no held source prices that.
+\item The benchmark set has neither a multi-speed DHT nor a P2 hybrid (\sheet{S27} OQ-001). \sheet{S25}, \sheet{S26} and \sheet{S27} are built at v0.1.0 and reviewed; the rest of Parts~VI to XI is reviewed at v1.1.
+\end{enumerate}

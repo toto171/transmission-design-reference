@@ -1,0 +1,346 @@
+% Chapter 5 -- Shafts, splines and bearings (new in Revision B)
+% Evidence: scratchpad brief_ch05 (lane B agent, 2026-10-31), checks in tools/recompute_partII.py (II-5.*).
+\chapter{Shafts, splines and bearings}
+\label{ch:shafts}
+
+Two numbers decide whether a transmission's structure survives its duty cycle, and they are usually computed
+by different people. The shaft designer reports a fatigue safety factor against DIN~743; the bearing engineer
+reports an $L_{10}$ life against ISO~281. The first is calibrated at a damage probability of about 2.5\,\%, the
+second at 10\,\% \src{KISSsoft manual}{\S15.2.3, Table~1}. A shaft at its minimum safety and a bearing at its
+rated life are therefore not equally likely to fail, and a design review that reads both as ``passed'' is
+comparing different promises. This chapter puts the two calculations in one chain, so that the loads, the
+spectrum and the reliability are the same on both sides of the bearing seat.
+
+The chain is short. Sheet \sheet{S06} takes the gear forces from \sheet{S03}, the load spectrum from
+\sheet{S02} and the steel from \sheet{S24}; it returns the bearing reactions to \sheet{S07}, the slope at each
+mesh to \sheet{S05}, and the shaft stack to \sheet{S23}. Sheet \sheet{S07} turns the reactions into lives at the
+spectrum and sets the clearance or preload that Chapter~\ref{ch:housings} has to deliver through its fits and
+shims.
+
+\emph{Notation in this chapter} follows NOTATION v0.3, which \sheet{S06} v0.2 adopted: $C$ is the bearing's basic
+dynamic load rating, $S_{st}$ the static safety of a shaft section, $n_{sh,\max}$ the maximum shaft speed,
+$\varphi_{sh}$ the shaft slope and $k_\varphi$ the spline load-share factor. The bearing life exponent is $k_B$;
+\sheet{S07} and \sheet{S02} write it $p$.
+
+\section{First-pass diameters}
+
+Before there is a beam model there is a torque, and the first diameter comes from torsion alone:
+\begin{equation}
+d_{\min} = \left[\frac{16\, T_{\max}}{\pi\, \tau_{\mathrm{allow}} \bigl(1 - (d_i/d_o)^4\bigr)}\right]^{1/3}
+\sheq{S06.1}
+\end{equation}
+with $\tau_{\mathrm{allow}}$ of 100 to 150\,MPa for a case-hardened shaft as a sizing rule (the textbooks behind it,
+Niemann and Naunheimer, are cited, not held). The base relation $\tau = 16T/(\pi d^3)$ is everywhere; the useful
+part of \sheq{S06.1} is the bore term. A bore of half the outside diameter costs 6.25\,\%\,\rc{II-5.01} of the
+torsional capacity and saves 25\,\%\,\rc{II-5.02} of the mass, which is why gearbox mainshafts are bored for oil
+feed and weight at almost no cost in strength.
+
+\section{Reactions, deflection and slope at the mesh}
+
+The diameter that survives torsion is rarely the diameter that keeps the gears aligned. Sheet \sheet{S06} solves
+each shaft as a beam on elastic supports for every gear engaged,
+\begin{equation}
+EI\, y'''' = q(x), \qquad \varphi_{sh} = y', \qquad F_{\mathrm{bearing}} = k_r\, y
+\sheq{S06.2}
+\end{equation}
+with the gear forces as point loads and the bearing radial stiffnesses $k_r$ from \sheet{S07}. What leaves is the
+deflection $y$ and the slope $\varphi_{sh}$ at each mesh, which become the shaft term $f_{sh}$ of the misalignment
+budget (\S\ref{sec:housingmisalignment}). The \sheet{S06} specification warns that rigid supports over-predict the
+mesh slope by 20 to 50\,\%; the bearings are springs, and Chapter~\ref{ch:housings} showed that in one measured
+gearbox they carried about 80\,\% of the misalignment.
+
+Three refinements matter on transmission shafts. A gear integral with its shaft stiffens it, and the MESYS manual
+models it as a shaft of the root diameter plus $0.4\,m$ \src{MESYS shaft manual}{p.12}. Short spans need the shear
+term (Timoshenko rather than Euler--Bernoulli): the shear coefficient of a solid shaft is 0.886\,\rc{II-5.03} by
+Cowper's formula at $\nu = 0.3$, and it falls to about 0.62 for a shaft bored to half its diameter
+\src{MESYS shaft manual}{p.11}, so bored shafts need it most. And the torsional wind-up of the shaft between
+the gears adds a helix error that the slope calculation does not see.
+
+\section{Fatigue and static safety}
+
+Sheet \sheet{S06} checks every notched section, shoulder, groove, press-fit seat and spline run-out, against
+DIN~743, with the combined-stress form
+\begin{equation}
+S_D = \left[\left(\frac{\sigma_{ba}}{\sigma_{bADK}} + \frac{\sigma_{zda}}{\sigma_{zdADK}}\right)^{2}
++ \left(\frac{\tau_{ta}}{\tau_{tADK}}\right)^{2}\right]^{-1/2} \ge S_{\min}
+\sheq{S06.3}
+\end{equation}
+where the numerators are the bending, axial and torsional stress amplitudes and the denominators the component
+fatigue strengths: the material strength reduced by the notch factor $\beta$, the size factors $K_1$ and $K_2$,
+the surface factor $K_{F\sigma}$ and raised by the surface-treatment factor $K_V$. The static safety $S_{st}$ has
+the same form with maximum stresses and yield-based strengths.
+
+Two features of a rotating shaft are easy to get wrong. Bending is fully reversed, an amplitude with zero mean,
+however steady the gear load, because the shaft turns under a load that stands still; torsion is pulsating unless the rainflow count of \sheet{S02} says otherwise. And
+DIN~743 has limits that a transmission can reach: steel only, $-40$ to $+150$\,\textdegree C, and no shear force
+\src{KISSsoft manual}{\S26.5.1.2, p.647}.
+
+The standard, its worked-example supplements and its notch charts are cited, not held; the open reproductions are
+the KISSsoft and MESYS manuals. No published DIN~743 worked example with its intermediate factors is in the library,
+which means the \sheet{S06} benchmark (reproduce one within 2\,\%) cannot yet be run and the sheet's notch factors
+cannot be checked against a second source. The surface-treatment factor $K_V$, which DIN~743 gives as 1.1 to 1.3
+for case hardening, is a calibration mark (\calib{S06}{CAL_S06_KV}, default 1.2) until a shaft fatigue test fills it.
+
+\begin{keyidea}{A shaft at its minimum safety and a bearing at its rated life are different promises}
+KISSsoft rates DIN~743 shafts at a 2.5\,\% damage probability and ISO~281 bearings at 10\,\%
+\src{KISSsoft manual}{\S15.2.3}. To compare them, or to put both in one reliability block diagram (\sheet{S25}),
+bring the bearing to the shaft's reliability with the factor $a_1$ of \S\ref{sec:modifiedlife}, not the other
+way round. At 97.5\,\% reliability $a_1 = 0.05 + 0.95\,(\ln 0.975/\ln 0.9)^{2/3} = 0.417\,\rc{II-5.16}$
+\src{Abrahamsson 2025}{eq.~2.53}: a bearing quoted at its $L_{10}$ promises 2.4\,\rc{II-5.16b} times the life it delivers at the
+shaft's reliability.
+\end{keyidea}
+
+\section{Press fits and splines}
+
+Gears and hubs are joined to shafts by interference or by splines, and both are rated as joints.
+
+\emph{Press fits.} The joint pressure follows Lam\'e's thick-cylinder solution, and the slip torque follows
+from the pressure, the area and the friction:
+\begin{equation}
+p = \frac{\Delta_{\mathrm{eff}}}{d\left[\dfrac{1}{E_A}\left(\dfrac{1 + Q_A^2}{1 - Q_A^2} + \nu_A\right)
++ \dfrac{1}{E_I}\left(\dfrac{1 + Q_I^2}{1 - Q_I^2} - \nu_I\right)\right]},
+\qquad T_{\mathrm{fit}} = \tfrac12\, p\, \pi\, d^2\, L\, \mu
+\sheq{S06.4}
+\end{equation}
+with $Q_A = d/D_A$ for the hub and $Q_I = d_i/d$ for the shaft, and $\Delta_{\mathrm{eff}}$ the measured interference
+less the flattened surface peaks (\S\ref{sec:fits}). The friction depends on how the joint was made more than on
+the materials: DIN~7190-1 gives 0.12 for an oil-pressed steel joint, 0.18 if degreased, 0.14 for a shrink fit and
+0.20 if degreased \src{KISSsoft manual}{\S32.2, p.724}. The \sheet{S06} default of 0.15 sits in the middle.
+
+\begin{conflict}{press-fit friction and slip margin}
+The \sheet{S06} specification gives 0.12 to 0.20 for ``dry steel on steel'', ``lower'' for oil-pressed joints,
+and asks for a slip safety of 1.5 to 2. DIN~7190-1 as reproduced puts the oil-pressed joint at the bottom of the
+range (0.12), not below it, and the dry, degreased joints at the top; and its own slip safety is 1.2 for a
+centrally loaded joint, with Kollmann's method using 1.0 \src{KISSsoft manual}{pp.723--724, 732}. The sheet's
+1.5 to 2 is a design margin on top of the standard, which is defensible on a gear seat that sees reversals and
+shock, but it should be labelled as a margin, and the friction should follow the assembly method, not the
+material pair.
+\end{conflict}
+
+\emph{Splines.} A spline is rated on its flank pressure,
+\begin{equation}
+p_{\mathrm{spline}} = \frac{2T}{d_m\, h_w\, L\, k_\varphi\, z} \le p_{\mathrm{allow}}
+\sheq{S06.5}
+\end{equation}
+with $d_m$ the mean diameter, $h_w \approx 0.8\,m$ the effective flank height, $L$ the engaged length, $z$ the
+number of teeth and $k_\varphi$ the share of teeth that actually carry load, 0.5 to 0.75 in the \sheet{S06}
+specification (\calib{S06}{CAL_S06_spline_phi}, default 0.75). The share falls as the fit loosens: Niemann's
+equivalent factor runs from 1.1 for an H5 fit to 4 for H11, capped at $z/2$ \src{KISSsoft manual}{Table~37.2,
+p.753}, so a loose spline loads a quarter of its teeth.
+
+\begin{conflict}{what pressure a spline flank may carry}
+The \sheet{S06} specification uses Niemann's guide values: 60 to 100\,MPa for a sliding spline, 150 to 200\,MPa
+for a fixed one. They are not in any held document. The open reproduction of DIN~6892 and Niemann in the KISSsoft
+manual instead sets the permissible pressure from the material, $p = f_s f_H R_p$, with $f_s = 1.3$ for a steel
+shaft and $f_H = 1.15$ for a case-hardened one \src{KISSsoft manual}{\S37.7, pp.754--755}: for a shaft with
+$R_{p0.2} = 800$\,MPa that is about 1200\,MPa, an order of magnitude above the guide values.
+
+The two answer different questions. The guide values protect a spline from wear and fretting over millions of
+cycles, which is how splines fail in gearboxes; the DIN~6892 form protects the flank from yielding under the peak.
+A design needs both checks, and the sheet carries the wear allowable as a calibration mark
+(\calib{S06}{CAL_S06_p_spline}, 100 sliding, 180\,MPa fixed) until service history fills it. The same manual
+notes that DIN~5466, the spline load-capacity standard, is still being developed \src{KISSsoft manual}{p.761}.
+\end{conflict}
+
+\section{Critical speed}
+
+Electric-drive input shafts turn at 15\,000 to 20\,000\,rpm and above, and their first bending mode can fall
+within the speed range. The \sheet{S06} specification requires the operating speed to stay below 0.7 of the first
+critical speed, $n_{sh,\max} \le 0.7\, n_c$, and computes $n_c$ by Rayleigh's method on the same beam model. No held
+document states the 0.7; it is a programme margin (\calib{S06}{CAL_S06_ncrit_margin}) to be replaced by a shaft modal
+test. The sheet's acceptance test compares the lumped Rayleigh
+estimate with the exact first mode of a uniform simply supported shaft, within 3\,\%.
+
+\section{Bearing life from the load spectrum}
+
+A bearing's life is computed from an equivalent load. For each operating point the radial and axial loads combine
+as
+\begin{equation}
+P = X F_r + Y F_a, \qquad F_{a,\mathrm{ind}} = \frac{F_r}{2Y}\ \text{(each tapered roller of a pair)}
+\sheq{S07.1}
+\end{equation}
+with $X$, $Y$ and the switching ratio $e$ from the maker's table. A tapered-roller bearing generates its own axial
+load from the radial one, and in a pair the larger induced thrust decides which bearing carries the external axial
+load. Over a spectrum the equivalent load and speed are averaged with the life exponent, and the basic life follows:
+\begin{equation}
+L_{10h} = \frac{10^6}{60\, n_m}\left(\frac{C}{P_m}\right)^{k_B}, \qquad
+P_m = \left[\frac{\sum_i P_i^{\,k_B}\, n_i\, t_i}{\sum_i n_i\, t_i}\right]^{1/k_B}
+\sheq{S07.2}
+\end{equation}
+with $k_B = 3$ for ball and $10/3$ for roller bearings, tapered rollers included \src{Timken engineering manual}{p.48}.
+
+\begin{conflict}{induced thrust and the rating basis of a tapered-roller catalogue}
+ISO~281 and most catalogues write the induced thrust as $0.5\,F_r/Y$ and rate $C$ at $10^6$ revolutions
+\src{NTN catalogue}{eq.~4.33, p.A-42}. Timken writes $0.47\,F_r/K$ with its own factor $K$, and its catalogue
+rating $C_{90}$ is for $90 \times 10^6$ revolutions \src{Timken engineering manual}{pp.42, 47}. The induced-thrust
+forms are close; the ratings are not. Since $C = C_{90} \times 90^{3/10} = 3.857\,\rc{II-5.12}\,C_{90}$ and life goes
+with the 10/3 power of the rating, a $C_{90}$ fed into \sheq{S07.2} as if it were $C$ under-predicts the life by a
+factor of 90. \sheet{S07} adopts the ISO form and takes $X$ and $Y$ from the maker; never mix a Timken
+rating into it unconverted.
+\end{conflict}
+
+\begin{workedexample}{a layshaft bearing pair, from gear force to system life (\sheet{S07})}
+NTN's catalogue sizes a pair of tapered-roller bearings carrying a spur gear and checks both against a load
+spectrum \src{NTN catalogue}{Examples~4--5, pp.A-44--45}.
+
+\textbf{Given (as printed).} Spur gear, pitch diameter 150\,mm, pressure angle 20\textdegree, transmitting 150\,kW at
+2000\,rpm; gear 70\,mm from bearing I and 100\,mm from bearing II, span 170\,mm; bearings 32907XU
+($C_r = 30.5$\,kN) and 32908XU ($C_r = 36.0$\,kN).
+
+\textbf{Gear force.} Tangential $K_t = 2T/D_p = 9.55\unit{kN}\,\rc{II-5.30}$, separating $K_s = K_t \tan 20^\circ$,
+resultant $K_r = 10.16\unit{kN}\,\rc{II-5.31}$.
+
+\textbf{Reactions.} By lever: $F_{rI} = (100/170) K_r = 5.98\unit{kN}\,\rc{II-5.32}$ and
+$F_{rII} = (70/170) K_r = 4.18\unit{kN}\,\rc{II-5.33}$. The induced thrust of bearing I puts an axial load of 1.45\,kN on
+bearing II, whose equivalent load becomes $P_{rII} = 0.4 \times 4.18 + 2.07 \times 1.45 = 4.67$\,kN (as printed).
+
+\textbf{Lives.} 1900\,h for bearing I and 7550\,h for bearing II. The system life combines them with the Weibull slope
+of roller bearings, $L = (L_I^{-9/8} + L_{II}^{-9/8})^{-8/9} = 1600\unit{h}\,\rc{II-5.34}$
+\src{NTN catalogue}{\S3.2}: the pair lasts less than its weaker bearing.
+
+\textbf{Spectrum.} The next example in the same catalogue averages five load bins into a mean load of 50.0\,kN by
+\sheq{S07.2}; the bins reproduce to the third digit. All of NTN's printed outputs reproduce within 0.5\,\% from its
+printed inputs (rows II-5.30 to II-5.34).
+\end{workedexample}
+
+\begin{erratum}{a unit in the same example}
+NTN prints the second reaction as ``$F_{rII} = 70/170 \times 10.16 = 4.18$N'' \src{NTN catalogue}{p.A-44}. It is
+4.18\,kN; the input 10.16 is in kilonewtons and the next line uses 4.18 as kilonewtons. In Example~1 on the previous
+page the text gives $Y = 1.44$ and the substitution prints 1.43; the printed $P_r = 4.38$\,kN matches 1.44. Neither
+changes a result. Both are the kind of slip that propagates when a catalogue example is copied into a spreadsheet.
+\end{erratum}
+
+\section{Modified life: what a gearbox can honestly claim}
+\label{sec:modifiedlife}
+
+The basic life assumes 90\,\% reliability, standard steel, and lubrication and cleanliness that nobody specifies.
+ISO~281:2007 corrects it:
+\begin{equation}
+L_{nm} = a_1\, a_{ISO}\!\left(\frac{e_C\, C_u}{P}, \kappa\right) L_{10}
+\sheq{S07.3}
+\label{eq:aiso}
+\end{equation}
+with $a_1$ the reliability factor, $\kappa = \nu/\nu_1$ the viscosity ratio of the oil at operating temperature
+to the reference viscosity the bearing needs, $C_u$ the fatigue load limit and $e_C$ the contamination factor.
+
+The reliability factor at 95, 99 and 99.9\,\% is 0.64, 0.25 and 0.093 \src{Timken engineering manual}{Table~11,
+p.49}; the formula behind the table is $a_1 = 0.05 + 0.95\,(\ln R/\ln 0.9)^{2/3}$
+\src{Abrahamsson 2025}{eq.~2.53}. The reference viscosity falls with speed and size; above 1000\,rpm
+$\nu_1 = 4500\, n^{-0.5} d_m^{-0.5}$\,mm$^2$/s \src{Lazovic 2024}{eq.~21, p.22}, which is
+9.0\,mm$^2$/s\,\rc{II-5.13} for a 175\,mm pitch diameter at 1440\,rpm. The life modification factor itself is a
+fitted function of $e_C C_u/P$ and $\kappa$, published for ball bearings \src{Lazovic 2024}{eq.~19, Table~1} and
+roller bearings \src{Stirling 2023}{eqs.~5.11--5.13, p.139}, capped at 50 \src{MESYS bearing manual}{p.9}.
+
+The contamination factor carries most of the uncertainty and most of the claimed benefit. ISO~281's guide values
+run from 0.5 to 0.8 for normal cleanliness down to 0.1 to 0 for severe contamination, larger bearings getting
+the higher values \src{MESYS bearing manual}{p.41}, and a recalibrated filtration study maps a 10 to 14\,\textmu m
+filter to 0.6 to 0.5 and a 25 to 34\,\textmu m filter to 0.3 to 0.1 \src{Needelman and Zaretsky 2014}{Table~V,
+p.19}. \sheet{S07} defaults to 0.4 for a filtered system, 0.2 for a splash-lubricated one and 0.15 for planet
+bearings (\calib{S07}{CAL_S07_eC}).
+
+\begin{keyidea}{Claim a modified life only as large as your cleanliness data}
+At a viscosity ratio above 1 and good cleanliness the formula can return $a_{ISO}$ of 10 or more. Unless the
+contamination factor is measured (an ISO~4406 count in service, \calib{S07}{CAL_S07_eC}), a transmission
+specification should claim little more than the basic life; ISO~281 itself limits $a_{ISO}$ to 3 when $\kappa < 1$
+is offset by an extreme-pressure additive \src{Lazovic 2024}{p.24}. Never multiply $a_{ISO}$ by the older
+$a_{23}$: they correct for the same thing.
+\end{keyidea}
+
+\begin{workedexample}{basic and modified life of two spherical roller bearings (\sheet{S07})}
+A KTH thesis computes the lives of the two bearings of a gearbox shaft by hand and compares four software
+packages \src{Abrahamsson 2025}{\S4.2.3, Tables~4.5--4.6, pp.64--65}.
+
+\textbf{Given (as printed).} Bearing 22322\,E: $F_r = 45\,532.0$\,N, $F_a = 5237.8$\,N, $C = 989\,000$\,N, $e = 0.33$,
+$Y_1 = 2.0$, $Y_2 = 3.0$. Bearing 23122\,CC/W33: $F_r = 12\,253.1$\,N, no axial load, $C = 450\,000$\,N. Speed 1440\,rpm,
+reliability 99\,\%, $k_B = 10/3$, and life modification factors of 0.3 and 10 that the author describes as arbitrary.
+
+\textbf{Equivalent load.} For the 22322\,E, $F_a/F_r = 0.115 \le e$, so $P = F_r + Y_1 F_a = 56\,007.6\unit{N}\,\rc{II-5.20-22322E}$.
+
+\textbf{Basic life.} $L_{10} = (989\,000/56\,007.6)^{10/3} = 14\,338\unit{Mrev}\,\rc{II-5.21-22322E}$, or
+165\,953\,h\,\rc{II-5.22-22322E} at 1440\,rpm; for the 23122, 164\,647\,Mrev\,\rc{II-5.21-23122}.
+
+\textbf{Modified life.} With $a_1 = 0.2483\,\rc{II-5.11}$ at 99\,\% and the stated 0.3, the 22322\,E reaches
+$L_{nm} = 1068\unit{Mrev}\,\rc{II-5.23-22322E}$, 12\,363\,h\,\rc{II-5.24-22322E}.
+
+Every one of the ten printed outputs reproduces from the printed inputs, the last to one hour in 4.7 million. Two
+cautions. The 0.3 is not an ISO value. At the thesis's own viscosity ratio of 2.5 and contamination factor of 0.5, with
+its fatigue load limit of 100\,000\,N, $e_C C_u/P = 0.893\,\rc{II-5.27a}$ and the roller formula as printed
+\src{Stirling 2023}{eq.~5.13, p.139} gives $a_{ISO} = 12.8\,\rc{II-5.90}$, so the modified life is understated by a factor
+of about 43\,\rc{II-5.91}. The 0.3 is probably a slip. And the software column for the same bearing reports 899\,Mrev
+instead of 1068.
+
+\emph{Roller and ball forms are far apart.} At $\kappa = 1$ and $e_C C_u/P = 0.1$ the roller formula gives $a_{ISO} =$
+0.40\,\rc{II-5.92} and the ball formula \src{Lazovic 2024}{eq.~19, Table~1} 2.43\,\rc{II-5.93}, six times as much
+\rc{II-5.94}. The roller value is confirmed by NTN's life-modification chart for radial roller bearings, which reads
+0.406 at that point \src{NTN catalogue}{Fig.~3.4}. An earlier version of \sheet{S07} took the printed roller equation
+for a misprint and rearranged it, which gave 2.84 at the same point and capped this example at 50; it was argued from
+the ball chart and is withdrawn (ERRATA, 2026-11-02). Never carry a ball $a_{ISO}$ over to a roller bearing.
+\end{workedexample}
+
+\begin{erratum}{an outdated reliability factor, and the software gap it explains}
+The same thesis states in its prose that the reliability factor is ``$a_1 \approx 0.62$'' at 95\,\% and ``$\approx 0.21$''
+at 99\,\% \src{Abrahamsson 2025}{p.25}. Its own equation on that page gives 0.638\,\rc{II-5.10} and
+0.248\,\rc{II-5.11}, its hand calculation uses 0.2483, and Timken's table gives 0.64 and 0.25. The 0.62 and 0.21 are
+the values of the pre-2007 table, which ISO~281:2007 changed \src{Lazovic 2024}{p.21}.
+
+The slip explains a result the thesis attributes to something else. It credits the 16\,\% gap between its hand
+calculation and one software package to the software's treatment of lubrication and contamination
+\src{Abrahamsson 2025}{p.67}. The gap is $899/1068.2 = 0.842\,\rc{II-5.25}$, and $0.21/0.2483 = 0.846\,\rc{II-5.26}$: the
+package was still using the old reliability factor. When two life calculations disagree by a constant ratio,
+check $a_1$ first.
+\end{erratum}
+
+\begin{erratum}{an inequality printed twice the same way}
+A Formula Student gearbox design report writes both cases of the equivalent-load rule with the same condition,
+``$F_a/F_r \ge e$'', once giving $P = F_r$ and once $P = X F_r + Y F_a$ \src{Alexsson 2021}{eqs.~7.11--7.12, p.57}.
+The first should read $\le e$, as the report's own eq.~7.13 on the same page has it. Taken literally, the rule
+returns two answers for every bearing with a significant axial load.
+\end{erratum}
+
+\section{Clearance, preload and speed}
+
+A bearing's life depends strongly on its operating clearance, which is why Chapter~\ref{ch:housings} spent so long
+on fits and temperature. NASA's analysis of a 210-series deep-groove ball bearing at 1720\,MPa puts the life factor at
+1.12 with 8\,\textmu m of diametral preload, 0.99 at 1\,\textmu m clearance, 0.63 at 51\,\textmu m clearance and
+0.36 at 25\,\textmu m of preload \src{Oswald 2012}{Fig.~7, p.15}: a slight preload is best, a loose bearing loses a
+third of its life, and an over-preloaded one two-thirds. Timken's guidance for a tapered-roller pair is the same in
+other words, near-zero to slight preload at operating temperature, with the maximum life at a load zone of about
+225\textdegree{} \src{Novak 2015}{p.39}.
+
+Sheet \sheet{S07} closes the loop through the operating clearance $s_{op}$ of \sheq{S07.4} and solves the preloaded
+pair for its load share: the two bearings' deflections must add to the negative of the operating clearance while
+their forces differ by the external axial load. Its target is a calibration mark (\calib{S07}{CAL_S07_preload_target},
+20\,\textmu m of preload hot for a differential pair) filled by rolling-torque and contact-pattern measurement. Two
+facts from the fits make the target hard to hold: an interference fit removes 80\,\% of the inner-ring interference
+from the clearance on a solid shaft and 60\,\% of the outer-ring interference in a steel or cast-iron housing
+\src{Timken engineering manual}{p.83}, and a 5\,K difference between the rings of a 6310 removes another
+6\,\textmu m\,\rc{II-5.41} \src{NSK technical report}{\S4.5}.
+
+Speed limits have moved with electrification. Conventional tapered rollers reach about $0.5 \times 10^6$\,mm\,rpm
+($d_m n$) before rib speed limits them; NASA ran large-bore tapered rollers to $2.4 \times 10^6$ with a redesigned rib
+and jet lubrication \src{Parker 1983}{p.1}. Deep-groove ball bearings for electric drives are now offered at
+$2.1 \times 10^6$, against about $1.8 \times 10^6$ for conventional designs \srcs{\one{NSK EV bearing 2026}{p.4};
+\one{NSK Motion and Control 34}{p.26}}. \sheet{S06} and \sheet{S07} (step~8) carry these three values as their
+speed limits, and the check fires on an $n\,d_m$ above them.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Shafts and bearings are rated at different reliabilities: DIN~743 shafts at about 2.5\,\% damage
+probability, ISO~281 bearings at 10\,\%. Bring the bearing to the shaft's reliability with $a_1$ before comparing.
+\item The first diameter comes from torsion \sheq{S06.1}; a half-diameter bore costs 6\,\% of capacity and saves
+25\,\% of mass.
+\item Deflection and slope at the mesh need bearing springs, shear on short or bored spans, and the gear's own
+stiffness; slope goes to the misalignment budget.
+\item DIN~743 \sheq{S06.3} is steel-only, $-40$ to $+150$\,\textdegree C and ignores shear. No open worked example
+exists in the library, so the notch factors stay unverified.
+\item Press-fit friction follows the assembly method (0.12 oil-pressed to 0.20 degreased shrink). Splines need two
+checks, wear at 60 to 200\,MPa and flank yield, and a loose fit loads a quarter of the teeth.
+\item Basic life \sheq{S07.1}, \sheq{S07.2} reproduces from catalogue examples to the digit. Never feed a $C_{90}$
+rating in as $C$.
+\item Claim a modified life \sheq{S07.3} only as large as the cleanliness data. A constant ratio between two life
+calculations is usually the reliability factor.
+\item Slight preload hot is best; 25\,\textmu m of excess preload costs two-thirds of the life. Fits and temperature
+decide whether the target holds.
+\end{enumerate}

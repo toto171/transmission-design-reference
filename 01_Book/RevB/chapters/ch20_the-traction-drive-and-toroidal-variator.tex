@@ -1,0 +1,1123 @@
+% Chapter 20 -- The traction drive and the toroidal variator
+% Rebuilt from Revision A Part IV chapter 13 (raw text lines ~2085--3140).
+% Evidence: 05_Evidence/PartVI/ch20_notes.md; recomputations in tools/partVI_checks/ch20_recompute.py
+% (rows VI-20.01--VI-20.64, Revision A's printed numbers) and tools/partVI_checks/ch20_bookrows.py (rows VI-20.90
+% upward, numbers Revision B prints that Revision A did not).
+\chapter{The traction drive and the toroidal variator}
+\label{ch:toroidal}
+
+Put a hardened steel roller between two hardened steel discs, flood the contact with oil, and press hard enough that
+the oil cannot escape. Nothing rubs. The torque crosses the contact by shearing an oil film a few tenths of a
+micrometre thick, and the oil carries that shear because, at three gigapascals, it is no longer a liquid. A toroidal
+variator is this contact, repeated four or six times, arranged so that tilting the rollers changes the ratio.
+
+The machine works. A half-toroidal variator went into a production car in November 1999
+\src{Miyata-07}{p.346}, and General Motors road-tested a toroidal drive in seventeen cars before deciding in 1932 to
+produce it \src{RP-1154}{p.5}. Neither became the industry's continuously variable transmission; the pushbelt did. This chapter takes the contact apart in the order
+a design engineer meets the problems: why the traction coefficient stops near 0.1 (\S\ref{sec:torceiling}), what
+the traction curve and creep say about where the drive runs (\S\ref{sec:torcurve}), why spin decides the efficiency
+(\S\ref{sec:torspin}), how hard the contacts are loaded and how long they live (\S\ref{sec:torlife}), what the fluid
+must do (\S\ref{sec:torfluid}), how the clamp load is made (\S\ref{sec:torcam}), why the half-toroidal geometry
+beat the full one (\S\ref{sec:torfullhalf}), how the ratio is changed (\S\ref{sec:torprecess}), what was built
+(\S\ref{sec:torbuilt}) and what the variator does inside a geared-neutral transmission (\S\ref{sec:torivt}).
+
+Chapter~\ref{ch:friction} already covers the elastohydrodynamic film, the pressure--viscosity laws and the
+limiting-shear-stress picture of traction (\S\ref{sec:ehl}, \S\ref{sec:traction}). This chapter uses those results
+and does not derive them again.
+
+\begin{conflict}{no calculation sheet owns the toroidal variator}
+Sheet \sheet{S16} is titled ``CVT variator'', and the Part VI plan lists it against this chapter. Its purpose
+covers ``the Bosch pushbelt, the LuK/Schaeffler chain and the Jatco/Van Doorne-type belt''; its method is pulley
+geometry, belt clamping \sheq{S16.2}, thrust ratio and belt stresses. Nothing in it computes a toroidal cavity, a
+roller tilt angle, spin, a loading cam or the fatigue life of a traction contact. The pieces that do exist sit in
+other sheets: the limiting shear-stress coefficient of the fluid is \sheet{S20}'s calibration mark
+\texttt{CAL\_S20\_gamma\_lim}, the film thickness of a point contact is \sheq{S20.2}, and the cube law between
+load and rolling-contact life is \sheq{S07.2} for bearings. Until a toroidal step is added to \sheet{S16}, or a new
+sheet is opened, every number in this chapter that is arithmetic on published values carries a recomputation mark
+(printed as ``recomputed''), not a pending sheet marker, and the missing step is logged as a specification item for the sheet
+owner.
+\end{conflict}
+
+\emph{Notation in this chapter.} The traction coefficient (tangential over normal force) is $\mu_t$; its peak on a
+traction curve is the available coefficient $\mu_{\max}$, and the value a loading mechanism imposes is the applied
+coefficient $\mu_{\mathrm{app}}$ (the NASA handbook's $\mu_x$). The limiting shear stress is $\tau_L = \tau_0 +
+\gamma p$ and $\gamma$ is its pressure coefficient, as in Chapter~\ref{ch:friction} (\sheet{S20}'s $\gamma_{\lim}$).
+The maximum Hertz pressure is $p_H$ (NOTATION; Revision~A wrote $\sigma_0$) and the mean pressure $\bar p$. The
+normal load on one contact is $Q$, which here is not the gear accuracy grade of \sheet{S03}. The contact ellipse has
+semi-axes $a$ (transverse) and $b$ (rolling direction), as in Chapter~\ref{ch:friction}, and ellipticity $k = a/b$.
+Creep is $C_r = \Delta U/U$, the slip velocity over the mean rolling speed; Revision~A wrote $\nu$, which is the
+kinematic viscosity everywhere else. The spin angular velocity is $\omega_{sp}$ (Revision~A's $\omega_s$ is the sun
+speed of Chapter~\ref{ch:planetary}). In a toroidal cavity $r_0$ is the toroid radius, $k_0 = e_0/r_0$ its aspect
+ratio, $\theta_0$ the half contact angle of the power roller, $\phi$ the roller swing (tilt) angle, $r_1$ and $r_3$ the
+contact radii on the input and output discs, and $i_v = r_3/r_1$ the variator reduction ratio. $\phi$ is local here:
+NOTATION's $\phi_{k,k+1}$ are gear steps. The loading cam has ramp angle $\theta_{\mathrm{cam}}$ (NOTATION keeps
+$\theta$ for ramp angles; the NASA handbook writes $\beta'$), pitch radius $R_{\mathrm{cam}}$ and lead $L_c$; $\delta$ is
+the angle of the contact normal to the disc axis and $r_c$ the rolling radius at the contact. The Weibull slope of
+contact fatigue is $e$, as the NASA life papers write it (\sheet{S25}'s $\beta_i$).
+
+\section{What a traction drive is}
+\label{sec:torwhat}
+
+A traction drive transmits torque between two smooth bodies through a lubricant film in elastohydrodynamic contact.
+The transmitted force is $F = \mu_t Q$ and the transmitted power $P = \mu_t Q r \omega$, so a drive that must be small
+and light needs a high $\mu_t$, because the alternatives are a larger clamp load $Q$ (a stiffer, heavier structure) or
+a larger radius $r$ \src{Ohno}{p.62}. Oil was, until this machine, the thing used to stop surfaces transmitting
+force. In a traction drive the oil is asked to keep the surfaces apart and to transmit the force
+\src{Ohno}{p.62}.
+
+The mechanism is the one Chapter~\ref{ch:friction} set out: viscosity rises roughly exponentially with pressure
+(\eqref{eq:barus}), and above a limiting shear stress $\tau_L$ the film yields instead of flowing faster
+(\eqref{eq:taul}). Clark, Woods and White observed in 1951 that under the pressures and shear rates of a traction
+contact the lubricant shears like a plastic solid and yields at a critical stress; in most traction contacts it is
+this ``yield strength'' of the film that sets the maximum traction coefficient \src{RP-1154}{pp.23--24}. Dividing
+$\tau_L$ by the pressure gives \eqref{eq:mumax}: the available coefficient tends to $\gamma$, a property of the fluid.
+The Lubricants paper Chapter~\ref{ch:friction} draws on puts $\gamma$ in the range 0.026 to 0.14 depending on the
+lubricant \src{LLTCA 2020}{pdf p.13}; \sheet{S20} carries it as \calib{S20}{CAL_S20_gamma_lim}.
+
+\begin{workedexample}{the state of the oil in a production contact}
+Ohno's review gives the operating envelope of the automotive toroidal variator as a maximum contact pressure of
+3\,GPa or higher, rolling speeds above 30\,m/s and lubricant temperatures above 120\,\textdegree C
+\src{Ohno}{p.61}. His worked case is a roller pressed with $W = 5 \times 10^{4}$\,N onto a contact area of
+20\,mm$^2$ \src{Ohno}{p.62}.
+
+Mean pressure: $\bar p = 5 \times 10^{4}/(20 \times 10^{-6}) = 2.5$\,GPa \rc{VI-20.01}. For an elliptical Hertz
+contact the maximum is $\frac{3}{2}$ of the mean, $p_H = 3.75$\,GPa \rc{VI-20.02}; Ohno writes that the maximum
+Hertz pressure reaches 4\,GPa \src{Ohno}{p.62}.
+
+At 120\,\textdegree C supply temperature and 24\,m/s mean surface speed the central film is about 0.4\,\textmu m
+thick, and the oil passes through the Hertz zone in about $10^{-4}$\,s, pressurised to 4\,GPa and sheared on the way
+\src{Ohno}{p.62}.
+
+Ohno's own measurements place that oil on a phase diagram. A traction oil of 32.2\,mm$^2$/s at 40\,\textdegree C
+has a bulk modulus of 1.6\,GPa at atmospheric pressure; at 24\,\textdegree C the modulus jumps once the pressure
+reaches 0.36\,GPa and levels off near 12\,GPa above 0.55\,GPa, which Ohno reads as the transition from liquid to an
+amorphous solid \src{Ohno}{p.63}. For the twin-disc point of his Fig.~8 (1.6\,GPa, 3\,m/s, 40\,\textdegree C supply)
+the viscoelastic transition temperature at that pressure is 206\,\textdegree C, the film runs 55\,K above the supply
+at 95\,\textdegree C \rc{VI-20.90}, and the margin $T_{VE} - T$ is 111\,K \rc{VI-20.91} \src{Ohno}{p.65}. The film
+is deep in what Ohno calls the elastic--plastic solid region.
+\end{workedexample}
+
+Two consequences carry through the chapter. The residence time is a tenth of a millisecond, so the film's state is
+set by pressure and by its own shear heating, not by the sump. And because the drive's capacity is a property of the
+fluid in the solid state, anything that warms the film towards its transition temperature (sump temperature, slip,
+spin) takes capacity away. \S\ref{sec:torceiling} puts numbers on that.
+
+\section{Why the traction coefficient stops near 0.1}
+\label{sec:torceiling}
+
+Every number a traction-drive designer needs starts from the available coefficient, because the clamp load is the
+transmitted force divided by it. The measured peaks cluster in a narrow band (Table~\ref{tab:tormu}), and the spread
+inside that band is set by the operating point more than by the fluid.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Measured maximum traction coefficients. Values marked $\approx$ are read from the source's figure, to the
+precision the plot allows. Laboratory twin-disc machines run cool, slow and without spin; the lower block is at
+drive-like speeds, temperatures and spin.}
+\label{tab:tormu}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.47\textwidth}p{0.28\textwidth}@{}}
+\toprule
+$\mu_{\max}$ & Fluid and conditions & Source\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Twin-disc rigs}}\\
+$\approx 0.105$ & traction oil, 1.6\,GPa mean, 3\,m/s, 40\,\textdegree C supply; peak near 0.75\,\% slide/roll &
+\src{Ohno}{Fig.~8, p.64}\\
+0.105 & same oil, plateau of all conditions with $T_{VE} - T > 70$\,K; no result at or above 0.12 reported &
+\src{Ohno}{pp.64--65}\\
+$\approx 0.10$ / $\approx 0.09$ & Santotrac-70 / Santotrac-50, 1.09\,GPa, 8.3\,m/s, 50\,\textdegree C &
+\src{RP-1154}{Fig.~33(a), p.34}\\
+$\approx 0.05$ / $\approx 0.03$ & Shell Clavus mineral oil / Mobil VAC HLP 25, same conditions &
+\src{RP-1154}{Fig.~33(a), p.34}\\
+$\approx 0.11$ / $\approx 0.095$ & Santotrac-70 / Santotrac-50, 1.86\,GPa, 0.83\,m/s, 50\,\textdegree C &
+\src{RP-1154}{Fig.~33(b), p.34}\\
+$\approx 0.09$ / $\approx 0.06$ & Shell Clavus / Mobil VAC HLP 25, same conditions & \src{RP-1154}{Fig.~33(b), p.34}\\
+0.109 & Santotrac-50 correlation, 1.8\,GPa, 8.4\,m/s, 50\,\textdegree C, $k = 1.6$, no spin & \src{RP-1154}{p.37}\\
+$\approx 0.089 \to 0.056$ & alicyclic traction fluid, 1.1\,GPa, 4.1\,m/s, 5\,\% slip, oil 40 to 140\,\textdegree C &
+\src{Tanaka-95}{Fig.~6, p.774}\\
+$\approx 0.063 \to 0.031$ & aromatic fluid, same sweep & \src{Tanaka-95}{Fig.~6, p.774}\\
+0.0935 & fluid of a high-speed half-toroidal CVT, 100\,\textdegree C, 1.24\,GPa, 6.81\,m/s, 5\,\% slip &
+\src{Tanaka-99}{p.1989}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Drive-like conditions}}\\
+$\approx 0.10 \to 0.08$ & KTF-1, 2.5 and 3.5\,GPa, 10 to 40\,m/s, roller surface 50 to 140\,\textdegree C &
+\src{Itagaki-16}{Fig.~13, p.668}\\
+0.080 / 0.074 & KTF-1, 3.5\,GPa, 40\,m/s, 75\,\textdegree C oil, spin ratio 0 / 0.29 & \src{Itagaki-16}{Fig.~14,
+p.668}\\
+0.094 / 0.088 & Santotrac-50 correlation as above, spin from 20\textdegree{} / 30\textdegree{} cone disks &
+\src{RP-1154}{p.37}\\
+0.03 to 0.08 & range for toroidal drives quoted from Kraus & \src{TN D-8362}{p.10}\\
+about 0.06 & stated practical upper limit in a cone-roller toroidal drive & \src{TN D-8362}{p.10}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ohno's data explain the ceiling. Plotted against the margin between the film's viscoelastic transition temperature
+$T_{VE}$ at the contact pressure and the film's actual temperature $T$ (supply plus shear heating), the maximum
+coefficients from very different pressures, speeds and temperatures fall on one line. The coefficient rises with
+$T_{VE} - T$ and stays at about 0.105 once the margin exceeds 70\,K, in what Ohno calls the elastic--plastic solid
+region \srcs{\one{Ohno}{Fig.~9, p.64}; \one{Ohno}{p.65}}. A film that has solidified carries shear up to a yield stress set by how stiff the
+packed molecules are, and no further. That is \eqref{eq:mumax} seen from the fluid side: $\gamma$ is the yield
+stress of the glass divided by the pressure that made it. Ohno's design rule follows: set the operating conditions,
+film heating included, inside the solid region, and choose an oil whose solidification temperature rises steeply
+with pressure but stays low at atmospheric pressure, so that the drive still works cold \src{Ohno}{p.65}.
+
+The same picture says why the hot, fast end of Table~\ref{tab:tormu} is lower. Shear heating and a hot sump eat the
+margin $T_{VE} - T$, and Itagaki's measurements at tens of kilowatts per contact show the peak falling almost linearly
+with roller surface temperature \src{Itagaki-16}{p.667, Fig.~13}. Spin takes a further share: at 3.5\,GPa a spin ratio
+of 0.29 cost 7.5\,\% of the peak \rc{VI-20.94}, while at 1.36\,GPa it cost nothing \src{Itagaki-16}{Fig.~14, p.668}.
+
+\begin{conflict}{is the usable coefficient 0.1 or 0.06?}
+Ohno puts the plateau of a modern traction oil at 0.105 and says no one had reported 0.12 \src{Ohno}{pp.64--65}.
+The NASA life analysis of a cone-roller toroidal drive says that ``under the operating conditions which exist in
+the CRT, the practical upper limit is about 0.06'' and uses 0.06 throughout \src{TN D-8362}{p.10}. A factor of 1.5
+in the coefficient is a factor of 1.5 in the clamp load \rc{VI-20.95} and, through the cube law of
+\S\ref{sec:torlife}, a factor of 3.4 in life \rc{VI-20.96}.
+
+The two are not measuring the same thing. Ohno's value is a twin-disc peak with the film inside the solid region;
+the NASA value is a design figure for a 1970s drive with its spin, speed and temperature. A designer who needs one
+number takes the peak measured at the drive's own pressure, speed, film temperature and spin (the bottom block of
+Table~\ref{tab:tormu}) and then applies the safety margin below. A rig peak quoted without its conditions is not a
+design value.
+\end{conflict}
+
+The design value sits under the peak by a margin against gross slip. The NASA handbook puts the design coefficient
+``generally 20 to 30 percent'' below the peak available coefficient \src{RP-1154}{p.23}, sets a loading mechanism to
+``typically 70 to 80 percent'' of the maximum available under the most unfavourable conditions \src{RP-1154}{p.32},
+and uses 75\,\% in its life examples \src{RP-1154}{p.16}. On Ohno's plateau that is 0.074 to 0.084
+\srcs{\one{RP-1154}{p.32}; \one{Ohno}{p.65}} (\rc{VI-20.92}, \rc{VI-20.93}); on a hot drive peak of 0.10 it is 0.075
+\rc{VI-20.04}. The high-speed half-toroidal of \S\ref{sec:torbuilt} went further: its loading cam imposed 0.49 of the
+calculated maximum at unity ratio \src{Tanaka-99}{p.1987}.
+
+\begin{keyidea}{The traction drive does not have a higher friction coefficient than the belt}
+A pushbelt is clamped with an effective coefficient of 0.09 \calib{S16}{CAL_S16_mu_eff} and a clamping safety factor
+of 1.25 \calib{S16}{CAL_S16_S_clamp}, so the coefficient it actually applies is 0.072 \rc{VI-20.141}. A traction
+drive designed to 75\,\% of a hot peak of 0.10 applies 0.075. Both machines press their contacts with roughly
+thirteen to fourteen times the force they transmit. Whatever the toroidal variator gains over the belt, it does not
+gain it at the contact coefficient: the arguments for it are where the clamp load is reacted (\S\ref{sec:torfullhalf}),
+how little actuator motion changes the ratio (\S\ref{sec:torprecess}) and how small the creep is
+(\S\ref{sec:torcurve}).
+\end{keyidea}
+
+\begin{erratum}[Revision A]{the table of measured peaks}
+Revision~A's Table~13.1 printed several values its sources do not show. Ohno's twin-disc peak was printed as 0.12;
+Ohno's Fig.~8 peaks near 0.105, and his text says no result of 0.12 or more had been reported \src{Ohno}{p.64}.
+Santotrac-70 was printed as 0.11 to 0.12 at 1.09\,GPa and 8.3\,m/s; RP-1154 Fig.~33(a) peaks near 0.10 at those
+conditions, and the higher values belong to panel~(b), at 1.86\,GPa and 0.83\,m/s \src{RP-1154}{p.34}. KTF-1 was
+printed as falling from 0.12 to 0.04 as the roller surface went from 0 to 80\,\textdegree C; those numbers match axis
+labels of Itagaki's Fig.~12, whose measured peaks lie between about 0.08 and 0.10 at surface temperatures of 50 to
+140\,\textdegree C \src{Itagaki-16}{pp.667--668}. Revision~A printed 0.093 as the measured coefficient of a
+half-toroidal CVT ``at $i = 1$, where spin peaks''; Tanaka's 0.0913 is the maximum coefficient fed into his traction-curve
+calculation for all three ratios, and what is worst at $i = 1$ is the initial slope of the curve, not its maximum
+\src{Tanaka-99}{p.1987, Fig.~6}. The alicyclic and aromatic sweeps of Tanaka's Fig.~6 start at 40\,\textdegree C, not
+20\,\textdegree C, and end at about 0.056 and 0.031 \src{Tanaka-95}{p.774}. Revision~A's comparison of a derated 0.075
+with the belt's un-derated 0.09 is replaced by the key idea above.
+\end{erratum}
+
+\section{The traction curve and creep}
+\label{sec:torcurve}
+
+Plot the traction coefficient against the creep $C_r = \Delta U/U$ and three regions appear: a linear region, where
+the coefficient rises in proportion to creep; a non-linear region, where it bends over, reaches its maximum and
+starts to fall; and a thermal region, where shear heating of the film lowers it gradually \src{RP-1154}{Fig.~22,
+p.22}. The rising part is the one a drive designer uses \src{RP-1154}{p.23}.
+
+The peak comes early. Ohno's traction oil reaches its maximum at a slide/roll ratio of about 0.75\,\%
+\src{Ohno}{p.64}. The NASA handbook calls the velocity difference in the linear region creep rather than slip,
+``generally less than 1 percent of the rolling velocity for low-spin contacts'', because only part of the contact is
+sliding \src{RP-1154}{p.23}. It also gives the range: as little as 0.1\,\% at high pressure and low speed, 3 or 4\,\%
+or more at low pressure, high speed, or with side slip or spin \src{RP-1154}{p.23}. The high-speed
+half-toroidal of \S\ref{sec:torbuilt} ran at a calculated creep of about 0.6\,\% per contact at unity ratio and 0.2\,\%
+or less at the ends of its ratio range \src{Tanaka-99}{p.1988}.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-IV_fig13-1_p046.pdf}{0.85}
+\caption{Traction curves of a traction drive and a pushbelt variator on one creep axis, carried from Revision~A
+(Figure~13.1). Both curves are Revision~A's fits, not measurements. The traction-drive peak is placed at Ohno's
+0.105 near 0.75\,\% \src{Ohno}{pp.64--65}; its decay to about 0.08 at 8\,\% is Revision~A's assumption \nosrc{}, and
+Ohno's own curve at 3\,m/s stays flat to 2.7\,\%. The pushbelt curve is the fit of Chapter~\ref{ch:beltvariator}.
+The dashed line is 75\,\% of the traction-drive peak. Itagaki's measured curves at 40\,m/s fall by about a quarter
+between the peak and 3\,\% creep \src{Itagaki-16}{Fig.~14, p.668}.}
+\label{fig:tortraction}
+\end{figure}
+
+Two features of the curve matter for the transmission (Figure~\ref{fig:tortraction}). The linear region is steep:
+traction drives hold ratio against a torque disturbance with little creep, and their contacts are two to five times
+stiffer than comparably loaded gear teeth \src{RP-1154}{p.8}. And past the peak the curve does not drop off a cliff
+at low speed; at drive speeds it does fall. Itagaki's measured curves at 40\,m/s and 75\,\textdegree C peak below
+1\,\% creep and lose about a quarter of the peak by 3\,\% \src{Itagaki-16}{Fig.~14, p.668}. The slip-stability argument
+of Chapter~\ref{ch:cvtcontrol} (a falling curve makes the slip mode unstable) applies here as it does to the belt.
+
+Creep is not a clean measurement of the film. Above about 1.2\,GPa, ``most of the creep takes place in the steel
+rollers and not in the thin EHD film'' \src{RP-1154}{p.23}, citing Tevaarwerk. Every percentage point of creep is a
+percentage point of speed loss and of mechanical efficiency \src{RP-1154}{p.23}, so the speed efficiency of a
+two-contact variator is $(1 - C_{r1})(1 - C_{r2})$: 98.8\,\% at 0.6\,\% per contact and 99.6\,\% at 0.2\,\%
+\src{Tanaka-99}{eq.~(3), p.1988} (\rc{VI-20.59}, \rc{VI-20.60}).
+
+Why not run on the flat part of the curve, where the coefficient is still near its peak? Because the power dissipated
+in the contact rises with the sliding speed, and the contact scuffs before the traction is lost.
+
+\begin{workedexample}{why a traction contact cannot run at belt-like creep}
+The NASA handbook gives two scuffing screens \src{RP-1154}{pp.21--22}. The frictional power intensity is
+$P_f = \mu_t \bar p\, \Delta U$, with $\bar p = \frac{2}{3} p_H$ for an elliptical contact; ``if the power loss per unit
+area of contact is greater than about 120\,W/mm$^2$, the possibility of scuffing should be considered.'' Dyson's
+compiled scuffing data run from 40 to 700\,W/mm$^2$, most of them between 100 and 200 \src{RP-1154}{p.22}. Blok's
+flash temperature for a rectangle of length $l$ and half-width $b$ is
+\[
+\Delta T = \frac{1.11\, \mu_t\, Q\, \lvert \sqrt{u_A} - \sqrt{u_B} \rvert}{\beta_t\, l \sqrt{2b}},
+\]
+with $\beta_t = 13\,200$\,N/(\textdegree C\,m\,s$^{1/2}$) for steel and, for an ellipse, $l = \frac{4}{3}a$; Blok's
+nominal scuffing temperature for hardened steel in mineral oil is about 230\,\textdegree C, and the handbook calls the
+criterion a relative measure \src{RP-1154}{p.21}.
+
+Take the contact of the 1988 half-toroidal test: $p_H = 2.9$\,GPa, $Q = 12.3$\,kN, $U = 15$\,m/s, semi-axes
+$2.812 \times 0.712$\,mm \src{Tanaka-95}{p.773}, with $\mu_t = 0.09$ \nosrc{} (the book's choice near the hot peak).
+Then $\bar p = 1.93$\,GPa \rc{VI-20.97} and
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Creep & $\Delta U$ (m/s) & $P_f$ (W/mm$^2$) & Blok $\Delta T$ (K)\\
+\midrule
+0.75\,\% (the traction peak) & 0.11 & 19.6 \rc{VI-20.06} & 9.6 \rc{VI-20.10}\\
+2\,\% & 0.30 & 52.2 \rc{VI-20.07} & 25.5 \rc{VI-20.11}\\
+5\,\% & 0.75 & 130.5 \rc{VI-20.08} & 63.7 \rc{VI-20.12}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At its own creep the contact uses a sixth of the 120\,W/mm$^2$ screen. At 5\,\%, inside the belt's working range, it
+is over it, and the flash temperature adds 64\,K to a film that \S\ref{sec:torceiling} showed must stay well below
+its transition temperature to keep its traction. The flat part of the traction curve is real and unusable. Running
+the drive near its peak is a thermal requirement as much as a traction one.
+\end{workedexample}
+
+\begin{erratum}[Revision A]{the traction curve and its creep}
+Revision~A described four regions of the traction curve; the source it cited draws three (linear, non-linear with
+the maximum, thermal) \src{RP-1154}{p.22}. Its limits in Weissenberg, Lambert and thermal numbers, attributed to the
+VG\,320 paper, are not in that paper and are dropped. What the paper does say is that its isothermal correction holds
+only for a film temperature rise of about 8\,K, about 20 to 30\,\% slide-to-roll ratio \src{VG320}{p.173}. The peak
+creep of ``0.005'' attributed to TP-2154 was not found in that report's text and is dropped. Revision~A's fourth scuffing row
+(0.6\,\% creep at 51\,m/s) combined Tanaka's creep at unity ratio with his surface speed at a ratio of 1.43
+\src{Tanaka-99}{pp.1988--1989} and is dropped. The initial slopes 0.788 and 0.299 per percent were properties of
+Revision~A's fitted curves, not of any measurement.
+\end{erratum}
+
+\section{Spin, and why it decides the efficiency}
+\label{sec:torspin}
+
+A belt slides along its contact; a traction contact can also twist about its own normal. When the two bodies roll
+about axes that are not parallel, their angular velocities do not cancel when resolved onto the contact normal. The
+remainder is spin, and it makes every point of the contact ellipse except one slide sideways.
+
+For two bodies A and B with rolling radii $R_A$, $R_B$, included angle $\gamma_{AB}$ between their rotation axes and
+angle $\theta_A$ between the axis of A and the tangent at the contact, the NASA handbook gives the ratio of spin to
+rolling angular velocity as \src{RP-1154}{eqs.~(35), (36), p.26}
+\begin{equation}
+\frac{\omega_{sp}}{\omega_A} = \sin\theta_A - \frac{R_A}{R_B}\sin(\gamma_{AB} - \theta_A),
+\qquad
+\frac{\omega_{sp}}{U} = \frac{\sin\theta_A}{R_A} - \frac{\sin(\gamma_{AB} - \theta_A)}{R_B}.
+\label{eq:torspin}
+\end{equation}
+Spin vanishes for parallel crowned cylinders ($\gamma_{AB} = \theta_A = 0$) and whenever the tangent at the contact
+passes through the point where the two rotation axes cross, as in a tapered bearing or a bevel gear
+\src{RP-1154}{p.26}. A variable-ratio drive can be built to meet that condition at one or more ratios, but ``there
+will always be intermediate positions of operation where one of these conditions will not be satisfied''
+\src{RP-1154}{p.26}.
+
+Spin costs the drive twice. The sliding it causes is real sliding against a film at or near its yield stress, so it
+dissipates power. And because the local shear force lines up with the local slip velocity, the shear spent sideways
+is not available along the rolling direction: under pure spin the elemental traction forces cancel and no useful
+traction is developed \src{RP-1154}{p.24}. Spin also generates a side force; in the handbook's worked example it is
+34\,\% and 26\,\% of the maximum tangential traction at the two spin levels \src{RP-1154}{p.37}. Itagaki's 7.5\,\%
+loss of peak at 3.5\,GPa (\S\ref{sec:torceiling}) is the same effect measured on a modern fluid.
+
+\subsection*{What spin costs, in the NASA example}
+
+The handbook's performance example models Gaggermeier's test discs: Santotrac-50, $Q = 1900$\,N, 50\,\textdegree C,
+$U = 8.4$\,m/s, a rolling radius $R_A = 20$\,mm, $k = 1.6$, $p_H = 1.8$\,GPa, and three cone angles, 0\textdegree,
+20\textdegree{} and 30\textdegree, to vary the spin \src{RP-1154}{pp.36--37}. With $\gamma_{AB} = 0$, \eqref{eq:torspin}
+gives $\omega_{sp}/U = 0$, 17.1 and 25.0\,m$^{-1}$ (\rc{VI-20.108}, \rc{VI-20.109}), and the dimensionless spin
+parameter $J_3 = C \omega_{sp}\sqrt{ab}/U$ with the contact parameter $C = 904$ is 0, 10.8 and 15.9 (\rc{VI-20.110},
+\rc{VI-20.111}). A loading mechanism holds the applied coefficient at 0.07. Table~\ref{tab:torspin} is the result.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Effect of spin on one traction contact at fixed load, speed and fluid, applied coefficient 0.07
+\src{RP-1154}{Table~IV, p.38}. LF is the Johnson--Tevaarwerk loss factor.}
+\label{tab:torspin}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cone angle & $J_3$ & $\mu_{\max}$ available & $J_4 = \mu_{\mathrm{app}}/\mu_{\max}$ & LF & Loss / input power\\
+\midrule
+0\textdegree & 0 & 0.109 & 0.64 & 1.20 & 0.0013\\
+20\textdegree & 10.8 & 0.094 & 0.74 & 12.9 & 0.014\\
+30\textdegree & 15.9 & 0.088 & 0.80 & 19.4 & 0.021\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From zero spin to the 30\textdegree{} cone the contact loss rises by a factor of 16.2 \rc{VI-20.13} and the available
+coefficient falls by 19.3\,\% \rc{VI-20.14}, so the contact runs closer to its slip limit while losing more power. At
+0.07 and 1117\,W transmitted \rc{VI-20.112}, the 30\textdegree{} contact loses 23\,W \rc{VI-20.113} against
+1.45\,W at zero spin \src{RP-1154}{p.38}.
+
+Misalignment does the same thing. Adding 0.25\textdegree{} of axis misalignment to the zero-spin contact raises its
+loss factor from 1.20 to 7.97, ``about $6\frac{1}{2}$ times'' \src{RP-1154}{p.38} (\rc{VI-20.15}), and the contact
+efficiency is still better than 99\,\%. The same 0.25\textdegree{} added to the 20\textdegree{} spin case raises its
+loss by only 10\,\%, and the handbook's conclusion is that ``extremely efficient or low-slip contacts are particularly
+sensitive to the adverse effects of misalignment'' \src{RP-1154}{p.38}. Elsewhere it puts the effect as ``a
+misalignment as small as 0.25\textdegree{} can double the losses in a traction contact'' \src{RP-1154}{p.24}.
+
+\begin{keyidea}{The toroidal variator's efficiency problem is a geometry and tolerance problem}
+Spin is fixed by the cavity geometry and the ratio; side slip is fixed by how well the assembly and the loaded
+structure hold the roller axis. Neither is set by a controller. A belt variator's efficiency is lost to clamping
+that a control system could lower; a toroidal variator's is lost to angles that only the design and the machine shop
+can hold.
+\end{keyidea}
+
+\subsection*{The rest of the loss}
+
+The contact is not the only loss, and at zero spin it is not the largest. In the same example the rolling (EHL
+pumping) loss is 1.22\,W and the hysteresis loss 0.82\,W, against 1.45\,W of traction loss, so the contact efficiency
+is 99.688\,\% \rc{VI-20.16} and the losses that do not depend on the transmitted torque are 1.4 times the one that
+does \rc{VI-20.17} \src{RP-1154}{p.38}. The handbook adds that support-bearing losses ``can be as great or greater
+than the contact losses'', and that in Gaggermeier's tests on an Arter toroidal drive the load-dependent bearing
+losses were comparable to the contact losses while the idling losses were as large as both combined
+\src{RP-1154}{p.32}. Tanaka's single-cavity half-toroidal of 1988 confirms the order: its torque losses split into
+the spin moment of the traction surfaces, a thrust ball bearing and two large angular-contact ball bearings, and
+the torque transmission efficiency was 75\,\% against a speed efficiency of 98\,\% \src{Tanaka-95}{p.775, Fig.~10}.
+
+\begin{workedexample}{spin across the ratio range of a half-toroidal cavity}
+Tanaka's high-speed half-toroidal \src{Tanaka-99}{Table~1, p.1986} has toroid radius $r_0 = 36$\,mm, aspect ratio
+$k_0 = 0.444$, half contact angle $\theta_0 = 50^\circ$ and ratio range 2.0 to 0.5. With the roller swing angle $\phi$
+the contact radii are $r_1 = r_0(1 + k_0 - \cos\phi)$ and $r_3 = r_0(1 + k_0 - \cos(2\theta_0 - \phi))$
+\src{Tanaka-99}{p.1988}, and the spin indicator is $\omega_{sp}/\omega_1 = \sin\phi - (\omega_2/\omega_1)\cos\theta_0$
+\src{Tanaka-99}{p.1987}, with $\omega_2/\omega_1 = r_1/r_2$ and the roller's own rolling radius
+$r_2 = r_0 \sin\theta_0$ (the book's reading of his Fig.~3).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\phi$ & $r_1$ (mm) & $i_v = r_3/r_1$ & $\omega_{sp}/\omega_1$\\
+\midrule
+28\textdegree & 20.2 \rc{VI-20.104} & 2.02 \rc{VI-20.101} & $-0.001$ \rc{VI-20.98}\\
+50\textdegree & 28.8 \rc{VI-20.105} & 1.00 \rc{VI-20.102} & 0.094 \rc{VI-20.99}\\
+72\textdegree & 40.9 \rc{VI-20.106} & 0.49 \rc{VI-20.103} & $-0.001$ \rc{VI-20.100}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The design places zero spin at the two ends of the range, $\phi \approx 28^\circ$ and $72^\circ$, as Tanaka says it
+was designed to \src{Tanaka-99}{p.1987}, and spin peaks at unity ratio, where his plotted spin ratio is just under
+0.1 \src{Tanaka-99}{Fig.~5, p.1987}. That is where the calculated traction curve has its shallowest initial slope and
+where the drive is most likely to slip: Tanaka found the measured speed efficiency lowest, 98\,\%, at $i = 1$, and
+explained it by the spin \src{Tanaka-99}{p.1989}. A highway cruise runs close to unity ratio, so the cruise point is
+where this cavity has the least margin.
+\end{workedexample}
+
+\section{Contact stress, life and the size laws}
+\label{sec:torlife}
+
+A traction contact is a rolling contact, and it fails the way a bearing raceway fails: by rolling-contact fatigue.
+The NASA life analysis of traction drives rests on that: the materials, stresses, lubrication and failure mode of a
+properly designed traction contact are ``virtually identical'' to those of a rolling bearing, so the
+Lundberg--Palmgren theory used to rate bearings applies \src{TM-83397}{pdf p.6}. The difference is that a bearing
+carries its load because it must, and a traction contact carries its load only to make friction. Every newton of it
+is there because the coefficient is small.
+
+\subsection*{Reading a published contact}
+
+The Hertz maximum pressure of an elliptical contact is
+\begin{equation}
+p_H = \frac{3Q}{2\pi a b},
+\label{eq:torhertz}
+\end{equation}
+with $a$ and $b$ the semi-axes and $Q$ the load normal to the contact. Because the pressure is over-determined by the
+load and the ellipse, a published contact that quotes all three can be checked, and the check tells you how the
+source meant its numbers.
+
+\begin{workedexample}{two published contacts, read back through \eqref{eq:torhertz}}
+\emph{A half-toroidal test contact.} Tanaka gives the 1988 single-cavity unit's test contact as maximum Hertz pressure
+2.9\,GPa, contact force $1.23 \times 10^{4}$\,N, velocity 15\,m/s, and ``major and minor radii of the contact
+ellipse'' $2.812 \times 0.712$\,mm \src{Tanaka-95}{p.773}. As semi-axes these give $p_H = 2.933$\,GPa
+\rc{VI-20.18} and $k = 3.95$ \rc{VI-20.19}; as full axes they would give 11.7\,GPa \rc{VI-20.20}. ``Radii'' means
+semi-axes, and the quoted 2.9\,GPa confirms it.
+
+\emph{A full-toroidal (Perbury) contact.} Hamrock works a double-toroidal drive of the Perbury type with an end load
+$w_z = 16\,000$\,N per roller, a cavity half-angle of 30\textdegree{} and contact ellipses whose full axes are
+$5761 \times 2426$\,\textmu m at the inner conjunction and $5186 \times 3747$\,\textmu m at the outer
+\src{Hamrock RP-1255}{pp.603--605}. The normal load at each conjunction is $w_z/\cos 30^\circ = 18\,475$\,N
+\rc{VI-20.21}. With the end load \eqref{eq:torhertz} gives 2.19\,GPa \rc{VI-20.22}; with the normal load it gives
+2.525\,GPa \rc{VI-20.23} and 1.816\,GPa \rc{VI-20.24} at the outer contact, which are the 2.52 and 1.82\,GPa Hamrock
+prints \src{Hamrock RP-1255}{p.607}. The axial end load has to be resolved onto the contact normal before it goes
+into a Hertz formula.
+
+\emph{The films in the Perbury contacts} (\sheet{S20}). With $\eta_0 = 0.0045$\,Pa\,s, $\alpha_p = 2.2 \times
+10^{-8}$\,m$^2$/N, the input disc at 314\,rad/s on a 50\,mm roller radius, $E' = 2.28 \times 10^{11}$\,Pa, $R_x =
+0.03$ and 0.07\,m and $k = 2.375$ and 1.384 \src{Hamrock RP-1255}{pp.603--606}, the point-contact minimum film of
+\sheq{S20.2} is \pend{S20}{0.379\,\textmu m} at the inner conjunction and \pend{S20}{0.428\,\textmu m} at the outer.
+Hamrock prints 0.371 and 0.428\,\textmu m; his inner value used $1 - e^{-0.68k} = 0.7827$ where the formula gives
+0.801 \rc{VI-20.116}, and with his factor the sheet's arithmetic returns his 0.371 \rc{VI-20.117}. For a film
+parameter of 3 he notes that surface finishes like those of rolling-element bearings are needed
+\src{Hamrock RP-1255}{pp.606--607}.
+\end{workedexample}
+
+\subsection*{How hard modern drives are pressed}
+
+The NASA cone-roller study found that under sudden overloads at low ratio the input contact could exceed the AFBMA
+brinell limit of 517\,000\,N/cm$^2$ (750\,000\,psi, 5.17\,GPa \rc{VI-20.38}) for AISI 52100 at HRC\,64, and warned
+that even slight grooving matters more in a toroidal drive than in a bearing, because the rollers sweep across the
+disc faces to change ratio \src{TN D-8362}{p.15}. The handbook puts the brinell stress of case-hardened traction
+rollers ``of the order of 4\,GPa'', against maximum contact stresses below 2.2\,GPa in the Nasvytrac drive
+\src{RP-1154}{p.19}.
+
+Production half-toroidal contacts run much harder than the Nasvytrac. Tanaka's 1988 test ran at 2.9\,GPa; his
+fatigue tests on four sizes of CVT, with carburised steel, showed surface-originated fatigue as the life-limiting mode
+and led his group to design for a maximum Hertz pressure of 2.7\,GPa \src{Tanaka-95}{pp.773--774}. Ohno puts the
+production envelope at 3\,GPa or higher \src{Ohno}{p.61}.
+
+A rough estimate for the second-generation NSK variator shows how those pressures arise. It carries 340\,N\,m in a
+cavity with a 40\,mm disc radius and a 62.5\textdegree{} half contact angle \src{Miyata-07}{Tables~2 and 3, p.349}.
+Take the contact radius equal to the disc radius and four rollers \nosrc{} (the book's assumptions; Miyata gives
+neither the contact radius nor the applied coefficient). At $\mu_{\mathrm{app}} = 0.07$ each contact then needs $Q =
+T/(n \mu_{\mathrm{app}} r) = 30.4$\,kN \rc{VI-20.25}: 89\,N of normal load per newton-metre of input torque
+\rc{VI-20.30}, rising to 104\,N at 0.06 \rc{VI-20.29}. Scaling Tanaka's 12.3\,kN contact to that load by $Q^{1/3}$
+(same geometry) gives $p_H = 3.96$\,GPa \rc{VI-20.35}. That is 77\,\% of the AFBMA brinell limit \rc{VI-20.125},
+about the handbook's ``order of 4\,GPa'' for case-hardened rollers, and 47\,\% above Tanaka's 2.7\,GPa design
+pressure \rc{VI-20.126}. The estimate rests on an assumed radius and coefficient, so it shows the regime, not the
+design.
+
+\begin{erratum}[Revision A]{the brinell limit and the clamping schedule}
+Revision~A put the AFBMA brinell limit of AISI 52100 at HRC\,64 at 3.57\,GPa and concluded that a modern toroidal
+contact ``runs, continuously, above the stress at which a bearing catalogue says a raceway takes a permanent dent''.
+The NASA report it rests on gives 517\,000\,N/cm$^2$, 750\,000\,psi, which is 5.17\,GPa \src{TN D-8362}{p.15}
+(\rc{VI-20.38}). A 3.96\,GPa contact is below that limit, near the handbook's 4\,GPa for case-hardened rollers.
+
+Revision~A also argued that the toroidal variator's clamping demand ``does not swing'' across the ratio range,
+because ``the roller radius changes far less than the pulley running radius''. The required normal load is
+$T_{\mathrm{in}}/(n \mu_{\mathrm{app}} r_1)$, and $r_1$ is the input-disc contact radius, not the roller radius. In
+Tanaka's 2.0 to 0.5 cavity $r_1$ runs from 20.2 to 40.9\,mm (\S\ref{sec:torspin}), so the required load per unit
+input torque swings by 2.02 \rc{VI-20.123} over a 4:1 range, from 277 to 137\,N per N\,m at Tanaka's applied
+coefficient (\rc{VI-20.120}, \rc{VI-20.122}). A symmetric belt variator has the same structure, its required clamp
+scaling with the inverse of the primary running radius \nosrc{}. Revision~A's 2.39 for the belt (its Chapter~12)
+and ``almost independent of ratio'' for the toroid do not compare like with like. Its per-contact loads also took
+Miyata's 40\,mm disc radius as the contact radius without saying so.
+\end{erratum}
+
+\subsection*{Life: the Lundberg--Palmgren form for traction contacts}
+
+The handbook writes the 90\,\% survival life of one steel contacting body, in millions of stress cycles, as
+\src{RP-1154}{eq.~(27), p.14}
+\begin{equation}
+L = K_4\, K_2^{0.9}\, Q^{-3}\, \rho^{-6.3}\, \lvert R \rvert^{-0.9},
+\label{eq:torlife}
+\end{equation}
+with $\rho$ the curvature sum, $R$ the rolling radius, $K_2$ a geometry factor that depends only on the ellipse
+ratio, and $K_4 = 2.32 \times 10^{19}$ in newton--metre units for AISI 52100 at Rockwell C\,62. The exponents come from
+$e = 10/9$ for elliptical point contacts \src{RP-1154}{p.13}. Each body's life is converted to hours with its speed
+and stress cycles per revolution, and the system life follows Weibull's rule \src{RP-1154}{eq.~(33), p.15}:
+\begin{equation}
+H_{\mathrm{sys}} = \Bigl(\sum_i H_i^{-e}\Bigr)^{-1/e}.
+\label{eq:torweibull}
+\end{equation}
+The handbook's three-planet example has a sun life of 11\,900\,h and three planets at 38\,300\,h each, and a system
+life of 6900\,h \src{RP-1154}{Table~I, p.20}; \eqref{eq:torweibull} returns 6947\,h \rc{VI-20.131}.
+
+Three laws follow from \eqref{eq:torlife}, and they govern traction-drive sizing.
+
+\emph{Load.} At fixed geometry $L \propto Q^{-3}$, and at a fixed applied coefficient $Q$ is proportional to torque,
+so $L \propto T^{-3}$ \src{RP-1154}{p.16}. That is the same cube \sheet{S07} uses for a ball bearing,
+\sheq{S07.2} with $k_B = 3$. Since $p_H \propto Q^{1/3}$ at fixed geometry, life goes as $p_H^{-9}$ \rc{VI-20.132},
+the ``approximate ninth-power relation exhibited by most rolling-contact fatigue data'' \src{RP-1154}{p.15}.
+
+\emph{Size.} At constant torque, coefficient and ellipse ratio, $Q \propto 1/\mathrm{size}$, $\rho \propto
+1/\mathrm{size}$ and $R \propto \mathrm{size}$, so $L \propto \mathrm{size}^{3 + 6.3 - 0.9} = \mathrm{size}^{8.4}$
+\rc{VI-20.133}, and at constant life $T \propto \mathrm{size}^{2.8}$ \src{RP-1154}{p.16}. The cone-roller study
+found the same 8.4 power from its full calculation \src{TN D-8362}{p.15}.
+
+\emph{Coefficient.} Because $Q = F/\mu$, life goes as $\mu^3$ at fixed geometry: ``a 50-percent improvement in the
+traction coefficient would, for example, mean a 240-percent increase in life'' \src{RP-1154}{p.23}
+($1.5^3 = 3.375$, \rc{VI-20.40}). The same law cuts the other way: the 0.06 against 0.09 of
+\S\ref{sec:torceiling} is a factor of 3.4 in life.
+
+The cone-roller study ran these laws on a single-cavity, two-roller drive (Table~\ref{tab:torsize}). Making the drive
+10\,\% larger matches adding a third roller, and 20\,\% larger matches adding a second cavity \src{TN D-8362}{pp.14--15}.
+The fatigue arithmetic does not care which route is taken; cost, packaging and the end load decide. The study judged
+it ``more cost effective to simply increase size'', with the warning that a larger drive runs faster contacts at lower
+pressure, both of which lower the available coefficient \src{TN D-8362}{p.15}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Effect of size, roller count and cavity count on contact fatigue life and Hertz stress of a cone-roller
+toroidal drive at fixed ratio and load \src{TN D-8362}{Table~IV, p.25}. The last column is $\mathrm{size}^{8.4}$.}
+\label{tab:torsize}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Life increase (\%) & Hertz stress reduction (\%) & $\mathrm{size}^{8.4}$\\
+\midrule
+10\,\% larger & 123 & 9 & 2.23 \rc{VI-20.41}\\
+20\,\% larger & 363 & 17 & 4.63 \rc{VI-20.42}\\
+double size & 34\,000 & 50 & 338 \rc{VI-20.128}\\
+three rollers instead of two & 129 & 13 & --\\
+two cavities, two rollers each & 329 & 21 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{workedexample}{what the life laws said about the 1970s automotive toroidal drive}
+Coy, Loewenthal and Zaretsky took a dual-cavity cone-roller drive (torus diameter 11.43\,cm, cavity 8.84\,cm,
+roller crown radius 3.12\,cm) at a constant coefficient of 0.06 with a minimum overload of 1.2, and put it in a compact
+car at 29\,hp, 2000\,rpm and 48.3\,km/h \src{TN D-8362}{Summary, pdf p.3}. The calculated life was 19\,200\,km, 38 times less than
+the literature had claimed for the same condition; the film-to-roughness ratio on the output contact was 0.56; and
+to reach 160\,900\,km the drive had to grow to about 1.3 times its size \src{TN D-8362}{Summary, pdf p.3}, which the 8.4 power
+law reproduces as 1.29 \rc{VI-20.127}. Life at a fixed ratio fell as the inverse cube of torque, and Hertz stress
+rose as its cube root \src{TN D-8362}{pp.14, 19}.
+
+The design lesson is the duty cycle. With $L \propto T^{-3}$ a drive that spends its life at half its rated torque
+lives eight times longer than at rated torque \rc{VI-20.45}, and one that sees 20\,\% overload lives 58\,\% as long
+\rc{VI-20.46}. The traction-contact life belongs on the same spectrum that \sheet{S02} builds for gears and bearings.
+\end{workedexample}
+
+\begin{conflict}{the Weibull slope for line contacts}
+Both NASA documents use $e = 10/9$ for elliptical point contacts, which is what a toroidal drive has. They differ
+for line contacts. The sizing-criteria paper keeps Lundberg and Palmgren's original $e = 3/2$, which gives a
+sixth-power stress--life law, says that law is unlike any rolling-contact fatigue data its authors know, and
+concludes that the line-contact life equation ``should be used with discretion''
+\src{NASA19830011866}{pp.300, 306}. The handbook records the same history and adopts $e = 9/8$ from Lundberg and
+Palmgren's 1952 roller-bearing tests, giving a load exponent near 4 and a stress exponent near 8
+\src{RP-1154}{p.15}. For a crowned toroidal roller the point-contact form \eqref{eq:torlife} applies and the
+conflict does not arise. It matters for a cylindrical traction roller with a flat length, where the handbook
+recommends crowning anyway \src{RP-1154}{p.15}.
+\end{conflict}
+
+The film is thin in these contacts. The cone-roller study found a film parameter of 0.56 at its duty point, ``barely
+sufficient to prevent severe roller component surface distress'' \src{TN D-8362}{p.18}; Tanaka's production fluid
+held a calculated film parameter of 1.4 to 1.3 through a 300\,h endurance test \src{Tanaka-95}{p.773}.
+Chapter~\ref{ch:friction} places $\Lambda$ below 1 in the mixed regime (\S\ref{sec:filmlife}). At the hard end of its
+range a traction drive is not a full-film machine, and Tanaka's group traced the surface-originated flaking of their
+early drives partly to the film thinning as the fluid degraded \src{Tanaka-95}{p.773}.
+
+\section{The traction fluid}
+\label{sec:torfluid}
+
+The life laws make the fluid the strongest lever a traction-drive designer has: a coefficient 50\,\% higher is worth
+3.4 times the life. The history of the traction drive is in large part a history of oil chemistry.
+
+Hewko found that naphthenic mineral oils gave better traction than paraffinic ones. Sun Oil's TDF-86 became the
+commercial TDF-88. Hamman and co-workers screened 26 fluids and found synthetics with up to 50\,\% higher
+traction coefficients than the best naphthenic oils, which led to Monsanto's Santotrac-30, 40, 50 and 70, ``the most
+widely used traction oils'' in 1985; Mitsubishi's Diamond Traction Fluid came in three viscosity grades
+\src{RP-1154}{p.33}. Idemitsu's alicyclic fluid, Daphne 7074, is the one behind the NSK/Nissan half-toroidal work
+\src{Tanaka-95}{p.774}.
+
+\subsection*{Why the molecule must be stiff}
+
+\S\ref{sec:torceiling} showed that the coefficient is the yield stress of the solidified film. Ohno's
+requirements follow from that: the oil must solidify easily under pressure, resist solidifying at atmospheric
+pressure and low temperature, and have a high bulk modulus once solid, which means stiff molecules
+\src{Ohno}{p.65}. Tanaka gives the molecular reason. Comparing an aromatic fluid with an alicyclic one on a twin-disc
+machine at 1.1\,GPa, 4.1\,m/s and 5\,\% slip, the alicyclic fluid gave the higher coefficient at every oil
+temperature, and its molecules interlock more tightly; the rotational barrier of the C--C bonds attached to the ring
+is 3.43\,kJ/mol for the alicyclic compound against 2.39\,kJ/mol for the aromatic one \src{Tanaka-95}{p.774}. A stiffer
+molecule cannot rotate out of the shear field as easily, so the solid film yields at a higher stress.
+
+\begin{keyidea}{A traction fluid is a poor gear oil, and the drive needs its own}
+What makes a traction fluid good, a high pressure--viscosity coefficient and a low viscosity index, is what gives high
+EHL friction: ``lubricants with high $\alpha$-value and low VI (mineral) show high EHD friction and vice versa''
+\src{VG320}{p.170}. A gear oil is formulated the other way, because in a mesh that friction is a loss
+(Chapter~\ref{ch:friction}, Table~\ref{tab:traction}). The ISO VG\,320 gear oils measured for that paper range from
+$\alpha = 26$\,GPa$^{-1}$ for the mineral oil to 10 to 12\,GPa$^{-1}$ for the polyglycols at 40\,\textdegree C
+\src{VG320}{Table~1, p.167}; a water-containing polyalkylene glycol reaches 3.0\,GPa$^{-1}$ \src{Frontiers-FZG-PAG}{pdf
+p.9} and friction down to 0.004 \src{Frontiers-FZG-PAG}{pdf p.1}. A variator that shares a sump with gears shares
+its fluid, and the fluid is a compromise between the two jobs.
+\end{keyidea}
+
+\subsection*{The pressure--viscosity coefficient, and where its advantage goes}
+
+Table~\ref{tab:toralpha} sets the synthetic traction fluid Chapter~\ref{ch:friction} tabulated (Table~\ref{tab:alpha})
+against the superrefined naphthenic mineral oil, with a modern measured traction oil beside them.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pressure--viscosity coefficient $\alpha_p$ (GPa$^{-1}$) of a synthetic traction fluid and a naphthenic mineral
+oil \src{Hamrock RP-1255}{Table~4-10, p.57}, and of a current traction oil \src{Itagaki-16}{Table~3, p.666}.}
+\label{tab:toralpha}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fluid & 38\,\textdegree C & 99\,\textdegree C & 149\,\textdegree C\\
+\midrule
+Synthetic hydrocarbon traction fluid (MCS-460) & 31.2 & 17.1 & 9.39\\
+Superrefined naphthenic mineral oil & 25.1 & 15.4 & 12.7\\
+Traction fluid against mineral oil & +24\,\% & +11\,\% & $-26$\,\%\\
+KTF-1 (31.9\,mm$^2$/s at 40\,\textdegree C), at 40 and 100\,\textdegree C & 26.8 & 17.0 & --\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Comparison row: \rc{VI-20.47}, \rc{VI-20.48}, \rc{VI-20.49}.}
+\end{table}
+
+At 38\,\textdegree C the traction fluid's $\alpha_p$ is 24\,\% above the mineral oil's. At 149\,\textdegree C it is
+26\,\% below. The traction fluid loses a factor of 3.3 between the two temperatures \rc{VI-20.135}, which
+Chapter~\ref{ch:friction} already noted, and it starts at half the viscosity, 34.3 against 68.1\,cP at
+38\,\textdegree C \src{Hamrock RP-1255}{Table~4-8, p.56} (\rc{VI-20.136}). The advantage is a cold-oil advantage, and
+it is gone inside the temperature range of a hard-driven transmission. The traction coefficients follow the same
+direction: Tanaka's alicyclic fluid fell from about 0.089 at 40\,\textdegree C to about 0.056 at 140\,\textdegree C
+\src{Tanaka-95}{Fig.~6, p.774}.
+
+Gaggermeier's twin-disc survey of 17 lubricants, as the handbook reports it, found the traction fluids clearly
+better than every naphthenic mineral oil tested, most of all at low pressure and high speed; at high pressure and low
+speed a good naphthenic oil ``would serve almost as well''. The handbook's verdict is that ``the use of traction
+fluids is preferable, it is not mandatory'' \src{RP-1154}{p.33}, and TM-83397 says the same \src{TM-83397}{pdf p.6}.
+Figure~33 of the handbook shows it: at 1.86\,GPa and 0.83\,m/s Shell Clavus mineral oil comes close to Santotrac-50
+\src{RP-1154}{p.34}.
+
+\subsection*{Cold flow, flash point and durability}
+
+Santotrac-50 and TDF-88 both pour at $-37$\,\textdegree C (236\,K) \srcs{\one{RP-1154}{Table~II, p.34};
+\one{TP-2154}{Table~I, p.4}}. Durability matters more than for a gear oil, because the coefficient is the load
+capacity. Tanaka's early cyclo-aliphatic fluid with a zinc and sulphur additive package lost viscosity from $3.1
+\times 10^{-2}$ to $2.5 \times 10^{-2}$\,Pa\,s (measured at 40\,\textdegree C) in 100\,h of endurance running at
+80\,\textdegree C, 19\,\% \rc{VI-20.138}, its calculated film parameter falling from 1.3 to 1.1; the new alicyclic
+fluid with little additive held 1.4 to 1.3 for 300\,h at 120\,\textdegree C, and kept its initial traction after
+$10^{8}$ cycles at 2.15\,GPa, 24.2\,m/s and 120\,\textdegree C \src{Tanaka-95}{pp.773--774}. Tanaka traced the early
+surface damage to this viscosity loss, caused by shear damage to polymer additives \src{Tanaka-95}{p.773}.
+
+\begin{erratum}{two NASA tables disagree on TDF-88's flash and fire points}
+The handbook lists TDF-88 with a flash point of 209\,\textdegree C and a fire point of 220\,\textdegree C, thermal
+conductivity 0.11 \src{RP-1154}{Table~II, p.34}. TP-2154, whose correlation the handbook reproduces, lists 408\,K and
+428\,K, that is 135 and 155\,\textdegree C (\rc{VI-20.52}, \rc{VI-20.53}), with the same conductivity of 0.11
+\src{TP-2154}{Table~I, p.4}. The Santotrac-50 columns of the two tables agree (163/174\,\textdegree C and 435/447\,K),
+which points at the TDF-88 column of one of them; neither says which. The difference is 74\,K \rc{VI-20.137}. For a
+thermal design use the lower pair. Revision~A wrote ``by 70\,\textdegree C'' and said the conductivities disagree
+(0.14 against 0.11); both tables print 0.11.
+\end{erratum}
+
+\begin{caution}{The Roelands model and traction fluids}
+Roelands found the viscosity--pressure index $Z_1$ nearly constant over a wide temperature range for most fluids; in
+the Jones data Hamrock tabulates, the only exceptions were the synthetic hydrocarbon traction fluid and the C-ether
+\src{Hamrock RP-1255}{p.58}. The temperature-independent $Z_1$ that \sheet{S20}'s Roelands step (\sheq{S20.2a}) relies
+on is least safe for this fluid class. A further small trap: Ohno's correlation $\alpha = 10.74 + 13.22\log_{10}\nu$
+(GPa$^{-1}$, $\nu$ in mm$^2$/s) gives 30.7 for the stated 32.2\,mm$^2$/s \rc{VI-20.50}, not the 31.2 the paper prints
+\src{Ohno}{eq.~(2), p.63}; 31.2 would need 35.3\,mm$^2$/s \rc{VI-20.51}. Check the correlation before you check
+yourself.
+\end{caution}
+
+\section{Making the clamp load: the loading cam}
+\label{sec:torcam}
+
+The normal load must follow the torque. A constant clamp sized for peak torque overloads every contact at part load,
+which costs efficiency and, with $L \propto Q^{-3}$, life; a constant spring preload is the right choice only for a
+drive that runs near constant full torque \src{RP-1154}{p.39}. The belt variator follows the torque with a pump and a
+pressure controller (Chapter~\ref{ch:cvtcontrol}). The toroidal drive usually does it mechanically, with balls or
+rollers running up ramps between the input shaft and the input disc, so that the input torque itself produces the axial
+force. The handbook names the advantages: the ramp angle can be tailored to the traction characteristics, and the
+mechanism has low friction and acts quickly \src{RP-1154}{p.39}.
+
+For a ramp angle $\theta_{\mathrm{cam}}$ at pitch radius $R_{\mathrm{cam}}$, a contact whose normal makes the angle
+$\delta$ with the disc axis and rolls at radius $r_c$, the torque balance at the cam and at the contact gives
+\src{RP-1154}{eqs.~(54)--(56), p.40}
+\begin{equation}
+T_{\mathrm{in}} = F_a \tan\theta_{\mathrm{cam}}\, R_{\mathrm{cam}}, \qquad
+T_{\mathrm{in}} = \mu_{\mathrm{app}} \frac{F_a}{\cos\delta} r_c
+\quad\Longrightarrow\quad
+\mu_{\mathrm{app}} = \tan\theta_{\mathrm{cam}} \cos\delta\, \frac{R_{\mathrm{cam}}}{r_c}.
+\label{eq:torcam}
+\end{equation}
+The cam fixes the applied coefficient, and it does so independently of structural deflection \src{RP-1154}{p.39}.
+But $\delta$ and $r_c$ change as the roller tilts, so the applied coefficient changes with ratio, and the output
+contact, loaded by the same axial force at a different angle, sees a different one again. The ramp angle must keep
+the applied coefficient below the available one at the worst ratio and in the worst conditions, and ``at all other
+conditions the contact will be overloaded by some amount'' \src{RP-1154}{p.40}. The published remedies are a cam on
+both input and output, a ramp angle that varies with cam rotation, or a curved cam profile \src{RP-1154}{p.40}.
+
+The NASA cone-roller study quantified the overload. Its axial force is $F_a = K T_{\mathrm{in}}$ with $K = 1/(R\tan\beta)$,
+so the actual normal force depends only on ratio, cam constant and cone angle, while the required one depends on the
+whole EHL state \src{TN D-8362}{p.10}. The ratio of the two is the overload factor. Setting its minimum to 1.2 (a
+20\,\% margin against slip) at a ratio of 0.647, the factor ran from 1.2 to 1.8 across the range, ``significantly less
+variation'' than in other toroidal drives of the time \src{TN D-8362}{p.14}. At constant torque the Hertz stress on
+the input contact varied 2.3 to 1 as the ratio went from 1:3 to 4:1 \src{TN D-8362}{p.14}.
+
+For the NSK half-toroidal, Miyata gives the axial load on each power roller as \src{Miyata-07}{eq.~(9), p.354}
+\begin{equation}
+F_{PR} = \frac{4\pi \lvert T_{V,\mathrm{in}} \rvert \cos\theta_0}{n L_c \sin\phi},
+\label{eq:tormiyata}
+\end{equation}
+with $n$ power rollers and loading-cam lead $L_c$. Below about 50\,N\,m a preload spring supplies a constant minimum
+contact force; above it the cam generates a contact force ``nearly proportionally to the input torque''
+\src{Miyata-07}{pp.353, 356}. Tanaka's high-speed unit shows a cam set well inside the traction limit: with a lead of
+28\,mm per revolution, two variator sets loaded by one cam, the applied coefficient at unity ratio was 0.49 of the
+calculated maximum, a large margin against gross slip; a longer lead would have lowered the applied coefficient
+further and raised the Hertz pressure and shortened life \src{Tanaka-99}{p.1987}.
+
+\begin{erratum}[Revision A]{the ``independent sanity check'' of the clamp load}
+Revision~A divided a ``measured axial load on a production drive at full torque of about 50\,kN''
+\src{Miyata-07}{Fig.~12} by its own per-contact estimate of 30.36\,kN and called the ratio, 1.65 (\rc{VI-20.56}), an
+overload factor confirmed by two independent sources. Miyata's Fig.~12 is the measured movement of the precess cam
+against the axial force on one power roller, a deformation calibration whose curve ends near 44\,kN; it is not a
+full-torque load measurement \src{Miyata-07}{Fig.~12, p.355}. The 30.36\,kN rested on an assumed contact radius and
+coefficient (\S\ref{sec:torlife}). The comparison proves nothing and is withdrawn.
+\end{erratum}
+
+The cam is a real architectural gain over a pump. It needs no hydraulic power to make the clamp, it reacts to a torque
+spike with the stiffness of the steel rather than the bandwidth of a pressure loop, and it has no sensor to be wrong.
+It is also open-loop: it cannot be relaxed at part load, raised ahead of a road shock, or follow any of the clamping
+strategies of Chapter~\ref{ch:cvtcontrol}. The adaptive-loading ball traction reducer of Luo and co-workers measures
+what the trade is worth: with a mechanism that matches the clamp to the load, efficiency reached a maximum of 91\,\%
+and ``will not sharply drop when compared with constant loading'' \src{JAMDSM-Luo}{p.1}.
+
+\section{Full toroidal and half toroidal}
+\label{sec:torfullhalf}
+
+Both architectures use two coaxial discs whose facing surfaces form a toroidal cavity, with rollers between them
+whose tilt sets the ratio. They differ in where the roller sits.
+
+In the full-toroidal variator (Perbury) the roller's centre lies on the centre circle of
+the torus and the contact normals lie close to the plane of the discs. The torque-controlled full-toroidal unit
+JTEKT describes has two sets of three rollers clamped between the discs, each roller on a carriage connected to a
+hydraulic piston, and the clamp is reacted as an end load across the cavity \src{JTEKT}{p.25, Fig.~3}. Hamrock's
+Perbury example has three rollers on each side of a central disc, an end load of 16\,kN per roller and a cavity
+half-angle of 30\textdegree{} \src{Hamrock RP-1255}{pp.601, 603}.
+
+In the half-toroidal variator (Arter's 1932 semi-toroidal geometry, then Kraus \src{RP-1154}{p.6}, then NSK and Nissan)
+the roller is set
+back so that its contact normals cross outside the cavity, at the half contact angle $\theta_0$ to the roller axis:
+50\textdegree{} in Tanaka's high-speed unit \src{Tanaka-99}{Table~1, p.1986}, 62.5\textdegree{} in the
+second-generation NSK variator \src{Miyata-07}{Table~2, p.349}. The power roller then carries a thrust component and
+runs on a thrust ball bearing, which in the 1988 unit was one of the three main torque losses
+\src{Tanaka-95}{p.775}. Tanaka's group cut that drag with a shallow-groove thrust bearing and reduced the spin moment by
+the choice of cavity aspect ratio and ratio range and by making the contact ellipse closer to a circle within the
+fatigue limit \src{Tanaka-95}{p.775}.
+
+The efficiency difference follows from \S\ref{sec:torspin}. A full-toroidal contact has structurally more spin; a
+half-toroidal one has less spin but a thrust bearing. Spin dissipates power and costs traction, a bearing only
+dissipates. In Bottiglione's simulation model the full-toroidal efficiency is 4 to 5\,\% below the half-toroidal
+across the ratio range \src{MDPI-IVT}{p.8322}. Luo and co-workers cite modelling that found ``half toroidal CVT was
+more superior to the full one'' and work showing that spin loss falls when the contact angle is reduced
+\src{JAMDSM-Luo}{p.2}.
+
+\begin{keyidea}{The full-versus-half choice is spin against a thrust bearing}
+The half-toroidal cavity trades a roller thrust bearing, with its drag, for lower spin at every ratio. Because spin
+both dissipates power and reduces the available coefficient, the trade favours the half-toroidal, and the only
+sustained automotive production toroidal variator is half-toroidal. The full-toroidal keeps one advantage, taken up in
+\S\ref{sec:torprecess}: its castored roller lets it be controlled as a torque source.
+\end{keyidea}
+
+\subsection*{Why two cavities, back to back}
+
+A single cavity has to react its clamp somewhere. In 1973 Tracor demonstrated a Ford Pinto with an improved Kraus
+drive on Monsanto's traction fluid; the expected fuel-economy gains ``were largely negated by the hydraulic losses in
+the thrust bearings used to clamp the toroids together'' \src{RP-1154}{p.6}. Mounting two cavities back to back on a
+common shaft lets the two end loads cancel inside the variator and removes those bearings \src{RP-1154}{p.6}. The
+1988 single-cavity NSK unit carried a thrust bearing and two large angular-contact bearings for the clamp; Tanaka
+concluded that ``it is much better to eliminate these bearings by changing the configuration from single- to
+dual-cavity'' \src{Tanaka-95}{p.775}. Every later automotive unit in Table~\ref{tab:torgen} is dual-cavity, and the
+second cavity is also worth a factor of 4.3 in fatigue life (Table~\ref{tab:torsize}).
+
+Two cavities bring a new duty: they must share the torque. Tanaka's dual-cavity prototype added a fixed wall that
+supports the output discs; the earlier dual-cavity designs of Perbury (full-toroidal) and Kraus (half-toroidal) had
+no such wall, and the reaction force from the output gears or chains made the rolling elements share torque unequally
+\src{Tanaka-95}{pp.775--776}. With $L \propto Q^{-3}$, an unequal share costs the more loaded cavity its life.
+
+\section{Ratio control by precession}
+\label{sec:torprecess}
+
+A belt variator changes ratio by pushing a sheave along its shaft against the clamp force
+(Chapter~\ref{ch:beltvariator}). A toroidal variator does not push its rollers to a new angle. It moves each roller
+sideways, perpendicular to the disc axis, by a small amount, and the roller steers itself to a new tilt.
+
+With the roller axis crossing the disc axis, the contact velocities on the two discs line up with the roller's rolling
+direction. Offsetting the roller perpendicular to the disc axis misaligns them; the side-slip force at the contacts
+then has a component that steers the roller about its tilt axis, and when the target ratio is reached the roller is
+brought back to the equilibrium point \src{JTEKT}{p.25}. The actuator positions the roller across the clamp load; it
+does not work against it.
+
+Miyata's model of the NSK variator writes this as two equations of motion and a feedback law
+\src{Miyata-07}{eqs.~(3), (4), (6), pp.351--352}:
+\begin{align}
+M_{ti}\ddot y_i + B_{ti}\dot y_i + 2F_t &= A_p (p_H - p_L), \label{eq:torpiston}\\
+I_i \ddot\phi_i + B_i \dot\phi_i &= K_{si}\, y_i, \label{eq:torswing}\\
+x_v = x_{SL} - x_{SP} &= x_{SL} - L_{VL}\{y_1 + L_{PC}(\phi_1 - \theta_0)\}. \label{eq:torvalve}
+\end{align}
+Here $p_H$ and $p_L$ are Miyata's high and low cylinder pressures, not the Hertz pressure. \eqref{eq:torpiston}
+moves the trunnion and roller sideways by $y$ against the traction force $F_t$. \eqref{eq:torswing} is the key line:
+the swing rate is driven by the offset $y$, through the side-slip stiffness $K_{si}$, not by an actuator acting on
+$\phi$. \eqref{eq:torvalve} closes the loop mechanically: a precess cam on the end of one trunnion turns the swing
+angle back into spool motion of the control valve, while a stepping motor sets the sleeve \src{Miyata-07}{p.351}. The
+production ratio loop is a mechanical follow-up servo with an electrically set reference.
+
+The travel is small. Changing ratio across the range takes about 20\,mm of pulley stroke in a metal belt CVT, against
+about 1\,mm of power-roller offset in a toroidal variator \src{Honda-17}{pp.35--36} (\rc{VI-20.64}), which Honda cites
+for faster kick-down response. On Miyata's test box the variator went from $i_v = -1$ ($\phi = 62.5^\circ$) to $i_v =
+-1.919$ ($\phi = 36.5^\circ$) within ten seconds at no load for a sleeve movement of 3.125\,mm, and the measured
+trunnion movement differed from the model by 0.01\,mm, probably from bearing clearance \src{Miyata-07}{p.352}.
+
+\subsection*{The full-toroidal variator is a torque source}
+
+The castored full-toroidal roller answers a different question. Because the torque transmitted is the product of the
+traction force and the contact position on the disc, controlling the piston force controls the torque: ``a direct
+relation between the CVT actuation input and the transmitted torque output is obtained'' \src{JTEKT}{p.25}. The
+carriages and pistons are set at a castor angle that makes the rollers self-aligning, ``therefore, no position control
+is required'' \src{JTEKT}{p.25}. Command a pressure and you have commanded a reaction torque; the ratio settles
+wherever the speeds put it.
+
+\begin{keyidea}{A half-toroidal variator is a ratio source; a full-toroidal one is a torque source}
+JTEKT classes the belt and the half-toroidal variator as ratio-controlled, with a direct relation between the actuation
+input and the speed ratio, and the full-toroidal as torque-controlled \src{JTEKT}{p.25}. A torque-controlled variator
+behaves like an electric machine in a power-split hybrid: the controller sets torque and the speeds follow, which is
+the idea Chapter~\ref{ch:powersplit} builds on.
+\end{keyidea}
+
+\subsection*{What makes the control hard}
+
+Under load the roller does not stay where the linkage puts it. Miyata lists five effects that shift the ratio as torque
+is transmitted: the traction force offsets the power roller; elastic deformation from the contact force moves the
+precess cam and the spool; elastic deformation changes the rolling radii; the pivot shaft's swing offsets the roller;
+and the support bearing's stiffness lets the disc move \src{Miyata-07}{p.353}. The traction-force offset alone comes
+from the radial stiffness of the thrust ball bearing, the clearance of the needle bearing and the tilt of the pivot
+shaft \src{Miyata-07}{p.354}. The axial load \eqref{eq:tormiyata} bends the trunnion, and the measured precess-cam
+movement grows almost linearly with that load, to about 0.75\,mm at the end of the curve near 44\,kN
+\src{Miyata-07}{Fig.~12, p.355}. That deflection feeds straight into the spool.
+
+Set that against the commanded motion, a sleeve stroke of 3.125\,mm for the whole range on the test box and a roller
+offset of the order of a millimetre. The load-induced motion is a large fraction of the command, and it depends on
+the torque being transmitted. Miyata's ratio-versus-torque measurements show the result: between $-50$ and
+$+50$\,N\,m, where the preload spring holds the contact force constant, the ratio changes steeply with torque, mainly
+from bearing-clearance offset of the roller; above $+50$\,N\,m the elastic deformation and the roller offset push in
+opposite directions and nearly cancel; below $-50$\,N\,m they act together and the ratio again changes steeply
+\src{Miyata-07}{p.356}. The four technical issues Miyata lists for a smooth mode change in the power-split version are
+the speed ratio shifting with torque, instability of the control system after a quick torque change, loss of
+synchronisation between the power rollers, and flash temperature not verified at the contact point against slip and
+scoring \src{Miyata-07}{p.347}. The first three are one problem: a mechanically closed loop whose geometry moves under
+load. The fourth is the scuffing screen of \S\ref{sec:torcurve}.
+
+\section{What was built}
+\label{sec:torbuilt}
+
+The toroidal drive is old. C.\,W.~Hunt patented a toroidal friction drive in 1877, a single transfer wheel, probably leather-covered,
+between two toroidal metal discs \src{RP-1154}{p.3}, and Hamrock records a patent application for a toroidal
+variable-speed drive in 1899 \src{Hamrock RP-1255}{p.601}. Friction drives were briefly regular equipment on early
+cars: the 1906 Carter-car, the 1907 Lambert, the 1909 Sears Motor Buggy and the 1914 Metz Speedster; W.\,C.~Durant
+bought the Carter-car company in 1908 expecting friction drives to become universal, and ``by about 1915, cars
+equipped with friction drives had virtually disappeared'', in part, the handbook presumes, because the friction
+material had to be renewed often \src{RP-1154}{pp.4--5}.
+
+The oil-lubricated steel toroidal drive followed. General Motors developed the Toric transmission in the late 1920s;
+17 road-test vehicles covered over 300\,000 miles and reported a 20\,\% gain in highway fuel mileage, GM decided in
+1932 to produce it, and Alfred P.~Sloan turned it down ``in the belief that it would simply be too expensive to
+make''. It reappeared on GM's experimental RTX gas-turbine bus in the 1960s \src{RP-1154}{p.5}. The Hayes
+Self-Selector, patented in 1929, was offered as an option on the 1935 Austin Sixteen, and GM's New Departure division
+sold over 1600 units of the Transitorque industrial traction CVT by 1935, credited to Richard T.~Erban
+\src{RP-1154}{p.5}. Perbury retrofitted a modified, scrapped Hayes unit into a Hillman Minx in 1958 and reported a 20 to
+25\,\% fuel saving; Charles Kraus fitted a semi-toroidal drive to a Nash Rambler in 1959; and the 1973 Tracor Pinto of
+\S\ref{sec:torfullhalf} lost its gains to thrust-bearing losses \src{RP-1154}{p.6}. Each programme measured a fuel
+saving; none of them is recorded as stopped because the variator did not work. Cost and the clamp-reaction losses are
+the reasons the sources give.
+
+\subsection*{The NSK/Nissan half-toroidal line}
+
+The only sustained automotive programme is the half-toroidal work of NSK, Nissan, Idemitsu and Yokohama National
+University, published across three generations (Table~\ref{tab:torgen}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Three generations of the NSK/Nissan half-toroidal variator \srcs{\one{Tanaka-95}{Tables~1, 2, pp.775--776};
+\one{Miyata-07}{Tables~2, 3, p.349}}. The efficiency rows are not comparable line by line: the 1988 and 1990 values
+are transmission or unit efficiencies at stated conditions, the 2007 value is the calculated efficiency of a power-split
+transmission in which most of the power bypasses the variator.}
+\label{tab:torgen}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.22\textwidth}@{}}
+\toprule
+ & 1988 single cavity & 1990 dual cavity & 2007 power split\\
+\midrule
+Application & 1.5\,L turbo, FF & 3.0\,L turbo, RWD & --\\
+Toroid radius & 50\,mm & 45\,mm & disc radius 40\,mm\\
+Disc diameter & 165\,mm & 165\,mm & cavity 130\,mm\\
+Half contact angle & 55\textdegree & -- & 62.5\textdegree\\
+Variator ratio & 2.366--0.422 & 2.302--0.434 & --\\
+Variator spread & 5.61 \rc{VI-20.57} & 5.30 \rc{VI-20.58} & --\\
+Transmission ratio & 12.62--2.25 & 3.055--0.576 & --\\
+Max.\ input speed & 6000\,rpm & 7000\,rpm & 2000\,rpm (calculation)\\
+Max.\ input torque & 157\,N\,m & 392\,N\,m (unit 333) & 340\,N\,m (calculation)\\
+Efficiency & 75\,\% torque, 98\,\% speed & 90\,\% unit, 50--333\,N\,m, $i = 1$; 85\,\% transmission & 97\,\% at high speed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 1988 unit's torque efficiency of 75\,\% came from three losses: spin moment, a thrust ball bearing of 58\,mm pitch
+diameter and two angular-contact ball bearings of 80\,mm \src{Tanaka-95}{p.775}. The 1990 dual-cavity prototype held a
+unit efficiency of 90\,\% from 50 to 333\,N\,m at 2000\,rpm, unity ratio and 80\,\textdegree C \src{Tanaka-95}{Fig.~12,
+p.776}, and the transmission built around it, rated at 200\,kW over a ratio range 0.434 to 2.303, reached a total
+efficiency of 85\,\% between 100 and 300\,N\,m \src{Tanaka-95}{p.777}. Tanaka's theoretical breakdown at 333\,N\,m puts
+the slip loss at 1 to 2\,\%, then spin loss, then power-roller bearing loss, ending at a total of about 84 to 90\,\%
+across the ratio range \src{Tanaka-95}{Fig.~13, p.776}. Spin and the roller bearings are most of the deficit, as
+\S\ref{sec:torspin} predicts.
+
+Production began in November 1999, and the typical power transmission efficiency of the half-toroidal CVT is about
+91\,\% \src{Miyata-07}{p.346}. The second generation adds a planetary set and a third clutch to make a power-split CVT:
+in high mode the variator's share of the power falls to about 10\,\% and the transmission reaches a calculated 97\,\%
+at high vehicle speed; a single-cavity version measured 96\,\% at its highest ratio \src{Miyata-07}{pp.346, 349}.
+\S\ref{sec:torivt} explains why.
+
+\begin{workedexample}{where a high-speed half-toroidal loses its power}
+Tanaka's 1999 unit (ratio 2.0 to 0.5, final drive 4.78, ceramic thrust ball bearings and loading-cam rollers, a
+21\,MPa electro-hydraulic servo) held its output at 3000\,rpm while the input ran from 10\,000 to 20\,500\,rpm and the
+load from 0 to 175\,N\,m \src{Tanaka-99}{p.1985}. The contact speed reached 51\,m/s at 20\,500\,rpm and ratio 1.43
+\src{Tanaka-99}{p.1989}, which the geometry of \S\ref{sec:torspin} reproduces as 51.7\,m/s \rc{VI-20.107}.
+
+The speed transmission efficiency was 98\,\% at all input speeds, lowest at unity ratio, matching the 0.6\,\% creep per
+contact the spin analysis predicts there; the torque transmission efficiency was 82 to 86\,\%, and 80\,\% at low torque
+and 40\,\textdegree C \src{Tanaka-99}{pp.1988--1989}. The calculated torque efficiency of the variator alone was 92 to
+94\,\%, and Tanaka located the missing torque in the two gear stages and five rolling bearings behind the output disc
+\src{Tanaka-99}{pp.1989--1990}. On this unit the variator's own contacts are the smaller part of the loss; the
+bearings and gearing that carry its clamp and its output are the larger.
+\end{workedexample}
+
+\subsection*{The rest of the field}
+
+Toroidal geometry is one of many. Carson counted over 100 US patents on adjustable-speed traction drives, perhaps a
+dozen basic geometries in production, few rated above 10\,kW \src{RP-1154}{p.6}. The Kopp ball-and-cone variator,
+introduced in the 1940s, sold over 250\,000 units by 1975, which the handbook calls the most widely used traction drive;
+a later Kopp cone-roller variator reached 75\,kW in a 582\,kg package \src{RP-1154}{p.6}. Graham's 1935 cone-and-ring
+drive covered ratio ranges to 10 at about 4\,kW, and the Beier disc drive of 1949, marketed by Sumitomo, reached
+164\,kW \src{RP-1154}{p.6}. Fixed-ratio planetary traction drives went further: a 3.5:1, 75\,kW test drive ``exhibited
+better efficiency and lower noise than a comparable planetary gearset'', and Nasvytis's stepped-planet multiroller
+reached practical ratios of 250 in one stage with three planet rows; a 3.7\,kW, 120:1 increaser ran at 480\,000\,rpm for
+15\,min and for 43 hours at 360\,000\,rpm \src{RP-1154}{pp.7--8}. A hybrid traction--gear helicopter transmission
+carried 58\,\% more power in a test package only 22\,\% heavier than the production gearbox it simulated
+\srcs{\one{RP-1154}{p.8}; \one{TM-83397}{pdf p.9}}. Traction drives also make precise servo drives: comparably loaded
+traction contacts are two to five times stiffer than gears, and a traction feed on an ultraprecise lathe positioned to
+0.005\,\textmu m \src{RP-1154}{p.8}.
+
+\begin{erratum}[Revision A]{the ``two NASA surveys'' conflict}
+Revision~A printed a conflict box saying that TM-83397 gives ``over 1800'' Transitorque units and a hybrid helicopter
+transmission with ``12\,\% more power at 27\,\% heavier'', against the handbook's 1600 units and 58\,\%/22\,\%. Read on
+the page, TM-83397 says ``over 1600 units'' and ``58 percent more power in a test package that is only 22 percent
+heavier'' \src{TM-83397}{pdf pp.4, 9}, the same as the handbook \src{RP-1154}{pp.5, 8}. The scanned report's text layer
+garbles the digits, which is the likely origin of the misreading. There is no conflict. The ``25\,\% and at least
+300\,\%'' improvement for a higher-speed variant is, in both documents, a predicted 68\,\% gain in power-to-weight and a
+300\,\% or greater gain in fatigue life or reliability \srcs{\one{RP-1154}{p.8}; \one{TM-83397}{pdf p.9}}.
+\end{erratum}
+
+\begin{caution}{What the library does not contain}
+The held literature contains no Torotrak production data, no production volumes for the Nissan Extroid and no
+statement of its ratio spread. The spreads in Table~\ref{tab:torgen} are those of the 1988 and 1990 NSK units. Do not
+let either migrate into a claim about a production vehicle.
+\end{caution}
+
+\section{Geared neutral and the infinitely variable transmission}
+\label{sec:torivt}
+
+Put the variator in one branch of a planetary gearset and connect the other branch directly to the input. The member
+speeds subtract, and at one variator ratio the output stops while the input turns. That is geared neutral, and a
+transmission that passes through it is an infinitely variable transmission (IVT): its ratio range includes zero and
+continues into reverse, so it needs no launch clutch or torque converter \src{Honda-17}{p.35}. Honda's half-toroidal
+IVT uses a double-cavity variator, a planetary set and low- and high-mode clutches; low mode covers launch and
+reverse around the geared-neutral point and high mode is the cruising CVT mode \src{Honda-17}{p.36, Figs.~1--2}.
+
+The Eindhoven zero-inertia powertrain uses the same algebra with a belt variator. Its planetary set has the annulus on
+the primary pulley through a reduction $r_a = 2.94$, the carrier on the secondary through $r_c = 2.30$ and the sun on a
+flywheel, with epicyclic ratio $z = 2.82$ \src{TUe-Vroemen}{pp.203, 205}. The flywheel speed is
+$\omega_f = \alpha_s(1 - r_{gn}/r_{cvt})\,\omega_s$ with $\alpha_s = (z + 1)/r_c$, $\alpha_p = z/r_a$ and
+$r_{gn} = \alpha_p/\alpha_s$ \src{TUe-Serrarens}{eqs.~(6.29)--(6.31), p.71}, so the flywheel stops at $r_{cvt} = r_{gn}$:
+$\alpha_p = 0.96$, $\alpha_s = 1.66$, $r_{gn} = 0.577$ (\rc{VI-20.61}--\rc{VI-20.63}), the value Vroemen tabulates
+\src{TUe-Vroemen}{p.203}. Chapter~\ref{ch:planetary} gives the planetary algebra behind it (\eqref{eq:plnwillis}).
+
+The cost of geared neutral is recirculating power. Bottiglione and co-workers classify three power flows in an IVT:
+Types I and II have backward or forward recirculation, and in Type III the power genuinely splits with none; Type III
+``occurs only if the ratio range of the IVT is within the maximum and minimum limits of the CVT speed ratio''
+\src{MDPI-IVT}{p.8323}. Their efficiency results are the useful part. In direct drive the IVT efficiency is always
+positive; in reverse (back-driven) operation it can be negative at low IVT speed ratios, making the transmission
+non-reversible, especially with Type I flow. And ``the efficiency of the IVT with Type I power flow can be higher than
+the efficiency of the CVT \ldots{} whereas the efficiency of the IVT with Type II power flow is always less''
+\src{MDPI-IVT}{p.8325}.
+
+A transmission can beat the variator inside it because only part of the power goes through the variator. The NSK
+power-split CVT shows it \src{Miyata-07}{eq.~(1), p.349}: in low mode all the engine power passes the variator,
+$P_{V,\mathrm{in}} = P_E$; in high mode
+\begin{equation}
+P_{V,\mathrm{in}} = -\frac{\rho_0 + 1}{i_v i_1 i_2 - \rho_0 - 1} P_E, \qquad \rho_0 = \frac{Z_s}{Z_r},
+\label{eq:torsplit}
+\end{equation}
+with $i_1$, $i_2$ the gear-stage reductions and $\rho_0$ Miyata's sun-to-ring ratio (Chapter~\ref{ch:planetary}
+writes the basic ratio $i_0 = -z_r/z_s$ for the same set). As the variator shifts back in high mode its share falls
+to about 10\,\% of engine power, and with a variator of about 91\,\% the transmission reaches 97\,\%
+\src{Miyata-07}{p.349}. The sign in \eqref{eq:torsplit} has a cost: the torque through the variator reverses between
+low and high mode, so at the mode change the variator's load passes through zero while the torque-driven loading cam
+unloads and reloads \src{Miyata-07}{pp.346, 348}. That is the mode-change shock Miyata's four control issues
+(\S\ref{sec:torprecess}) are about. Chapter~\ref{ch:powersplit} builds a transmission on the same split with electric
+machines in place of the variator.
+
+\begin{caution}{Two figures not carried forward}
+Revision~A quoted a half-toroidal IVT ``ratio coverage of 9.823 in two modes, against 8.7 for the geared arrangement in
+one stage''. Honda's paper gives 9.823 as the ratio coverage of a nine-speed step automatic and 8.7 as that of a metal
+belt CVT combined with an auxiliary gearbox, as motivation for a wider-range IVT \src{Honda-17}{p.35}; neither is the
+coverage of the half-toroidal IVT. Revision~A's citation of the planetary ratios to Serrarens p.83 and Vroemen p.214 is
+corrected above to the printed pages 71 and 203--205.
+\end{caution}
+
+\section{The verdict}
+\label{sec:torverdict}
+
+The toroidal traction drive changes ratio with a millimetre of roller offset, its contacts are stiffer and quieter
+than gear teeth, its clamp is made by the torque itself, and a dual-cavity unit held 90\,\% from 50 to 333\,N\,m. It
+reached production and did not stay there \nosrc{}, and the sources give no single fatal flaw. Its usable coefficient is no higher
+than the belt's once both carry their margins (\S\ref{sec:torceiling}). Its efficiency depends on spin and on axis
+angles held to fractions of a degree under loads of tens of kilonewtons (\S\ref{sec:torspin}). Its contacts run near
+4\,GPa on a life law that punishes overload by the cube (\S\ref{sec:torlife}). It needs a fluid whose advantage fades
+at operating temperature (\S\ref{sec:torfluid}), a cam that is right at only one ratio (\S\ref{sec:torcam}), and a
+mechanical ratio loop that its own load deflects (\S\ref{sec:torprecess}). GM's 1932 decision, as the handbook reports
+it, was about cost \src{RP-1154}{p.5}. The later record fits the same reading: the belt, made by the million, was the
+cheaper machine to industrialise \nosrc{}.
+
+Two ideas outlived the hardware. A continuously variable element need not carry all the power: in a split it carries a
+tenth and the system can be more efficient than the element (\S\ref{sec:torivt}). And a variator can be controlled as a
+torque source rather than a ratio source (\S\ref{sec:torprecess}). Both reappear in Chapter~\ref{ch:powersplit}.
+
+The open item for the calculation chain is the sheet. A toroidal design needs, in one place, the cavity geometry and
+spin of \eqref{eq:torspin}, the contact load from torque and applied coefficient, the Hertz pressure
+\eqref{eq:torhertz}, the film of \sheq{S20.2}, the contact life \eqref{eq:torlife} with \eqref{eq:torweibull} over the
+\sheet{S02} spectrum, and the cam relation \eqref{eq:torcam}. That is a specification item for \sheet{S16} or a new
+sheet; until it is decided, the numbers in this chapter are recomputations, not sheet outputs.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A traction drive transmits torque by shearing an oil film that pressure has solidified. In a production
+toroidal contact the oil is pressed to about 4\,GPa for $10^{-4}$\,s in a 0.4\,\textmu m film.
+\item The available coefficient is the yield stress of the solid film over the pressure, $\mu_{\max} \to \gamma$.
+Ohno's oil plateaus at 0.105 once the film is 70\,K below its solidification temperature; no twin-disc result of 0.12
+had been reported. \sheet{S20} carries $\gamma$ as \texttt{CAL\_S20\_gamma\_lim}.
+\item Hot, fast and spinning contacts lose part of that: about 0.08 to 0.10 at 2.5 to 3.5\,GPa and up to
+140\,\textdegree C roller surface, 7.5\,\% less with a spin ratio of 0.29. A 1970s NASA analysis used 0.06.
+\item Design to 70 to 80\,\% of the available coefficient at the worst condition. At 0.075 the toroidal contact
+applies about the same coefficient as a pushbelt (0.09 with a 1.25 clamping factor, 0.072).
+\item The traction peak comes below 1\,\% creep (0.75\,\% for Ohno's oil); production contacts ran at about 0.6\,\% per
+contact at unity ratio, a speed efficiency of 98.8\,\%. Above 1.2\,GPa most creep is in the steel.
+\item Belt-like creep scuffs the contact: at 5\,\% creep a 2.9\,GPa, 15\,m/s contact reaches 130\,W/mm$^2$ against the
+120\,W/mm$^2$ screen and a 64\,K Blok flash rise.
+\item Spin is relative rotation about the contact normal, \eqref{eq:torspin}. In the NASA example a 30\textdegree{} cone
+multiplied the contact loss by 16 and cut the available coefficient by 19\,\%; 0.25\textdegree{} of misalignment on
+the spin-free contact multiplied the loss factor by 6.6.
+\item A half-toroidal cavity can be designed for zero spin at the ends of its range; spin then peaks at unity ratio
+(about 0.094 of input speed in Tanaka's 50\textdegree{} cavity), where the drive cruises.
+\item Read published contacts back through $p_H = 3Q/(2\pi ab)$: Tanaka's ellipse is given in semi-axes, and a Perbury end
+load must be divided by $\cos 30^\circ$ before it is a contact load.
+\item Contact life follows Lundberg--Palmgren with $e = 10/9$: $L \propto Q^{-3} \propto p_H^{-9}$, $L \propto
+\mathrm{size}^{8.4}$, and a 50\,\% better coefficient is worth 3.4 times the life. A 10\,\% larger drive equals a third
+roller; 20\,\% larger equals a second cavity.
+\item The AFBMA brinell limit for 52100 at HRC\,64 is 5.17\,GPa, not Revision~A's 3.57\,GPa; a 4\,GPa production
+contact is below it. Tanaka's group designed to 2.7\,GPa for fatigue.
+\item The traction fluid's pressure--viscosity advantage over mineral oil is +24\,\% at 38\,\textdegree C and
+$-26$\,\% at 149\,\textdegree C. Traction fluids are preferable, not mandatory.
+\item The loading cam sets $\mu_{\mathrm{app}} = \tan\theta_{\mathrm{cam}}\cos\delta\,R_{\mathrm{cam}}/r_c$, which changes
+with ratio; a NASA drive set to a minimum overload of 1.2 ran at 1.2 to 1.8.
+\item Half-toroidal beats full-toroidal on efficiency (4 to 5\,\% in one model) by trading spin for a roller thrust
+bearing. Two cavities back to back cancel the clamp; the 1973 Tracor Pinto lost its gains to thrust bearings without
+it.
+\item Ratio changes by precession: about 1\,mm of roller offset against 20\,mm of pulley stroke. The trunnion's
+load deflection, about 0.75\,mm near 44\,kN, is of the same order as the command, so ratio shifts with torque.
+\item In a power split the half-toroidal carries about 10\,\% of the power in high mode and the transmission reaches
+97\,\% around a 91\,\% variator. No calculation sheet yet covers the toroidal variator; that is the chapter's open
+specification item.
+\end{enumerate}

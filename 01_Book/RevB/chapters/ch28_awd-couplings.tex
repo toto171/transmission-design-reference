@@ -1,0 +1,410 @@
+% Chapter 28 -- AWD couplings
+% New in Revision B, with the AWD torque-coupling study guide (06_Guides, frozen, 2026-10-28) merged. Lane B, 2026-11-07.
+% Merge map and what was left out: 01_Book/RevB/CHANGES_PartVIII.md. Evidence: 05_Evidence/PartVIII/ch28_notes.md.
+% Every \pend and \rc value is a row in tools/partVIII_checks/ch28_bookrows.py (rows VIII-28.01 upward).
+\chapter{AWD couplings}
+\label{ch:couplings}
+
+An on-demand all-wheel-drive car drives one axle all the time and feeds the other through a wet clutch that a control unit
+closes only as far as the moment needs. The clutch is a compromise forced by geometry: in a turn the two axles cannot run at
+one speed, so they cannot simply be locked together, and a clutch that slips can pass torque across the difference. It is
+therefore the same device as a wet clutch in a gearbox with one uncomfortable change of duty. A shift clutch slips for a
+fraction of a second; a coupling may slip for as long as the car is driven on a wrong-sized spare.
+
+The sizing result that surprises designers is that torque is the easy part. The worked example of \S\ref{sec:cpexample} carries
+1600\,N\,m on twenty faces of 75/55\,mm plates with 13.7\,kN of clamp force, and then runs into the harder limits: the same
+force gives 67\,\% more torque at the top of the friction range, and wheelspin abuse heats the pack by about 10\,K every second.
+This chapter merges the AWD coupling study guide of October 2026. The clutch physics are \sheet{S12}'s and
+Chapter~\ref{ch:wetclutch}'s; what is new here is the vehicle around the clutch. \sheet{S12} covers capacity, pressure, drag and
+friction slope for a coupling pack. No sheet yet owns the torque demand, the actuator gain or the thermal protection limits
+(BACKLOG~203), so those relations are stated here with their sources and the example computes them by hand.
+
+\emph{Notation in this chapter.} This chapter follows \sheet{S12} and not the guide: $n_f$ is the number of friction faces (the
+guide's $z$), $F_a$ the clamp force, $r_o$, $r_i$, $r_m$ the plate radii, $\theta$ the ramp angle (the guide's $\alpha$), $\mu_b$
+the ball friction, $r_b$ the ball-track radius, $T_p$ the pilot or cam torque, $G$ the pilot-to-main gain, $h$ the plate gap (the
+guide's $s$) and $h_{\mathrm{cg}}$ the height of the centre of gravity. $i_R$, $\eta_R$ are the rear drive unit's ratio and efficiency, $L$ the wheelbase,
+$l_f$ the distance from the centre of gravity to the front axle, $R_r$ the rear axle's turning radius, $\Delta\omega$ the slip
+across the coupling. $T_c$ here is the coupling's torque; in Chapter~\ref{ch:differential} it is one LSD pack's.
+
+\section{Why the axles need a clutch}
+\label{sec:cpwhy}
+
+In a turn the front axle follows a larger circle than the rear. With no tyre slip its radius is $\sqrt{R_r^2 + L^2}$, so
+\begin{equation}
+\frac{\omega_f}{\omega_r} = \sqrt{1 + (L/R_r)^2}
+\label{eq:cpturn}
+\end{equation}
+\src{Ohno 2003}{} for the use of turning geometry in coupling control. With $L = 2.70$\,m the front axle runs \rc{VIII-28.01} 13.6\,\%
+fast at a 5\,m rear radius, \rc{VIII-28.02} 9.7\,\% at 6\,m, \rc{VIII-28.03} 3.6\,\% at 10\,m and \rc{VIII-28.05} 0.4\,\% at 30\,m. A tyre
+difference adds to this: an axle's case runs at the mean of its two wheels, so a spare 3\,\% smaller in rolling radius runs that axle
+about 1.5\,\% fast for as long as it is fitted.
+
+A rigid connection forces both axles to one speed. On a firm surface the front tyres then scrub and brake while the rears push, the
+driveline winds up, and the car resists turning: tight-corner braking. There are three ways out. A centre differential lets the
+axles differ and splits torque in a fixed ratio (Chapter~\ref{ch:transferportal}). A passive coupling, viscous or pump-applied,
+passes torque only once a speed difference exists. An electronically controlled coupling is a wet multi-plate clutch whose clamp
+force a control unit sets, whatever the speed difference, and that is what this chapter is mainly about. It can apply torque before
+any wheel slips and back off when the brakes or stability control need it.
+
+The technology's held history is short. The viscous coupling dates from Rolt's patent of 1971 and the control-coupling patent of
+Ferguson and GKN \srcs{\one{Rolt 1971}{}; \one{GB 1475141}{}}. Nissan's ATTESA E-TS put an electronically controlled, hydraulically
+applied transfer clutch into production with the R32 Skyline GT-R \src{ATTESA 1990}{}. JTEKT's ITCC reached production in 1998
+\src{Koyo 2014}{timeline, pp.01--02}, the year Haldex's first hydraulic coupling appeared \src{Mansson 2020}{pdf p.2}.
+
+\section{Where the clutch sits}
+\label{sec:cplayout}
+
+\begin{table}[h]
+\centering\small
+\caption{AWD layouts by where the clutch sits. Held examples only.}
+\label{tab:cplayout}
+\begin{tabular}{@{}p{0.23\textwidth}p{0.11\textwidth}p{0.3\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Layout & Always driven & Clutch & Held example \\
+\midrule
+FWD-based on-demand (``hang-on'') & Front & One coupling ahead of the rear drive unit & Haldex family \src{VW Gen IV}{}; ITCC \src{Sakai 2016}{} \\
+FWD-based with disconnect & Front & Clutch at the power take-off unit, decoupler at the rear axle; propshaft stops & Audi quattro ultra \src{Audi ultra}{pdf p.3} \\
+FWD-based twin-clutch & Front & Two clutches replace the rear differential & GKN Twinster \src{Focus RS SAE}{}; twin ITCC \src{Sakai 2016}{pdf p.5} \\
+RWD-based on-demand & Rear & Clutch in a transfer case or coupling feeding the front axle & ITCC for FR-based vehicles \src{JTEKT 2023}{} \\
+Part-time 4WD & Rear & None: the transfer case locks the axles & Chapter~\ref{ch:transferportal} \\
+Electric & Either & None: a second motor drives the other axle & Chapter~\ref{ch:evreducer} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most crossovers are front-drive at heart. A power take-off unit (PTU) on the gearbox turns the drive through 90$^\circ$ into a
+propshaft, with a hypoid or bevel stage that Chapter~\ref{ch:finaldrive} covers, and the coupling sits at the rear of the propshaft
+ahead of the rear drive unit. That position keeps the clutch small because it carries the rear-axle torque divided by $i_R$. On a
+rear-drive-based car the roles swap, and the physics is the same.
+
+\section{Anatomy of an electronically controlled coupling}
+\label{sec:cpanatomy}
+
+Every electronically controlled coupling is a wet multi-plate clutch between propshaft and pinion, plus an actuator that turns a
+small command into a large clamp force. JTEKT publishes the internals of its ITCC, so it is the reference design here. Coil
+current pulls an armature, the armature closes a small pilot clutch, the pilot's torque turns a ball cam, and the cam presses the main
+pack together. Torque varies with current, and the split varies continuously from 100:0 to 50:50 front to rear
+\srcs{\one{Koyo 2014}{pp.01--02}; \one{Ando 2014}{pdf p.2}}.
+
+Three details matter later. \emph{Torque follows clamp force, not slip}: while the pack slips it passes a torque set by the
+actuator, the opposite of a viscous unit. \emph{An open clutch still drags}, and the cam multiplies the pilot's share: JTEKT found the
+pilot alone makes 5\,\% of the drag, but a great deal more once the cam has amplified it \src{Ando 2014}{pdf p.2}. \emph{Temperature moves
+everything}: Gen~3 cut drag below 0\,$^\circ$C by about 50\,\% against Gen~2 and improved the temperature dependence of control torque
+by about 85\,\% at $-40$\,$^\circ$C, through crowned inner plates of several dozen micrometres and micro-grooved outer plates
+\srcs{\one{Ando 2014}{pdf pp.3, 5, 6}; \one{Sakai 2016}{pdf p.4}}.
+
+\begin{erratum}{JTEKT's pilot-clutch drag share}
+The JTEKT paper states that with cam amplification the electromagnetic clutch is equivalent to ``88 percent of the overall total drag
+torque'' \src{Ando 2014}{pdf p.2}; its figure on the next page shows 83\,\% \src{Ando 2014}{pdf p.3}. The paper does not reconcile them.
+Quote ``over 80\,\%''.
+\end{erratum}
+
+\section{Actuation families}
+\label{sec:cpfamilies}
+
+Couplings differ almost entirely in how a command becomes clamp force. The first three families below can act before any wheel slips;
+the last two only react.
+
+\begin{table}[h]
+\centering\small
+\caption{Coupling actuator families.}
+\label{tab:cpfamilies}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.42\textwidth}p{0.31\textwidth}@{}}
+\toprule
+Family & How torque is set & Response, where held \\
+\midrule
+Electro-hydraulic & Electric pump on a piston. Gen~IV: accumulator at about 30\,bar and a metering valve \src{VW Gen IV}{pdf p.3}. GenV and VI: six-piston pump whose centrifugal levers set the pressure from motor speed \src{Mansson 2020}{Fig.~2, pdf p.4} & Gen~3 full lock within 150\,ms \src{Kindratskyi 2014}{pdf p.2}; no figure for GenV--VI \\
+Electromagnetic pilot & Coil, pilot clutch and ball cam, as above & 54\,\% shorter actuation time in JTEKT's high-response design \src{Nakaoka 2020}{Fig.~8, pdf p.4} \\
+Electromechanical & Motor and gears on a ball ramp or spindle \srcs{\one{GKN ETM 2004}{}; \one{Winterfeldt 2025}{pdf p.20}} & Not held \\
+Speed-difference pump (passive) & Slip between the axles drives a pump; torque exists only with slip & Haldex to 50:50 within 90$^\circ$ of wheel slip \src{Volvo DEM}{pdf p.3} \\
+Viscous (passive) & Plates in silicone fluid; torque set by slip & Depends on slip and temperature \src{Gadola 2021}{pdf p.10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No supplier sells an ``interactive torque coupling''. The phrase comes from BorgWarner's ITM, a control approach \src{ITM 3e 2007}{}.
+Searching the literature, ``on-demand'', ``hang-on'' and ``electronically controlled coupling'' find the most.
+
+\section{The physics}
+\label{sec:cpphysics}
+
+\subsection{Capacity}
+
+A flat pack has no wedge, so the number of faces and the actuator do the work that a cone angle does in a synchroniser:
+\begin{equation}
+T_c = n_f\, \mu\, F_a\, r_m,\qquad r_m = \tfrac{2}{3}\frac{r_o^3 - r_i^3}{r_o^2 - r_i^2}\ \ \text{or}\ \ \frac{r_o + r_i}{2} \sheq{S12.1}
+\end{equation}
+For a hydraulic piston $F_a = p A_p$ less the spring. The first $r_m$ is uniform pressure, \sheet{S12}'s default; the second is uniform wear, which
+gives the lower torque and so is \sheet{S12}'s conservative alternative. At 75/55\,mm they differ by \pend{S12}{0.8\,\%}. $n_f$ counts faces and
+not plates: the NPTEL example needs 8 faces and so nine discs, because the end discs work on one side only
+\src{Gopinath and Mayuram}{pdf p.4}. \sheet{S12} treats a coupling as controlled to a torque target, not sized for a safety factor $S_T$, so the
+question at the design point is what force gives the target at the lowest $\mu$.
+
+\subsection{Actuator gain}
+
+A ball ramp turns cam torque into axial force. With ball friction $\mu_b$, and in the friction-free limit,
+\begin{equation}
+F_a = \frac{T_p}{r_b}\,\frac{1 - \mu_b\tan\theta}{\tan\theta + \mu_b} \approx \frac{T_p}{r_b\tan\theta},\qquad
+G = \frac{T_c}{T_p} = \frac{n_f\, \mu\, r_m}{r_b \tan\theta}
+\label{eq:cpgain}
+\end{equation}
+after the free-body treatment in Winterfeldt \src{Winterfeldt 2025}{pdf pp.25--26}. Three consequences follow.
+
+A small ramp angle buys gain and costs travel and stability. If a friction face feeds force back into the ramp, the force runs away as the
+ramp term and the friction term approach each other, and one BorgWarner patent fixes this with a washer of low friction, about 0.03
+\src{EP 1510715}{pdf p.9}. A two-stage groove is the other answer: steep to close a wide, low-drag gap quickly, then shallow to build force
+\src{Ekonen 2013}{}.
+
+The gain multiplies errors too. The pilot's drag and friction scatter reach the main pack amplified, so torque accuracy depends on
+calibration, and BorgWarner's paper on the subject is cited but not held \src{SAE 2008-01-0303}{}.
+
+$G$ is rarely published. JTEKT gives no figure, and an ITCC model in the literature uses a measured amplification \src{Feng 2019}{}.
+
+\subsection{How much torque the rear axle can use}
+
+Acceleration moves load onto the rear axle, which is why a front-drive car gains so much from a coupling:
+\begin{equation}
+N_r = m g\,\frac{l_f}{L} + m a\,\frac{h_{\mathrm{cg}}}{L},\qquad T_{r,\max} = \mu_r N_r r_w,\qquad T_{c,\mathrm{req}} = \frac{T_{r,\max}}{i_R\,\eta_R}
+\label{eq:cpdemand}
+\end{equation}
+With front friction $\mu_f$ and rear friction $\mu_r$, the split-$\mu$ launch solves to
+$N_r = m g (l_f/L + \mu_f h_{\mathrm{cg}}/L)/[1 - (\mu_r - \mu_f) h_{\mathrm{cg}}/L]$. So the rear share is a result and not a fixed ratio, which the sources' single
+numbers obscure.
+
+\begin{conflict}{what share can a coupling send rearward?}
+JTEKT quotes 100:0 to 50:50 for the ITCC \src{Koyo 2014}{pp.01--02}. Workshop text for Haldex says 90/10 converting to 50/50
+\src{Volvo DEM}{pdf p.3}. A Lund thesis says the distribution ``can be as low as 2\,\% of the total and as high as 85\,\% on a single rear
+wheel'' \src{Berge 2011}{pdf p.11}. These can all be true because they describe different conditions: a split quoted on dry road, with both axles
+gripping, against a case where the front wheels are on ice and the rear share is set by rear traction and clutch capacity.
+Equation~\eqref{eq:cpdemand} is the honest statement. Do not take a share from a brochure as a design input.
+\end{conflict}
+
+\subsection{Which way torque flows}
+
+A slipping clutch always passes torque from its faster side to its slower side. When both sides turn together it is locked and passes
+whatever is asked, up to $T_c$. Accelerating, the front tyres carry more torque, slip more and turn slightly faster, so the propshaft side
+leads and torque flows rearward. Braking, the front usually turns slower, so a closed coupling would carry brake torque between the axles and
+upset ABS. Couplings therefore open: VW's Gen~IV runs working pressure from 0\,\% while braking to 100\,\% in acceleration
+\src{VW Gen IV}{pdf p.3}. A twin-clutch rear unit can only drive the outside wheel, which turns faster in a corner, if its clutch input turns
+faster still, so makers gear the rear up slightly: 2.7\,\% on Honda's i-VTM4 \src{Honda i-VTM4}{}.
+
+\subsection{Slip heat}
+
+$P = T_c \Delta\omega$ and $E = \int T_c \Delta\omega\, \mathrm{d}t$, the same energy as \sheq{S12.4} works from, but a coupling's event is long. It has no
+cooling of its own beyond its oil, so control units estimate temperature from slip power \src{Iida 2001}{}. One BorgWarner patent gives its typical
+thresholds: enter protection at 130\,$^\circ$C and leave at 110\,$^\circ$C, or enter at 10\,kW and leave at 5\,kW of slip power
+\src{Ginther 2007}{cols 3--4}. These are one patent's examples, not limits. \sheet{S12}'s screen is \calib{S12}{CAL_S12_T_steel_max},
+250\,$^\circ$C on the steel plate.
+
+\subsection{Drag when open}
+
+For a gap full of oil the viscous term of \sheq{S12.5} applies,
+\begin{equation}
+T_{\mathrm{drag}} = n_f\, \frac{\pi\, \eta_{\mathrm{oil}}\, \Delta\omega\, (r_o^4 - r_i^4)}{2 h}
+\end{equation}
+which is also the form in the ITCC model \src{Feng 2019}{eq.~25, pdf p.11}. The fourth power makes diameter expensive: plates 10\,\% larger in both radii
+drag \rc{VIII-28.57} 46\,\% more. JTEKT's low-drag design cut drag by 94\,\%, worth 1.7\,\% on its fuel index, with a catch tank, a spiral-grooved
+input shaft and a spring cancelling cam thrust \src{Nakaoka 2020}{pdf pp.3--4}.
+
+\subsection{Judder}
+
+If $\mu$ falls as slip speed rises, the clutch adds negative damping and the driveline can shudder; Chapter~\ref{ch:wetclutch} derives this,
+and \sheq{S12.6} is the test. A coupling lives in the slip window where it matters most. A positive slope is the usual aim
+\src{Strobl 2024}{pdf p.1}, and sintered linings can show a negative one where paper does not \src{Strobl 2024}{pdf pp.8--9}. A positive slope is
+no guarantee: judder can also come from parametric excitation \src{Tentarelli 2023}{}. Additives can put static friction below dynamic, which
+is wanted because it prevents the pack from self-locking as slip ends \src{Winterfeldt 2025}{pdf p.24}.
+
+\section{Control}
+\label{sec:cpcontrol}
+
+The control unit sets a target torque many times a second from drive demand and measured slip, caps it with protective limits and converts it into
+coil current, pump pressure or motor position. The controller, not the hardware, decides whether the car feels front-drive or all-wheel drive.
+
+Most strategies add a torque predicted from drive demand to a torque driven by slip. The patents show maps of speed and pedal plus speed and
+front-to-rear difference \src{Mita 2009}{}, and a share of the torque estimated to enter the transfer case, with a steering offset, which needs no slip at
+all \src{Cring 2003}{}. A slip-sum alternative integrates slip above a threshold and engages at a limit \src{Brenner 2012}{}. Audi's quattro with ultra
+technology samples every ten milliseconds and calculates about 0.5\,s ahead when a wheel will reach its grip limit \src{Audi ultra}{pdf pp.1--2}.
+Electromagnets show hysteresis between current and force, and one ITCC model handles it with a Preisach model \src{Feng 2019}{pdf p.2}.
+
+\begin{table}[h]
+\centering\small
+\caption{Protective limits in published controllers.}
+\label{tab:cpprotect}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.47\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Situation & Response & Source \\
+\midrule
+Braking, ABS & Open the coupling & \src{VW Gen IV}{pdf p.3} \\
+Tight turn at low speed & Cut torque by estimated turning radius or steering angle & \src{Ohno 2003}{} \\
+Temperature estimate high & Reduce torque or warn the driver; a stored estimate survives a restart & \srcs{\one{Iida 2001}{}; \one{Mita 2009}{}} \\
+Sustained slip & Ask the engine for about 5\,\% less torque, briefly up to 20\,\%, for less than 5\,s, with PID control on slip error at 5\,ms; enter above 1000\,rpm of error, leave under 50\,rpm & \src{Ginther 2007}{col.~3} \\
+Overheating transfer clutch & Thermal strategy on the transfer clutch & \src{Harriman 2022}{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The temperature-to-torque relation and the kiss point both drift, so controllers relearn and compensate over life. \sheet{S12} step 3 gives the nominal kiss point
+and fill; the learning belongs to the software. The BorgWarner approach of break-in, calibration and thermal compensation is in the paper that is cited but not held
+\src{SAE 2008-01-0303}{}.
+
+\section{Friction pair and fluid}
+\label{sec:cpfriction}
+
+The lining and the oil together set $\mu$, its slope and their drift, so accuracy and smoothness are decided as much by tribology as by the actuator.
+Chapter~\ref{ch:wetclutch} and \calib{S12}{CAL_S12_mu_d} cover the general case. Two points are particular to couplings. JTEKT's pilot clutch uses a
+DLC-coated surface run in a dedicated synthetic-base fluid \src{Ando 2014}{pdf p.2}, a pair that exists for one purpose: low, stable drag at the amplified end of the
+chain. And the unit is often called filled for life while service sources disagree, because wear debris ends in the oil. Haldex generations with filters
+show that in the failure list below. No held source gives a general temperature limit for coupling linings or fluids. Take limits from the lining and fluid
+suppliers for your pair.
+
+\section{Sizing a coupling}
+\label{sec:cpexample}
+
+Sizing means finding the smallest, lowest-drag clutch and actuator that deliver the torque the rear axle can use in every load case at the worst-case
+$\mu$, without overloading the driveline at the best case or overheating in abuse. No supplier publishes its full procedure. The sequence below assembles the
+relations above, and the middle steps usually take several passes.
+
+\begin{enumerate}
+\item Collect the inputs: mass, axle loads, centre-of-gravity height, wheelbase, tyre radius, engine torque and ratios, PTU and rear drive ratios, package, oil, and targets for response, drag and durability.
+\item Define the load cases: split-$\mu$ launch, full throttle on dry and on snow, hill starts and towing, tight-turn parking, spare tyre, cold start, high-speed cruise, and abuse.
+\item For each case find $T_{c,\mathrm{req}}$ from \eqref{eq:cpdemand}, capped by what the engine can deliver; take the largest and add a margin.
+\item Pick a friction pair and its $\mu$ range in that oil. Set $r_o$, $r_i$ and $n_f$, then $F_a$ from \sheq{S12.1} at $\mu_{\min}$, and check the face pressure.
+\item Check the best case: the same force at $\mu_{\max}$ gives more torque, so either size the propshaft and rear drive for it or cap the command.
+\item Size the actuator: piston and pump, or ramp and pilot, keeping the ramp clear of self-locking.
+\item Check heat for every case that slips, and set the protection thresholds.
+\item Check drag, warm and cold, with the pilot's amplified share.
+\item Check judder with \sheq{S12.6} across temperature and age.
+\item Calibrate the controller and validate (\S\ref{sec:cptest}).
+\end{enumerate}
+
+\begin{workedexample}{a rear coupling for a compact SUV}
+Inputs, all assumed for illustration: laden mass 1800\,kg; $L = 2.70$\,m; $h_{\mathrm{cg}} = 0.65$\,m; static rear share 40\,\%; $r_w = 0.36$\,m; 400\,N\,m engine, first
+gear 4.46, final drive 3.20, driveline efficiency 0.90; $i_R = 2.73$, $\eta_R = 0.95$; plates 75/55\,mm with $n_f = 20$; $\mu$ 0.09/0.11/0.15; ball cam
+$r_b = 45$\,mm, $\theta = 10^\circ$, $\mu_b = 0.02$; pilot of 10 faces, $\mu$ 0.12, 55\,mm; thermal mass 2.0\,kg steel at 460\,J/kg\,K plus 0.4\,kg oil at 2000\,J/kg\,K;
+$h = 0.10$\,mm; oil 0.025\,Pa\,s warm and 1.0\,Pa\,s cold. The example uses uniform wear, $r_m = 65$\,mm, as the guide did, because \sheet{S12}'s benchmark reproduces it that way.
+
+\emph{1. Load cases.} All rows \rc{VIII-28.07} to \rc{VIII-28.18}, with the snow acceleration and axle torque at \rc{VIII-28.64} and \rc{VIII-28.65}.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Rear load & Acceleration & Rear axle & Coupling \\
+\midrule
+Split-$\mu$: front 0.10, rear 1.0 & 9560\,N (54\,\%) & 5.76\,m/s$^2$ & 3441\,N\,m & 1327\,N\,m \\
+Full throttle, dry, engine-limited & 59.5\,\% & 7.93\,m/s$^2$ & 3055\,N\,m & 1178\,N\,m \\
+Snow, $\mu$ 0.30 all round & 8338\,N (47\,\%) & 2.94\,m/s$^2$ & 901\,N\,m & 347\,N\,m \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The engine delivers \rc{VIII-28.12} 5138\,N\,m at the wheels in first, so the split-$\mu$ case is traction-limited and sets the size. A margin of 1.2 gives
+\rc{VIII-28.19} 1592\,N\,m, rounded to a design torque of 1600\,N\,m.
+
+\emph{2. Clamp force.} $F_a = 1600/(20 \times 0.09 \times 0.065) =$ \pend{S12}{13\,675\,N}. On a face area of \rc{VIII-28.21} 8168\,mm$^2$ that is a mean pressure of \pend{S12}{1.67\,MPa},
+peaking under uniform wear at \rc{VIII-28.23} 1.98\,MPa at the inner radius. With uniform pressure, $r_m =$ \pend{S12}{65.5\,mm} and $F_a =$ \pend{S12}{13\,568\,N}.
+
+\emph{3. Best case.} The same force gives \pend{S12}{1956\,N\,m} at $\mu$ 0.11 and \pend{S12}{2667\,N\,m} at 0.15, \rc{VIII-28.59} 67\,\% above the design torque. At the rear axle that is
+\rc{VIII-28.29} 6916\,N\,m against \rc{VIII-28.28} 4150\,N\,m. Either the propshaft and rear drive unit carry it, or the software caps the command and the torque map is calibrated.
+
+\emph{4. Ball cam and pilot.} $G = 20 \times 0.09 \times 0.065/(0.045\tan 10^\circ) =$ \rc{VIII-28.30} 14.75, so the friction-free pilot torque is \rc{VIII-28.33} 108.5\,N\,m. Ball friction takes
+\rc{VIII-28.34} 10.5\,\% off the force factor, raising the torque to \rc{VIII-28.35} 121\,N\,m. The pilot then needs \pend{S12}{1837\,N} from the magnet. An 8$^\circ$ ramp raises $G$ to
+\rc{VIII-28.31} 18.5 and a 12$^\circ$ ramp lowers it to \rc{VIII-28.32} 12.2.
+
+\emph{5. Tight turn.} On a 6\,m rear radius at 10\,km/h the propshaft turns at \rc{VIII-28.37} 21.1\,rad/s and the coupling slips at \rc{VIII-28.38} 2.03\,rad/s. If 300\,N\,m stays applied the rear axle is
+pushed with \rc{VIII-28.39} 778\,N\,m, \rc{VIII-28.40} 2161\,N of tractive force, while the fronts are dragged back, and the clutch dissipates \pend{S12}{610\,W}. At 100\,N\,m these fall to \rc{VIII-28.42} 720\,N
+and \pend{S12}{203\,W}. This is tight-corner braking, and why controllers cut torque in tight turns.
+
+\emph{6. Spare tyre at 100\,km/h.} A spare that moves its axle by 1.5\,\% means \rc{VIII-28.45} 3.16\,rad/s: \pend{S12}{632\,W} at 200\,N\,m and \pend{S12}{5.1\,kW} at full torque, for as long as the car is
+driven. Hence spare-tyre detection.
+
+\emph{7. Wheelspin abuse.} With the fronts spinning at 10\,km/h and the rears held, slip is 21.1\,rad/s. At 800\,N\,m that is \pend{S12}{16.9\,kW}, above the 10\,kW protection entry of
+\src{Ginther 2007}{col.~4}, and the \rc{VIII-28.48} 1720\,J/K pack warms by about \rc{VIII-28.50} 10\,K per second, \rc{VIII-28.51} 49\,K in 5\,s. At 20\,km/h and the full 1327\,N\,m it is \pend{S12}{55.9\,kW} and \rc{VIII-28.53} 163\,K in
+5\,s. Thermal mass limits abuse, not the torque rating, so protection has to act within seconds.
+
+\emph{8. Drag.} At the spare's slip the open pack drags \pend{S12}{0.56\,N\,m} warm and \pend{S12}{22\,N\,m} cold; in the 6\,m turn, cold oil gives \pend{S12}{14\,N\,m}. These are small, which fits JTEKT's finding that the fuel
+penalty of AWD lies mostly elsewhere (\S\ref{sec:cptrends}).
+
+\emph{9. Sanity check.} The design point puts 4150\,N\,m at the rear axle. Honda's second-generation i-VTM4 is quoted at 3000\,N\,m \src{Honda i-VTM4}{}, and one paper gives 3600\,N\,m for a
+Haldex Gen~5 at low confidence \src{Kindratskyi 2014}{pdf p.5}. The example is in the same range.
+\end{workedexample}
+
+\begin{conflict}{which face-pressure limit applies to a coupling?}
+The example's 1.67\,MPa passes against nothing held for a coupling lining. \sheet{S12}'s \calib{S12}{CAL_S12_pf_max} gives 1.0\,MPa for a slipping launch clutch and 2.5\,MPa for a static shift clutch, and a
+coupling is neither: it can slip for minutes, at usually low torque. Taken at 1.0\,MPa the design point needs \pend{S12}{34 faces}, which is not a package. The NPTEL textbook example allows 1.4\,N/mm$^2$ for its moulded lining
+\src{Gopinath and Mayuram}{pdf p.4}. The guide used $\mu_{\min} = 0.09$; \sheet{S12}'s hot minimum is 0.10. Neither limit nor $\mu$ is a coupling figure, so \sheet{S12} needs a coupling role (BACKLOG~203), and a real design takes both from the lining
+supplier in the coupling fluid.
+\end{conflict}
+
+\begin{keyidea}{Size for friction range and heat, not for torque}
+The clutch that carries the design torque at $\mu_{\min}$ carries two-thirds more at $\mu_{\max}$, so the driveline behind it or the software must absorb the difference. Then ask how long the pack can slip. A tight
+turn costs hundreds of watts, a spare costs kilowatts continuously, and abuse costs tens of kilowatts, and a pack of a few kilograms has seconds. Protection logic is part of the sizing.
+\end{keyidea}
+
+\begin{erratum}[the AWD coupling study guide]{what changed in the merge}
+\emph{Notation:} $z \to n_f$, $\alpha \to \theta$, $s \to h$, to match \sheet{S12} and \sheet{S08} (ERRATA 2026-10-30).
+\emph{Removed for want of a held source:} the Subaru tyre limit (the guide's example steps 6 and 8 used it, so they now run at the spare's 1.5\,\% slip), figures from press and trade pages, and the India vehicle table.
+CHANGES\_PartVIII.md lists each.
+\emph{Added:} the example now says which $r_m$ it uses.
+\end{erratum}
+
+\section{Failure modes}
+\label{sec:cpfail}
+
+Most complaints come from four places: the actuator stops making force, the friction pair degrades, tyres force continuous slip, or heat triggers protection. The first is the dangerous one, because the car quietly
+becomes front-drive and the driver may get no warning.
+
+\begin{table}[h]
+\centering\small
+\caption{Coupling symptoms and causes.}
+\label{tab:cpfail}
+\begin{tabular}{@{}p{0.3\textwidth}p{0.42\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Symptom & Common causes & Source \\
+\midrule
+Drives as front-wheel drive & No clamp force: pump, filter or controller fault & \src{Volvo DEM}{} \\
+Shudder on launch or in slow turns & Friction slope negative: aged oil or glazed plates & \sheq{S12.6} \\
+Binding in parking manoeuvres & Coupling not releasing; mismatched tyres adding to the kinematic slip & \src{Ohno 2003}{} \\
+AWD fades after hard use & Thermal protection holding torque off & \src{Mita 2009}{} \\
+Less rear torque than commanded, growing with age & Lining wear moving the kiss point; friction change & \src{SAE 2008-01-0303}{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To diagnose, read the fault codes first, check all four tyres for size and wear, check the fluid and filter, then step the command and measure the rear-axle response. A unit that makes torque only with slip is behaving
+like a passive coupling and has lost its actuator.
+
+\section{Testing}
+\label{sec:cptest}
+
+Couplings are proven at three levels. The friction pair runs on a standard machine, SAE J2490 for $\mu$ against speed, pressure and temperature, and SAE J3210 for continuous-slip anti-shudder durability
+\srcs{\one{SAE J2490}{}; \one{SAE J3210}{}}. The coupling runs on a rig across temperature and command: a Haldex bench sequence runs from $-30$ to 120\,$^\circ$C \src{Lageras 2008}{pdf p.8}, and JTEKT's drag tests go down to $-40$\,$^\circ$C at 0--300\,min$^{-1}$ of slip \src{Ando 2014}{pdf p.3}.
+The vehicle then runs on low-grip surfaces. SAE J3011 characterises electronically controlled couplings, and the library holds its citation only \src{SAE J3011}{}. No held source publishes a vehicle procedure for hill starts, snow or thermal abuse, so those come
+from each maker's own test books. \sheet{S25} carries the DVP.
+
+\section{Disconnect, torque vectoring and electrification}
+\label{sec:cptrends}
+
+\emph{Disconnect.} JTEKT attributes about 80\,\% of the extra fuel an on-demand AWD uses over 2WD in highway mode to rotating losses, and breaks the total into bearings and seals 42\,\%, rear differential 20\,\%, PTU 20\,\% and added mass 18\,\% \src{Sakai 2016}{Fig., pdf p.2}.
+Opening the coupling is not enough, because the propshaft and gears still turn. A disconnect system stops them. Audi's quattro with ultra technology opens a multi-plate clutch at the transmission take-off and a decoupler in the rear differential; Audi reports 0.3\,l/100\,km saved
+on average in its test vehicles and a drivetrain nearly 4\,kg lighter \src{Audi ultra}{pdf pp.1, 3}. GKN's Evoque system disconnects in steady driving and reconnects within 300\,ms \src{GKN Evoque}{}. The other route is a coupling that drags less, as in \S\ref{sec:cpphysics}.
+The multi-stage ball ramp of \src{Ekonen 2013}{} serves this layout.
+
+\emph{Torque vectoring.} Two clutches, one per rear wheel, replace the rear differential and can drive the outside wheel harder. A left-right difference in tractive force gives a yaw moment as in Chapter~\ref{ch:differential}, and sending more to the outside wheel cuts understeer.
+JTEKT's twin ITCC places a small coupling on each side of the rear axle \src{Sakai 2016}{pdf p.5}. GKN's Twinster on the Focus RS is reported to go from release to fully locked in 0.06\,s \src{Focus RS carsales}{}, a trade-press figure.
+BorgWarner's compact torque-vectoring unit is quoted at up to 1000\,N\,m of vectoring in 13\,kg \src{Barlage 2016}{}.
+
+\emph{Electrification.} A second motor makes the propshaft and coupling unnecessary (Chapter~\ref{ch:evreducer}), but electric drives still need clutches. BorgWarner's EV torque-vectoring dual clutch is rated up to 2600\,N\,m per clutch \src{BorgWarner 2019}{}, and its eTVD adds a disconnect, whose
+low-drag requirement sets the actuator's response \src{Houshangi 2025}{pdf p.7}. Jain models such a rear axle dual-clutch driveline \src{Jain 2021}{}. JTEKT expects conventional systems to remain a large share for some time while electric AWD grows \src{Nakaoka 2020}{pdf p.2}.
+For the next coupling programme the first question is therefore whether the rear axle needs to turn at all when it is not driving, and the second is which of the marks above your lining supplier can replace with data.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item The axles differ in speed by \eqref{eq:cpturn}, 9.7\,\% at a 6\,m rear radius on a 2.70\,m wheelbase, so a rigid link binds and a slipping clutch does not.
+\item A coupling's torque follows clamp force, not slip. Actuators differ in how a command becomes force; \eqref{eq:cpgain} gives the ball-ramp gain, which multiplies errors and drag too.
+\item The rear share is a result of \eqref{eq:cpdemand}, not a fixed ratio. A coupling ahead of the rear drive unit carries the axle torque divided by $i_R$.
+\item The worked example needs 13.7\,kN for 1600\,N\,m on twenty faces at $\mu$ 0.09, gives 67\,\% more torque at $\mu$ 0.15, and heats by about 10\,K/s in abuse. Friction range and heat are the limits.
+\item Controllers add predicted torque to slip-driven torque, open under braking, cut torque in tight turns, and protect the pack; one patent's thresholds are 130\,$^\circ$C and 10\,kW.
+\item Rotating losses, not the open pack's drag, make most of the AWD fuel penalty, so disconnect stops the propshaft, and twin clutches and second motors replace the single coupling.
+\end{enumerate}

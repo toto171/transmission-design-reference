@@ -1,0 +1,19 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+XI-G.01,G.1,"7 deg as percentage gradient, 100 tan 7 [%]",,12.2785,,rc,"AIS-003 s2.2, s6.2"
+XI-G.02,G.1,1 in 15 as an angle [deg],,3.81407,,rc,AIS-003 s6.1 prints 3.81
+XI-G.03,G.1,"sin 7 deg, grade force per unit weight",,0.121869,,rc,
+XI-G.04,G.1,"1.2 x statutory limit, 7 deg [%]",,14.7341,,rc,AIS-003 s8.4
+XI-G.05,G.1 WE,"Gn by s8.3, Go 30 %, ratio x0.95 [%]",,28.5,,rc,illustrative input
+XI-G.06,G.1 WE,Go/Gn,,1.05263,,rc,s8.4 limit 1.3
+XI-G.07,G.1 WE,"Gn by force balance on sin, rolling resistance neglected [%]",,28.3758,,rc,lane B reading
+XI-G.08,G.1 WE,"s8.3 over force balance, -1 [%]",,0.437792,,rc,lane B reading
+XI-G.10,G.2 WE,"CAFE target at W = b, FY2027-28, as CO2 [g/km]",,94.7593,,rc,c / 0.04217
+XI-G.11,G.2 WE,"CAFE target at W = b, FY2031-32, as CO2 [g/km]",,78.9021,,rc,c / 0.04217
+XI-G.12,G.2 WE,reduction FY2027-28 to FY2031-32 at W = b [%],,16.7342,,rc,
+XI-G.13,G.2 WE,"target added by 100 kg of W, FY2027-28 [l/100 km]",,0.158,,rc,a x 100
+XI-G.14,G.2 WE,the same as CO2 [g/km],,3.74674,,rc,
+XI-G.15,G.2 WE,"W that moves the target by one technology credit, FY2027-28 [kg]",,26.7089,,rc,0.0422 / a
+XI-G.16,G.2 WE,cap 9.0 g/km as petrol litres [l/100 km],,0.37953,,rc,prints 0.3795
+XI-G.17,G.2 WE,5 % of the FY2027-28 target at W = b [l/100 km],,0.1998,,rc,Table 1.3 item 4 criterion
+XI-G.18,G.2 WE,the same as CO2 [g/km],,4.73797,,rc,
+XI-G.19,G.2 WE,credit over that saving [%],,21.1061,,rc,1.0 g/km credit

@@ -1,0 +1,315 @@
+% Chapter 30 -- Dog clutches and sequential gearboxes
+% New in Revision B (Part IX has no Revision A text). Lane B, 2026-11-07, round 9 stage 3.
+% Evidence: 05_Evidence/PartIX/ch30_notes.md; every \pend and \rc value is a row in tools/partIX_checks/ch30_bookrows.py
+% (rows IX-30.01 upward). S10 numbers are the SPEC v0.2.1 forms evaluated on printed values. The S10 module and
+% results/S10.json (v0.1.1) predate RULINGS round 7 s164/s165 and are not read. No t_window band; the design check is
+% v_ax,req <= 500 mm/s (Fable 209(a)); Piracha's window is a pre-impact rig reading, INFO only (Fable 209(b)).
+\chapter{Dog clutches and sequential gearboxes}
+\label{ch:dogs}
+
+On a 3--4 upshift at 7000\,rpm in a GT sequential, the two halves of the dog clutch meet at \pend{S10}{125\,rad/s}. The dog has
+\pend{S10}{2.80\,ms} to enter its gap, two chances in three of hitting a face first, and nothing to slow the engine except the
+impact itself. A synchroniser would spend several hundred milliseconds making that speed difference go away. A racing gearbox
+drops the synchroniser and designs the impact, because the time the shift takes is time without drive.
+
+This chapter follows sheet \sheet{S10} (dog clutches and sequential shift, SPEC v0.2.1) through the design of that impact:
+the engagement window (\S\ref{sec:dogwindow}), why a very small speed difference is worse than a small one
+(\S\ref{sec:doglow}), the torque peak (\S\ref{sec:dogimpact}), the back angle that keeps the dogs in
+(\S\ref{sec:dogback}), the barrel and actuator (\S\ref{sec:dogbarrel}), the torque cut (\S\ref{sec:dogcut}) and the
+motor-synchronised case (\S\ref{sec:dogmotor}). Seamless shifting, step~7 of the sheet, is Chapter~\ref{ch:seamless}'s.
+\sheet{S10} is being repaired this round, so its numbers here carry a pending mark. They are the specification's forms evaluated
+on the \S7 case, and the sheet replaces them. The design data are thin. No held document prints the dog geometry of a production
+racing gearbox, so most inputs below are stand-ins, and \sheet{S10} \S3 marks every typical value as practice until a source is
+cited (RULINGS round 7, \S165).
+
+\emph{Notation in this chapter.} $z_d$ is the number of dogs on a ring, $r_d$ the mean engagement radius, $w_d$ and $g_d$ the
+dog width and the gap between dogs at that radius, $w_{\mathrm{mating}}$ the width of the mating dog. $\Phi$ is the free angle,
+$\Delta\omega_{\mathrm{dog}}$ the speed difference across the dogs on the dog's own shaft, $h_{\mathrm{lead}}$ the axial lead-in and
+$v_{\mathrm{ax}}$ the axial speed of the ring. $J_{\mathrm{eq}}$ and $k_t$ are the inertia and stiffness on the dog's shaft,
+$\gamma_b$ the back angle, $\mu_d$ the dog-face friction. Bóka writes $\Delta\omega_0$ and $\Delta\omega_2$ for the mismatch speed
+before and after face contact, and $k$ for the stiffness.
+
+\section{Why racing keeps the dog}
+\label{sec:dogwhy}
+
+Bóka lists three users of the bare dog clutch \src{Boka 2011}{p.18}: motorcycles, which have no room for synchromesh and whose
+gearbox inertias are low enough that the impacts do little harm; race cars, where comfort does not count and torque interruption
+has to be kept to a minimum; and heavy commercial vehicles, whose power-to-weight, life and shift-speed targets synchromesh can no
+longer meet. The dog ring needs no friction cone and no blocker. It is short axially, and it carries torque on faces sized for torque
+alone. Hewland states that gear changing on its RGT-200 is by non-synchronised face dogs \src{Hewland RGT-200}{}, and every unit in
+Table~\ref{tab:dogdensity} is a dog-engaged sequential.
+
+\begin{table}[h]
+\centering\small
+\caption{Published torque and mass of held racing sequentials (pack B13). The density is arithmetic on the two published
+numbers; \sheet{S26} will carry it. Magnesium case where the maker offers a choice.}
+\label{tab:dogdensity}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Unit & Torque (N\,m) & Mass (kg) & N\,m/kg & Source \\
+\midrule
+Hewland LLS-200 & 610 & 58 & \rc{IX-30.50} 10.5 & \src{Hewland LLS-200}{} \\
+Hewland LWS-200 & 935 & 63 & \rc{IX-30.51} 14.8 & \src{Hewland LWS-200}{} \\
+Xtrac P1152 & 540 & 59 & \rc{IX-30.52} 9.2 & \src{Xtrac P1152}{} \\
+Xtrac P1159 & 820 & 64 & \rc{IX-30.53} 12.8 & \src{Xtrac P1159}{} \\
+Xtrac P1293 & 670 & 62 & \rc{IX-30.54} 10.8 & \src{Xtrac P1293}{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What the sequential adds to the dog is a barrel: one rotating cam moves every fork, so the driver or the actuator asks only for up
+or down, and the gearbox cannot skip a gear or select two. A Holinger RD6-S is a fair picture of the type, a ``sequential-shift
+dog-change gearbox'' with its gears carrying integral dogs that face a selector hub \src{Holinger RD6-S}{pdf pp.2, 13}.
+
+\section{The engagement window}
+\label{sec:dogwindow}
+
+A dog ring approaching a gear turns relative to it at $\Delta\omega_{\mathrm{dog}}$, and the dogs can enter only while a gap faces
+them. With equal dogs on both halves the free angle is what the gap leaves after the mating dog has taken its width,
+$\Phi = (g_d - w_{\mathrm{mating}})/r_d$ \src{Boka 2011}{eq.~2, p.20}, and it passes in
+\begin{equation}
+t_{\mathrm{window}} = \frac{\Phi}{\Delta\omega_{\mathrm{dog}}},\qquad \Phi = \frac{g_d - w_{\mathrm{mating}}}{r_d};\qquad
+\text{capture condition}\ \ t_{\mathrm{window}} \ge \frac{h_{\mathrm{lead}}}{v_{\mathrm{ax}}}
+\sheq{S10.1}
+\end{equation}
+The dog enters if it covers the axial lead-in while the gap is open. \sheet{S10} rearranges the condition into the actuator
+requirement $v_{\mathrm{ax,req}} = h_{\mathrm{lead}}/t_{\mathrm{window}}$, and its design check is
+$v_{\mathrm{ax,req}} \le 500$\,mm/s (RULINGS 2026-11-07, Fable \S209(a)). There is no band on $t_{\mathrm{window}}$ itself. It is reported, on
+the dog's own shaft, and it depends so strongly on where the dogs sit that a limit on it would mean little.
+
+The phase at first contact is random. A dog arrives at a gap without touching a face with probability
+$P_{\text{no-contact}} = z_d\Phi/2\pi$ \src{Boka 2011}{eq.~2, p.20}, so with equal dogs the probability of a strike on first contact is
+\begin{equation}
+P_{\mathrm{strike}} = \frac{2 w_d}{w_d + g_d}
+\end{equation}
+and the two sum to one. Each strike costs a pitch period $t_{\mathrm{pitch}} = 2\pi/(z_d\Delta\omega_{\mathrm{dog}})$ and may bounce.
+\sheet{S10} reports the expected attempts and the 95th-percentile delay. Bóka adds a warning on the bounce: on standard tooth clutches the
+engagement time is roughly proportional to the mismatch speed, because the teeth skip the slots and push the sliding dog back, with a
+crack-like noise, while a face dog clutch rarely does so outside extreme speeds \src{Boka 2011}{pp.20--21}.
+
+\begin{keyidea}{The window sets the actuator, and geometry sets the odds}
+$\Phi$ decides how likely a clean entry is, at any speed. $\Delta\omega$ decides how fast the ring must move to use the gap once it is
+there. Fewer, narrower dogs raise $\Phi$ and the odds, and they raise the face stress. A faster ring buys capture and costs a harder hit
+on the stop. Those are the two trades of the dog-ring drawing.
+\end{keyidea}
+
+\begin{workedexample}{the 3--4 upshift of a GT sequential}
+\emph{Data.} \sheet{S10} \S7: Hewland LLS-200, 600\,N\,m at 7000\,rpm. The ratios 1.722 and 1.429 are two entries in the option list
+\src{Hewland LLS-200}{}, chosen for a step of \pend{S10}{1.205}; no complete production set is published. The dog set is a stand-in:
+$z_d = 6$, $w_d/g_d = 0.5$, $r_d = 45$\,mm, $h_{\mathrm{lead}} = 1$\,mm, the \sheet{S10} \S7 case.
+
+\emph{Speed difference.} With a torque cut nothing synchronises the engine, so $\Delta\omega = \omega_{\mathrm{in}}(1 - 1/\varphi)$ with
+$\omega_{\mathrm{in}} =$ \rc{IX-30.02} 733\,rad/s, which is \pend{S10}{124.7\,rad/s}.
+
+\emph{Geometry.} The pitch at $r_d$ is \pend{S10}{47.1\,mm}, so $w_d =$ \pend{S10}{15.7\,mm} and $g_d =$ \pend{S10}{31.4\,mm}, and
+$\Phi =$ \pend{S10}{0.349\,rad}, or \pend{S10}{20$^\circ$}.
+
+\emph{Window and actuator.} $t_{\mathrm{window}} =$ \pend{S10}{2.80\,ms} with the dogs at input speed. $v_{\mathrm{ax,req}} =$ \pend{S10}{357\,mm/s},
+inside the 500\,mm/s check, so a pneumatic actuator meets the condition. With the dogs on the output side of the pair,
+$\Delta\omega_{\mathrm{dog}}$ is smaller by 1.429, and $t_{\mathrm{window}} =$ \pend{S10}{4.00\,ms} and $v_{\mathrm{ax,req}} =$ \pend{S10}{250\,mm/s}.
+
+\emph{Odds.} $P_{\mathrm{strike}} =$ \pend{S10}{0.667} and $P_{\text{no-contact}} =$ \pend{S10}{0.333}, which sum to \rc{IX-30.15} 1. The
+expected attempts are \pend{S10}{3}, so with $t_{\mathrm{pitch}} =$ \pend{S10}{8.40\,ms} the mean delay is \pend{S10}{16.8\,ms}. If the attempts are independent,
+the 95th percentile is \pend{S10}{8} attempts, a delay of \pend{S10}{58.8\,ms}. That tail is longer than the whole 40\,ms of the default
+cut \calib{S10}{CAL_S10_cut_profile}, which is a reason to treat the delay, and not the window, as the number that decides the cut.
+\end{workedexample}
+
+\section{Too little speed difference}
+\label{sec:doglow}
+
+\sheq{S10.1} rewards a small speed difference: as $\Delta\omega \to 0$ the window grows without limit and the capture condition passes.
+Bóka's measurements say the opposite. On a heavy AMT the dog usually strikes a face, the actuator force then presses the two faces
+together, and the face friction pulls the speeds together. If the friction stops the relative motion before a gap comes round, the dog
+stays on the face and the shift does not complete \src{Boka 2010}{pp.29--30}. His Fig.~2 shows three outcomes at practically the same
+initial mismatch of about 3.2\,rad/s: clean engagement, extended face contact and permanent face contact \src{Boka 2010}{p.30}.
+
+The probability of success therefore falls towards the geometric value $p_0$ as the mismatch falls, about 0.2 at zero on his gears, and reaches
+one only above a finite mismatch speed, read from his Fig.~6 as about 4 to 5.5\,rad/s for gears 1, 3 and 5 \src{Boka 2010}{eq.~16, Fig.~6,
+pp.32--33}. That speed is his optimum: the lowest that guarantees success, set by the dog geometry, the driveline and the actuator together
+and different for each gear \src{Boka 2010}{eq.~17, p.32}. Limiting the actuator force during face contact helps, which is the opposite of
+what a synchroniser wants. At that optimum the torque peak no longer depends on the driveline's inertias:
+\begin{equation}
+T_{\max} \approx \sqrt{2k\left(\frac{2\pi}{z} - \Phi_b\right)\frac{\mu F_{\mathrm{act}}}{\sin\alpha}\, r}
+\end{equation}
+with $\Phi_b$ the backlash angle and $\alpha$ the angle of the dog's end face \src{Boka 2010}{eq.~19, p.33}. The model was checked on a test bench
+with 5072 gear shifts, and the confidence intervals for gears 1, 3 and 5 follow the curves \src{Boka 2010}{pp.33--34}.
+
+\begin{conflict}{what speed difference should a dog clutch be aimed at?}
+\emph{\sheet{S10}.} The acceptance test reads: as $\Delta\omega \to 0$, $t_{\mathrm{window}} \to \infty$ and the engagement condition passes
+trivially. Step~9 says the same of $\Delta\omega_{\mathrm{res}} = 0$ on a motor-synchronised dog.
+
+\emph{Bóka.} Success is least likely at zero. Ideal zero mismatch, on his gears, gives about one chance in five \src{Boka 2010}{Fig.~6, p.33}.
+
+\emph{Piracha.} On a hybrid dog clutch the theoretical optimum was 0\,rpm, the speed difference read just before impact was $-20$\,rpm, drag took it to
+zero by the impact, and readings from $-20$ to $+5$\,rpm were free of clonk \src{Piracha 2024}{Fig.~32, pp.23--24}. That is a rig reading taken before
+the impact and not a residual at engagement, so \sheet{S10} carries it as INFO and tests nothing against it (RULINGS 2026-11-07, Fable \S209(b)).
+
+\emph{Johansson}, on heavy differential locks, says the lower bound of the engagement window is not zero because the teeth have to find their slots
+\src{Johansson 2026}{pdf pp.5, 31--32}.
+
+\emph{Reading.} The three do not measure one thing. \sheq{S10.1} treats the dog as if it never touches a face before the gap opens, so it holds at high
+$\Delta\omega$, where the racing shift lives, and says nothing at low $\Delta\omega$, where a motor-synchronised dog lives. A designer of an EV or heavy-duty dog should
+aim at a small non-zero mismatch and check it against Bóka's form. \sheet{S10} has no lower bound on $\Delta\omega$; that gap is BACKLOG~234.
+\end{conflict}
+
+\section{The impact}
+\label{sec:dogimpact}
+
+When the dogs lock, the free inertia has to change speed through the compliance of the dog-clutch path. Two inertias joined suddenly through a stiffness $k$
+give a torsional peak of $|\Delta\omega|\sqrt{k J_1 J_2/(J_1 + J_2)}$ \srcs{\one{Boka 2011}{eq.~1, p.20}; \one{Boka 2010}{eq.~1, p.30}}. The road side is
+effectively infinite, so $J_{\mathrm{eq}} \approx J_{\mathrm{free}}$ and
+\begin{equation}
+T_{\mathrm{peak}} \approx \Delta\omega\sqrt{k_t J_{\mathrm{eq}}},\qquad
+\sigma_{\mathrm{face}} = \frac{T_{\mathrm{peak}}}{z_{d,\mathrm{eff}}\, r_d\, A_{\mathrm{face}}}
+\sheq{S10.2}
+\end{equation}
+with the energy $E_{\mathrm{imp}} = \tfrac12 J_{\mathrm{eq}}\Delta\omega^2$ going into the driveline's strain and the dog faces. All three of
+$\Delta\omega$, $J$ and $k$ are reduced to the dog's own shaft. The stiffness is the path's, mostly tyres and half-shafts, so
+$k_t$ is \calib{S10}{CAL_S10_k_path}, a stand-in of 5--10\,kN\,m/rad at the wheel divided by $(i_k i_{\mathrm{fd}})^2$.
+$z_{d,\mathrm{eff}}$, the dogs that share the first contact, is \calib{S10}{CAL_S10_zd_eff} at 1.5, and the allowable face stress of 1200\,MPa is
+\calib{S10}{CAL_S10_sigma_impact}. Neither has a measurement behind it. No held source prints a measured peak for a racing gearbox, so
+the reproduction of $T_{\mathrm{peak}}$ is NOT\_RUN (RULINGS round 7, \S165).
+
+\begin{workedexample}{the impact on the same shift}
+\emph{Stand-ins.} $J_{\mathrm{free}} = 0.15$\,kg\,m$^2$ on the dog's shaft \calib{S10}{}, 7500\,N\,m/rad at the wheel, a final drive of 3.1 from the LLS option list,
+$A_{\mathrm{face}} = 30$\,mm$^2$.
+
+\emph{Stiffness.} $i_k i_{\mathrm{fd}} =$ \rc{IX-30.21} 4.43, so $k_t =$ \pend{S10}{382\,N\,m/rad}.
+
+\emph{Peak.} $T_{\mathrm{peak}} =$ \pend{S10}{944\,N\,m}, \rc{IX-30.28} 1.57 times the 600\,N\,m the engine was making, with $E_{\mathrm{imp}} =$ \pend{S10}{1167\,J}. Across the stand-in's
+range of stiffness it runs from \pend{S10}{771} to \pend{S10}{1090\,N\,m}. \sheet{S10}'s check is that it stays under twice the rating, \rc{IX-30.25} 1220\,N\,m.
+
+\emph{Face.} $\sigma_{\mathrm{face}} =$ \pend{S10}{466\,MPa} against 1200\,MPa.
+
+\emph{Where the dogs sit.} Move the dogs to the output side of the pair and the window grows by 1.43. The peak grows with it: $\Delta\omega$ falls by 1.429, $J$ and $k$ rise,
+and $T_{\mathrm{peak}} =$ \pend{S10}{1350\,N\,m}. The shaft's steady torque rose by the same factor, to \rc{IX-30.30} 857\,N\,m, so the ratio of peak to steady torque is
+unchanged. The actuator's job gets easier and the dog's does not.
+\end{workedexample}
+
+Two conclusions follow. A stiff race driveline makes engagement harsher, and $T_{\mathrm{peak}}$ goes with the square root of that stiffness. And
+$\Delta\omega$ enters linearly, so a controller that takes speed out before the dogs meet removes more than any change to the dogs. Rev-matched upshifts do this by
+holding the cut until the engine speed falls; on a downshift an auto-blip raises the engine, and the residual error is the design speed difference (\sheet{S10} step~2).
+
+\section{The back angle}
+\label{sec:dogback}
+
+A square-faced dog under torque tends to walk out of engagement. Undercutting the flank by $\gamma_b$ turns the transmitted force into a pull towards full engagement. As a block on an
+incline with friction, the net retention force is
+\begin{equation}
+F_{\mathrm{ret}} = \frac{T}{r_d}\,\frac{\tan\gamma_b - \mu_d}{1 + \mu_d\tan\gamma_b} \ge F_{\mathrm{release}} + \text{margin}
+\sheq{S10.3}
+\end{equation}
+which is zero at $\tan\gamma_b = \mu_d$. At \calib{S10}{CAL_S10_mu_dog} of 0.10 that is \pend{S10}{5.71$^\circ$}: below it, friction wins and the torque gives no pull. On the worked example's 600\,N\,m and
+$r_d = 45$\,mm, $\gamma_b = 7^\circ$ gives \pend{S10}{300\,N}. The price is on the way out. The same angle holds the dog in when the actuator wants it out, so the next shift needs the torque cut to release it. \sheet{S10}
+treats back angle and end chamfer as separate parameters, and they must not be merged.
+
+\begin{conflict}{how much back angle?}
+\sheet{S10} \S3 gives 3--10$^\circ$ and step~4 5--8$^\circ$ for racing, both practice \calib{S10}{}. Zeroshift's patent gives a retention angle ``typically between 2.5 and 15 degrees, and preferably is 15 degrees''
+\src{Zeroshift 2010}{col.~7}, and says the smaller the angle the less the backlash. The two are not the same device: in Zeroshift's selector the angle has to keep a loaded bar in place while its partner moves
+(Chapter~\ref{ch:seamless}). On the worked example the range matters:
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\gamma_b$ & 2.5$^\circ$ & 3$^\circ$ & 7$^\circ$ & 10$^\circ$ & 15$^\circ$ \\
+\midrule
+$F_{\mathrm{ret}}$ (N) & \pend{S10}{$-748$} & \pend{S10}{$-631$} & \pend{S10}{300} & \pend{S10}{1000} & \pend{S10}{2181} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lower typical in \S3 retains nothing at the default friction, so either real dog faces run below $\mu_d = 0.10$, which no held source measures, or that end of the range relies on the detent. Take the angle from the friction you can measure
+(BACKLOG~235).
+\end{conflict}
+
+\section{Barrel and actuator}
+\label{sec:dogbarrel}
+
+The barrel converts rotation to fork travel through a dwell--ramp--dwell track. With ramp angle $\psi$ the barrel torque is
+\begin{equation}
+T_b = \frac{F_f\, r_b \tan\psi}{\eta_{\mathrm{cam}}} + T_{\mathrm{detent}}
+\sheq{S10.4}
+\end{equation}
+The held production figure is Xtrac's: its IVA pneumatic rotary actuator turns a nine-position barrel 40$^\circ$ per shift and weighs 1.2\,kg \src{Xtrac IVA}{}, which is \sheet{S10}'s barrel case, and
+\rc{IX-30.40} 360$^\circ$ in nine steps. Its electric alternative, the ESA, draws a nominal 30\,A while shifting \src{Xtrac ESA}{}. For the \S7 case, 8\,bar on a 25--32\,mm bore gives \pend{S10}{393} to \pend{S10}{643\,N} at the
+fork, inside \sheet{S10}'s typical 300--1500\,N. With stand-ins of $r_b = 30$\,mm and $\psi = 30^\circ$, at $\eta_{\mathrm{cam}} = 1$ and no detent the 25\,mm cylinder asks \pend{S10}{6.8\,N\,m} of the barrel, and a ramp taking the whole 40$^\circ$ index rises
+\rc{IX-30.43} 12.1\,mm. The fork that carries that force has its own held study, FE correlated with test data \src{Fahlgren 2024}{}.
+
+Stockhammer's thesis is the one open sizing of a shift-drum actuator from inertia and friction. A DC motor drives a motorcycle shift drum through a self-locking worm, with 60$^\circ$ between gears \src{Stockhammer 2026}{pdf p.23}. Three results bear on any
+electric barrel drive \src{Stockhammer 2026}{pdf p.61}. The friction torque of the shift tracks is 55--130\,mN\,m. At a gear ratio of 30, around 93\,\% of the motor torque goes into accelerating the motor shaft and worm; a ratio of about 8 cuts the required motor torque from 319 to around
+158\,mN\,m, so for a fast shift more reduction is worse. And self-locking and low inertia exclude each other in a worm: the drive locks only below 50\,\% efficiency, and the measured figure is 42\,\%. He also warns that a rig understates the job, since its moving masses at input and output are too small when the shift dogs meet
+\src{Stockhammer 2026}{pdf p.61}.
+
+\section{The torque cut}
+\label{sec:dogcut}
+
+Dogs under load will not come out, because of the back angle, so a clutchless shift starts by removing the torque. Sachs patented the idea for motorcycles in 1981: a switch in the shift linkage inactivates the ignition for about 0.1--0.2\,s, so the rider need not close the throttle or
+use the clutch \src{Sachs 1981}{}. Racing practice has compressed that sequence without changing it. \sheet{S10} step~6 runs: command, actuator pressure rise of 10--20\,ms, ring leaves the old gear, travel through neutral, ring enters the next gear within the window, torque back on a ramp of 20--50\,ms that limits
+$T_{\mathrm{peak}}$ \calib{S10}{CAL_S10_cut_profile}. The minimum cut is the ring's travel time plus a window allowance.
+
+On a 10\,mm stroke, a stand-in, the worked example's ring takes \pend{S10}{28\,ms} at $v_{\mathrm{ax,req}}$ and \pend{S10}{20\,ms} at 500\,mm/s. Add the mean delay and the minimum cut is \pend{S10}{37\,ms}, close to the 40\,ms default. So the 500\,mm/s check is about capture. The cut budget may ask for more speed, and the sheet reports both.
+
+Giani and co-workers measured what a cut alone does. Their motorcycle's quick-shift logic comes ``from the racing-car practice'': the button activates the cut-off and the valve, the barrel moves at full speed, and the cut ends when the barrel arrives. The whole shift lasted from about 11.4 to 11.52\,s on their Fig.~3, \rc{IX-30.47} 120\,ms. It is the
+shortest possible and ``extremely uncomfortable'': when the cut ends the engine speed is almost unchanged while the ratio is not, so the vehicle speed jumps for 0.2\,s \src{Giani 2013}{p.3}. Their answer keeps the cut and brings the clutch to its kiss point as the barrel arrives, which smooths the end of the shift; the open-loop version holds the clutch valve fully open for a set time, tested at 20--50\,ms \src{Giani 2013}{pp.6, 9}.
+
+\begin{conflict}{how long does a racing shift take?}
+\sheet{S10} carries $t_{\mathrm{shift}}$ 30--80\,ms and a torque interruption of 20--60\,ms, as practice \calib{S10}{}. The held figures measure different things.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.34\textwidth}p{0.17\textwidth}p{0.39\textwidth}@{}}
+\toprule
+Figure & Value & What it is \\
+\midrule
+Stockhammer, manual, road motorcycle & 80 up, 92\,ms down & Mean of 42 each, on a dynamometer; 95\,\% interval $\pm$14.5 and $\pm$17.4\,ms; range 21--300\,ms \\
+Stockhammer, worm drive & under 80\,ms & One measurement, rig, 6th to 5th \\
+Giani, quick-shift & 120\,ms & Command to barrel in place, prototype motorcycle \rc{IX-30.47} \\
+FIA F1 2026 & 200 up, 300\,ms down & Maximum permitted duration; up changes must leave the old gear within 80\,ms of the request \\
+WEC Hypercar & at least 30\,ms & Minimum engine cut on upshifts \\
+Zeroshift patent & ``tenths of a second'' & Conventional gearbox torque interruption, unmeasured \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sources: \src{Stockhammer 2026}{pdf pp.22, 59, 61}, \src{Giani 2013}{p.3}, \src{FIA F1 2026}{Art.~C9.8, p.C104}, \src{FIA WEC D0041}{}, \src{Zeroshift 2010}{col.~1}. None measures a current GT or formula gearbox, and pack B13 holds no shift time. \sheet{S10}'s band is not contradicted by
+any of them, and it is not supported either. It is a mark, and L08-060's phases are the runnable check. Compare shift times only when they share a start and an end, and remember that a dog box's shift time is actuator time plus the engagement wait, and that the cut, not the dogs, sets the torque interruption.
+\end{conflict}
+
+\section{The motor-synchronised dog}
+\label{sec:dogmotor}
+
+An electric drive can do what the engine could not, and synchronise the free half before the dogs meet. \sheet{S10} step~9 treats that case. The residual $\Delta\omega_{\mathrm{res}}$ and the phase $\varphi_{\mathrm{res}}$ become inputs, $J_{\mathrm{free}}$ becomes the rotor's, and the torque cut becomes a torque ramp. The motor's torque and the battery's power bound the time it needs for
+the speed change $\Delta\omega_m$, and the larger bound governs (RULINGS 2026-11-07, Fable \S193):
+\begin{equation}
+t_{\mathrm{sync}} \ge \frac{J_{\mathrm{dog}}\Delta\omega_m}{T_{m,\max}},\qquad
+t_{\mathrm{sync}} \ge \frac{\tfrac12 J_{\mathrm{dog}}\Delta\omega_m^2}{P_{\mathrm{bat}}}
+\end{equation}
+with $J_{\mathrm{dog}}$ the rotor's inertia on the dog's shaft and $\Delta\omega_m$ and $T_{m,\max}$ on the same shaft. On Chapter~\ref{ch:twospeed}'s Taycan numbers, 0.1379\,kg\,m$^2$ and 692.5\,rad/s, and with stand-ins of 300\,N\,m and 100\,kW, the bounds are \pend{S10}{318\,ms} and \pend{S10}{331\,ms}: the battery governs by a
+little, and either is ten times a racing cut. Engagement then uses \sheq{S10.1} to \sheq{S10.3} at $\Delta\omega_{\mathrm{res}}$, which is where \S\ref{sec:doglow} applies. The torque-ramp timing and the use of $\varphi_{\mathrm{res}}$ are not ruled (BACKLOG~202), so the sheet reports NOT\_RUN and echoes the phase. The design limit is the engagement condition, and Piracha's reading stays an INFO
+reference beside $\Delta\omega_{\mathrm{res}}$.
+
+\section{Durability and what remains open}
+\label{sec:dogopen}
+
+\sheet{S10} has no wear law, because none in the open literature is reliable: dog rounding scales with $E_{\mathrm{imp}}$ and $\sigma_{\mathrm{face}}$, and \calib{S10}{CAL_S10_wear_law} is empty until a dog durability rig fills it through \sheet{S25}. The rebuild interval of a racing gearbox is therefore a rig result and not a sheet output. The same holds for
+the first-contact sharing, the face friction, the back-angle range and every timing in the cut. The two held checks that can run are the Xtrac barrel and Giani's phases; the $T_{\mathrm{peak}}$ reproduction and the B12 engagement energy are NOT\_RUN.
+
+\begin{erratum}{numbers from before the repair}
+\emph{The S10 results file.} The v0.1.1 results file and workbook were written before the rulings of round~7 reached the module. Their window, strike probability and retention figures are on withdrawn forms, and the spec owner said not to consume them (BACKLOG 208(b), 210). Every \sheet{S10} number in this chapter comes from SPEC v0.2.1 and is
+marked pending. Check it only against results from v0.1.2 or later; the v0.1.2 run that landed during this round agrees with each value here that it reports, from the window to the face stress.
+
+\emph{Stockhammer's headline.} The thesis title promises a gear change in less than 80\,ms. That is one measurement on a rig with too little inertia, 6th to 5th, with no statistics, and his own table records the 100\,ms mean target as partially verified \src{Stockhammer 2026}{pdf p.59}. Quote the 80 and 92\,ms manual means, which rest on 84 shifts, and not the title.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A dog clutch does not synchronise. A racing gearbox accepts the impact to save the time, and a bare dog carries more torque for its size.
+\item $t_{\mathrm{window}} = \Phi/\Delta\omega_{\mathrm{dog}}$ with $\Phi = (g_d - w_{\mathrm{mating}})/r_d$. The design check is the actuator's, $v_{\mathrm{ax,req}} \le 500$\,mm/s; the window has no band of its own.
+\item With equal dogs $P_{\mathrm{strike}} = 2w_d/(w_d + g_d)$. On the worked example the mean delay is 16.8\,ms and its 95th percentile longer than the default cut.
+\item Very low speed difference is not safe. Face friction can stop the dog on a face; Bóka measured about one chance in five at zero, and certainty only above a few rad/s. \sheet{S10} has no such lower bound yet.
+\item $T_{\mathrm{peak}} \approx \Delta\omega\sqrt{k_t J_{\mathrm{eq}}}$, on the dog's shaft. Moving dogs downstream of the pair lengthens the window and raises the torque by the same ratio.
+\item Back angle must exceed the friction angle to retain, 5.7$^\circ$ at $\mu_d = 0.10$, and whatever it holds in, the next shift has to cut torque to release.
+\item The cut, not the dogs, sets the torque interruption. Rules bound it from both sides: 30\,ms minimum in Hypercar, 200\,ms maximum in F1.
+\item A motor can synchronise the free half, within the larger of its torque bound and its battery bound. Piracha's $-20$ to $+5$\,rpm is an INFO reading and no limit.
+\end{enumerate}

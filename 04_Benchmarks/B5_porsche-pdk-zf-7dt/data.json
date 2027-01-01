@@ -1,0 +1,739 @@
+{
+ "code": "B5",
+ "name": "Porsche PDK (ZF 7DT45 / 7DT70 / 7DT75, 8-speed 8DT)",
+ "variants": [
+  "7DT45HL(A)",
+  "7DT45FL",
+  "7DT70HL(A)",
+  "7DT75(A)",
+  "8DT"
+ ],
+ "type": "wet dual-clutch, longitudinal, 7-speed (7DT) and 8-speed (8DT)",
+ "pack_version": "0.1",
+ "built_utc": "2026-10-31T06:39:09Z",
+ "values": {
+  "designation": {
+   "value": [
+    "ZF 7DT45HL(A)",
+    "ZF 7DT45FL",
+    "ZF 7DT70HL(A)",
+    "ZF 7DT75(A)",
+    "ZF 8DT (three torque classes)"
+   ],
+   "unit": "-",
+   "source": "B5-S10; B5-S11",
+   "confidence": "High",
+   "note": "Porsche marketing name: PDK (Porsche Doppelkupplung). The Porsche data sheets do not print the ZF type codes; mapping of a given Porsche model to a ZF code is therefore NOT stated in any retrieved document (see conflicts)."
+  },
+  "type": {
+   "value": "wet dual-clutch, longitudinal (transaxle/rear-engine 911 and front-engine Panamera); 7 forward speeds (7DT) and 8 forward speeds (8DT)",
+   "unit": "-",
+   "source": "B5-S10; B5-S11; B5-S01",
+   "confidence": "High",
+   "note": ""
+  },
+  "supplier": {
+   "value": "ZF Friedrichshafen AG, co-developed with Porsche",
+   "unit": "-",
+   "source": "B5-S10; B5-S12; B5-S17",
+   "confidence": "High",
+   "note": "Co-development statement (six-year programme) is from trade press S17 (Low); ZF page S12/S11 name ZF as the supplier."
+  },
+  "plant_8DT": {
+   "value": "Brandenburg (an der Havel), Germany",
+   "unit": "-",
+   "source": "B5-S12",
+   "confidence": "High",
+   "note": "ZF release: 'manufactured at the Brandenburg plant'. Investment EUR100m is trade press only (B5-S18, Low)."
+  },
+  "plant_7DT": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public; ZF plant for the 7DT not found in any retrieved document"
+  },
+  "production_years": {
+   "value": {
+    "7DT_first_series": 2008,
+    "Panamera_launch": 2009,
+    "8DT_volume_production_announced": 2017,
+    "end": null
+   },
+   "unit": "year",
+   "source": "B5-S13; B5-S12",
+   "confidence": "Medium",
+   "note": "7-speed PDK first offered in 911 Carrera/Carrera S in 2008 (Porsche DE article: 'Siebengang-PDK optional'); Panamera followed a year later; ZF release of 2017-02-16 says 8DT volume production began with Panamera. End of production: not public."
+  },
+  "max_input_torque_by_variant": {
+   "value": {
+    "7DT45HL(A) rear/4WD": 450,
+    "7DT45FL front longitudinal": 390,
+    "7DT70HL(A) rear/4WD": 700,
+    "7DT75(A) rear/4WD": [
+     525,
+     750
+    ],
+    "8DT (max over three torque classes)": 1000
+   },
+   "unit": "Nm",
+   "source": "B5-S10; B5-S11; B5-S12",
+   "confidence": "High",
+   "note": "ZF lists input torque; 7DT75(A) is shown as '525;750' (two ratings). 8DT per-class torques are not published on the page, only the 1,000 Nm maximum."
+  },
+  "max_input_torque_997_pdk_trade_press": {
+   "value": 440,
+   "unit": "Nm",
+   "source": "B5-S17",
+   "confidence": "Low",
+   "note": "Trade press quoting Porsche for the 2008 911 PDK; conflicts with ZF 7DT45HL 450 Nm. The ZF figure is used as the better-sourced one."
+  },
+  "max_input_speed": {
+   "value": null,
+   "unit": "rpm",
+   "source": "",
+   "confidence": "",
+   "note": "not public (911 engine redline 7,500 rpm in S03 is the engine limit, not a transmission rating)"
+  },
+  "max_vehicle_mass": {
+   "value": null,
+   "unit": "kg",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "ratios": {
+   "value": [
+    3.91,
+    2.29,
+    1.65,
+    1.3,
+    1.08,
+    0.88,
+    0.62
+   ],
+   "unit": "-",
+   "source": "B5-S01; B5-S02",
+   "confidence": "High",
+   "note": "7-speed PDK, 911 Carrera / Carrera S (991.1). Taken from the '(PDK in parentheses)' column of the Porsche sheet. 991.1 manual for comparison: 3.91/2.29/1.55/1.30/1.08/0.88/0.71."
+  },
+  "reverse_ratio": {
+   "value": 3.55,
+   "unit": "-",
+   "source": "B5-S01",
+   "confidence": "High",
+   "note": "991.1 PDK"
+  },
+  "final_drive_ratio": {
+   "value": 3.44,
+   "unit": "-",
+   "source": "B5-S01; B5-S02",
+   "confidence": "High",
+   "note": "991.1 Carrera and Carrera S, PDK"
+  },
+  "ratios_7DT_911_991_2_us_sheet": {
+   "value": [
+    3.91,
+    2.29,
+    1.58,
+    1.18,
+    0.94,
+    0.79,
+    0.62
+   ],
+   "unit": "-",
+   "source": "B5-S03",
+   "confidence": "Low",
+   "note": "US 2017 sheet prints the SAME ratios in the 'manual' and 'PDK' positions (3.91/2.29/1.58/1.18/0.94/0.79/0.62, reverse 3.55, total rear axle ratio 3.44 Carrera / 3.59 Carrera S). They differ from the 991.1 PDK set above in gears 3-6. Probable copy of the manual column; unresolved - see conflicts."
+  },
+  "ratios_7DT70_panamera_970": {
+   "value": [
+    5.97,
+    3.31,
+    2.01,
+    1.37,
+    1.0,
+    0.81,
+    0.59
+   ],
+   "unit": "-",
+   "source": "B5-S05; B5-S06",
+   "confidence": "High",
+   "note": "Panamera 970 (2011 and 2014 sheets agree), reverse 4.57"
+  },
+  "reverse_ratio_7DT70_panamera_970": {
+   "value": 4.57,
+   "unit": "-",
+   "source": "B5-S05; B5-S06",
+   "confidence": "High",
+   "note": ""
+  },
+  "final_drive_panamera_970": {
+   "value": {
+    "Panamera (RWD, 2014)": 3.7,
+    "Panamera 4 (2014)": 3.9,
+    "Panamera S / 4S / 4S Executive (2014)": 3.55,
+    "Panamera and Panamera 4 (2011 sheet, one merged value)": 3.9
+   },
+   "unit": "-",
+   "source": "B5-S06; B5-S05",
+   "confidence": "High",
+   "note": "2011 sheet shows a single '3.90' for the merged Panamera/Panamera 4 cell; 2014 sheet shows 3.7 for rear-wheel drive. Conflict recorded in pack_report."
+  },
+  "ratios_8DT_panamera_971_gts": {
+   "value": [
+    5.966,
+    3.235,
+    2.083,
+    1.42,
+    1.054,
+    0.841,
+    0.678,
+    0.534
+   ],
+   "unit": "-",
+   "source": "B5-S08",
+   "confidence": "High",
+   "note": "Panamera GTS MY19 ('PDK II'), reverse 5.220"
+  },
+  "reverse_ratio_8DT_panamera_971_gts": {
+   "value": 5.22,
+   "unit": "-",
+   "source": "B5-S08",
+   "confidence": "High",
+   "note": ""
+  },
+  "ratios_8DT_panamera_972_eu": {
+   "value": [
+    5.97,
+    3.22,
+    2.08,
+    1.42,
+    1.05,
+    0.84,
+    0.68,
+    0.53
+   ],
+   "unit": "-",
+   "source": "B5-S07",
+   "confidence": "High",
+   "note": "Base Panamera MY S 03/2024, 2 decimals, reverse 5.32"
+  },
+  "reverse_ratio_8DT_panamera_972_eu": {
+   "value": 5.32,
+   "unit": "-",
+   "source": "B5-S07",
+   "confidence": "High",
+   "note": "971 GTS sheet gives 5.220 - different model year/variant"
+  },
+  "final_drive_8DT_panamera_972_eu": {
+   "value": 3.36,
+   "unit": "-",
+   "source": "B5-S07",
+   "confidence": "High",
+   "note": "'Rear-axle gear ratio'"
+  },
+  "ratios_8speed_PDK_911_992_2": {
+   "value": [
+    4.89,
+    3.17,
+    2.15,
+    1.56,
+    1.18,
+    0.94,
+    0.76,
+    0.61
+   ],
+   "unit": "-",
+   "source": "B5-S09",
+   "confidence": "High",
+   "note": "992.2 Carrera; reverse 3.99; rear axle ratio 3.39 with a 'rear constant transaxle ratio' of 0.92. The sheet does not say this unit is the ZF 8DT, and the ratios are not those of the Panamera 8DT."
+  },
+  "reverse_ratio_8speed_PDK_911_992_2": {
+   "value": 3.99,
+   "unit": "-",
+   "source": "B5-S09",
+   "confidence": "High",
+   "note": ""
+  },
+  "final_drive_8speed_PDK_911_992_2": {
+   "value": {
+    "rear_axle_ratio": 3.39,
+    "rear_constant_transaxle_ratio": 0.92
+   },
+   "unit": "-",
+   "source": "B5-S09",
+   "confidence": "High",
+   "note": ""
+  },
+  "overall_spread_derived": {
+   "value": {
+    "7DT_911_991.1_PDK (S01)": 6.306,
+    "7DT_911_991.2_US_sheet (S03)": 6.306,
+    "7DT70_Panamera_970 (S05,S06)": 10.119,
+    "8DT_Panamera_971_GTS (S08)": 11.172,
+    "8DT_Panamera_972 (S07)": 11.264,
+    "8-speed_PDK_911_992.2 (S09)": 8.016
+   },
+   "unit": "-",
+   "source": "derived from B5-S01; B5-S03; B5-S05; B5-S08; B5-S07; B5-S09",
+   "confidence": "High",
+   "note": "DERIVED: spread = first-gear ratio / top-gear ratio, computed in Python (packlib.spread). Not quoted by any source."
+  },
+  "step_sizes_derived": {
+   "value": {
+    "7DT_911_991.1_PDK (S01)": [
+     1.707,
+     1.388,
+     1.269,
+     1.204,
+     1.227,
+     1.419
+    ],
+    "7DT_911_991.2_US_sheet (S03)": [
+     1.707,
+     1.449,
+     1.339,
+     1.255,
+     1.19,
+     1.274
+    ],
+    "7DT70_Panamera_970 (S05,S06)": [
+     1.804,
+     1.647,
+     1.467,
+     1.37,
+     1.235,
+     1.373
+    ],
+    "8DT_Panamera_971_GTS (S08)": [
+     1.844,
+     1.553,
+     1.467,
+     1.347,
+     1.253,
+     1.24,
+     1.27
+    ],
+    "8DT_Panamera_972 (S07)": [
+     1.854,
+     1.548,
+     1.465,
+     1.352,
+     1.25,
+     1.235,
+     1.283
+    ],
+    "8-speed_PDK_911_992.2 (S09)": [
+     1.543,
+     1.474,
+     1.378,
+     1.322,
+     1.255,
+     1.237,
+     1.246
+    ]
+   },
+   "unit": "-",
+   "source": "derived from the ratio sets above",
+   "confidence": "High",
+   "note": "DERIVED: step_i = ratio_i / ratio_(i+1), rounded to 3 decimals."
+  },
+  "clutch_diameters_mm": {
+   "value": {
+    "991.1 (S01,S02)": [
+     201.9,
+     152.9
+    ],
+    "970 Panamera (S05, stated in mm)": [
+     202,
+     153
+    ],
+    "991.2 (S03)": [
+     203.2,
+     152.4
+    ],
+    "992.2 (S09, clutch1/clutch2)": [
+     221.0,
+     167.6
+    ]
+   },
+   "unit": "mm",
+   "source": "B5-S01; B5-S05; B5-S03; B5-S09",
+   "confidence": "High",
+   "note": "[larger, smaller] except 992.2 which is printed 'Clutch 1 / Clutch 2'. Inch values converted x25.4 (DERIVED). S05 prints 153 and 202 mm directly. Dual-mass-flywheel-sized clutch diameters; 991.1 sheets list the 'clutch diameter' of the manual as 9.44/9.45 in."
+  },
+  "overall_length": {
+   "value": null,
+   "unit": "mm",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "mass_wet": {
+   "value": 115,
+   "unit": "kg",
+   "source": "B5-S17",
+   "confidence": "Low",
+   "note": "2008 911 PDK (7DT45 class) 'fully wet', trade press quoting Porsche; the same text says about 30 kg heavier than the manual and 10 kg lighter than Tiptronic S."
+  },
+  "mass_delta_vs_tiptronic_s": {
+   "value": -10,
+   "unit": "kg",
+   "source": "B5-S13",
+   "confidence": "Medium",
+   "note": "Porsche: Tiptronic S is ten kilograms heavier than the 2008 PDK"
+  },
+  "mass_dry": {
+   "value": null,
+   "unit": "kg",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "centre_distance": {
+   "value": null,
+   "unit": "mm",
+   "source": "",
+   "confidence": "",
+   "note": "not public; no scaled cutaway retrieved"
+  },
+  "housing_material": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "clutches": {
+   "value": "Two wet multi-plate clutches, one mounted inside the other (concentric). Outer, larger clutch drives gear set 1 (1st, 3rd, 5th, 7th, reverse); inner, smaller clutch drives gear set 2 (2nd, 4th, 6th).",
+   "unit": "-",
+   "source": "B5-S17; B5-S13",
+   "confidence": "Low",
+   "note": "Odd-gears-plus-reverse on clutch I and even gears on clutch II is stated by Porsche (S13, Medium); the concentric arrangement and size assignment are from trade press (S17, Low)."
+  },
+  "clutch_8DT_extra": {
+   "value": "Wet multidisk hang-on all-wheel clutch; hybrid version adds a separating clutch with actuators (hybrid module 100 kW peak, 55 kW continuous, 400 Nm, electric driving to 140 km/h)",
+   "unit": "-",
+   "source": "B5-S12",
+   "confidence": "High",
+   "note": ""
+  },
+  "layout_8DT": {
+   "value": "Two countershafts and one summation shaft; fixed gears on the input shafts reused across several gear stages (fewer wheel planes, shorter basic transmission); hydraulics, shift system, parking lock and control unit identical across variants; torque class set by the dual-clutch module configuration",
+   "unit": "-",
+   "source": "B5-S11",
+   "confidence": "High",
+   "note": "ZF wording"
+  },
+  "actuation": {
+   "value": "Electro-hydraulic: hydraulic clutch actuation and shift-fork selection controlled by computer; next gear pre-selected in the idle sub-gearbox; eight sensors (4 position, 2 pressure, 2 speed)",
+   "unit": "-",
+   "source": "B5-S13; B5-S17; B5-S19",
+   "confidence": "Low",
+   "note": "Pre-selection and fork principle: Porsche S13/S19 (Medium); sensor count and 42 l/min oil circulation only in trade press S17."
+  },
+  "oil_circuits": {
+   "value": "Two separate oil circuits: ATF/hydraulic oil (mechatronics, clutches) and 'final drive' oil = PDK gearset oil (gears, differential)",
+   "unit": "-",
+   "source": "B5-S15; B5-S17",
+   "confidence": "High",
+   "note": "Porsche SY 88/25 distinguishes ATF oil fill/level and the 'final drive oil (PDK gearset oil)' fill/level; internal leakage between them is a documented failure mode on 992 (2020+)."
+  },
+  "oil_circulation_peak": {
+   "value": 42,
+   "unit": "l/min",
+   "source": "B5-S17",
+   "confidence": "Low",
+   "note": "'in extreme situations', 997.2 PDK"
+  },
+  "pump_type_displacement": {
+   "value": null,
+   "unit": "cm3/rev",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "line_pressure_range": {
+   "value": null,
+   "unit": "bar",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "friction_material": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "fluid_specification": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents (owner's manual not retrieved). Porsche part numbers only: see fluid_part_numbers"
+  },
+  "fluid_part_numbers": {
+   "value": {
+    "991 PDK gearset oil, current (from transmission numbers in S14)": "00004330472",
+    "991 PDK gearset oil, previous": "00004321012 (do not mix)",
+    "double-clutch transmission oil 1 L (ATF top-up, SY 88/25)": [
+     "00004321044",
+     "00004330513"
+    ]
+   },
+   "unit": "-",
+   "source": "B5-S14; B5-S15",
+   "confidence": "High",
+   "note": "Part numbers, not a specification. SY 88/25 requires 0.5 L top-up volumes as the inspection threshold (7-speed PDK ATF filler plug M18x1.5; 8-speed M22x1.5)."
+  },
+  "fill_quantity": {
+   "value": null,
+   "unit": "l",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents"
+  },
+  "service_interval": {
+   "value": null,
+   "unit": "km",
+   "source": "",
+   "confidence": "",
+   "note": "not public in retrieved documents"
+  },
+  "cooler": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "shift_time_claim": {
+   "value": "PDK (2008) shifts up to 60 percent faster than the 10 kg heavier Tiptronic S, without tractive-force interruption; absolute shift times are not published (current PDK: 'milliseconds')",
+   "unit": "-",
+   "source": "B5-S13",
+   "confidence": "Medium",
+   "note": "Only a relative claim is public"
+  },
+  "performance_vs_manual_997_2": {
+   "value": {
+    "0-100 km/h faster with PDK (Sport Plus), s": 0.4,
+    "Carrera S combined consumption manual l/100km": 10.6,
+    "Carrera S combined consumption PDK l/100km": 10.2
+   },
+   "unit": "mixed",
+   "source": "B5-S13",
+   "confidence": "Medium",
+   "note": "Porsche magazine; 0.4 l lower consumption with PDK stated"
+  },
+  "efficiency_map": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public; no ANL/ORNL test of a PDK vehicle found"
+  },
+  "teardown_cost": {
+   "value": null,
+   "unit": "USD",
+   "source": "",
+   "confidence": "",
+   "note": "not public; the EPA/FEV DCT teardown covered a VW unit, not a PDK"
+  },
+  "part_count": {
+   "value": null,
+   "unit": "-",
+   "source": "",
+   "confidence": "",
+   "note": "not public"
+  },
+  "patent_wet_clutch_cooling": {
+   "value": "US 8,652,005 B2 (ZF): pump delivering coolant/lube flow proportional to engine-to-clutch speed difference for a wet starting clutch",
+   "unit": "-",
+   "source": "B5-S16",
+   "confidence": "Medium",
+   "note": "Generic ZF wet-clutch patent; not confirmed to be in the production 7DT/8DT. Confidence is for the patent text, not for production relevance."
+  },
+  "known_field_issues": {
+   "value": "992 (MY2020+): internal leakage of ATF/hydraulic oil into the gearset oil compartment can cause judder on take-off and the message 'Transmission faulty'; remedy: check ATF level, then gearset oil level (>=0.5 L over-fill), replace transmission. 991 PDK: new gearset oil for transmissions above stated serial numbers, no mixing.",
+   "unit": "-",
+   "source": "B5-S15; B5-S14",
+   "confidence": "High",
+   "note": "Official Porsche service documents hosted by NHTSA"
+  },
+  "torque_density_derived": {
+   "value": {
+    "7DT45HL rating / 2008 PDK wet mass (Nm/kg)": 3.91
+   },
+   "unit": "Nm/kg",
+   "source": "derived from B5-S10; B5-S17",
+   "confidence": "Low",
+   "note": "DERIVED = 450 Nm / 115 kg. Mixes a ZF rating with a trade-press mass; indicative only."
+  }
+ },
+ "applications": [
+  {
+   "vehicle": "Porsche 911 Carrera (991.1) PDK",
+   "engine": "3.4 l flat-6 NA",
+   "engine_torque_Nm": 389.1,
+   "power": "350 hp @ 7400",
+   "kerb_mass_kg": 1400.0,
+   "kerb_mass_basis": "US curb weight, PDK, coupe",
+   "tyres_front_rear": "235/40 ZR19 / 285/35 ZR19 (S02; S01 prints 285/30)",
+   "final_drive_ratio": 3.44,
+   "final_drive_note": "",
+   "years": "2012-2016",
+   "transmission": "7-speed PDK (7DT45 class)",
+   "drive_layout": "rear engine, RWD",
+   "source": "B5-S01; B5-S02",
+   "note": "",
+   "engine_torque_source_value": "287 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3086 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche 911 Carrera S (991.1) PDK",
+   "engine": "3.8 l flat-6 NA",
+   "engine_torque_Nm": 440.6,
+   "power": "400 hp @ 7400",
+   "kerb_mass_kg": 1415.0,
+   "kerb_mass_basis": "US curb weight, PDK, coupe",
+   "tyres_front_rear": "245/35 ZR20 / 295/30 ZR20",
+   "final_drive_ratio": 3.44,
+   "final_drive_note": "",
+   "years": "2012-2016",
+   "transmission": "7-speed PDK (7DT45 class)",
+   "drive_layout": "rear engine, RWD",
+   "source": "B5-S01; B5-S02",
+   "note": "",
+   "engine_torque_source_value": "325 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3120 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche 911 Carrera (991.2) PDK",
+   "engine": "3.0 l flat-6 twin-turbo",
+   "engine_torque_Nm": 448.8,
+   "power": "370 hp @ 6500",
+   "kerb_mass_kg": 1450.0,
+   "kerb_mass_basis": "US curb weight, PDK, coupe",
+   "tyres_front_rear": "235/40 ZR19 / 295/35 ZR19",
+   "final_drive_ratio": 3.44,
+   "final_drive_note": "'Total Rear Axle Ratio'; Carrera S 3.59",
+   "years": "2017",
+   "transmission": "7-speed PDK (7DT45 class; ratio set disputed, see conflicts)",
+   "drive_layout": "rear engine, RWD",
+   "source": "B5-S03",
+   "note": "",
+   "engine_torque_source_value": "331 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3197 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche 911 Carrera GTS (991.2) PDK",
+   "engine": "3.0 l flat-6 twin-turbo",
+   "engine_torque_Nm": 549.1,
+   "power": "450 hp @ 6500",
+   "kerb_mass_kg": 1470.0,
+   "kerb_mass_basis": "US curb weight, PDK, coupe",
+   "tyres_front_rear": "245/35 ZR20 / 305/30 ZR20",
+   "final_drive_ratio": 3.59,
+   "final_drive_note": "'Total Rear Axle Ratio'",
+   "years": "2017",
+   "transmission": "7-speed PDK",
+   "drive_layout": "rear engine, RWD",
+   "source": "B5-S04",
+   "note": "",
+   "engine_torque_source_value": "405 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3241 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche Panamera (970, MY2014)",
+   "engine": "3.6 l V6 NA (90 degree)",
+   "engine_torque_Nm": 400.0,
+   "power": "310 hp @ 6200",
+   "kerb_mass_kg": 1770.0,
+   "kerb_mass_basis": "US curb weight minimum of the published range 3902-4542 lb",
+   "tyres_front_rear": "245/50 ZR18 / 275/45 ZR18",
+   "final_drive_ratio": 3.7,
+   "final_drive_note": "Panamera 4: 3.9",
+   "years": "2013-2016",
+   "transmission": "7-speed PDK (7DT70 class)",
+   "drive_layout": "front engine, RWD",
+   "source": "B5-S06",
+   "note": "",
+   "engine_torque_source_value": "295 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3902 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche Panamera S (970, MY2014)",
+   "engine": "3.0 l V6 twin-turbo",
+   "engine_torque_Nm": 520.6,
+   "power": "420 hp @ 6000",
+   "kerb_mass_kg": 1810.0,
+   "kerb_mass_basis": "US curb weight minimum of the published range 3990-4586 lb",
+   "tyres_front_rear": "245/50 ZR18 / 275/45 ZR18",
+   "final_drive_ratio": 3.55,
+   "final_drive_note": "",
+   "years": "2013-2016",
+   "transmission": "7-speed PDK (7DT70 class)",
+   "drive_layout": "front engine, RWD",
+   "source": "B5-S06",
+   "note": "",
+   "engine_torque_source_value": "384 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3990 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche Panamera (972, MY S 03/2024, EU)",
+   "engine": "2.9 l V6 twin-turbo",
+   "engine_torque_Nm": 500,
+   "power": "260 kW (353 PS) @ 5400-6700",
+   "kerb_mass_kg": 1885,
+   "kerb_mass_basis": "DIN unladen weight (EU, includes driver 75 kg)",
+   "tyres_front_rear": "265/45 ZR19 / 295/40 ZR19",
+   "final_drive_ratio": 3.36,
+   "final_drive_note": "'Rear-axle gear ratio'",
+   "years": "2024",
+   "transmission": "8-speed PDK (8DT family)",
+   "drive_layout": "front engine, RWD",
+   "source": "B5-S07",
+   "note": ""
+  },
+  {
+   "vehicle": "Porsche Panamera GTS (971, MY19, US)",
+   "engine": "4.0 l V8 twin-turbo",
+   "engine_torque_Nm": 619.6,
+   "power": "453 hp @ 6000-6500",
+   "kerb_mass_kg": 2066.0,
+   "kerb_mass_basis": "US curb weight",
+   "tyres_front_rear": "275/40 ZR20 / 315/35 ZR20",
+   "final_drive_ratio": null,
+   "final_drive_note": "not printed in the sheet",
+   "years": "2019",
+   "transmission": "8-speed 'PDK II' (8DT)",
+   "drive_layout": "front engine, AWD",
+   "source": "B5-S08",
+   "note": "",
+   "engine_torque_source_value": "457 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "4554 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  },
+  {
+   "vehicle": "Porsche 911 Carrera (992.2) PDK",
+   "engine": "3.0 l flat-6 twin-turbo",
+   "engine_torque_Nm": 448.8,
+   "power": "388 hp @ 6500",
+   "kerb_mass_kg": 1516.0,
+   "kerb_mass_basis": "US curb weight, coupe",
+   "tyres_front_rear": null,
+   "final_drive_ratio": 3.39,
+   "final_drive_note": "plus constant transaxle ratio 0.92",
+   "years": "2024-",
+   "transmission": "8-speed PDK (not stated to be 8DT)",
+   "drive_layout": "rear engine, RWD",
+   "source": "B5-S09",
+   "note": "",
+   "engine_torque_source_value": "331 lb-ft (converted x1.3558, DERIVED)",
+   "kerb_mass_source_value": "3342 lb (converted x0.45359, DERIVED, rounded to 1 kg)"
+  }
+ ],
+ "sources_file": "sources.csv"
+}

@@ -1,0 +1,348 @@
+% Chapter 4 -- Gear rating and micro-geometry (new in Revision B)
+% Evidence: scratchpad brief_ch04 (lane B agent, 2026-10-31), checks in tools/recompute_partII.py (II-4.*).
+\chapter{Gear rating and micro-geometry}
+\label{ch:gearrating}
+
+Chapter~\ref{ch:hardware} named the four ways a gear tooth fails and the standards that cover them. This chapter
+does the rating: it takes a pair from a torque to a set of safety factors that a design review can sign, and it
+puts the micro-geometry where it belongs, inside the rating rather than after it. Three sheets do the work.
+\sheet{S03} sizes the pair and fixes its macro-geometry; \sheet{S04} rates it against the load spectrum for bending,
+pitting, scuffing, micropitting, flank fracture and static overload; \sheet{S05} turns the misalignment budget of
+Chapters~\ref{ch:shafts} and \ref{ch:housings} into a face-load factor, a lead crown and a tip relief.
+
+None of the ISO~6336 parts is held in the library. The equations here are as the sheet specifications state them,
+checked against a published ISO~6336 run that prints every factor \src{Rinaldo 2018}{appendix}, against the
+KISSsoft manual, and against the summary of the 2019 changes \src{Dinner 2021}{}. The first version of the
+specification differed from the reproduced standard in two places, each worth more than the factors' own uncertainty;
+\sheet{S04} v0.2 adopted the reproduced forms, and \S\ref{sec:facewidth} shows what the difference was worth.
+
+\section{Which torque do you rate?}
+\label{sec:ratingtorque}
+
+The first decision in a gear rating is not a factor. It is the torque, and in a passenger-car gearbox it is
+usually not the engine's peak.
+
+\emph{Low gears are limited by the tyres.} A first gear that multiplies the engine's peak torque past what the
+driven axle can transmit never sees that torque in steady running; the wheels spin first. Sheet \sheet{S01} computes
+that ceiling from the drive-axle load with longitudinal load transfer, eq.~(\ref{eq:tractionceiling}) of
+Chapter~\ref{ch:purpose} \sheq{S01.5a}. For the benchmark TR-6060 in a 2019 Camaro ZL1 (pack B1: 1761\,kg plus a
+75\,kg driver, 2811\,mm wheelbase, 46\,\% of the static weight on the driven rear axle, 305/30R20 rear tyres, first gear 2.29 on a
+3.73 final drive), with a centre-of-gravity height of 0.5\,m \calib{S01}{CAL_S01_h_cg} and a driveline efficiency of
+0.95 \calib{S01}{CAL_S01_eta_dl}, the input-torque ceiling in first gear is 368\,\rc{II-4.01-0.9}, 417\,\rc{II-4.01-1.0} and
+523\,N\,m\,\rc{II-4.01-1.2} at $\mu_{\max}$ of 0.9, 1.0 and 1.2, which is 0.42\,\rc{II-4.02a} to 0.59\,\rc{II-4.02b} of the
+engine's 881\,N\,m. The weight split is the pack's 54/46 for the European 6.2-litre V8 coupé, the nearest published
+figure; the sheet's default (\calib{S01}{CAL_S01_lf_L}, 0.5) would put 9\,\% more load on the driven axle.
+
+That ceiling is not the rating torque of this car. Sheet \sheet{S01} caps first gear at the ceiling for passenger and
+commercial vehicles and only reports it, as a flag, for the performance class. A performance car's first gear is
+rated from what the engine and the driver put through it. For life, first gear's torque comes from the \sheet{S02}
+spectrum, which adds full-throttle launches and accelerations to the drive cycles as events
+(\calib{S02}{CAL_S02_wot_share}, 3\,\% of launches and 2\,\% of accelerations). For static strength it comes from the
+maximum input torque of \sheet{S01} step~10, the engine's peak times the architecture's overload factor (1.0 for a
+manual gearbox, with the clutch's slip limit from \sheet{S11}), and from the \sheet{S02} overload events, whose clutch-dump
+peak is 1.8 times the engine's maximum torque (\calib{S02}{CAL_S02_impact_factor}; \S\ref{sec:othermodes}).
+
+\emph{Performance cars size first gear differently.} Sheet \sheet{S01} v0.2 sizes a performance-class first gear by
+its road speed at the engine's maximum speed rather than by gradeability,
+\begin{equation}
+i_1\, i_{\mathrm{fd}} = \frac{2\pi\, r_{\mathrm{dyn}}\, n_{\max}}{60\, v_{1,\mathrm{target}}}
+\sheq{S01.5b}
+\end{equation}
+because a performance car's first gear is a launch and top-speed-in-first choice, not a hill-start one. The target
+speed in first is set by sub-class (\calib{S01}{CAL_S01_v1_target}: 65\,km/h for a hot hatch or sports car, 95\,km/h
+for a rear-driven muscle or GT car with at least 600\,N\,m, 105\,km/h for a supercar). The ZL1 is in the middle class:
+95\,km/h at 6600\,rpm gives an overall first-gear ratio of 8.80\,\rc{II-4.04b} and $i_1 = 2.36\,\rc{II-4.04}$, which is
+3\,\%\,\rc{II-4.04c} above the production 2.29. The car itself reaches 98\,km/h\,\rc{II-4.03} in first. With no published
+first-gear speed the sheet reports that difference as information, not as a failure; a programme with a stated target
+replaces the sub-class value.
+
+\emph{Everything else comes from the spectrum.} Above first gear, and for every gear's life, the rating torque is the
+load spectrum from \sheet{S02}: torque, speed and cycles per gear. Where a single number is needed, the spectrum's
+equivalent torque at the Wöhler exponent $k$ of the failure mode is
+\begin{equation}
+T_{\mathrm{eq}}(k) = \left(\frac{\sum_i T_i^{\,k} N_i}{\sum_i N_i}\right)^{1/k}
+\sheq{S02.2}
+\end{equation}
+with $k_F = 8.738$ for bending and $k_H = 6.610$ for pitting, the ISO~6336-6 slopes of case-carburised steel that
+\sheet{S02} carries (\calib{S02}{CAL_S02_exponents}). \sheet{S02} writes the exponent as $p$; this book keeps $p$ for
+pressures and writes $k_F$, $k_H$ and, for bearings, $k_B$. A transfer-box mission
+evaluated this way gave an application factor of 1.222 as the ratio of equivalent to nominal torque
+\src{Cura 2015}{eq.~1}.
+
+\begin{keyidea}{With a spectrum, the application factor is one}
+The application factor $K_A$ exists to account for loads above the nominal that a single-point rating does not see.
+A load spectrum contains those loads. Using $K_A$ of 1.25 to 1.5 on top of a spectrum counts the same overloads
+twice, and \sheet{S04} refuses it unless a flag is set (\sheet{S04} specification, \S9). The guide values in the
+standard run from 1.00 for uniform driver and driven machine to 2.25 and more for heavy shock on both sides
+\src{Dinner 2021}{Table~3, p.56}, and DIN~3990-41 goes the other way, offering application factors below one for a
+passenger-car gearbox rated at its maximum torque without a spectrum \src{KISSsoft manual}{Table~15.10, p.268}. Use
+one route or the other, never both.
+\end{keyidea}
+
+\section{Size the pair first}
+
+Before any factor is computed, \sheet{S03} sizes the pinion from the pitting criterion with a lumped factor
+$K \approx 1.6$ standing in for the product of the load factors (\calib{S03}{CAL_S03_K_prelim}),
+\begin{equation}
+d_{1,\min} = \left[\frac{2\, T_1\, K\, (u + 1)\, (Z_E Z_H Z_\varepsilon Z_\beta)^2}{\psi_d\, u\, \sigma_{HP}^2}\right]^{1/3}
+\sheq{S03.1}
+\end{equation}
+with $\psi_d = b/d_1$ (\calib{S03}{CAL_S03_psi_d}, 0.8), and then fixes the teeth, the module and the helix
+($z_1 + z_2 \approx 2a\cos\beta/m_n$, \sheq{S03.2}), the profile shifts that reach a chosen centre distance
+\sheq{S03.3}, the contact ratios \sheq{S03.4} and the tooth forces \sheq{S03.5}. The targets that matter for noise,
+a transverse contact ratio of at least 1.4 and a total of 2.2 to 2.5, are \sheet{S03}'s design targets
+(Chapter~\ref{ch:hardware} explained why).
+
+The \sheet{S03} benchmark asks the sheet to land within 10\,\% of a production centre distance, the TR-6060's 85\,mm
+(pack B1). \sheq{S03.1} now carries the helix factor $Z_\beta = 1/\sqrt{\cos\beta}$ inside the bracket with the other
+zone factors, the ISO form in the 2006 and 2019 editions alike (DIN~3990 writes $\sqrt{\cos\beta}$), which at the preliminary 25\textdegree{} helix raises $d_1$ by 3.3\,\%\,\rc{II-4.41}.
+Which torque meets which allowable is ruled by \sheet{S03} v0.3. With a load spectrum the sheet sizes on $T_{\mathrm{eq}}$
+at the pitting exponent against the endurance $\sigma_{HP}$. The Tremec ratings are peak ratings with no spectrum, so it
+sizes on the peak torque against $Z_{NT}\sigma_{HP}$, with $Z_{NT}$ at \calib{S03}{CAL_S03_peak_cycles} $10^6$ cycles
+on the case-carburised pitting line, straight in log-log as ISO 6336-6 draws it, $Z_{NT} = (5 \times 10^7/N)^{1/13.2}$
+\src{KISSsoft manual}{\S15.2.6.7}: 1.344\,\rc{II-4.40}. The constant-mesh ratio is not public; the sheet
+chooses the one, 1.88\,\rc{II-4.48} to 2.09\,\rc{II-4.49}, that minimises the centre distance and finds the first pair
+governing, at $T_{\mathrm{in}}\,i_{\mathrm{cm}}$. Over the six applications of the gearbox in the pack, 583 to 880\,N\,m,
+it gives 79.7\,\rc{II-4.42} to 87.1\,mm\,\rc{II-4.43}, $-6.2$\,\rc{II-4.44} to $+2.4$\,\%\,\rc{II-4.45} on 85\,mm: a pass. The
+same ratings against the endurance allowable give 97\,\rc{II-4.46} to 106\,mm\,\rc{II-4.47}, 14 to 25\,\% too large; a peak
+rating sized as if it were an endurance torque oversizes the box. The first draft of this section sized the constant-mesh
+pair alone at a guessed ratio of 1.2, without $Z_\beta$, got 83.5\,mm \rc{II-4.30-1.2} and concluded that the check discriminates
+nothing. It discriminates between the two bases. The tooth-count and tip-envelope checks still need a gearbox whose tooth
+counts are published, which none of the manual-gearbox packs yet has; \sheet{S03} records them as not run.
+
+\section{From force to stress: the factor chain}
+
+Sheet \sheet{S04} computes the root and contact stresses by ISO~6336 Method~B:
+\begin{gather}
+\sigma_F = \frac{F_t}{b\, m_n}\, Y_F Y_S Y_\beta Y_B Y_{DT} \cdot K_A K_v K_{F\beta} K_{F\alpha} \sheq{S04.1} \label{eq:sigmaF}\\
+\sigma_H = Z_B Z_H Z_E Z_\varepsilon Z_\beta \sqrt{\frac{F_t\, (u + 1)}{d_1\, b\, u}}\, \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \sheq{S04.2} \label{eq:sigmaH}
+\end{gather}
+and compares them with permissible stresses built from the material's allowable, the life factors and the
+lubricant, roughness, velocity and size factors:
+\begin{equation}
+\sigma_{FP} = \frac{\sigma_{F\lim}\, Y_{ST} Y_{NT} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X}{S_{F\min}}, \qquad
+\sigma_{HP} = \frac{\sigma_{H\lim}\, Z_{NT} Z_L Z_v Z_R Z_W Z_X}{S_{H\min}}.
+\end{equation}
+The safety factors $S_F$ and $S_H$ are the ratios of permissible to actual stress times the minimum safety. Two
+factors deserve their own sections because they are where the structure and the micro-geometry enter: the
+face-load factors $K_{H\beta}$ and $K_{F\beta}$ (\S\ref{sec:facewidth}) and the dynamic factor $K_v$
+(\S\ref{sec:tipreliefte}).
+
+\begin{workedexample}{an ISO~6336 rating, factor by factor (\sheet{S04})}
+The only held document that prints the geometry, every ISO factor, both stresses and both safety factors of a gear
+pair is a comparison of AGMA, ISO and API rating methods \src{Rinaldo 2018}{appendix, Example~1}. The pair is
+\emph{not} automotive, a nitrided turbo-gear set at 149.6\,m/s pitch-line speed and $2 \times 10^{11}$ pinion cycles,
+so its numbers show the method, not typical values.
+
+\textbf{Given (as printed).} $z = 29/151$, $m_n = 5.0$\,mm, $\alpha_n = 20^\circ$, $\beta = 18^\circ$, face 6.25\,in
+(158.75\,mm); 3790.7\,N\,m on the pinion at 18\,744.8\,rpm; gas-nitrided steel of quality MQ with
+$\sigma_{H\lim} = 1250$ and $\sigma_{F\lim} = 420$\,MPa; ISO~1328 grade 6; $K_A = 1.4$, $S_{H\min} = 1.2$,
+$S_{F\min} = 1.4$.
+
+\textbf{Geometry.} Working pressure angle 20.9419\textdegree, $\varepsilon_\alpha = 1.6405$, $\varepsilon_\beta =
+3.1230$, $\varepsilon_\gamma = 4.7635$, tangential force 11\,179.1\,lbf.
+
+\textbf{Contact factors.} $Z_H = 2.3944$, $Z_\varepsilon = 0.7808$, $Z_\beta = 1/\sqrt{\cos\beta} =
+1.0254\,\rc{II-4.17}$, $Z_E = 189.812\sqrt{\mathrm{MPa}}$.
+
+\textbf{Stiffness and load distribution.} Single-pair stiffness $c' = 12.6634$\,N/(mm\,\textmu m); mesh stiffness
+$c_{\gamma\alpha} = c'(0.75\,\varepsilon_\alpha + 0.25) = 18.747\,\rc{II-4.15}$ and $c_{\gamma\beta} = 0.85\,c_{\gamma\alpha}
+= 15.935\,\rc{II-4.16}$; effective misalignment 7.2653\,\textmu m before running-in and 6.1755\,\textmu m after;
+$K_{H\beta} = 1.0962$, $K_{F\beta} = 1.0884$, $K_{H\alpha} = K_{F\alpha} = 1.1332$; $K_v = 1.1665$ at a resonance
+ratio of 3.58, in the supercritical range.
+
+\textbf{Stresses and safety.} Contact stress 811.06\,MPa and gear pitting safety 1.2384; root stresses 289.48 and
+290.61\,MPa and bending safeties 2.2226 and 2.3773.
+
+Every printed geometry value, factor, stress and safety factor above reproduces from the printed inputs to better
+than 0.03\,\% (rows II-4.10 to II-4.18, and \texttt{tools/partII\_checks/ch04\_recompute.py} for the full chain). Three printed numbers do not: the static limit
+stresses differ from a recomputation by 0.3 to 3.4\,\%, and the life factors the program used beyond $10^{10}$ cycles
+(implied 0.80 to 0.83) are extrapolated from a curve the paper does not print. The same pair rated by ISO allows
+18\,\%\,\rc{II-4.24} more power than by AGMA~2101, 9979 against 8475\,hp \src{Rinaldo 2018}{ISO p.6, AGMA p.5}, which is
+the order of difference \sheet{S04}'s cross-check flags.
+\end{workedexample}
+
+\begin{erratum}{unit labels that would multiply the face-load factor by two and a half}
+The same appendix labels the stiffnesses $c'$, $c_{\gamma\alpha}$ and $c_{\gamma\beta}$ in lb/(in\,\textmu in), the
+misalignment in units of 0.0001\,in and $Z_E$ in (lb/in$^2$)$^{1/2}$ \src{Rinaldo 2018}{ISO pp.4--5}. The numbers are
+SI: $Z_E = 189.812$ is the SI value of the elasticity factor (the US value is 2271), and the printed
+$K_{H\beta} = 1.0962$ follows only if $c_{\gamma\beta} = 15.9345$\,N/(mm\,\textmu m) and the misalignment is
+6.1755\,\textmu m. Read with the printed labels, the stiffness would be 110\,N/(mm\,\textmu m)\,\rc{II-4.19} and the
+misalignment 15.7\,\textmu m\,\rc{II-4.20}, the load parameter 3.4\,\rc{II-4.21} instead of 0.19, and the face-load factor
+about 2.6\,\rc{II-4.22} instead of 1.10. The results are right and the labels wrong; a reader who converts the inputs
+to reuse them gets a different gear.
+\end{erratum}
+
+\section{Where the load goes across the face}
+\label{sec:facewidth}
+
+The face-load factor is a statement about misalignment. Sheet \sheet{S05} builds the effective misalignment
+$F_{\beta x}$ from shaft, housing, bearing, thermal and manufacturing terms \sheq{S05.1}, which
+Chapters~\ref{ch:shafts} and \ref{ch:housings} supplied; running-in reduces it to $F_{\beta y}$; and the face-load
+factor follows from the load parameter $x = F_{\beta y}\, c_{\gamma\beta}/(F_m/b)$, with $F_m = F_t K_A K_v$. When the
+whole face carries load,
+\begin{equation}
+K_{H\beta} = 1 + \frac{F_{\beta y}\, c_{\gamma\beta}}{2\, F_m/b} = 1 + \frac{x}{2} \quad (x \le 2), \qquad
+K_{H\beta} = \sqrt{2x} \quad (x > 2),
+\end{equation}
+the second branch applying when misalignment lifts part of the face out of contact; the two meet at $x = 2$. The
+bending factor is $K_{F\beta} = K_{H\beta}^{\,N_F}$ with $N_F = (b/h)^2/[1 + b/h + (b/h)^2]$, an exponent that depends
+on the face-width-to-tooth-height ratio $b/h$.
+
+\begin{conflict}{two equations in the face-load factor, and what the error was worth}
+The first \sheet{S04} specification wrote both equations differently, and \sheet{S04} v0.2 replaced both. The record is
+kept because the same two slips are easy to make in any implementation.
+
+\emph{The partial-contact branch} was written $2\sqrt{x}$, which does not meet the full-contact branch at $x = 2$. At
+$x = 3$ it gives 3.46\,\rc{II-4.14-3s} where an independent strip model and $\sqrt{2x}$ give 2.45\,\rc{II-4.14-3}, overstating the
+contact stress, which goes with the square root, by 19\,\%\,\rc{II-4.14b}. The strip model is the AGMA~927 algorithm of
+splitting the face into 11 to 100 strips, each carrying load in proportion to its local interference
+\src{Kissling 2014}{p.52}; it uses the mesh stiffness $c_{\gamma\beta}$, which the strip equation \sheq{S05.5} now uses
+too, in place of the single-pair stiffness $c'$, about a fifth lower.
+
+\emph{The bending exponent} was written $1/[1 + b/h + (b/h)^2]$. The worked example closes only with the squared
+numerator: at its $b/h = 12.79$ that gives $N_F = 0.922\,\rc{II-4.10}$ and $K_{F\beta} = 1.0884\,\rc{II-4.11}$, as printed,
+where the old form gives $N_F = 0.0056$ and $K_{F\beta} = 1.0005\,\rc{II-4.12}$, which removes the face-load effect from
+bending altogether.
+
+ISO~6336-1 is not held. The branch rests on the strip-model recomputation and the exponent on the closure of a printed
+example.
+\end{conflict}
+
+Measurement says the edges matter more than the formulas admit. Strain gauges at the roots of a helical gear with no
+lead crown showed root strains rising by 45 to 60\,\% at the face edges under a shaft misalignment of 0.002\,m/m; a
+lead crown of 25\,\textmu m removed the edge loading at that misalignment, and one of 12\,\textmu m compensated it in one
+direction only \src{Hotait 2008}{pp.55, 58}. The strip model over-predicts that edge loading, so the model is
+conservative there and not validated; root strain is not $K_{H\beta}$, and no held study prints a measured
+face-load factor.
+
+The crown that achieves this is set by \sheet{S05} from the residual misalignment after helix correction,
+\begin{equation}
+C_\beta = 0.5\, F_{\beta x,\mathrm{residual}}, \qquad 5\,\mu\mathrm{m} \le C_\beta \le 40\,\mu\mathrm{m}
+\sheq{S05.2}
+\end{equation}
+at a design torque below the maximum (\calib{S05}{CAL_S05_T_design}, 0.6\,$T_{\max}$), with the edge contact checked at the
+maximum. Crowning also enters the ISO factors directly: the misalignment weights $B_1$ and $B_2$ are 0.5 for
+appropriately crowned gears. The strip model \sheq{S05.5} then returns $K_{H\beta}$ as the ratio of peak to mean
+load per unit face width, for any combination of misalignment, crown and helix correction.
+
+\section{Tip relief, transmission error and the dynamic factor}
+\label{sec:tipreliefte}
+
+Tip relief takes material off the tooth tip so that each pair enters and leaves contact gradually. \sheet{S05} sizes
+its amount from the tooth deflection at the design load,
+\begin{equation}
+C_a = \frac{F_t/b}{c'} + f_{pt}, \qquad c' = c'_{th}\, C_M C_R C_B \cos\beta
+\sheq{S05.3}
+\end{equation}
+The pitch deviation $f_{pt}$ is there because the relief has to absorb it before any deflection is compensated. Palmer
+and Fish, comparing methods against measured transmission error and noise, size the relief the same way, as the
+maximum load per unit face over the tooth-pair stiffness plus the adjacent pitch error, and specify its extent: long
+relief over one base pitch from the start of active profile, short relief over half the remaining distance
+\src{Palmer and Fish 2012}{eq.~2, p.3}. For a grade-6 gear the pitch term is a micrometre or more on a relief of five to
+twenty. The sheet then estimates the transmission error that results,
+$\mathrm{TE}(\vartheta) = F_t/[b\, c_\gamma(\vartheta)] - e_{\mathrm{mod}}(\vartheta)$, peak to peak over a mesh cycle
+\sheq{S05.4}, against targets of about 1\,\textmu m for a quiet gear and 2 to 3\,\textmu m elsewhere. The mesh angle is
+written $\vartheta$ here; \sheet{S05} writes $\varphi$, which this book keeps for gear steps and shaft slopes.
+
+The dynamic factor $K_v$ is where transmission error becomes load. \sheet{S04} uses Method~B: the resonance ratio
+$N = n_1/n_{E1}$, with $n_{E1} = (30\,000/(\pi z_1))\sqrt{c_{\gamma\alpha}/m_{\mathrm{red}}}$ from the mesh stiffness and
+the reduced mass of the pair, decides whether the pair runs below, at or above its mesh resonance. Automotive
+layshaft gears at pitch-line speeds up to about 20\,m/s are almost always subcritical, where $K_v$ grows with the
+pitch and profile errors and falls with the tip relief. The worked example ran supercritical at $N = 3.58$, and no
+held example exercises the subcritical branch that automotive pairs use. The 2019 edition of ISO~6336-1 caps $K_v$ at
+2.0, and gives the factor $f_{CZa}$ for the effect of flank modification on contact-ratio-related loads as 1.00 for
+a three-dimensionally optimised modification, 1.07 with manufacturer's experience and 1.20 with none
+\src{Dinner 2021}{p.56, Table~5}: an unmodified flank starts with a factor of 1.2 against it.
+
+\section{Life under a spectrum}
+\label{sec:spectrumlife}
+
+A gear in a car sees thousands of load levels, not one. \sheet{S04} rates each bin of the \sheet{S02} spectrum against the
+material's S-N curve and sums the damage:
+\begin{equation}
+D = \sum_i \frac{N_i}{N_{\mathrm{perm}}(\sigma_i)} \le D_{\max}
+\sheq{S04.3}
+\end{equation}
+with $D_{\max}$ of 0.7 for bending and 0.8 for pitting as a programme margin (\calib{S04}{CAL_S04_D_max}) and the
+equivalent safety reported as the factor by which every torque would have to be scaled to make $D = 1$. The S-N curve
+enters through the life factors. For case-carburised steel the \sheet{S04} specification takes $Y_{NT}$ from 2.5 at
+$10^3$ cycles to 1.0 at $3 \times 10^6$ and $Z_{NT}$ from 1.6 at $10^5$ to 1.0 at $5 \times 10^7$, transcriptions from
+ISO~6336-6 that no held document confirms; KISSsoft gives the finite-life slope of case-carburised steel as 13.2
+\src{KISSsoft manual}{p.257}, which is the pitting slope these points imply. Planet and idler gears, which bend both
+ways, take the reversed-loading factor $Y_M = 0.7$ on the bending allowable \src{KISSsoft manual}{p.270}.
+
+\begin{conflict}{what happens beyond the knee, and how damage adds}
+\emph{Life factors past the endurance knee.} The set keeps $Z_{NT} = Y_{NT} = 1.0$ beyond the knee, with ``pitting not
+permitted'', as OEM practice typically does (\sheet{S04} specification, \S9). ISO~6336 allows three options, which
+KISSsoft lists as 0.85 (normal), 0.92
+(better quality) and 1.0, the last corresponding to DIN~3990 and assuming optimum treatment and monitoring
+\src{KISSsoft manual}{p.255}; the worked example's program used 0.85 at $10^{10}$ cycles and extrapolated lower. The
+choice is worth a great deal: at the example's pinion life, holding $Z_{NT}$ at 1.0 instead of the implied 0.803
+would raise the pitting safety from 1.20 to 1.49\,\rc{II-4.23}.
+
+\emph{The damage law.} \sheq{S04.3} is elementary Miner, every bin counted on the same curve. KISSsoft calls Miner's
+results ``far too optimistic'' and recommends Haibach's modification, which continues the curve below the endurance
+limit at a slope of $2k - 1$, $k$ being the curve's Wöhler exponent \src{KISSsoft manual}{p.256}. Tests point the other
+way on sequence: in FZG pulsator tests
+the average damage sum at failure was 32\,\% higher for overloads applied early than for overloads applied in mid-life,
+and a non-linear damage hypothesis brought no gain, so the authors kept the linear rule \src{Vietze 2024}{pp.47--48}.
+The sheet uses Miner with a margin; a reviewer should ask for the Haibach result as a sensitivity, and an automotive
+spectrum, where most cycles sit below the knee, is exactly where the two differ.
+\end{conflict}
+
+\section{The other failure modes}
+\label{sec:othermodes}
+
+\emph{Scuffing} is rated by the flash-temperature method of ISO/TS~6336-20, with the permissible temperature taken
+from the oil's FZG scuffing load stage (\calib{S04}{CAL_S04_FZG_stage}, default 12), and a safety of 1.5 to 2 on the
+temperature rise. No held document prints a scuffing calculation with its inputs and outputs, and the oil's load
+stage has to come from its test report.
+
+\emph{Micropitting} is rated by ISO/TS~6336-22's film-thickness safety $S_\lambda$ (Chapter~\ref{ch:friction}), against
+the oil's permissible film from the FVA~54 test (\calib{S04}{CAL_S04_lambda_GFT}, 0.14 for a GFT-high oil). The method is
+stated for pitch-line speeds of 8 to 60\,m/s \src{NREL 2020 micropitting study}{}, and the published cases show
+micropitting at $S_\lambda > 1$; treat it as a ranking.
+
+\emph{Tooth flank fracture} starts below the surface, near the case--core transition, and is rated by a material
+exposure, the ratio of the local effective shear stress to the local permissible shear stress from the hardness profile.
+The published practical method adds a constant offset of 0.04 to that ratio and a material factor to the permissible
+stress, and states that an exposure of 0.8 or more can cause flank fracture; its test gear, which failed, had about
+1.1 \src{Hein 2017}{pp.6, 8}. \sheet{S04} carries both the offset and the material factor (step~10).
+The method is validated for contact pressures of 500 to 3000\,MPa and case depths of 0.3 to 4.5\,mm.
+
+\emph{Static strength} is checked at each overload event from \sheet{S02}, the clutch-dump peak of
+\S\ref{sec:ratingtorque} among them (\calib{S02}{CAL_S02_impact_factor}), with the life factors at their low-cycle
+values.
+
+\section{Cross-checks that catch errors}
+
+Three checks catch most wrong ratings. Rate the pair by AGMA~2101 as well and compare; a difference of more than 15\,\% in
+safety factor is the \sheet{S04} flag, and the worked example's 18\,\% shows that a real difference of that size exists
+between the methods. The two methods' dynamic factors are inverse in form, so compare the safety factors, not the
+factors. Check every bending allowable for the factor of two between $\sigma_{FE}$ and $\sigma_{F\lim}$
+(Chapter~\ref{ch:materials}). And look at the published errata before copying a published example:
+Chapters~\ref{ch:friction} and \ref{ch:hardware} list several in the NASA and NREL gear literature, and the worked example of
+this chapter has its own.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Rate the right torque. For passenger and commercial vehicles first gear is capped by the tyres \sheq{S01.5a}; for
+a performance car such as the ZL1, where the ceiling is 0.42 to 0.59 of the engine's torque, the ceiling is only a
+flag, and the rating torque comes from the \sheet{S02} spectrum and its full-throttle and clutch-dump events.
+Performance first gears are sized by road speed \sheq{S01.5b} with a target by sub-class.
+\item With a spectrum \sheq{S02.2}, $K_A = 1$. Use the spectrum or the application factor, never both.
+\item ISO~6336 Method~B \sheq{S04.1}, \sheq{S04.2} reproduces from a published run to better than 0.03\,\%; the run's unit
+labels are wrong and would turn a face-load factor of 1.10 into 2.6.
+\item The partial-contact $K_{H\beta}$ is $\sqrt{2x}$ and the $K_{F\beta}$ exponent has $(b/h)^2$ in the numerator;
+writing $2\sqrt{x}$ overstates contact stress by 19\,\% at $x = 3$, and dropping the square removes the face-load
+effect from bending. \sheet{S04} v0.2 carries the corrected forms.
+\item A 25\,\textmu m lead crown removed measured edge loading at 0.002\,m/m misalignment; tip relief needs the pitch error
+as well as the deflection \sheq{S05.3}; an unmodified flank carries $f_{CZa} = 1.20$ against 1.00 for an optimised one.
+\item Life beyond the knee is a decision worth 25\,\% in pitting safety ($Z_{NT}$ 1.0 against 0.8); Miner versus Haibach is
+a sensitivity every automotive rating should report.
+\item Scuffing, micropitting and flank fracture have methods but no held worked examples; their oil and hardness inputs
+are calibration marks.
+\end{enumerate}

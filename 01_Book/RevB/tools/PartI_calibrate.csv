@@ -1,0 +1,23 @@
+sheet,cal_name (empty = mark requested),page,section
+S01,CAL_S01_h_cg,8,1.4
+S01,CAL_S01_lf_L,8,1.4
+S01,CAL_S01_mu_max,8,1.4
+S01,CAL_S01_v1_target,8,1.4
+S01,CAL_S01_mu_max,9,1.4
+S01,CAL_S01_n_launch,9,1.4
+S01,CAL_S01_shift_hyst,13,1.7
+S12,CAL_S12_mu_d,19,2.1
+S09,CAL_S09_mu_c,19,2.1
+S16,CAL_S16_mu_eff,19,2.1
+S16,CAL_S16_mu_eff,21,2.1
+S20,CAL_S20_gamma_lim,36,2.11
+S16,CAL_S16_mu_eff,36,2.11
+S12,CAL_S12_dmu_dv_min,38,2.12
+S16,CAL_S16_mu_eff,39,2.13
+S18,CAL_S18_windage,48,3.4
+S18,CAL_S18_churn_geometry,48,3.4
+S18,CAL_S18_churn_geometry,49,3.4
+S09,CAL_S09_mu_c,51,3.5
+S21,CAL_S21_nvh_bands,53,3.6
+S21,CAL_S21_nvh_bands,53,3.6
+S21,CAL_S21_nvh_bands,55,3.6

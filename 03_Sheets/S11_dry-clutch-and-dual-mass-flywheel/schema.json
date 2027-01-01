@@ -1,0 +1,924 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S11_dry-clutch-and-dual-mass-flywheel/schema.json",
+ "title": "S11 Dry clutch and dual-mass flywheel — transmission design calculation sheet",
+ "version": "0.2.1",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "T_e_max": {
+     "type": "number",
+     "description": "engine torque incl. overboost [Nm] (S01)",
+     "x-symbol": "T_e,max"
+    },
+    "D_o": {
+     "type": "number",
+     "description": "facing outer diameter [mm]",
+     "x-symbol": "D_f,o"
+    },
+    "D_i": {
+     "type": "number",
+     "description": "facing inner diameter [mm]",
+     "x-symbol": "D_f,i"
+    },
+    "n_f": {
+     "type": "number",
+     "description": "friction faces [-]",
+     "x-symbol": "n_f"
+    },
+    "facing": {
+     "type": "string",
+     "description": "organic or sintered",
+     "x-symbol": "-"
+    },
+    "spring_table": {
+     "type": "array",
+     "description": "clamp-load curve (h [mm], F_n [N]); absent: S11.2 from 'spring'",
+     "x-symbol": "F_n(x)"
+    },
+    "spring": {
+     "type": "object",
+     "description": "D_e, D_i_s [mm], h_0, t [mm], E_mod [MPa], nu [-]",
+     "x-symbol": "D_e, D_i, h_0, t, E_mod, ν"
+    },
+    "h_op": {
+     "type": "number",
+     "description": "spring deflection, new, installed [mm]",
+     "x-symbol": "h"
+    },
+    "x_wear": {
+     "type": "number",
+     "description": "wear travel at the spring [mm]",
+     "x-symbol": "x_wear"
+    },
+    "sac": {
+     "type": "boolean",
+     "description": "self-adjusting clutch switch",
+     "x-symbol": "SAC"
+    },
+    "i_lever": {
+     "type": "number",
+     "description": "diaphragm lever ratio [-]",
+     "x-symbol": "i_lever,spring"
+    },
+    "x_release": {
+     "type": "number",
+     "description": "release-bearing travel [mm]",
+     "x-symbol": "x"
+    },
+    "n_curve": {
+     "type": "number",
+     "description": "points on the release curve [-]",
+     "x-symbol": "-"
+    },
+    "i_pedal": {
+     "type": "number",
+     "description": "pedal ratio [-]",
+     "x-symbol": "i_pedal"
+    },
+    "i_hyd": {
+     "type": "number",
+     "description": "hydraulic force ratio A_slave/A_master [-]",
+     "x-symbol": "i_hyd"
+    },
+    "i_fork": {
+     "type": "number",
+     "description": "fork ratio [-]",
+     "x-symbol": "i_fork"
+    },
+    "eta_rel": {
+     "type": "number",
+     "description": "release efficiency [-]",
+     "x-symbol": "η_rel"
+    },
+    "F_pedal_target": {
+     "type": "number",
+     "description": "pedal force target [N]",
+     "x-symbol": "F_pedal,target"
+    },
+    "v_pedal": {
+     "type": "number",
+     "description": "pedal speed at engagement [mm/s]; absent: CAL_S11_pedal_speed 100",
+     "x-symbol": "v_pedal"
+    },
+    "m_kerb": {
+     "type": "number",
+     "description": "vehicle kerb mass [kg] (S01)",
+     "x-symbol": "m"
+    },
+    "m_gvw": {
+     "type": "number",
+     "description": "gross mass plus trailer [kg] (S01)",
+     "x-symbol": "m"
+    },
+    "delta_rot": {
+     "type": "number",
+     "description": "rotating-mass factor [-] (S01)",
+     "x-symbol": "δ_k"
+    },
+    "r_dyn": {
+     "type": "number",
+     "description": "dynamic tyre radius [m] (S01)",
+     "x-symbol": "r_dyn"
+    },
+    "i_1": {
+     "type": "number",
+     "description": "first-gear ratio [-] (S01)",
+     "x-symbol": "i_1"
+    },
+    "i_fd": {
+     "type": "number",
+     "description": "final-drive ratio [-] (S01)",
+     "x-symbol": "i_fd"
+    },
+    "eta_dl": {
+     "type": "number",
+     "description": "driveline efficiency [-] (S01)",
+     "x-symbol": "η_dl"
+    },
+    "f_r": {
+     "type": "number",
+     "description": "rolling coefficient [-] (S01)",
+     "x-symbol": "f_0"
+    },
+    "n_launch": {
+     "type": "number",
+     "description": "engine speed held, level [rpm]",
+     "x-symbol": "n_launch"
+    },
+    "n_hill": {
+     "type": "number",
+     "description": "engine speed held, hill [rpm]",
+     "x-symbol": "n_launch"
+    },
+    "n_max": {
+     "type": "number",
+     "description": "maximum engine speed [rpm] (S01)",
+     "x-symbol": "n_max"
+    },
+    "a_level": {
+     "type": "number",
+     "description": "target acceleration, level [m/s2]",
+     "x-symbol": "a_target"
+    },
+    "a_hill": {
+     "type": "number",
+     "description": "target acceleration, hill [m/s2]",
+     "x-symbol": "a_target"
+    },
+    "grade_pct": {
+     "type": "number",
+     "description": "grade [%]",
+     "x-symbol": "-"
+    },
+    "n_repeat": {
+     "type": "number",
+     "description": "repeated launches [-]",
+     "x-symbol": "-"
+    },
+    "repeat_window": {
+     "type": "number",
+     "description": "repeat window [s]",
+     "x-symbol": "-"
+    },
+    "m_pf": {
+     "type": "number",
+     "description": "pressure-plate mass [kg]",
+     "x-symbol": "m_pf"
+    },
+    "c_p": {
+     "type": "number",
+     "description": "specific heat [J/kgK]",
+     "x-symbol": "c_p"
+    },
+    "T_amb": {
+     "type": "number",
+     "description": "ambient and start temperature [degC]; SPEC §3 25 (practice)",
+     "x-symbol": "T_amb"
+    },
+    "dmu_dv": {
+     "type": "number",
+     "description": "facing friction slope [s/m] (S24)",
+     "x-symbol": "dμ/dv"
+    },
+    "m_disc": {
+     "type": "number",
+     "description": "mass of one disc [kg]",
+     "x-symbol": "m_disc"
+    },
+    "J_1": {
+     "type": "number",
+     "description": "DMF primary inertia [kg m2]",
+     "x-symbol": "J_1"
+    },
+    "J_2": {
+     "type": "number",
+     "description": "DMF secondary inertia [kg m2]",
+     "x-symbol": "J_2"
+    },
+    "k_1": {
+     "type": "number",
+     "description": "DMF stage 1 [Nm/rad]",
+     "x-symbol": "k_1"
+    },
+    "k_2": {
+     "type": "number",
+     "description": "DMF stage 2 [Nm/rad]",
+     "x-symbol": "k_2"
+    },
+    "theta_1": {
+     "type": "number",
+     "description": "stage 1 travel [deg]",
+     "x-symbol": "θ_1"
+    },
+    "theta_2": {
+     "type": "number",
+     "description": "stage 2 travel [deg]",
+     "x-symbol": "θ_2"
+    },
+    "n_idle": {
+     "type": "number",
+     "description": "idle speed [rpm] (S01)",
+     "x-symbol": "n_idle"
+    },
+    "cylinders": {
+     "type": "number",
+     "description": "cylinders, four-stroke [-]",
+     "x-symbol": "-"
+    },
+    "limiter": {
+     "type": "boolean",
+     "description": "peak-torque limiter fitted",
+     "x-symbol": "-"
+    },
+    "impact_factor": {
+     "type": "number",
+     "description": "CAL_S02_impact_factor [-] (S02)",
+     "x-symbol": "-"
+    },
+    "J_driveline": {
+     "type": "number",
+     "description": "driveline inertia referred to J_2 [kg m2]",
+     "x-symbol": "J"
+    },
+    "t_release": {
+     "type": "number",
+     "description": "AMT release time [s]",
+     "x-symbol": "t_release"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "r_m": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "mean radius, uniform wear [mm]",
+     "x-symbol": "r_m",
+     "x-source": "S11.1; Naunheimer §9.3 (C06-052, cited), L09-073, L06-051",
+     "x-confidence": "Medium-high"
+    },
+    "A_f": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "facing area [mm2]",
+     "x-symbol": "A_f",
+     "x-source": "S11.1; Naunheimer §9.3 (C06-052, cited), L09-073, L06-051",
+     "x-confidence": "Medium-high"
+    },
+    "p_f": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "facing pressure [MPa] (to gate G3)",
+     "x-symbol": "p_f",
+     "x-source": "S11.1; limit CAL_S11_pf_max",
+     "x-confidence": "Medium-high"
+    },
+    "T_c_new": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "capacity new [Nm]",
+     "x-symbol": "T_c,new",
+     "x-source": "S11.1; Naunheimer §9.3 (C06-052, cited), L09-073, L06-051",
+     "x-confidence": "Medium-high"
+    },
+    "T_c_hot": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "capacity hot [Nm]",
+     "x-symbol": "T_c,hot",
+     "x-source": "S11.1; Naunheimer §9.3 (C06-052, cited), L09-073, L06-051",
+     "x-confidence": "Medium-high"
+    },
+    "T_c_worn": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "capacity worn [Nm]",
+     "x-symbol": "T_c,worn",
+     "x-source": "S11.1; Naunheimer §9.3 (C06-052, cited), L09-073, L06-051",
+     "x-confidence": "Medium-high"
+    },
+    "S_T_new": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "safety new [-]; compared with the band 1.5-2.5 as INFO",
+     "x-symbol": "S_T",
+     "x-source": "S11.1; band L06-096 p. 98; round 10 §200(g)",
+     "x-confidence": "Medium-high"
+    },
+    "S_T_hot": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "safety hot [-]",
+     "x-symbol": "S_T",
+     "x-source": "S11.1",
+     "x-confidence": "Medium-high"
+    },
+    "S_T_worn": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "safety worn [-]",
+     "x-symbol": "S_T",
+     "x-source": "S11.1; CAL_S11_S_T_worn_min",
+     "x-confidence": "Medium-high"
+    },
+    "F_release": {
+     "type": "array",
+     "description": "F_release(x) [N vs mm]",
+     "x-symbol": "F_release(x)",
+     "x-source": "step 2; S11.2",
+     "x-confidence": "Medium-high"
+    },
+    "F_pedal": {
+     "type": "array",
+     "description": "F_pedal(x) [N vs mm]",
+     "x-symbol": "F_pedal(x)",
+     "x-source": "S11.3",
+     "x-confidence": "Medium"
+    },
+    "F_pedal_peak": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "peak pedal force [N]",
+     "x-symbol": "F_pedal",
+     "x-source": "S11.3",
+     "x-confidence": "Medium"
+    },
+    "F_pedal_hold": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "hold pedal force [N]",
+     "x-symbol": "F_pedal",
+     "x-source": "S11.3",
+     "x-confidence": "Medium"
+    },
+    "x_pedal_cold": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "pedal travel, cold [mm]",
+     "x-symbol": "x_pedal",
+     "x-source": "step 3; L06-096 pp. 50-51",
+     "x-confidence": "Medium"
+    },
+    "x_pedal_warm": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "pedal travel, warm [mm]",
+     "x-symbol": "x_pedal",
+     "x-source": "step 3; L06-096 pp. 50-51; Fable §200(f)",
+     "x-confidence": "Medium"
+    },
+    "E_launch": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "slip energy per launch type [J]",
+     "x-symbol": "E_launch",
+     "x-source": "S11.4; L06-051 eq. 3.3, L06-013 eqs. 3-5",
+     "x-confidence": "Medium-high"
+    },
+    "t_slip": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "slip time [s] (S02, S25)",
+     "x-symbol": "t_slip",
+     "x-source": "S11.4",
+     "x-confidence": "Medium-high"
+    },
+    "dT_plate": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "bulk plate temperature rise per launch type, and repeated [K]",
+     "x-symbol": "ΔT_plate",
+     "x-source": "S11.4; CAL_S11_energy_split",
+     "x-confidence": "Medium"
+    },
+    "T_peak": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "peak bulk plate temperature [degC]",
+     "x-symbol": "T_pl",
+     "x-source": "S11.4",
+     "x-confidence": "Medium"
+    },
+    "A_cool": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "convecting area from the facing geometry, one annulus [m2]",
+     "x-symbol": "A",
+     "x-source": "step 4; Fable §200(d)",
+     "x-confidence": "Medium"
+    },
+    "dT_flash": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "flash rise over the bulk, as S12.4 [K]",
+     "x-symbol": "ΔT_flash",
+     "x-source": "step 4; S12.4; Fable §200(e); CAL_S11_plate_props (L06-013 p. 96)",
+     "x-confidence": "Medium"
+    },
+    "T_surface": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "surface temperature T_bulk + dT_flash, against CAL_S11_T_limit and CAL_S11_T_fade [degC]",
+     "x-symbol": "T_surface",
+     "x-source": "step 4; Fable §200(e)",
+     "x-confidence": "Medium"
+    },
+    "J_disc": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "clutch disc inertia [kg m2] (S09)",
+     "x-symbol": "J_disc",
+     "x-source": "step 6; CAL_S11_Jdisc_factor",
+     "x-confidence": "Medium"
+    },
+    "T_drag_released": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "residual drag released [Nm] (S09)",
+     "x-symbol": "T_drag,released",
+     "x-source": "CAL_S11_T_drag_rel",
+     "x-confidence": "Medium"
+    },
+    "judder_status": {
+     "type": "string",
+     "description": "PASS, INFO or FAIL",
+     "x-symbol": "dμ/dv",
+     "x-source": "step 5; L06-096 p. 30",
+     "x-confidence": "Medium"
+    },
+    "dT_dx": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "engagement gradient [Nm/mm]",
+     "x-symbol": "dT_c/dx",
+     "x-source": "step 5",
+     "x-confidence": "Medium"
+    },
+    "f_res": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "DMF resonance [Hz] (S21)",
+     "x-symbol": "f_res",
+     "x-source": "S11.5; Naunheimer §9.4 (cited), L06-008, L06-051, L09-073",
+     "x-confidence": "Medium-high"
+    },
+    "f_exc": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "idle excitation [Hz]",
+     "x-symbol": "f_exc",
+     "x-source": "step 7",
+     "x-confidence": "Medium-high"
+    },
+    "margin": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "order margin f_exc/f_res [-]",
+     "x-symbol": "-",
+     "x-source": "step 7",
+     "x-confidence": "Medium-high"
+    },
+    "placement_ok": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "f_res <= f_exc/sqrt 2",
+     "x-symbol": "-",
+     "x-source": "step 7",
+     "x-confidence": "Medium-high"
+    },
+    "k_1_max": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "stage-1 limit [Nm/rad]",
+     "x-symbol": "k_1",
+     "x-source": "step 7 placement rule",
+     "x-confidence": "Medium-high"
+    },
+    "k_eff": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "stage rate holding T_e,max (k_1 if T_e,max <= k_1 theta_1, else k_2), a lower bound on the rate in drive [Nm/rad]",
+     "x-symbol": "k_eff",
+     "x-source": "step 7; round 10 §200(h); L06-082 p. 15",
+     "x-confidence": "Medium"
+    },
+    "f_res_eff": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "f_res with k_eff and the in-gear J_2, INFO [Hz]",
+     "x-symbol": "f_res",
+     "x-source": "S11.5; round 10 §200(h)",
+     "x-confidence": "Medium"
+    },
+    "f_res_2": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "stage-2 resonance, k_2 and the in-gear J_2, INFO [Hz] (S21)",
+     "x-symbol": "f_res,2",
+     "x-source": "S11.5; round 10 §200(h)",
+     "x-confidence": "Medium"
+    },
+    "n_window_hi": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "upper edge of the amplification window sqrt2 n_res; lower edge 0 rpm [rpm]",
+     "x-symbol": "n_res",
+     "x-source": "step 7; round 10 §200(h); L06-082 p. 11, L06-085 p. 77",
+     "x-confidence": "Medium-high"
+    },
+    "window_below_idle": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "sqrt2 n_res <= n_idle (the placement rule in engine speed)",
+     "x-symbol": "-",
+     "x-source": "step 7; round 10 §200(h)",
+     "x-confidence": "Medium-high"
+    },
+    "to_S21": {
+     "type": "object",
+     "description": "k_1, k_2 [Nm/rad], J_1, J_2 [kg m2], f_res_2 [Hz] handed to S21",
+     "x-symbol": "k_1, k_2, J_1, J_2, f_res,2",
+     "x-source": "step 7; round 10 §200(h)",
+     "x-confidence": "Medium-high"
+    },
+    "T_end": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "end-stop torque [Nm]",
+     "x-symbol": "T_end",
+     "x-source": "step 7; L06-085 pp. 82-84",
+     "x-confidence": "Medium-high"
+    },
+    "end_stop_ok": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "T_end meets §178(b)",
+     "x-symbol": "T_end",
+     "x-source": "L06-085 pp. 82-84",
+     "x-confidence": "Medium-high"
+    },
+    "T_r_idle": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "transmissibility at idle [-]",
+     "x-symbol": "T_r",
+     "x-source": "S11.5",
+     "x-confidence": "Medium-high"
+    },
+    "n_res": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "resonance crossing speed [rpm]",
+     "x-symbol": "n_res",
+     "x-source": "step 7",
+     "x-confidence": "Medium-high"
+    },
+    "F_act": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "AMT actuator force [N]",
+     "x-symbol": "F_act",
+     "x-source": "step 8; RULINGS round 7 §163(f)",
+     "x-confidence": "Medium"
+    },
+    "v_act": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "AMT release speed [mm/s]",
+     "x-symbol": "v_act",
+     "x-source": "step 8",
+     "x-confidence": "Medium"
+    },
+    "P_act": {
+     "type": [
+      "number",
+      "boolean",
+      "null"
+     ],
+     "description": "AMT power [W]",
+     "x-symbol": "P_act",
+     "x-source": "step 8",
+     "x-confidence": "Medium"
+    },
+    "T_c_x": {
+     "type": "array",
+     "description": "clutch characteristic T_c(x) [Nm vs mm]",
+     "x-symbol": "T_c(x)",
+     "x-source": "step 8; L06-096 p. 36 Fig. 13",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S11_mu",
+   "default": {
+    "organic_nom": 0.3,
+    "organic_hot": 0.25,
+    "organic_worn": 0.27
+   },
+   "unit": "-",
+   "basis": "supplier ranges, Naunheimer (SPEC §6); the sintered 0.40 is carried by CAL_S11_mu_sintered",
+   "fills_with": "SAE J2487-type clutch rig or supplier data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_mu_sintered",
+   "default": 0.4,
+   "unit": "-",
+   "basis": "practice, one value for new, hot and worn (SPEC §6; Fable §200(g))",
+   "fills_with": "clutch rig, sintered facing",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_energy_split",
+   "default": 0.5,
+   "unit": "-",
+   "basis": "plate share of the energy; flywheel takes the rest; thermal literature (SPEC §6)",
+   "fills_with": "thermocouple test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_h_conv",
+   "default": 40.0,
+   "unit": "W/m2K",
+   "basis": "order of magnitude (SPEC §6); L06-013 p. 96 uses 40.89",
+   "fills_with": "thermal test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_T_limit",
+   "default": {
+    "organic": 300.0,
+    "sintered": 600.0
+   },
+   "unit": "degC",
+   "basis": "supplier (SPEC §6); a surface limit, T_surface = T_bulk + dT_flash (Fable §200(e))",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_plate_props",
+   "default": {
+    "k": 54.0,
+    "rho": 7200.0
+   },
+   "unit": "W/mK, kg/m3",
+   "basis": "pressure plate and flywheel, L06-013 Table 1 p. 96 (its c_p 480 J/kgK is the input c_p); flash rise as S12.4 (Fable §200(e))",
+   "fills_with": "plate material data sheet",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S11_T_drag_rel",
+   "default": 1.0,
+   "unit": "Nm",
+   "basis": "typical, per disc (SPEC §6)",
+   "fills_with": "drag measurement",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_zeta_DMF",
+   "default": 0.1,
+   "unit": "-",
+   "basis": "hysteresis-equivalent (SPEC §6)",
+   "fills_with": "DMF rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_pedal_compliance",
+   "default": {
+    "cold": 0.3,
+    "warm": 0.55
+   },
+   "unit": "share of total pedal travel",
+   "basis": "L06-096 pp. 50-51 at full release load (RULINGS round 7 §178(b), replaces 10 %)",
+   "fills_with": "vehicle measurement",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_ramp_time",
+   "default": 0.3,
+   "unit": "s",
+   "basis": "practice (RULINGS round 7 §163(a))",
+   "fills_with": "launch measurement",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S11_Jdisc_factor",
+   "default": 0.7,
+   "unit": "-",
+   "basis": "practice, SPEC step 6 band 0.6-0.8 (RULINGS round 7 §163(b))",
+   "fills_with": "disc CAD or trifilar test",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S11_free_play",
+   "default": 10.0,
+   "unit": "mm",
+   "basis": "RULINGS round 7 §163(c)",
+   "fills_with": "vehicle measurement",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S11_F_assist",
+   "default": 0.0,
+   "unit": "N",
+   "basis": "RULINGS round 7 §163(c)",
+   "fills_with": "over-centre spring design",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S11_pf_max",
+   "default": {
+    "lo": 0.2,
+    "hi": 0.35
+   },
+   "unit": "MPa",
+   "basis": "organic, practice (RULINGS round 7 §163(d))",
+   "fills_with": "supplier limit",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S11_S_T_worn_min",
+   "default": 1.1,
+   "unit": "-",
+   "basis": "practice: the worn gate S_T,worn >= 1.1 (SPEC §6; Fable §200(g), round 10 §200(g))",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_T_fade",
+   "default": 250.0,
+   "unit": "degC",
+   "basis": "practice: organic fade above about 250 degC, compared with the surface temperature (SPEC §6; Fable §200(g))",
+   "fills_with": "clutch rig fade test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_cushion",
+   "default": 0.0,
+   "unit": "-",
+   "basis": "practice: no value or form given by a source (SPEC §6; Fable §200(a))",
+   "fills_with": "cushion-segment spring test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_engage_travel",
+   "default": 5.0,
+   "unit": "mm",
+   "basis": "T_c(x) linear from the kiss point to full torque over this travel, L06-096 p. 36 (SPEC §6; Fable §200(c))",
+   "fills_with": "clutch characteristic on the vehicle",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S11_pedal_speed",
+   "default": 100.0,
+   "unit": "mm/s",
+   "basis": "practice (SPEC §6; Fable §200(c))",
+   "fills_with": "pedal-speed measurement",
+   "added_by_builder": false
+  }
+ ]
+}

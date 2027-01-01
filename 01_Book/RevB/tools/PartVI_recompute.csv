@@ -1,0 +1,515 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+VI-18.01,11.1,"2 tan(beta), beta = 11 deg",0.3888,0.388761,-0.0001,S16,S16 step 1 x = 2 r tan beta
+VI-18.02,11.1 WE,phi at rg = 0.41 [deg],-16.34,-16.3367,-0.0002,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.03,11.1 WE,Rp at rg = 0.41 [mm],30.3,30.2974,-0.0001,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.04,11.1 WE,Rs at rg = 0.41 [mm],73.9,73.8961,-0.0001,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.05,11.1 WE,dRs/dRp = -(pi+2phi)/(pi-2phi) at rg = 0.41,-0.693,-0.692736,-0.0004,rc,Rev A eq. 11.4 (differentiated S16.1)
+VI-18.06,11.1 WE,phi at rg = 1.00 [deg],,0,,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.07,11.1 WE,Rp at rg = 1.00 [mm],54.06,54.0618,+0.0000,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.08,11.1 WE,Rs at rg = 1.00 [mm],54.06,54.0618,+0.0000,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.09,11.1 WE,dRs/dRp = -(pi+2phi)/(pi-2phi) at rg = 1.00,-1.0,-1,-0.0000,rc,Rev A eq. 11.4 (differentiated S16.1)
+VI-18.10,11.1 WE,phi at rg = 2.00 [deg],13.12,13.1223,+0.0002,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.11,11.1 WE,Rp at rg = 2.00 [mm],70.38,70.3796,-0.0000,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.12,11.1 WE,Rs at rg = 2.00 [mm],35.19,35.1898,-0.0000,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.13,11.1 WE,dRs/dRp = -(pi+2phi)/(pi-2phi) at rg = 2.00,-1.341,-1.34138,+0.0003,rc,Rev A eq. 11.4 (differentiated S16.1)
+VI-18.14,11.1 WE,phi at rg = 2.25 [deg],15.07,15.0686,-0.0001,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.15,11.1 WE,Rp at rg = 2.25 [mm],72.53,72.5329,+0.0000,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.16,11.1 WE,Rs at rg = 2.25 [mm],32.24,32.2368,-0.0001,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.17,11.1 WE,dRs/dRp = -(pi+2phi)/(pi-2phi) at rg = 2.25,-1.402,-1.4022,+0.0001,rc,Rev A eq. 11.4 (differentiated S16.1)
+VI-18.18,11.1 WE,variator spread 2.25/0.41,5.49,5.4878,-0.0004,S16,Rev A ratio limits
+VI-18.19,11.1 WE,primary sheave stroke [mm],16.4,16.4195,+0.0012,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.20,11.1 WE,secondary sheave stroke [mm],16.2,16.1955,-0.0003,S16,"a 155 mm, L 649.68 mm (L03-109 Table A.1 p.224)"
+VI-18.21,11.1 Table 11.1,chain length N x pitch [mm],642.6,642.6,+0.0000,rc,"L03-010 Table 1 p.3: N 90, pitch 7.14 mm"
+VI-18.22,11.1 Table 11.1,chain length vs P811 belt length [%],-1.0,-1.08977,+0.0898,rc,within 1 %
+VI-18.23,11.1 conflict,Ap Bonsen vs van der Meulen [%],31.3,31.2652,-0.0011,rc,259.8 vs 197.92 cm2
+VI-18.24,11.1 conflict,As Bonsen vs van der Meulen [%],27.6,27.5851,-0.0005,rc,124.0 vs 97.19 cm2
+VI-18.25,11.1 conflict,Ap/As Bonsen,2.095,2.09516,+0.0001,rc,
+VI-18.26,11.1 conflict,Ap/As van der Meulen,2.036,2.03642,+0.0002,rc,
+VI-18.27,11.1 conflict,Ap/As disagreement [%],2.9,2.88436,-0.0054,rc,
+VI-18.28,11.1 conflict,15.6 kN on Bonsen As [bar],12.6,12.5806,-0.0015,rc,
+VI-18.29,11.1 conflict,15.6 kN on van der Meulen As [bar],16.1,16.051,-0.0030,rc,
+VI-18.30,11.1 conflict,pressure difference [bar],3.5,3.47039,-0.0085,rc,
+VI-18.31,11.3,wedge amplification 1/sin(11 deg),5.24,5.24084,+0.0002,rc,
+VI-18.32,11.3,"capstan exponent mu/sin(beta), mu 0.09",0.472,0.471676,-0.0007,rc,
+VI-18.33,11.3,tension ratio over half wrap exp(0.472 pi),4.4,4.40092,+0.0002,rc,
+VI-18.34,11.3,flat belt exp(0.09 pi),1.33,1.32676,-0.0024,rc,
+VI-18.35,11.3,cos(11 deg),0.982,0.981627,-0.0004,rc,
+VI-18.36,11.3 WE,"F at Low, 155 N m [kN]",27.9,27.8997,-0.0000,S16,"S16.2, Rp 30.30 mm"
+VI-18.37,11.3 WE,F at rg 1 [kN],15.6,15.6356,+0.0023,S16,"S16.2, Rp 54.06 mm"
+VI-18.38,11.3 WE,F at OD [kN],11.7,11.6539,-0.0039,S16,"S16.2, Rp 72.53 mm"
+VI-18.39,11.3 WE,"dry clutch clamp, mu 0.30, R 90 mm, 2 faces [kN]",2.87,2.87037,+0.0001,rc,Rev A illustrative clutch (no source)
+VI-18.40,11.3 WE,variator (rg 1) over clutch,5.4,5.44726,+0.0088,rc,
+VI-18.41,11.3 WE,decomposition 0.30/0.09 x 90/54.1 x cos beta,5.45,5.44743,-0.0005,rc,
+VI-18.42,11.3 WE,Low over OD clamping (Rp ratio),2.39,2.39403,+0.0017,rc,
+VI-18.43,11.3 WE,variator at Low over clutch (Rev A did not print),,9.71991,,rc,the sizing case
+VI-18.44,11.3 conflict,alpha_abs 0.3 in (11.11): bracket coefficient,-0.7,-0.7,-0.0000,rc,L03-109 eq. 5.8 p.141 vs eq. 6.13 p.184
+VI-18.45,11.3 conflict,"eq. 6.13 margin alpha_abs 0.3 x Tp,max 155 [N m]",,46.5,,rc,L03-109 p.184
+VI-18.46,11.4 WE,one ring pack area [mm2],16.32,16.317,-0.0002,rc,9 x 0.185 x 9.8 mm
+VI-18.47,11.4 WE,stress at 5 kN per pack [MPa],306,306.429,+0.0014,rc,
+VI-18.48,11.4 WE,"strain at 5 kN, E 200 GPa [%]",0.153,0.153214,+0.0014,rc,E assumed by Rev A
+VI-18.49,11.4 WE,extension over 649.68 mm [mm],1.0,0.995404,-0.0046,rc,
+VI-18.50,11.4 WE,strain at 8 kN [%],0.245,0.245143,+0.0006,rc,
+VI-18.51,11.4,clamping cost of designing at 0.09 against 0.105 [%],17,16.6667,-0.0196,rc,Rev A Fig. 11.1 values
+VI-18.52,11.5,"eta, Low, Tloss 4, Tp 100",0.984,0.9836,-0.0004,rc,"Bonsen eq. 4.4, illustrative inputs"
+VI-18.53,11.5,"eta, OD, Tloss 4, Tp 100",0.91,0.91,+0.0000,rc,
+VI-18.54,11.5,rg weighting OD/Low,5.5,5.4878,-0.0022,rc,
+VI-18.55,11.5,Bonsen loss reduction 31 -> 13 % [%],58,58.0645,+0.0011,rc,L03-097 p.9 (69/82/87 %)
+VI-18.56,11.5 erratum,slip-control survey: points,3.7,3.7,-0.0000,rc,L03-104 p.17
+VI-18.57,11.5 erratum,slip-control survey: relative [%],4.68,4.68295,+0.0006,rc,
+VI-18.58,11.5,loss multiplier S_f 1 -> 2.5 (0.15 -> 0.375),2.5,2.5,+0.0000,rc,Rev A reading of L03-097 Fig. 5.1
+VI-18.59,11.7 WE,"Delta rg, High, 30 kN swing",-0.21,-0.21,-0.0000,rc,L03-109 eq. 2.84b; 30 kN is outside the measured 0-6 kN
+VI-18.60,11.7 WE,"Delta rg, High, 10 kN swing",-0.07,-0.07,-0.0000,rc,
+VI-18.61,11.7 WE,"Delta rg, Low, 30 kN swing",-0.021,-0.021,-0.0000,rc,L03-109 eq. 2.84a
+VI-18.62,11.8,pin frequency 6 x 210/60 [Hz],21,21,+0.0000,rc,"arithmetic right, inputs not a chain (210 rpm is L03-048's tribometer speed)"
+VI-18.63,11.9 Table 11.2,WDK steel 0.106 -> 0.102 [%],-3.8,-3.77358,-0.0070,rc,L03-048 p.106 ('ca. 5 %')
+VI-18.64,11.9 Table 11.2,WDK CrC-NiCr 0.120 -> 0.098 [%],-18.3,-18.3333,+0.0018,rc,"L03-048 p.106: after 8 h, not 30 h"
+VI-18.65,11.9 Table 11.2,SGB steel 0.104 -> 0.100 [%],-3.8,-3.84615,+0.0121,rc,L03-048 p.107
+VI-18.66,11.9 Table 11.2,SGB WC-C 0.088 vs steel 0.104 [%],-20,-15.3846,-0.2308,rc,"L03-048 p.107: a start value, 'um 20 % geringer'"
+VI-18.67,11.9,CrC-NiCr start advantage over steel [%],13,13.2075,+0.0160,rc,L03-048 p.106 '13 %'
+VI-18.68,11.9,"transient vs steady at 30 C, 0.010 on 0.106 base [%]",9,9.43396,+0.0482,rc,L03-048 p.128 prints 9 %
+VI-18.69,11.9,unusable friction 0.018 of 0.105 [%],17,17.1429,+0.0084,rc,L03-048 p.121 prints 17 %
+VI-18.70,11.9,one point of mu (0.01 on 0.09) in clamping [%],11,11.1111,+0.0101,rc,S16.2 F ~ 1/mu
+VI-18.71,11.2,elements 650 mm / 1.8 mm,361,361.111,+0.0003,rc,Rev A 'roughly 1.8 mm' pitch (unsourced)
+VI-18.72,11.5,"van der Meulen slip-optimal efficiency cost, Low [%]",,3.4,,rc,L03-109 p.145
+VI-18.73,11.5,"van der Meulen slip-optimal efficiency cost, High [%]",,0.3,,rc,L03-109 p.145
+VI-18.90,cvbgeom,S16.1 approximation error at P811 Low [%],,-0.012752,,S16,S16 acceptance test < 0.3 %
+VI-18.91,cvbgeom,"WFC280 rs at rp,min 31.77 mm [mm]",,86.3326,,S16,L03-109 Table A.2
+VI-18.92,cvbgeom,WFC280 rg at Low,,0.367995,,S16,
+VI-18.93,cvbgeom,"WFC280 rp at rs,min 35.52 mm [mm]",,83.7501,,S16,
+VI-18.94,cvbgeom,WFC280 rg at OD,,2.35783,,S16,
+VI-18.95,cvbgeom,WFC280 spread if both minima are reached,,6.40723,,S16,
+VI-18.96,cvbgeom,Bosch 24/9 application variator coverage 2.2/0.458,4.8,4.80349,+0.0007,rc,L03-006 Table 3 p.28
+VI-18.97,cvbgeom,reference belt coverage 2.2/0.55,4.0,4,+0.0000,rc,L03-006 Table 3 p.28
+VI-18.98,cvbgeom,Jatco CVT8 coverage 2.631/0.378,7.0,6.96032,-0.0057,rc,pack B7 (B7-S05)
+VI-18.99,cvbchain,"chain loop length on the 54 mm contact radius, 2 pi 54 + 2 x 156 [mm]",,651.292,,rc,L03-010 Table 1 p.3
+VI-18.100,cvbchain,radius at ratio 1 from N x pitch 642.6 mm and a 156 [mm],,52.6166,,rc,
+VI-18.101,cvbchain,pins per revolution at R 54 mm,,47.5199,,rc,
+VI-18.102,cvbchain,"f1st at R 54 mm, 1450 rpm [Hz]",1150,1148.4,-0.0014,rc,L03-011 eq.(1) p.5; printed 1150 Hz
+VI-18.103,cvbchain,"f1st at R 30 mm, 1000 rpm [Hz]",,439.999,,rc,L03-011 eq.(1)
+VI-18.104,cvbchain,"polygon dv, element 1.5 mm at r 30 mm [%]",,0.0312549,,rc,L03-007 eq.(3); limit 0.07 %
+VI-18.105,cvbchain,"polygon dv, element 1.8 mm at r 30 mm [%]",,0.0450101,,rc,
+VI-18.106,cvbchain,"polygon dv, chain pitch 7.14 mm at r 30 mm [%]",,0.710575,,rc,
+VI-18.107,cvbbelt,two-pack band area 2 x 9 x 0.185 x 9.8 [mm2],,32.634,,rc,L03-109 Table A.1 prints Ab 32e-6 m2
+VI-18.108,cvbslip,"strain at 5 kN per pack, Eb 173 GPa [%]",,0.177127,,rc,L03-109 Table A.1
+VI-18.109,cvbslip,extension over 649.68 mm at 5 kN [mm],,1.15076,,rc,
+VI-18.110,cvbslip,strain at 8 kN per pack [%],,0.283402,,rc,
+VI-18.111,cvbbelt,elements: 649.68 mm / 1.5 mm element thickness,,433.12,,rc,L03-109 Table A.1 be 1.5 mm
+VI-18.112,cvbclamp,vdM eq.6.13 margin 0.3 x 155 N m [N m],,46.5,,rc,L03-109 p.184
+VI-18.113,cvbclamp,Bosch mu_est 0.09 -> 0.10: clamping change [%],-10,-10,+0.0000,rc,L03-007 p.2 prints 10 %
+VI-18.114,cvbclamp,Honda torque ratio 0.45 -> 0.70 as safety factor (from),,2.22222,,rc,L03-002 p.35
+VI-18.115,cvbclamp,Honda torque ratio 0.45 -> 0.70 as safety factor (to),,1.42857,,rc,
+VI-18.116,cvbclamp,Honda thrust reduction from the torque ratio alone [%],,35.7143,,rc,L03-002 p.35 prints about 40 %
+VI-18.117,cvbclamp,2 tan 9 deg,,0.316769,,rc,
+VI-18.118,cvbclamp,"axial stroke per mm radius, 9 vs 11 deg [%]",,-18.5183,,rc,
+VI-18.119,cvbclamp,"radial rate for equal flow, 9 vs 11 deg [%]",,22.7269,,rc,S16.3; Toyota prints +20 % shift speed (B7-S01)
+VI-18.120,cvbclamp,clamping change cos 9 / cos 11 [%],,0.61746,,rc,S16.2
+VI-18.121,cvbclamp,wedge amplification 1/sin 9 deg,,6.39245,,rc,
+VI-18.122,cvbB7,K120 spread without the launch gear 7.5/1.15,,6.52174,,rc,B7-S01/S02; reading of '+15 %'
+VI-18.123,cvbB7,secondary radius at Low [mm],,79.7193,,S16,"rp,min 30.3 mm (assumed), Low 2.631"
+VI-18.124,cvbB7,belt length [mm],,705.851,,S16,"S16.1, a 173 mm"
+VI-18.125,cvbB7,primary radius at OD [mm],,79.81,,S16,OD 0.378
+VI-18.126,cvbB7,secondary radius at OD [mm],,30.1682,,S16,
+VI-18.127,cvbB7,radius at ratio 1 [mm],,57.2721,,S16,
+VI-18.128,cvbB7,primary stroke [mm],,19.2475,,S16,beta 11 deg assumed
+VI-18.129,cvbB7,"F_req at Low, mu 0.09 [kN]",,44.9957,,S16,"S16.2, CAL_S16_mu_eff"
+VI-18.130,cvbB7,"F_clamp at Low, S_clamp 1.25 [kN]",,56.2447,,S16,CAL_S16_S_clamp
+VI-18.131,cvbB7,secondary pressure on 87.04 cm2 [bar],,64.6193,,S16,"WFC280 As, L03-109 Table A.2 (stand-in area)"
+VI-18.132,cvbB7,same with mu 0.10 [bar],,58.1574,,S16,L03-006 TCF > 0.10
+VI-18.133,cvbB7,"F_req at OD, mu 0.09 [kN]",,17.0827,,S16,
+VI-18.134,cvbB7,"secondary area for 60 bar at Low, mu 0.09, S 1.25 [cm2]",,93.7411,,S16,S16 section 7(b)
+VI-18.135,cvbB7,secondary stroke [mm],,19.2635,,S16,
+VI-18.136,cvbloss,"Bonsen Fig 5.1: loss ratio Sf 2.5 vs 1, best ratio (0.85 -> 0.68)",,2.13333,,rc,"L03-097 Fig. 5.1 p.82, read from the plot"
+VI-18.137,cvbloss,"Bonsen Fig 5.1: loss ratio, other ratios (0.80 -> 0.62)",,1.9,,rc,
+VI-18.138,cvbloss,"vdM: efficiency cost of the safety strategy, Low [%]",,4.8,,rc,L03-109 p.145
+VI-18.139,cvbloss,"vdM: efficiency cost of the safety strategy, High [%]",,1.3,,rc,L03-109 p.145
+VI-18.140,cvbloss,"eta at OD with Tloss 5 N m, Tp 100 N m, nu 1 %",,0.878625,,rc,Bonsen eq.4.4; Tloss read from Fig 4.4 p.73
+VI-18.141,cvbloss,"eta at Low with Tloss 1.6 N m, Tp 100 N m, nu 1 %",,0.983189,,rc,
+VI-18.142,cvbbend,"Delta rg High, Fs 6 -> 1 kN",,0.035,,rc,L03-109 eq.2.84b
+VI-18.143,cvbbend,same as share of rg 2.25 [%],,1.55556,,rc,
+VI-18.144,cvbbend,"Delta rg Low, Fs 20 -> 5 kN",,0.0105,,rc,L03-109 eq.2.84a
+VI-18.145,cvbbend,same as share of rg 0.415 [%],,2.53012,,rc,
+VI-18.146,cvbfluid,SGB WC-C start 0.088 vs steel 0.104 [%],,-15.3846,,rc,L03-048 p.107 prints 'um 20 %'
+VI-18.147,cvbfluid,WDK steel over 30 h [%],,-3.77358,,rc,L03-048 p.106 prints 'ca. 5 %'
+VI-18.148,cvbB7,"Low over OD required force, CVT8-class",,2.63399,,S16,S16.2
+VI-18.149,cvbB7,CVT8-class Low force over P811 Low force at 155 N m,,1.6129,,rc,
+VI-18.150,cvbchain,"pins per revolution at R 30 mm, pitch 7.14 mm",,26.3999,,rc,L03-010 Table 1 p.3
+VI-19.01,12.2,"pump flow at 700 rpm, eta_vol = 1 [L/min]",8.4,8.4,+0.0000,S15,Vd 12 cm3/rev L03-109 p.225; theoretical flow (S15.2 without eta_vol)
+VI-19.02,12.2,"pump flow at 2000 rpm, eta_vol = 1 [L/min]",24.0,24,+0.0000,S15,Vd 12 cm3/rev L03-109 p.225; theoretical flow (S15.2 without eta_vol)
+VI-19.03,12.2,"pump flow at 4000 rpm, eta_vol = 1 [L/min]",48.0,48,+0.0000,S15,Vd 12 cm3/rev L03-109 p.225; theoretical flow (S15.2 without eta_vol)
+VI-19.04,12.2,hydraulic power 20 bar x flow at 700 rpm [W],280,280,+0.0000,S15,"P = p Q /600 (kW, bar, L/min); 20/38 bar are the P811 rig limits, L03-109 p.19"
+VI-19.05,12.2,hydraulic power 20 bar x flow at 2000 rpm [W],800,800,+0.0000,S15,"P = p Q /600 (kW, bar, L/min); 20/38 bar are the P811 rig limits, L03-109 p.19"
+VI-19.06,12.2,hydraulic power 20 bar x flow at 4000 rpm [W],1600,1600,+0.0000,S15,"P = p Q /600 (kW, bar, L/min); 20/38 bar are the P811 rig limits, L03-109 p.19"
+VI-19.07,12.2,hydraulic power 38 bar x flow at 700 rpm [W],532,532,+0.0000,S15,"P = p Q /600 (kW, bar, L/min); 20/38 bar are the P811 rig limits, L03-109 p.19"
+VI-19.08,12.2,hydraulic power 38 bar x flow at 2000 rpm [W],1520,1520,+0.0000,S15,"P = p Q /600 (kW, bar, L/min); 20/38 bar are the P811 rig limits, L03-109 p.19"
+VI-19.09,12.2,hydraulic power 38 bar x flow at 4000 rpm [W],3040,3040,+0.0000,S15,"P = p Q /600 (kW, bar, L/min); 20/38 bar are the P811 rig limits, L03-109 p.19"
+VI-19.10,12.2 conflict,clamping difference 38 vs 40 bar on 97.19 cm2 [kN],2.0,1.9438,-0.0281,rc,"L03-109 pp.19, 119, 183; Table A.1 p.224"
+VI-19.11,12.2 conflict,capacity equivalent at mid ratio [N m],20.0,19.3134,-0.0343,rc,15.6 kN per 155 N m at mid ratio (Rev A 11.3 example)
+VI-19.12,12.2 conflict,share of 155 N m [%],13.0,12.4603,-0.0415,rc,
+VI-19.13,12.2,first-order time constant at 0.6 Hz [ms],265,265.258,+0.0010,rc,L03-109 p.200 bandwidths
+VI-19.16,12.2,10-90 rise time 2.2 tau at 0.6 Hz [ms],584,583.568,-0.0007,rc,
+VI-19.14,12.2,first-order time constant at 1.0 Hz [ms],159,159.155,+0.0010,rc,L03-109 p.200 bandwidths
+VI-19.17,12.2,10-90 rise time 2.2 tau at 1.0 Hz [ms],350,350.141,+0.0004,rc,
+VI-19.15,12.2,first-order time constant at 1.8 Hz [ms],88,88.4194,+0.0048,rc,L03-109 p.200 bandwidths
+VI-19.18,12.2,10-90 rise time 2.2 tau at 1.8 Hz [ms],195,194.523,-0.0024,rc,
+VI-19.19,12.3,gain margin 2.2 in dB,6.8,6.84845,+0.0071,rc,L03-109 p.200
+VI-19.20,12.3,sensitivity peak 5 dB as a factor,1.8,1.77828,-0.0121,rc,L03-109 p.201
+VI-19.21,12.3 WE,chattering windows 20 s + 3 s [s],23.0,23,+0.0000,rc,L03-109 p.211
+VI-19.22,12.3 WE,"23 s as share of a 1180 s NEDC [%] (wrong base, see VI-19.119)",2.0,1.94915,-0.0254,rc,"Rev A used the NEDC; the run is a ~400 s modified EUDC, L03-109 pp.206-208"
+VI-19.23,12.3 WE,band 0.01 over ratio span 0.41-2.25 [%],0.5,0.543478,+0.0870,rc,band 0.02-0.03 not in the source; span L03-109 p.119
+VI-19.24,12.3,worst-case criterion 7.98 -> 4.09 reduction [%],48.7,48.7469,+0.0010,rc,"L03-109 Table 4.2 p.129 (pressure loop, not ratio loop)"
+VI-19.25,12.4,loss 31 % -> 13 % removed [%],58.0,58.0645,+0.0011,rc,L03-097 pp.9-10: 69/82/87 % whole CVT at part load
+VI-19.26,12.4 WE,"Jt0 at rg = 1 with Je 0.2, Js 0.4 [kg m2]",,0.133333,,rc,Rev A assumed inertias
+VI-19.27,12.4 WE,eigenvalue (L03-097 eq.5.7) at M_nu = 7.61 [1/s],-327,-326.533,-0.0014,rc,M_nu read by Rev A from its own representative curve (no source)
+VI-19.28,12.4 WE,|1/lambda| at M_nu = 7.61 [ms],3,3.06248,+0.0208,rc,
+VI-19.29,12.4 WE,eigenvalue (L03-097 eq.5.7) at M_nu = 1.66 [1/s],-71,-71.2279,+0.0032,rc,M_nu read by Rev A from its own representative curve (no source)
+VI-19.30,12.4 WE,|1/lambda| at M_nu = 1.66 [ms],14,14.0395,+0.0028,rc,
+VI-19.31,12.4 WE,eigenvalue (L03-097 eq.5.7) at M_nu = -0.35 [1/s],15,15.0179,+0.0012,rc,M_nu read by Rev A from its own representative curve (no source)
+VI-19.32,12.4 WE,|1/lambda| at M_nu = -0.35 [ms],66,66.5871,+0.0089,rc,
+VI-19.33,12.4 WE,eigenvalue (L03-097 eq.5.7) at M_nu = -0.49 [1/s],21,21.0251,+0.0012,rc,M_nu read by Rev A from its own representative curve (no source)
+VI-19.34,12.4 WE,|1/lambda| at M_nu = -0.49 [ms],47,47.5622,+0.0120,rc,
+VI-19.35,12.4 WE,eigenvalue (L03-097 eq.5.7) at M_nu = -0.5 [1/s],22,21.4542,-0.0248,rc,M_nu read by Rev A from its own representative curve (no source)
+VI-19.36,12.4 WE,|1/lambda| at M_nu = -0.5 [ms],46,46.611,+0.0133,rc,
+VI-19.37,12.4,-F0 M_nu at 2 % slip [kN per unit slip],5.5,5.46,-0.0073,rc,"omits M0, see VI-19.108"
+VI-19.38,12.4,-F0 M_nu at 3 % slip [kN per unit slip],7.7,7.644,-0.0073,rc,
+VI-19.39,12.4,integral time P/I [s],0.625,0.625,+0.0000,rc,L03-097 p.94
+VI-19.40,12.4,P/I in time constants of a 1.5 Hz plant,6.0,5.89049,-0.0183,rc,
+VI-19.41,12.4,integral rate at 1 % slip error [N/s],80.0,80,+0.0000,rc,slip taken per unit
+VI-19.42,12.5 WE,dither 0.7 bar on 97.19 cm2 [N],680.0,680.33,+0.0005,rc,"L03-109 pp.150, 189; Table A.1 p.224"
+VI-19.43,12.5 WE,dither / 15.6 kN [%],4.4,4.36109,-0.0088,rc,Rev A compared with a full-load clamp
+VI-19.44,12.5 WE,0.7 bar / 38 bar [%],1.8,1.84211,+0.0234,rc,
+VI-19.45,12.5,NEDC 1180 s / 50 s convergence,23.6,23.6,+0.0000,rc,"Rev A: 'a twenty-third', 'twenty-four'"
+VI-19.46,12.6 WE,1000 N m driveshaft / ratio 5 at secondary [N m],200.0,200,+0.0000,rc,"Rev A assumed 5; source gives 185 N m, L03-097 p.109"
+VI-19.47,12.6 WE,200 / 155 N m overload factor,1.29,1.29032,+0.0003,rc,"155 N m P811 capacity, L03-109 p.184"
+VI-19.48,12.7 WE,clamping per unit torque at Low [N per N m],180.0,180.001,+0.0000,S16,"S16.2 with mu 0.09, beta 11 deg, r_p 30.297 mm"
+VI-19.49,12.7 WE,F at 38 bar on 124.00 cm2 [kN],47.1,47.12,+0.0004,S16,L03-097 p.91; L03-109 p.224
+VI-19.50,12.7 WE,variator Tmax at Low [N m],262,261.777,-0.0009,S16,S16.2 inverted
+VI-19.51,12.7 WE,engine limit with stall ratio 1.9 [N m],138,137.777,-0.0016,rc,
+VI-19.52,12.7 WE,F at 38 bar on 97.19 cm2 [kN],36.9,36.9322,+0.0009,S16,L03-097 p.91; L03-109 p.224
+VI-19.53,12.7 WE,variator Tmax at Low [N m],205,205.178,+0.0009,S16,S16.2 inverted
+VI-19.54,12.7 WE,engine limit with stall ratio 1.9 [N m],108,107.988,-0.0001,rc,
+VI-19.55,12.7 WE,rating spread from the two areas [N m],57.0,56.5986,-0.0070,rc,
+VI-19.56,12.7,centrifugal head 30-90 mm at 2000 rpm [bar],1.3,1.34227,+0.0325,rc,"radii and density are Rev A assumptions; replaced by L03-109 c_p, c_s (VI-19.113)"
+VI-19.57,12.7,centrifugal head 30-90 mm at 6000 rpm [bar],12.0,12.0804,+0.0067,rc,"radii and density are Rev A assumptions; replaced by L03-109 c_p, c_s (VI-19.113)"
+VI-19.58,12.7,P811 spread 2.25/0.41,5.49,5.4878,-0.0004,rc,L03-109 p.119
+VI-19.59,12.8,engine advantage 40/35 [%],14.3,14.2857,-0.0010,rc,L03-097 Fig.1.7 p.8
+VI-19.60,12.8,transmission penalty 80/95 [%],-15.8,-15.7895,-0.0007,rc,
+VI-19.61,12.8,net at wheels 32/33.25 [%],-3.76,-3.7594,-0.0002,rc,
+VI-19.62,12.8,break-even transmission efficiency [%],83.1,83.125,+0.0003,rc,
+VI-19.63,12.8,wheel energy vs manual at eta 0.85 [%],2.3,2.25564,-0.0193,rc,
+VI-19.64,12.8,wheel energy vs manual at eta 0.88 [%],5.9,5.86466,-0.0060,rc,
+VI-19.65,12.8,wheel energy vs manual at eta 0.9 [%],8.3,8.27068,-0.0035,rc,
+VI-19.66,12.8,6.6 vs 8.8 L/100 km [%],-25.0,-25,+0.0000,rc,L03-097 p.76
+VI-19.67,12.8,6.6 vs 7.0 L/100 km [%],-5.7,-5.71429,+0.0025,rc,
+VI-19.68,12.8 erratum,516.5 g / 11.007 km as g/km,46.9,46.9247,+0.0005,rc,"Rev A read 516.5 g as CO2; the source labels it fuel, L03-097 p.76"
+VI-19.69,12.8 erratum,516.5 g at 0.71 kg/L over 11.007 km [L/100 km],6.609,6.60911,+0.0000,rc,0.71 kg/L is Rev A's assumption
+VI-19.70,12.8 conflict,0.30 / 3.41 [%],8.8,8.79765,-0.0003,rc,"L03-054 pp.1, 15"
+VI-19.71,12.8,"wheel points per point of transmission efficiency, 40/33.25",1.25,1.20301,-0.0376,rc,Rev A: 'a point and a quarter'
+VI-19.90,cvchyd WE,"WFC280 r_s at r_p,min (S16.1) [mm]",,86.3326,,S16,"a 180, L 747.70, r_p,min 31.77 mm"
+VI-19.91,cvchyd WE,"WFC280 r_p at r_s,min (S16.1) [mm]",,83.7501,,S16,"r_s,min 35.52 mm"
+VI-19.92,cvchyd WE,WFC280 r_g at Low,,0.367995,,S16,r_g = r_p/r_s
+VI-19.93,cvchyd WE,WFC280 r_g at High,,2.35783,,S16,
+VI-19.94,cvchyd WE,WFC280 coverage,,6.40723,,S16,
+VI-19.95,cvchyd WE,primary swept volume over the range (S16.3 integrated) [cm3],,385.908,,S16,"x = 2 r tan(beta), L03-109 eq.3.34 p.93"
+VI-19.96,cvchyd WE,secondary swept volume over the range [cm3],,171.938,,S16,
+VI-19.97,cvchyd WE,A_pri / A_sec WFC280,,2.19405,,rc,L03-109 p.225
+VI-19.98,cvchyd WE,"pump flow 700 rpm, eta_vol 0.90 (S15.2) [L/min]",,7.56,,S15,CAL_S15_eta_vol
+VI-19.99,cvchyd WE,"pump flow 2000 rpm, eta_vol 0.95 [L/min]",,22.8,,S15,
+VI-19.100,cvchyd WE,primary cylinder leakage at 10 bar [L/min],,0.2178,,rc,"C_leak,p L03-109 p.225"
+VI-19.101,cvchyd WE,secondary cylinder leakage at 20 bar [L/min],,0.1248,,rc,"C_leak,s"
+VI-19.102,cvchyd WE,auxiliary circuit outflow at 20 bar [L/min],,3.048,,rc,"C_leak,aux p.226; p_aux about 20 bar read from Fig.3.18 p.104"
+VI-19.103,cvchyd WE,steady outflow total [L/min],,3.3906,,S15,S15.1
+VI-19.104,cvchyd WE,flow left for shifting at 700 rpm [L/min],,4.1694,,S15,
+VI-19.105,cvchyd WE,flow left for shifting at 2000 rpm [L/min],,19.4094,,S15,
+VI-19.106,cvchyd WE,full-range secondary fill (to Low) at 700 rpm [s],,2.47429,,rc,
+VI-19.107,cvchyd WE,full-range secondary fill at 2000 rpm [s],,0.531511,,rc,
+VI-19.108,cvchyd WE,full-range primary fill (to High) at 2000 rpm [s],,1.19295,,rc,
+VI-19.109,cvchyd WE,full-range primary fill at 700 rpm [s],,5.55344,,rc,
+VI-19.110,cvchyd,"pump shaft power 10 bar at 2000 rpm (S15.2, eta_mech 0.85) [kW]",,0.447059,,S15,CAL_S15_eta_mech; 10 and 30 bar are illustrative line pressures
+VI-19.111,cvchyd,"pump shaft power 30 bar at 2000 rpm (S15.2, eta_mech 0.85) [kW]",,1.34118,,S15,CAL_S15_eta_mech; 10 and 30 bar are illustrative line pressures
+VI-19.112,cvchyd,"pump shaft power 30 bar at 4000 rpm (S15.2, eta_mech 0.85) [kW]",,2.68235,,S15,CAL_S15_eta_mech; 10 and 30 bar are illustrative line pressures
+VI-19.113,cvclaunch,secondary centrifugal force at 6000 rpm [kN],,1.64592,,rc,c_s omega^2 (S16 has no centrifugal term)
+VI-19.114,cvclaunch,primary centrifugal force at 6000 rpm [kN],,12.4272,,rc,c_p omega^2
+VI-19.115,cvclaunch,secondary head as pressure at 6000 rpm [bar],,1.69351,,rc,
+VI-19.116,cvclaunch,primary head as pressure at 6000 rpm [bar],,6.2789,,rc,
+VI-19.117,cvclaunch,secondary centrifugal force at 2000 rpm [N],,182.88,,rc,
+VI-19.118,cvchyd conflict,beta_eff vdM eq.3.1 at 2.0 bar gauge [bar],,1562.62,,rc,"E 1e9 Pa, r_V 0.005, kappa 1.4, L03-109 pp.81-82"
+VI-19.119,cvchyd conflict,beta_eff S15 v0.3 form at 2.0 bar gauge [bar],,795.455,,S15,"x_air 0.005, n_poly 1.4, beta_oil 15000 bar"
+VI-19.120,cvchyd conflict,beta_eff vdM eq.3.1 at 30.0 bar gauge [bar],,9143.56,,rc,"E 1e9 Pa, r_V 0.005, kappa 1.4, L03-109 pp.81-82"
+VI-19.121,cvchyd conflict,beta_eff S15 v0.3 form at 30.0 bar gauge [bar],,5498.31,,S15,"x_air 0.005, n_poly 1.4, beta_oil 15000 bar"
+VI-19.122,cvchyd conflict,air-term overstatement of S15 form at 30 bar gauge (p/p0)^(1/n),,11.6214,,rc,absolute pressures
+VI-19.123,cvchyd,primary oil compliance V0/beta at 30 bar [1e-12 m5/N],,0.129053,,rc,"V0,p 118 cm3"
+VI-19.124,cvchyd,primary deformation compliance / oil compliance at 30 bar,,15.2651,,rc,"C_def,p p.225"
+VI-19.125,cvchyd,oil volume to raise the primary by 10 bar at 30 bar [cm3],,2.09905,,rc,
+VI-19.126,cvchyd,share of the full-range primary stroke volume [%],,0.543925,,rc,
+VI-19.127,cvchyd,Bosch mu_est 0.09 -> 0.10: clamping force change [%],,-10,,rc,L03-007 p.2 prints 10 %
+VI-19.128,cvchyd,tan(11 deg)/tan(9 deg) - 1: radius change per swept volume [%],,22.7269,,rc,"x = 2 r tan(beta); Toyota 9 deg belt, pack B7"
+VI-19.129,cvcratio,chattering share of the ~400 s modified EUDC [%],,5.75,,rc,L03-109 pp.206-211; windows 112-132 s and 358-361 s
+VI-19.130,cvcratio,nominal criterion 6.14 -> 3.57 reduction [%],,41.8567,,rc,L03-109 Table 4.2 p.129
+VI-19.131,cvcsensor,d r_g = -7e-6 per N x 6 kN at High,,0.042,,rc,L03-109 eq.2.84b p.68; Fig.2.20 range 0-6 kN
+VI-19.132,cvcsensor,as share of r_g 2.25 [%],,1.86667,,rc,
+VI-19.133,cvcslip WE,car-like primary inertia 0.503/3 [kg m2],,0.167667,,rc,L03-109 p.166
+VI-19.134,cvcslip WE,car-like secondary inertia 0.503 x 16 [kg m2],,8.048,,rc,L03-109 p.166
+VI-19.135,cvcslip WE,Jt0 at r_g = 1 [kg m2],,0.164245,,rc,Bonsen eq.5.7 p.83
+VI-19.136,cvcslip WE,Jt0 at r_g = 0.43 [kg m2],,0.350437,,rc,
+VI-19.137,cvcslip WE,r_s at r_g = 1 (P811) [mm],,54.0618,,S16,"a 155, L 649.68, L03-109 p.224"
+VI-19.138,cvcslip WE,r_s at r_g = 0.43 (P811) [mm],,73.1021,,S16,
+VI-19.139,cvcslip WE,"rising slope, medium ratio (read) [per unit slip]",,8.75,,rc,L03-097 Fig.4.5 p.73: 0.105 at 1.2 %
+VI-19.140,cvcslip WE,"falling slope, medium ratio (read) [per unit slip]",,-0.0666667,,rc,0.108 at 1.5 % to 0.105 at 6 %
+VI-19.141,cvcslip WE,"rising slope, Low (read) [per unit slip]",,3.33333,,rc,0.09 at 2.7 %
+VI-19.142,cvcslip WE,"eigenvalue rising, medium [1/s]",,-208.64,,rc,
+VI-19.143,cvcslip WE,"time constant rising, medium [ms]",,4.79295,,rc,
+VI-19.144,cvcslip WE,"eigenvalue falling, medium [1/s]",,1.58964,,rc,
+VI-19.145,cvcslip WE,"time constant falling, medium [ms]",,629.075,,rc,
+VI-19.146,cvcslip WE,"eigenvalue rising, Low [1/s]",,-50.372,,rc,
+VI-19.147,cvcslip WE,"time constant rising, Low [ms]",,19.8523,,rc,
+VI-19.148,cvcslip,"gain bound -F0 M_nu / M0, medium falling branch [kN per unit slip]",,4.89297,,rc,"Bonsen eq.5.9 p.83, M0 the intercept of the piecewise-linear traction curve (eq.3.40 p.64)"
+VI-19.149,cvcslip,"same, per per cent of slip [N/%]",,48.9297,,rc,
+VI-19.150,cvcesc,"ESC efficiency gain over safety strategy, Low [points]",,1.4,,rc,L03-109 p.145
+VI-19.151,cvcesc,"ESC efficiency gain over safety strategy, High [points]",,1,,rc,
+VI-19.152,cvcesc,dither 0.7 bar on WFC280 secondary 87.04 cm2 [N],,609.28,,rc,
+VI-19.153,cvcfuse,driveshaft-to-secondary ratio implied by 1000/185,,5.40541,,rc,L03-097 p.109
+VI-19.154,cvcfuse,185 N m over the 155 N m P811 rating,,1.19355,,rc,different transmission (CK2)
+VI-19.155,cvclaunch WE,P811 r_p at r_g 0.41 (S16.1) [mm],,30.2974,,S16,
+VI-19.156,cvclaunch WE,"F_ax,req at 155 N m, Low (S16.2) [kN]",,27.8997,,S16,CAL_S16_mu_eff 0.09
+VI-19.157,cvclaunch WE,F_clamp with S_clamp 1.25 [kN],,34.8747,,S16,CAL_S16_S_clamp
+VI-19.158,cvclaunch WE,"thrust ratio at Low, high load (read)",,0.904837,,rc,L03-109 Fig.6.3 p.181: ln kappa ~ -0.1
+VI-19.159,cvclaunch WE,secondary force needed [kN],,38.5425,,S16,S16.3 F_p = kappa F_s
+VI-19.160,cvclaunch WE,secondary pressure needed at standstill [bar],,39.1053,,rc,"spring 536 N, no centrifugal"
+VI-19.161,cvclaunch WE,secondary force at 38 bar + spring [kN],,37.4682,,rc,
+VI-19.162,cvclaunch WE,safety factor reachable at Low,,1.21516,,rc,
+VI-19.163,cvclaunch WE,variator torque at Low with S_clamp 1.25 [N m],,150.68,,rc,
+VI-19.164,cvclaunch WE,"engine torque at stall, TR_stall 2 [N m]",,75.3399,,rc,"TR about 2, Li and Sunden 2016 p.18"
+VI-19.165,cvclimits,JF016E coverage 2.631/0.378,,6.96032,,rc,pack B7 (B7-S05)
+VI-19.166,cvcworth,clamping alone: loss 31 -> 18 % removed [%],,41.9355,,rc,L03-097 p.10
+VI-19.167,cvcworth,Fu 2022 CVT efficiency 79.77 -> 82.84 [points],,3.07,,rc,L03-054 Table 6 p.16
+VI-19.168,cvcworth,"Fu 2022 same, relative [%]",,3.84856,,rc,
+VI-19.169,cvcworth,Fu 2022 energy 15.87 -> 14.90 [%],,6.11216,,rc,printed 6.67 %
+VI-19.170,cvcworth,Fu 2022 drive efficiency 46.21 -> 49.37 relative [%],,6.83835,,rc,printed 6.40 %
+VI-19.171,cvcworth,Kluger and Long CVT 84.6 -> 88.4 [points],,3.8,,rc,L03-105 p.15
+VI-19.172,cvcworth,density implied by 516.5 g and 6.6 L/100 km over 11.007 km [kg/L],,0.71098,,rc,L03-097 p.76
+VI-19.173,cvcratio WE,Ide gain at r = 1 (read) [1/(N rad)],,2.5e-07,,rc,L03-109 Fig.6.5 p.183
+VI-19.174,cvcratio WE,shift force for 0.5 1/s at 2000 rpm [kN],,9.5493,,rc,eq.6.10a
+VI-19.175,cvcratio WE,shift force for 0.5 1/s at 4000 rpm [kN],,4.77465,,rc,eq.6.10a
+VI-19.176,cvcratio WE,WFC280 r_s at r_g = 1 (S16.1) [mm],,61.7044,,S16,
+VI-19.177,cvcratio WE,"dr_p/dt at 0.5 1/s, r_g = 1 [mm/s]",,15.4261,,S16,L03-109 eq.3.37 p.94
+VI-19.178,cvcratio WE,Q_shift (S16.3) for 0.5 1/s [L/min],,6.87155,,S16,
+VI-19.179,cvcratio WE,Q_shift / spare flow at idle,,1.64809,,rc,
+VI-19.180,cvcratio WE,ratio rate the idle spare flow can feed at r = 1 [1/s],,0.303381,,rc,
+VI-19.181,cvcratio WE,"same, at 2000 rpm [1/s]",,1.4123,,rc,
+VI-19.182,cvcworth conflict,energy saving relative to new value (15.87-14.90)/14.90 [%],,6.51007,,rc,printed 6.67
+VI-19.183,cvcworth conflict,drive efficiency gain in points 49.37-46.21,,3.16,,rc,printed 6.40 %
+VI-19.184,cvcesc,dither 0.7 bar over the 6 bar secondary pressure of the High test [%],,11.6667,,rc,L03-109 Table 5.1 p.143
+VI-19.185,cvcthree,"thrust ratio, lowest point of the P811 map exp(-0.57)",,0.565525,,rc,L03-109 Fig.6.3 p.181 (read)
+VI-19.186,cvcthree,"thrust ratio, highest point of the P811 map exp(0.56)",,1.75067,,rc,
+VI-19.187,cvcthree,A_pri / A_sec P811 (van der Meulen rig),,2.03642,,rc,L03-109 Table A.1 p.224
+VI-19.188,cvcthree,A_pri / A_sec P811 (Bonsen beltbox),,2.09516,,rc,L03-097 p.91
+VI-19.189,cvclaunch,CK2 minimum line pressure 0.66 MPa in bar,,6.6,,rc,L03-097 p.109
+VI-20.01,13.1 WE,mean contact pressure [GPa],2.5,2.5,+0.0000,rc,Ohno L03-040 p.62: 5e4 N / 20 mm2
+VI-20.02,13.1 WE,"Hertz maximum = 1.5 x mean, elliptical [GPa]",3.75,3.75,+0.0000,rc,p_H = 3/2 p_mean (Hamrock eq. 19-7 form); Ohno prints 'reaches 4 GPa' p.62
+VI-20.03,13.1,"Barus exponent alpha*p at 3 GPa, alpha = 31/GPa (RevA '60 to 90')",90,93,+0.0333,rc,RevA range 20-31/GPa x 3 GPa = 60-93; Barus not valid at 3 GPa (ch02 sec. lubricant under pressure)
+VI-20.04,13.2,design value 0.75 x hot peak 0.10,0.075,0.075,+0.0000,rc,RP-1154 L03-082 p.16 (75 %)
+VI-20.05,13.2 conflict,factor between 0.12 and 0.06,2.0,2,+0.0000,rc,RevA conflict box
+VI-20.06,13.3 WE,"P_f = mu sigma_m dU at creep 0.75 %, U 15 m/s [W/mm2]",19.6,19.575,-0.0013,rc,"RP-1154 p.21-22, sigma0 2.9 GPa, mu 0.09; 0.6 %/51 m/s from Tanaka-99 L03-034 pp.1988-1989"
+VI-20.07,13.3 WE,"P_f = mu sigma_m dU at creep 2.00 %, U 15 m/s [W/mm2]",52.2,52.2,+0.0000,rc,"RP-1154 p.21-22, sigma0 2.9 GPa, mu 0.09; 0.6 %/51 m/s from Tanaka-99 L03-034 pp.1988-1989"
+VI-20.08,13.3 WE,"P_f = mu sigma_m dU at creep 5.00 %, U 15 m/s [W/mm2]",130.5,130.5,+0.0000,rc,"RP-1154 p.21-22, sigma0 2.9 GPa, mu 0.09; 0.6 %/51 m/s from Tanaka-99 L03-034 pp.1988-1989"
+VI-20.09,13.3 WE,"P_f = mu sigma_m dU at creep 0.60 %, U 51 m/s [W/mm2]",53.2,53.244,+0.0008,rc,"RP-1154 p.21-22, sigma0 2.9 GPa, mu 0.09; 0.6 %/51 m/s from Tanaka-99 L03-034 pp.1988-1989"
+VI-20.10,13.3 WE,Blok flash rise at creep 0.75 % [K],9.6,9.55576,-0.0046,rc,"RP-1154 p.21: dT = 1.11 f Q |sqrt(uA)-sqrt(uB)|/(beta l sqrt(2b)), beta 13200, l = 4a/3; Tanaka-95 Q 12.3 kN, a 2.812, b 0.712 mm"
+VI-20.11,13.3 WE,Blok flash rise at creep 2.00 % [K],25.5,25.4823,-0.0007,rc,"RP-1154 p.21: dT = 1.11 f Q |sqrt(uA)-sqrt(uB)|/(beta l sqrt(2b)), beta 13200, l = 4a/3; Tanaka-95 Q 12.3 kN, a 2.812, b 0.712 mm"
+VI-20.12,13.3 WE,Blok flash rise at creep 5.00 % [K],63.7,63.7099,+0.0002,rc,"RP-1154 p.21: dT = 1.11 f Q |sqrt(uA)-sqrt(uB)|/(beta l sqrt(2b)), beta 13200, l = 4a/3; Tanaka-95 Q 12.3 kN, a 2.812, b 0.712 mm"
+VI-20.13,13.4,loss ratio 30 deg cone / 0 deg,16.2,16.1538,-0.0028,rc,RP-1154 Table IV p.38
+VI-20.14,13.4,available-mu penalty 0.109 -> 0.088 [%],19.3,19.2661,-0.0018,rc,RP-1154 Table IV p.38
+VI-20.15,13.4,"0.25 deg misalignment, LF 7.97 / 1.20",6.64,6.64167,+0.0003,rc,RP-1154 p.38 ('about 6 1/2 times')
+VI-20.16,13.4,"contact efficiency, 3.49 W of 1117 W [%]",99.688,99.6876,-0.0000,rc,"RP-1154 p.38: rolling 1.22, hysteresis 0.82, traction 0.0013 x 1117 = 1.45 W"
+VI-20.17,13.4,(rolling + hysteresis)/traction loss,1.407,1.4069,-0.0001,rc,RP-1154 p.38
+VI-20.18,13.5 WE,"Tanaka-95 contact, semi-axes reading [GPa]",2.9333,2.93326,-0.0000,rc,"Tanaka-95 L03-027 p.773: 'major and minor radii' 2.812 x 0.712 mm, F 1.23e4 N, Pmax 2.9 GPa"
+VI-20.19,13.5 WE,ellipticity a/b,3.949,3.94944,+0.0001,rc,
+VI-20.20,13.5 WE,full-axes reading [GPa],11.73,11.7331,+0.0003,rc,
+VI-20.21,13.5 WE,Perbury inner contact normal load [N],18475,18475.2,+0.0000,rc,Hamrock RP-1255 L05-080 p.604: (wz)i = wz/cos 30
+VI-20.22,13.5 WE,inner Hertz with axial load 16 kN [GPa],2.186,2.18642,+0.0002,rc,"D_y 5761, D_x 2426 um p.604"
+VI-20.23,13.5 WE,inner Hertz with normal load [GPa],2.5247,2.52466,-0.0000,rc,Hamrock prints 2.52 GPa p.607
+VI-20.24,13.5 WE,outer Hertz [GPa],1.8158,1.81583,+0.0000,rc,"D_y 5186, D_x 3747 um, prints 1.816 GPa p.605"
+VI-20.25,13.5,"contact load for 340 N m, mu_d 0.07 [kN]",30.36,30.3571,-0.0001,rc,"Q = T/(n mu R); R = r0 = 40 mm is RevA's assumption (Miyata Table 2 gives the disc radius, not the contact radius)"
+VI-20.26,13.5,"contact load for 340 N m, mu_d 0.06 [kN]",35.42,35.4167,-0.0001,rc,"Q = T/(n mu R); R = r0 = 40 mm is RevA's assumption (Miyata Table 2 gives the disc radius, not the contact radius)"
+VI-20.27,13.5,"contact load for 340 N m, mu_d 0.08 [kN]",26.56,26.5625,+0.0001,rc,"Q = T/(n mu R); R = r0 = 40 mm is RevA's assumption (Miyata Table 2 gives the disc radius, not the contact radius)"
+VI-20.28,13.5,"contact load for 340 N m, mu_d 0.09 [kN]",23.61,23.6111,+0.0000,rc,"Q = T/(n mu R); R = r0 = 40 mm is RevA's assumption (Miyata Table 2 gives the disc radius, not the contact radius)"
+VI-20.29,13.5,"clamp per unit torque, mu 0.06 [N per N m] (RevA wrote 'N m/N')",104.2,104.167,-0.0003,rc,unit corrected
+VI-20.30,13.5,"clamp per unit torque, mu 0.07 [N per N m] (RevA wrote 'N m/N')",89.3,89.2857,-0.0002,rc,unit corrected
+VI-20.31,13.5,"clamp per unit torque, mu 0.08 [N per N m] (RevA wrote 'N m/N')",78.1,78.125,+0.0003,rc,unit corrected
+VI-20.32,13.5,"clamp per unit torque, mu 0.09 [N per N m] (RevA wrote 'N m/N')",69.4,69.4444,+0.0006,rc,unit corrected
+VI-20.33,13.5,belt clamp swing 180 / 75.19,2.39,2.39394,+0.0016,rc,RevA ch 12 numbers (not rechecked here; see ch18)
+VI-20.34,13.5,scale factor (30.36/12.30)^(1/3),1.351,1.35145,+0.0003,rc,
+VI-20.35,13.5,scaled Hertz [GPa],3.96,3.96415,+0.0010,rc,sigma ~ Q^(1/3)
+VI-20.36,13.5,scaled major semi-axis [mm],3.8,3.80027,+0.0001,rc,
+VI-20.37,13.5,scaled minor semi-axis [mm],0.962,0.96223,+0.0002,rc,
+VI-20.38,13.5 erratum,"AFBMA brinell limit, 52100 HRC 64 [GPa] (RevA 3.57)",3.57,5.17107,+0.4485,rc,TN D-8362 L03-059 p.15: 517 000 N/cm2 (750 000 psi)
+VI-20.39,13.5,stress-size: 3 x 2.8,8.4,8.4,-0.0000,rc,"RP-1154 p.16: L ~ T^-3, T ~ size^2.8 at fixed life"
+VI-20.40,13.5,1.5^3 life gain from 50 % better mu [%],237.5,237.5,+0.0000,rc,RP-1154 p.23 prints 240 %
+VI-20.41,13.5,"10 % larger, 1.1^8.4",2.227,2.22689,-0.0000,rc,TN D-8362 Table IV p.25: +123 %
+VI-20.42,13.5,"20 % larger, 1.2^8.4",4.625,4.62511,+0.0000,rc,TN Table IV: +363 %
+VI-20.43,13.5,three rollers instead of two (TN Table IV +129 % -> x2.29),2.343,2.29,-0.0226,rc,RevA used its own Weibull estimate; TN D-8362 Table IV p.25 computes +129 %
+VI-20.44,13.5,two cavities (TN Table IV +329 % -> x4.29),4.287,4.29,+0.0007,rc,TN Table IV p.25
+VI-20.45,13.5,"life at half rated torque, 2^3",8.0,8,+0.0000,rc,L ~ T^-3
+VI-20.46,13.5,"life at 20 % overload, 1/1.2^3",0.5787037037037037,0.578704,+0.0000,rc,
+VI-20.47,13.6,alpha advantage of traction fluid at 38 C [%],24,24.3028,+0.0126,rc,Hamrock RP-1255 Table 4-10 p.57 (x 1e-8 m2/N)
+VI-20.48,13.6,alpha advantage of traction fluid at 99 C [%],11,11.039,+0.0035,rc,Hamrock RP-1255 Table 4-10 p.57 (x 1e-8 m2/N)
+VI-20.49,13.6,alpha advantage of traction fluid at 149 C [%],-26,-26.063,+0.0024,rc,Hamrock RP-1255 Table 4-10 p.57 (x 1e-8 m2/N)
+VI-20.50,13.6,Ohno alpha = 10.74 + 13.22 log10(32.2) [1/GPa],31.2,30.6739,-0.0169,rc,Ohno L03-040 p.63 eq. (2); the printed 31.2 is the source's
+VI-20.51,13.6,nu that would give 31.2 [mm2/s],35.29,35.2903,+0.0000,rc,
+VI-20.52,13.6,TDF-88 flash 408 K [C],135,134.85,-0.0011,rc,TP-2154 L03-076 Table I p.4
+VI-20.53,13.6,TDF-88 fire 428 K [C],155,154.85,-0.0010,rc,TP-2154 Table I p.4
+VI-20.54,13.6,flash-point disagreement 209 C vs 408 K [K] (RevA '70'),70,74.15,+0.0593,rc,RP-1154 Table II p.34 vs TP-2154 Table I p.4
+VI-20.55,13.6,pour point 236 K [C],-37,-37.15,+0.0041,rc,TP-2154 Table I; RP-1154 Table II -37 C
+VI-20.56,13.7,"overload 50 kN / 30.36 kN (RevA; comparison invalid, see erratum)",1.65,1.6469,-0.0019,rc,"Miyata Fig. 12 p.355 is roller axial force F_PR vs precess-cam motion, curve ends near 44 kN"
+VI-20.57,13.10,1988 variator spread 2.366/0.422,5.61,5.60664,-0.0006,rc,Tanaka-95 Table 1 p.775
+VI-20.58,13.10,1990 variator spread 2.302/0.434,5.3,5.30415,+0.0008,rc,Tanaka-95 Table 2 p.776
+VI-20.59,13.10,speed efficiency at creep 0.6 % x 2 [%],98.8,98.8036,+0.0000,rc,Tanaka-99 eq. (3) p.1988
+VI-20.60,13.10,speed efficiency at creep 0.2 % x 2 [%],99.6,99.6004,+0.0000,rc,Tanaka-99 p.1988
+VI-20.61,13.11,alpha_p = z/r_a,0.96,0.959184,-0.0009,rc,"Serrarens L03-102 p.71 eq. (6.30); Vroemen L03-105 pp.203, 205"
+VI-20.62,13.11,alpha_s = (z+1)/r_c,1.66,1.66087,+0.0005,rc,
+VI-20.63,13.11,r_gn = alpha_p/alpha_s,0.577,0.577519,+0.0009,rc,Vroemen p.203 prints 0.577
+VI-20.64,13.9,actuator travel ratio belt 20 mm / roller 1 mm,20,20,+0.0000,rc,Honda-17 L03-013 pp.35-36
+VI-20.90,20.1,Ohno film temperature at Fig. 8 point: T_b 40 + dT 55 [C],,95,,rc,Ohno L03-040 p.65
+VI-20.91,20.1,margin to the solid transition T_VE - T = 206 - 95 [K],,111,,rc,Ohno p.65 prints 111
+VI-20.92,20.2,"design coefficient 70-80 % of 0.105 plateau, low end",,0.0735,,rc,RP-1154 p.32; Ohno p.65
+VI-20.93,20.2,"design coefficient 70-80 % of 0.105 plateau, high end",,0.084,,rc,
+VI-20.94,20.2,Itagaki spin penalty 0.080 -> 0.074 at 3.5 GPa [%],,7.5,,rc,Itagaki L03-043 Fig. 14 table p.668
+VI-20.95,20.2,"normal load ratio, design 0.06 vs 0.09",,1.5,,rc,Q ~ 1/mu
+VI-20.96,20.2,"life ratio for that load ratio, 1.5^3",,3.375,,rc,L ~ Q^-3 (RP-1154 p.16)
+VI-20.97,20.3 WE,mean Hertz pressure 2/3 x 2.9 GPa [GPa],,1.93333,,rc,RP-1154 p.21
+VI-20.98,20.4 WE,spin ratio w_sp/w1 at phi = 28 deg,,-0.00130731,,rc,"Tanaka-99 p.1987 and Table 1 (r0 36, k0 0.444, theta0 50); r2 = r0 sin(theta0) from Fig. 3 (book's reading)"
+VI-20.101,20.4 WE,variator ratio r3/r1 at phi = 28 deg,,2.02295,,rc,"Tanaka-99 p.1988: r1 = r0(1+k0-cos phi), r3 = r0(1+k0-cos(2 theta0 - phi))"
+VI-20.104,20.4 WE,input contact radius r1 at phi = 28 deg [mm],,20.1979,,rc,
+VI-20.99,20.4 WE,spin ratio w_sp/w1 at phi = 50 deg,,0.0937474,,rc,"Tanaka-99 p.1987 and Table 1 (r0 36, k0 0.444, theta0 50); r2 = r0 sin(theta0) from Fig. 3 (book's reading)"
+VI-20.102,20.4 WE,variator ratio r3/r1 at phi = 50 deg,,1,,rc,"Tanaka-99 p.1988: r1 = r0(1+k0-cos phi), r3 = r0(1+k0-cos(2 theta0 - phi))"
+VI-20.105,20.4 WE,input contact radius r1 at phi = 50 deg [mm],,28.8436,,rc,
+VI-20.100,20.4 WE,spin ratio w_sp/w1 at phi = 72 deg,,-0.00130731,,rc,"Tanaka-99 p.1987 and Table 1 (r0 36, k0 0.444, theta0 50); r2 = r0 sin(theta0) from Fig. 3 (book's reading)"
+VI-20.103,20.4 WE,variator ratio r3/r1 at phi = 72 deg,,0.494327,,rc,"Tanaka-99 p.1988: r1 = r0(1+k0-cos phi), r3 = r0(1+k0-cos(2 theta0 - phi))"
+VI-20.106,20.4 WE,input contact radius r1 at phi = 72 deg [mm],,40.8594,,rc,
+VI-20.107,20.10,"surface speed at 20 500 rpm, i = 1.43 [m/s]",,51.69,,rc,Tanaka-99 p.1989 prints 51 m/s (51.5 m/s)
+VI-20.108,20.4,w_s/U at 20 deg = sin20/0.020 [1/m],,17.101,,rc,"RP-1154 eq. (36), p.37 prints 17.1"
+VI-20.109,20.4,w_s/U at 30 deg [1/m],,25,,rc,p.37 prints 25.0
+VI-20.110,20.4,"J3 at 20 deg = C w_s sqrt(ab)/U, C 904",,10.8766,,rc,p.37 prints 10.8
+VI-20.111,20.4,J3 at 30 deg,,15.9005,,rc,p.37 prints 15.9
+VI-20.112,20.4,transmitted power 0.07 x 1900 N x 8.4 m/s [W],,1117.2,,rc,p.38 prints 1117 W
+VI-20.113,20.4,"contact loss at 30 deg, 0.021 x 1117 [W]",,23.457,,rc,Table IV p.38
+VI-20.114,20.5 WE,"Perbury inner h_min, S20.2 point contact [um] (Hamrock prints 0.371)",,0.379124,,S20,"Hamrock RP-1255 L05-080 pp.603-606: eta0 0.0045, u = 0.05 x 314, alpha 2.2e-8, Q 18 475 N, Rx 0.03, k 2.375"
+VI-20.115,20.5 WE,Perbury outer h_min [um] (Hamrock prints 0.428),,0.428313,,S20,"Rx 0.07, k 1.384"
+VI-20.116,20.5 WE,factor 1 - exp(-0.68 x 2.375) (Hamrock prints 0.7827),,0.801109,,rc,Hamrock p.606
+VI-20.117,20.5 WE,Hamrock's inner film with his 0.7827 [um],,0.370412,,rc,reproduces the printed 0.371
+VI-20.118,20.5 WE,"k = (Ry/Rx)^(2/pi), inner",,2.37451,,rc,"Hamrock eq. 19-29, prints 2.375"
+VI-20.119,20.5 WE,"applied coefficient set by the cam at i = 1, 0.49 x 0.0913",,0.044737,,rc,Tanaka-99 p.1987
+VI-20.120,20.5 WE,"required Q per N m input at phi 28, n 4 [N]",,276.673,,rc,Q = T_in/(n mu r1); tangential force equal at both contacts
+VI-20.121,20.5 WE,"required Q per N m input at phi 50, n 4 [N]",,193.742,,rc,Q = T_in/(n mu r1); tangential force equal at both contacts
+VI-20.122,20.5 WE,"required Q per N m input at phi 72, n 4 [N]",,136.767,,rc,Q = T_in/(n mu r1); tangential force equal at both contacts
+VI-20.123,20.5 WE,"swing of required Q, i = 2 vs 0.5",,2.02295,,rc,= r1 ratio
+VI-20.124,20.5,AFBMA brinell 750 000 psi [GPa],,5.17107,,rc,TN D-8362 L03-059 p.15
+VI-20.125,20.5,scaled 3.96 GPa as share of 5.17 GPa,,0.766583,,rc,
+VI-20.126,20.5,Tanaka-95 design limit 2.7 GPa vs scaled 3.96,,1.46815,,rc,Tanaka-95 p.774
+VI-20.127,20.5,TN size needed: (160 900/19 200)^(1/8.4),,1.28799,,rc,TN D-8362 p.1: 'about 1.3'
+VI-20.128,20.5,"double size, 2^8.4",,337.794,,rc,TN Table IV p.25: +34 000 %
+VI-20.129,20.5,TN film parameter 0.48/0.86,,0.55814,,rc,"TN pp.20-21: h_out 0.48 um, sigma 0.86 um"
+VI-20.130,20.5,composite roughness sqrt(2) x 0.61 [um],,0.86267,,rc,TN p.21
+VI-20.131,20.5,"RP-1154 Table I system life (11 900 h sun, 3 x 38 300 h planets) [h]",,6946.83,,rc,RP-1154 Table I p.20 prints 6900 h; eq. (33)
+VI-20.132,20.5,"stress exponent at fixed geometry: L ~ Q^-3, p_H ~ Q^(1/3)",,9,,rc,"RP-1154 eqs. (27), (31): L ~ p_H^-9"
+VI-20.133,20.5,size exponent 3 + 6.3 - 0.9,,8.4,,rc,"RP-1154 eq. (27) with Q, rho ~ 1/size, R ~ size"
+VI-20.134,20.5,torque-size exponent at fixed life 8.4/3,,2.8,,rc,RP-1154 p.16 prints 2.8
+VI-20.135,20.6,"alpha fall 38 -> 149 C, traction fluid",,3.32268,,rc,Hamrock Table 4-10 p.57 (ch02 row I-2.07: 3.3)
+VI-20.136,20.6,"viscosity ratio at 38 C, 34.3/68.1 cP",,0.503671,,rc,Hamrock Table 4-8 p.56
+VI-20.137,20.6,flash-point disagreement 209 C vs 408 K [K],,74.15,,rc,RP-1154 Table II p.34; TP-2154 Table I p.4
+VI-20.138,20.6,early fluid viscosity loss 3.1 -> 2.5 e-2 Pa s [%],,19.3548,,rc,Tanaka-95 p.773
+VI-20.139,20.10,dual-cavity transmission overall spread 3.055/0.576,,5.30382,,rc,Tanaka-95 Table 2 p.776
+VI-20.140,20.10,Nasvytis three-row ratio check 48.2 at 53 000 rpm -> output [rpm],,1099.59,,rc,RP-1154 p.8
+VI-20.141,20.2 key idea,pushbelt applied coefficient 0.09/1.25,,0.072,,rc,"CAL_S16_mu_eff 0.09, CAL_S16_S_clamp 1.25 (S16 sec. 6)"
+VI-21.01,14.2 WE,sun share of carrier torque 1/(1-i0) [%],27.78,27.7778,-0.0001,S14,"eq. (21.2) = S14.1 torque balance; z_s 30, z_r 78 (L10-001 Table 2.6 p.42)"
+VI-21.02,14.2 WE,ring share of carrier torque -i0/(1-i0) [%],72.22,72.2222,+0.0000,S14,as above
+VI-21.03,14.2,round trip of 91 % motor and 84 % generator [%],76.4,76.44,+0.0005,rc,L03-092 p.16 (ADVISOR Prius peak efficiencies)
+VI-21.04,14.2,"fuel reduction 2.6 -> 2.4, 0.1/4.9 [%] (Rev A '2 %'; paper p.18 prints 2.04)",2.0,2.04082,+0.0204,rc,L03-092 Table 3 p.16; p.18
+VI-21.05,14.2,"mass change across R/S 2.4-2.8 [%] (Rev A '32 %', 'battery')",32.0,31.7913,-0.0065,rc,"L03-092 Table 3 p.16; column is gearset mass (CAE), Rev A misread as battery"
+VI-21.06,14.3,mechanical point omega_r/omega_c = 1 + z_s/z_r,1.3846,1.38462,+0.0000,S14,eq. (21.3) from S14.1
+VI-21.07,14.3,engine-to-ring ratio at the MP,0.7222,0.722222,+0.0000,S14,eq. (21.3)
+VI-21.08,14.3 Table 14.1,electrical fraction at Omega = 0.4 [%],71.1,71.1111,+0.0002,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.09,14.3 Table 14.1,electrical fraction at Omega = 0.6 [%],56.7,56.6667,-0.0006,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.10,14.3 Table 14.1,electrical fraction at Omega = 0.8 [%],42.2,42.2222,+0.0005,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.11,14.3 Table 14.1,electrical fraction at Omega = 1.0 [%],27.8,27.7778,-0.0008,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.12,14.3 Table 14.1,electrical fraction at Omega = 1.2 [%],13.3,13.3333,+0.0025,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.13,14.3 Table 14.1,electrical fraction at Omega = 1.3846 [%],0.0,0.00111111,,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.14,14.3 Table 14.1,electrical fraction at Omega = 2.0 [%],-44.4,-44.4444,+0.0010,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.15,14.3 Table 14.1,electrical fraction at Omega = 2.5 [%],-80.6,-80.5556,-0.0006,S14,eq. (21.4) chi = 1 - Omega/Omega_MP; S14 step 9 P_el
+VI-21.16,14.4,eq. 18 bound tau_W2(1-tau_W1)/[tau_W1(1-tau_W2)],1.5937,1.59373,+0.0000,rc,"L03-091 eq. 18 p.6; NOT a recirculation criterion (separates flows a/n, b/m, c/i)"
+VI-21.17,14.6,machine-power cut 190 -> 80 kW [%],58.0,57.8947,-0.0018,rc,"L04-050 Fig. 10 p.112, p.113"
+VI-21.18,14.5,Katariya rho1 = 44/104,0.4231,0.423077,-0.0001,rc,L01-014 Table 3 p.26 (sun/ring)
+VI-21.19,14.5,Katariya rho2 = 37/83,0.4458,0.445783,-0.0000,rc,L01-014 Table 3 p.26 (sun/ring)
+VI-21.20,14.5,"configurations P(9,4)",3024,3024,+0.0000,rc,L03-121 pdf p.5
+VI-21.21,14.5,"modes C(38,3)+C(38,4)+C(38,5)",584193,584193,+0.0000,rc,L03-121 eq. 6 pdf p.6
+VI-21.22,14.5,"designs 3024 x C(38,3) x C(35,3)",167000000000.0,166965986880,-0.0002,rc,L03-121 eq. 7 pdf p.6
+VI-21.23,14.5,"designs with two assumptions 3^4 x C(36,1) x C(35,3)",19085220,19085220,+0.0000,rc,"L03-121 eq. 8 pdf p.6 (C(38-2,1) per the paper)"
+VI-21.24,14.7,CVT transmission efficiency 32/(32+8),0.8,0.8,+0.0000,rc,L03-097 Fig. 1.7 p.8; text 'around 80 %' p.7
+VI-21.25,14.7,"pump loss at 200 N m [kW] (Rev A 0.5, 'independent of load')",0.5,1.3,+1.6000,rc,"L03-097 Fig. 4.7 p.74, read: 1.0 kW flat to 115 N m, 1.3 kW at 200 N m"
+VI-21.26,14.7,total CVT loss at 200 N m [kW] (Rev A 'about 3'),3.0,3.5,+0.1667,rc,"L03-097 Fig. 4.7 p.74, read"
+VI-21.27,14.7,"variator best efficiency, medium ratio (Rev A 'about 95 %')",0.95,0.97,+0.0211,rc,"L03-097 Fig. 4.1 p.72, read; Fs 8 kN, 225 rad/s"
+VI-21.28,14.7,"variator best efficiency, low/OD (Rev A '85-87 %')",0.86,0.93,+0.0814,rc,"L03-097 Fig. 4.1 p.72, read"
+VI-21.29,14.7,"variator efficiency at Sf 2.5, lowest band (Rev A 0.60)",0.6,0.62,+0.0333,rc,"L03-097 Fig. 5.1 p.82, read: 0.62-0.67 by ratio; ~0.85 at Sf 1"
+VI-21.30,14.7,part-load CVT efficiency gain 69 -> 87 % [points],,18,,rc,L03-097 pp.9-10
+VI-21.90,21.4 WE,i0 of the power-split set,,-2.6,,S14,L10-001 Table 2.6 p.42
+VI-21.92,21.4 WE,MG2 reduction 58/22,,2.63636,,S14,L10-001 Table 2.6 p.42; L10-006 p.7 prints 2.636
+VI-21.93,21.4 WE,ring to differential (77/24)(55/54),,3.26775,,rc,L10-001 p.41 and Table 2.6 (3.268)
+VI-21.94,21.4 WE,MG2 to differential,,8.61497,,rc,
+VI-21.95,21.4 WE,engine to differential at the MP,,2.36004,,rc,eq. (21.3)
+VI-21.96,21.4 WE,ring speed at MG2 13 500 rpm [rpm],,5120.69,,rc,
+VI-21.97,21.4 WE,engine speed at MP at that ring speed [rpm],,3698.28,,S14,"S14.1, sun at 0"
+VI-21.98,21.4 WE,MG1 speed with engine stopped [rpm],,-13313.8,,S14,"S14.1, carrier at 0"
+VI-21.99,21.4 WE,max electrical fraction for 73 kW through 42 kW MG1,,0.575342,,rc,"lossless, no battery"
+VI-21.100,21.4 WE,minimum Omega for that fraction,,0.587987,,rc,eq. (21.4)
+VI-21.101,21.4 WE,max engine-to-differential ratio,,5.55751,,rc,
+VI-21.102,21.4 WE,MG2 207 N m at the differential [N m],,1783.3,,rc,L10-001 Table 2.1 p.6; lossless
+VI-21.103,21.3 / 21.4 WE,"set efficiency at MP, eta_w 0.985",,0.993097,,S14,S14 step 7 rolling power; CAL_S14_eta_mesh default 0.985/0.99
+VI-21.104,21.3 / 21.4 WE,"set efficiency at MP, eta_w 0.97",,0.988972,,S14,S14 step 7 rolling power; CAL_S14_eta_mesh default 0.985/0.99
+VI-21.105,21.4 conflict,z_s + 2 z_p (vs ring 78),,76,,S14,S14.3
+VI-21.106,21.4 conflict,"sun-planet x_Sigma (S03.3), operating angle 25.1 deg",,1.12681,,S03,"spur, 20 deg rack, ring mesh standard; helix unknown"
+VI-21.107,21.4 conflict,(z_s + z_r)/n_p,,27,,S14,S14.3
+VI-21.108,21.4 conflict,(z_s + z_p) sin(pi/n_p) vs z_p + 2,,37.4767,,S14,S14.3
+VI-21.150,21.4 conflict,Camry reduction set 23 + 2(18) vs ring 57,,59,,rc,L10-002 Table 2.6 p.42
+VI-21.151,21.4 conflict,engine at MP if MG2 limit is 13 000 rpm [rpm],,3561.3,,rc,L10-039 slide 19 rating
+VI-21.109,21.8,0.96^2 x 0.99^2 round trip,,0.90326,,rc,"L10-001 pp.62-63 (MG2, inverter); MG1 assumed equal"
+VI-21.110,21.3 Table,"eta_tr at Omega 0.4, eta_el 0.9",,0.928889,,rc,"eq. (21.5), lossless gears"
+VI-21.111,21.3 Table,"eta_tr at Omega 0.6, eta_el 0.9",,0.943333,,rc,"eq. (21.5), lossless gears"
+VI-21.112,21.3 Table,"eta_tr at Omega 0.8, eta_el 0.9",,0.957778,,rc,"eq. (21.5), lossless gears"
+VI-21.113,21.3 Table,"eta_tr at Omega 1, eta_el 0.9",,0.972222,,rc,"eq. (21.5), lossless gears"
+VI-21.114,21.3 Table,"eta_tr at Omega 1.2, eta_el 0.9",,0.986667,,rc,"eq. (21.5), lossless gears"
+VI-21.115,21.3 Table,"eta_tr at Omega 1.385, eta_el 0.9",,1,,rc,"eq. (21.5), lossless gears"
+VI-21.116,21.3 Table,"eta_tr at Omega 2, eta_el 0.9",,0.950617,,rc,"eq. (21.5), lossless gears"
+VI-21.117,21.3 Table,"eta_tr at Omega 2.5, eta_el 0.9",,0.910494,,rc,"eq. (21.5), lossless gears"
+VI-21.118,21.3 Table,"eta_tr at Omega 0.4, eta_el 0.764",,0.832178,,rc,"eq. (21.5), lossless gears"
+VI-21.119,21.3 Table,"eta_tr at Omega 0.6, eta_el 0.764",,0.866267,,rc,"eq. (21.5), lossless gears"
+VI-21.120,21.3 Table,"eta_tr at Omega 0.8, eta_el 0.764",,0.900356,,rc,"eq. (21.5), lossless gears"
+VI-21.121,21.3 Table,"eta_tr at Omega 1, eta_el 0.764",,0.934444,,rc,"eq. (21.5), lossless gears"
+VI-21.122,21.3 Table,"eta_tr at Omega 1.2, eta_el 0.764",,0.968533,,rc,"eq. (21.5), lossless gears"
+VI-21.123,21.3 Table,"eta_tr at Omega 1.385, eta_el 0.764",,1,,rc,"eq. (21.5), lossless gears"
+VI-21.124,21.3 Table,"eta_tr at Omega 2, eta_el 0.764",,0.862711,,rc,"eq. (21.5), lossless gears"
+VI-21.125,21.3 Table,"eta_tr at Omega 2.5, eta_el 0.764",,0.751163,,rc,"eq. (21.5), lossless gears"
+VI-21.126,21.5,tau_gl at tau_eCVT = +1.3 (design low end),,0.70017,,rc,eq. 5; inverse proportionality
+VI-21.127,21.5,|P_eCVT/P_i| at tau_gl 0.7,,2.62625,,rc,eq. 19
+VI-21.128,21.5,|P_eCVT/P_i| at tau_gl 1.0,,0.706175,,rc,eq. 19
+VI-21.129,21.5,tau_gl where |P_eCVT/P_i| = 1,,0.929201,,rc,eq. 19
+VI-21.130,21.5,"eta_gl at tau_gl 0.88, branch 0.90",,0.900423,,rc,eq. 27
+VI-21.131,21.5,"eta_gl at tau_gl 0.70, branch 0.90",,0.817854,,rc,eq. 27
+VI-21.152,21.5 table,tau_eCVT at tau_gl 0.80 / 0.88 / 0.929 / 1.20,,1.22178,,rc,"eq. 5 inverted; 0.88 -> 1.146, 0.929 -> 1.091, 1.20 -> 0.608"
+VI-21.153,21.5 table,|P_eCVT/P_i| at tau_gl 0.80,,1.75875,,rc,eq. 19; 0.88 -> 1.250
+VI-21.154,21.5 table,|P_eCVT/P_i| at tau_gl 1.20,,0.18711,,rc,eq. 19
+VI-21.155,21.5 table,eta_gl at tau_gl 0.80 / 0.929 / 1.0 / 1.2,,0.867612,,rc,eq. 27; 0.9178 / 0.9396 / 0.9824
+VI-21.132,21.5,"faster machine at tau_gl 0.7, 4000 rpm input [rpm]",,7359.44,,rc,eq. 3; paper prints 7360
+VI-21.133,21.5,"mechanical points tau_gl (tau_eCVT 0, infinity)",,1.357,,rc,eq. 5 limits: 1.357 and 1.722
+VI-21.134,21.6,"two-mode MP, machine A stops (w_o/w_e)",,0.534444,,rc,L01-014 eqs. 3-4 p.8
+VI-21.135,21.6,"two-mode MP, machine B stops in EVT-2 (w_o/w_e)",,1.63485,,rc,as above
+VI-21.136,21.6,ratio of the two MPs,,3.05897,,rc,
+VI-21.137,21.7 erratum,"series-parallel / P2 machine power, C segment [%]",,337.5,,rc,L04-050 Fig. 10 p.112
+VI-21.138,21.7 erratum,"series-parallel / P2 machine power, D segment [%]",,350,,rc,L04-050 Fig. 10 p.112
+VI-21.139,21.7,power-split hardware before the 869 EUR credit [EUR],,3100,,rc,L04-006 Table 8 p.25
+VI-21.140,21.7,P2 hardware before the 197 EUR credit [EUR],,2278,,rc,L04-006 Table 8 p.25
+VI-21.145,21.7,"power-split DHT CO2 above P2, low end [%]",,3.67384,,rc,L04-050 pp.117-118; high end 100*(117.5/111.0-1) = 5.9 %
+VI-21.146,21.7,"power-split DHT CO2 above P2, high end [%]",,5.85586,,rc,as above
+VI-21.141,21.8,manual transmission efficiency 33.25/35,,0.95,,rc,L03-097 Fig. 1.7 p.8
+VI-21.142,21.8,CVT wheel energy below the manual's [%],,3.7594,,rc,L03-097 Fig. 1.7 p.8
+VI-21.143,21.8,pump share of total loss at 20 N m,,0.5,,rc,"L03-097 Fig. 4.7 p.74, read"
+VI-21.144,21.2 erratum,gearset mass increase 2.6 -> 2.8 [%] (paper prints 20.6),,16.2326,,rc,L03-092 Table 3 p.16
+VI-21.147,21.2,gearset mass drop 2.6 -> 2.4 [%] (paper prints 11.8),,11.8056,,rc,L03-092 Table 3 p.16

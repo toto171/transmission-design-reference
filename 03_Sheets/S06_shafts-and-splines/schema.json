@@ -1,0 +1,643 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S06_shafts-and-splines/schema.json",
+ "title": "S06 Shafts and splines — transmission design calculation sheet",
+ "version": "0.1.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segments": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "L": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "segment length [mm]",
+        "x-symbol": "L"
+       },
+       "d_o": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "outer diameter [mm]",
+        "x-symbol": "d_o"
+       },
+       "d_i": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "bore [mm]",
+        "x-symbol": "d_i"
+       },
+       "hub_d": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "hub outer diameter on the segment [mm] (hub-stiffening option)",
+        "x-symbol": "d_hub"
+       }
+      }
+     }
+    },
+    "supports": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "bearing position [mm]",
+        "x-symbol": "x"
+       },
+       "k_r": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "radial stiffness [N/mm] (S07; null = rigid)",
+        "x-symbol": "k_r"
+       },
+       "k_t": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "tilt stiffness [N mm/rad]",
+        "x-symbol": "k_t"
+       },
+       "locating": {
+        "type": "boolean",
+        "description": "takes the axial force"
+       },
+       "d_m": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "bearing mean diameter [mm] (n·d_m check)",
+        "x-symbol": "d_m"
+       },
+       "kind": {
+        "enum": [
+         "ball_conventional",
+         "ball_EV",
+         "taper_conventional"
+        ]
+       }
+      }
+     }
+    },
+    "cases": {
+     "type": "object",
+     "description": "one load case per engaged gear: list of mesh loads",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "x": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "mesh position [mm]",
+         "x-symbol": "x"
+        },
+        "F_t": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "tangential force [N] (S03)",
+         "x-symbol": "F_t"
+        },
+        "F_r": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "radial force [N] (S03)",
+         "x-symbol": "F_r"
+        },
+        "F_a": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "axial force [N], signed along +x (S03)",
+         "x-symbol": "F_a"
+        },
+        "d_w": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "working pitch diameter [mm] (S03)",
+         "x-symbol": "d_w"
+        },
+        "psi": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "angular position of the mesh point around the shaft [deg]",
+         "x-symbol": "ψ"
+        },
+        "s_t": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "sign of the tangential force along e_t",
+         "x-symbol": "s_t"
+        },
+        "mass_kg": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "gear mass [kg] (critical speed)",
+         "x-symbol": "m"
+        },
+        "b": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "face width [mm]",
+         "x-symbol": "b"
+        }
+       }
+      }
+     }
+    },
+    "notches": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "section position [mm]",
+        "x-symbol": "x"
+       },
+       "kind": {
+        "enum": [
+         "shoulder",
+         "press_fit",
+         "spline_runout",
+         "plain",
+         "user"
+        ]
+       },
+       "d": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "notch diameter [mm]",
+        "x-symbol": "d"
+       },
+       "D": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "larger diameter [mm]",
+        "x-symbol": "D"
+       },
+       "r": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "fillet radius [mm]",
+        "x-symbol": "r"
+       },
+       "Rz": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "roughness [um]",
+        "x-symbol": "R_z"
+       },
+       "beta_b": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "given bending notch factor",
+        "x-symbol": "β_σ"
+       },
+       "beta_t": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "given torsion notch factor",
+        "x-symbol": "β_τ"
+       },
+       "K1": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "given technological size factor",
+        "x-symbol": "K_1"
+       },
+       "KV": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "surface-treatment factor",
+        "x-symbol": "K_V"
+       }
+      }
+     }
+    },
+    "material": {
+     "type": "object",
+     "properties": {
+      "sigma_B_dB": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "tensile strength at d_B = 16 mm [MPa] (S24)",
+       "x-symbol": "R_m"
+      },
+      "sigma_S_dB": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "yield at d_B [MPa]",
+       "x-symbol": "R_p0.2"
+      },
+      "group": {
+       "enum": [
+        "case",
+        "B_CrNiMo",
+        "S"
+       ]
+      },
+      "d_eff": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "heat-treatment diameter for K1 [mm]",
+       "x-symbol": "d_eff"
+      },
+      "E": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "modulus [MPa]",
+       "x-symbol": "E"
+      },
+      "G": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "shear modulus [MPa]",
+       "x-symbol": "G"
+      }
+     }
+    },
+    "n_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "maximum shaft speed [rpm]",
+     "x-symbol": "n_sh,max"
+    },
+    "spectrum": {
+     "type": "object",
+     "description": "per case: T_ref_Nm, T [Nm] bins, cycles (S02)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "d_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "preliminary diameter from torsion [mm]",
+     "x-symbol": "d_min,prelim",
+     "x-source": "S06.1; Niemann Band I, Naunheimer §7 (cited)",
+     "x-confidence": "High"
+    },
+    "bearings": {
+     "type": "array",
+     "description": "bearing loads per case: F_ry, F_rz, F_r, F_a [N] (to S07)",
+     "x-symbol": "R_A, R_B",
+     "x-source": "S06.2 two-plane FE beam with bearing springs",
+     "x-confidence": "High"
+    },
+    "mesh": {
+     "type": "array",
+     "description": "deflection [um] and slope [urad] in both planes at each mesh (to S05)",
+     "x-symbol": "y(x), φ_sh(x)",
+     "x-source": "S06.2",
+     "x-confidence": "High"
+    },
+    "M_b": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "resultant bending moment along the shaft [N mm]",
+     "x-symbol": "M_b(x)",
+     "x-source": "S06.2",
+     "x-confidence": "High"
+    },
+    "phi_tw": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "torsional twist [rad]",
+     "x-symbol": "φ_tw",
+     "x-source": "S06 step 4",
+     "x-confidence": "High"
+    },
+    "f_tors": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "twist over the face width as a helix deviation [um] (to S05)",
+     "x-symbol": "f_tors",
+     "x-source": "S06 step 4",
+     "x-confidence": "High"
+    },
+    "S_D": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "DIN 743 fatigue safety per notch and case",
+     "x-symbol": "S_D",
+     "x-source": "S06.3; DIN 743 via C07-028, L07-090",
+     "x-confidence": "Medium-high"
+    },
+    "S_st": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "static safety per notch at overload",
+     "x-symbol": "S_st",
+     "x-source": "S06 step 5; K2F, γ_F = CAL_S06_static_K2F_gammaF",
+     "x-confidence": "Medium"
+    },
+    "din743_factors": {
+     "type": "object",
+     "description": "K1, K2, K_Fσ, K_Fτ, α, G', n, β, K_σ, K_τ, σ_WK, τ_WK, ψ, σ_mv, σ_ADK, τ_ADK",
+     "x-source": "din743_fits.py (C07-028, L07-090)",
+     "x-confidence": "Medium-high"
+    },
+    "n_c1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "first bending critical speed [rpm] (FE eigenvalue and Rayleigh)",
+     "x-symbol": "n_c1",
+     "x-source": "S06 step 6",
+     "x-confidence": "High"
+    },
+    "n_sh_max_ok": {
+     "type": "boolean",
+     "description": "n_sh,max <= CAL_S06_ncrit_margin n_c1",
+     "x-symbol": "n_sh,max",
+     "x-source": "S06 step 6 (practice)",
+     "x-confidence": "Medium"
+    },
+    "p_fit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "press-fit pressure [MPa]",
+     "x-symbol": "p_fit",
+     "x-source": "S06.4; DIN 7190 / Lamé",
+     "x-confidence": "High"
+    },
+    "T_fit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "transmissible torque [Nm]",
+     "x-symbol": "T_fit",
+     "x-source": "S06.4",
+     "x-confidence": "High"
+    },
+    "S_fit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "slip safety",
+     "x-symbol": "S_fit",
+     "x-source": "S06.4",
+     "x-confidence": "High"
+    },
+    "sigma_t_hub": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "hub bore hoop stress [MPa]",
+     "x-symbol": "σ_t,hub",
+     "x-source": "S06.4",
+     "x-confidence": "High"
+    },
+    "p_spline": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "spline flank pressure [MPa]",
+     "x-symbol": "p_spline",
+     "x-source": "S06.5; DIN 5466/5480 (cited)",
+     "x-confidence": "Medium-high"
+    },
+    "S_spline": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "spline pressure safety p_allow/p",
+     "x-symbol": "S_spline",
+     "x-source": "S06.5; CAL_S06_p_spline (practice)",
+     "x-confidence": "Medium"
+    },
+    "n_dm": {
+     "type": "array",
+     "description": "n·d_m [mm/min] at n_sh,max per bearing against the held limits (1.8e6 / 2.1e6 ball, 0.5e6 taper)",
+     "x-source": "L10-084, L10-074, L05-075",
+     "x-confidence": "Medium-high"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S06_ncrit_margin",
+   "default": 0.7,
+   "unit": "-",
+   "basis": "practice (SPEC v0.3/v0.4: no held source gives the margin): n_sh,max <= 0.7 n_c1",
+   "fills_with": "shaft modal test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_p_spline",
+   "default": {
+    "sliding": 100.0,
+    "fixed": 180.0
+   },
+   "unit": "MPa",
+   "basis": "Niemann/Winter guide values (cited, not held), basis 'practice'; mid-band defaults of 60-100 (sliding) and 150-200 (fixed) - SPEC v0.4 header: one mark",
+   "fills_with": "spline wear test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_beta_pressfit",
+   "default": {
+    "bending": 2.5,
+    "torsion": 1.6
+   },
+   "unit": "-",
+   "basis": "DIN 743-2 guidance as reproduced (SPEC §6); open fit not held",
+   "fills_with": "rotating-bending test of the joint",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_beta_spline_runout",
+   "default": 1.6,
+   "unit": "-",
+   "basis": "open reproductions (SPEC §6: beta_tau 1.4-1.8); also used for bending when no value is given (CHANGES.md)",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_KV",
+   "default": 1.2,
+   "unit": "-",
+   "basis": "DIN 743-2 range 1.1-1.3, case-hardened (SPEC §6)",
+   "fills_with": "shaft fatigue test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_mu_pressfit",
+   "default": 0.15,
+   "unit": "-",
+   "basis": "DIN 7190 range 0.12-0.20 dry steel/steel (SPEC §6; L07-014 Table 32.2 lists 0.14 shrink fit, 0.12 oil-pressed)",
+   "fills_with": "push-out test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_spline_phi",
+   "default": 0.75,
+   "unit": "-",
+   "basis": "DIN 5466 (SPEC §6; step 8 range 0.5-0.75): load-share factor k_phi",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_k_slope",
+   "default": 5.0,
+   "unit": "-",
+   "basis": "typical steel-shaft S-N slope (SPEC §6); DIN 743-4 q = 5 for normal stress (L07-090 p. 13)",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S06_k_slope_tau",
+   "default": 8.0,
+   "unit": "-",
+   "basis": "DIN 743-4 q = 8 for torsion, knee N_D = 1e6 (as reproduced in L07-090 p. 13)",
+   "fills_with": "shaft torsion fatigue test",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S06_tau_allow",
+   "default": 125.0,
+   "unit": "MPa",
+   "basis": "S06.1 sizing rule, mid of SPEC step 1 range 100-150 MPa (case-hardened)",
+   "fills_with": "none - sizing rule",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S06_static_K2F_gammaF",
+   "default": {
+    "K2F_b": 1.0,
+    "K2F_t": 1.0,
+    "K2F_zd": 1.0,
+    "gamma_F": 1.0
+   },
+   "unit": "-",
+   "basis": "DIN 743-1 static support factors: structure in L07-090 eq. 3.1, table values not in a held source; 1.0 = no support credit (conservative)",
+   "fills_with": "read DIN 743-1 tables (C07-027)",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S06_slip_safety",
+   "default": 1.5,
+   "unit": "-",
+   "basis": "SPEC step 7 'safety against slip >= 1.5-2 at T_max', lower bound used as the check limit",
+   "fills_with": "programme rule",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S06_pressfit_smoothing",
+   "default": 0.8,
+   "unit": "x (Rz_shaft + Rz_hub)",
+   "basis": "SPEC step 7 (DIN 7190:2001 form, diametral). L07-014 p. 624 quotes 0.4 (Rz_A + Rz_B) 'according to DIN 7190' (2017 edition) - BACKLOG",
+   "fills_with": "measure the joint after pressing",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S06_hub_stiffening",
+   "default": 0.0,
+   "unit": "-",
+   "basis": "SPEC §9 option 'default on, factor from Niemann' - the factor is not in a held source; 0 = off until read (d_eff = d + f (d_hub - d) over the hub width)",
+   "fills_with": "read Niemann Band I (cited)",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S06_spline_hw",
+   "default": 0.8,
+   "unit": "x m",
+   "basis": "SPEC step 8: effective flank height h_w ~ 0.8 m for DIN 5480",
+   "fills_with": "-",
+   "added_by_builder": true
+  }
+ ]
+}

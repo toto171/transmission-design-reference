@@ -1,0 +1,247 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S23_tolerance-stacks-and-fits/schema.json",
+ "title": "S23 Tolerance stacks and fits — transmission design calculation sheet",
+ "version": "0.2.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "loops": {
+     "type": "array",
+     "description": "each stack as an ordered list of contributors: name, nominal, +tol, -tol [µm], sign, distribution, C_p (user/S07)"
+    },
+    "fits": {
+     "type": "array",
+     "description": "ISO 286 grades for shafts (k5, m5, n6, j6, h6) and housings (H7, J6, K6, M6, N6, P6) at a nominal size [mm] (user)"
+    },
+    "bearing_tolerances": {
+     "type": "object",
+     "description": "ISO 492 bore and OD deviations [µm] (S07 catalogue; CAL_S23_bearing_tol)"
+    },
+    "f_bearing": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "bearing tilt from clearance as a misalignment over b [µm] (S07; CAL_S23_f_bearing, 5 µm until S07 supplies it)",
+     "x-symbol": "f_bearing"
+    },
+    "gear_tolerances": {
+     "type": "object",
+     "description": "f_Hβ1, f_Hβ2, F_r1, F_r2 [µm]; tooth-thickness allowances E_sns, E_sni [µm] (normal section); bore position tolerances (S03/S24)"
+    },
+    "thermal": {
+     "type": "object",
+     "description": "ΔT_br per part to the assembly condition [K] (S19 engine: housing and internals temperatures)"
+    },
+    "capability": {
+     "type": "object",
+     "description": "C_p/C_pk per process and the process bands [± µm] (S24; CAL_S23_Cp_process, CAL_S23_process_capability)"
+    },
+    "shim": {
+     "type": "object",
+     "description": "shim step [mm] (CAL_S23_shim_step), measurement error [µm], target clearance band [µm] (S07)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "fit_table": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "per joint: fit, interference/clearance min/max at 20 °C and at three temperatures, clearance reduction [µm]",
+     "x-symbol": "fit",
+     "x-source": "S23.1; ISO 286",
+     "x-confidence": "High"
+    },
+    "stack_results": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "per loop: nominal, worst case, RSS, Monte Carlo P1/P99 [µm]",
+     "x-symbol": "WC, RSS, P1, P99",
+     "x-source": "S23.2",
+     "x-confidence": "High"
+    },
+    "shim_plan": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "shim range [µm], number of classes, selection rule, residual scatter",
+     "x-symbol": "shim",
+     "x-source": "step 3",
+     "x-confidence": "High"
+    },
+    "backlash_band": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "per pair min/max backlash cold and hot [µm]: j_n (normal section, runout ± (F_r1 + F_r2)), j_bn = j_n cos α_n (line of action, as S03.9), j_t,w = j_bn/(cos α_wt cos β_b) (operating pitch circle)",
+     "x-symbol": "j_n, j_bn, j_t,w",
+     "x-source": "S23.3; RULINGS_2026-11-07_fable-4.md §279; RULINGS_2026-11-08_round12.md §289; L07-014 p. 392",
+     "x-confidence": "High"
+    },
+    "f_ma": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "f_ma,rss and f_ma,wc per mesh [µm over b] (S05 -> S04)",
+     "x-symbol": "f_ma,rss, f_ma,wc",
+     "x-source": "step 5; RULINGS round 5 §95",
+     "x-confidence": "High"
+    },
+    "tolerance_table": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "all toleranced features with grade, deviations and the loop",
+     "x-symbol": "table",
+     "x-source": "step 6",
+     "x-confidence": "High"
+    },
+    "capability_demand": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "features whose tolerance is tighter than the process band at C_pk 1.33 (cost flags)",
+     "x-symbol": "flags",
+     "x-source": "step 6",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S23_Cp_process",
+   "default": {
+    "grinding": 1.67,
+    "machining": 1.33,
+    "casting": 1.0
+   },
+   "unit": "–",
+   "basis": "SPEC §6: typical",
+   "fills_with": "plant SPC data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_fit_reduction",
+   "default": {
+    "inner": 0.8,
+    "outer": 0.7
+   },
+   "unit": "–",
+   "basis": "SPEC §6: catalogue guidance (clearance reduction per unit of interference)",
+   "fills_with": "measurement",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_shim_step",
+   "default": 0.05,
+   "unit": "mm",
+   "basis": "SPEC §6: typical",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_meas_error",
+   "default": 10.0,
+   "unit": "µm",
+   "basis": "SPEC §6: ±10 µm at assembly, typical",
+   "fills_with": "gauge R&R",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_bore_position",
+   "default": 25.0,
+   "unit": "µm",
+   "basis": "SPEC §6: ±25 µm (machined in one setup), typical",
+   "fills_with": "plant data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_f_bearing",
+   "default": 5.0,
+   "unit": "µm over b",
+   "basis": "SPEC §6, RULINGS round 6 §128(b): until S07 supplies the bearing tilt from clearance",
+   "fills_with": "S07 loaded bearing model",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_process_capability",
+   "default": {
+    "grinding": [
+     5.0,
+     10.0
+    ],
+    "hard_turning": [
+     10.0,
+     15.0
+    ],
+    "bore_size": [
+     10.0,
+     20.0
+    ],
+    "bore_position": [
+     20.0,
+     30.0
+    ],
+    "as_cast": [
+     100.0,
+     300.0
+    ]
+   },
+   "unit": "± µm",
+   "basis": "SPEC step 6: S24 table bands at C_pk 1.33 (S24 is not built; the bands are the SPEC's text)",
+   "fills_with": "S24 / plant SPC data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S23_iso286_tables",
+   "default": "j, J, p, P deviations for the ranges 18-180 mm",
+   "unit": "µm",
+   "basis": "builder: the fundamental deviations of j/J and p/P are tabulated, not formulae; transcribed from the ISO 286-1 tables as reproduced in bearing catalogues, NOT checked against a held page (BACKLOG); h, js, k, m, n, H, JS, K, M, N are formulae",
+   "fills_with": "check against a held catalogue page",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S23_bearing_tol",
+   "default": {
+    "bore_d50": [
+     0.0,
+     -12.0
+    ],
+    "od_D90": [
+     0.0,
+     -15.0
+    ]
+   },
+   "unit": "µm",
+   "basis": "builder: ISO 492 normal-class mean-diameter deviations (upper, lower) of a 50 mm bore and a 90 mm OD; not checked against a held page (BACKLOG)",
+   "fills_with": "bearing catalogue (L07 collection)",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S23_sn_allowance",
+   "default": {
+    "E_sns": -40.0,
+    "E_sni": -80.0
+   },
+   "unit": "µm",
+   "basis": "builder: illustrative tooth-thickness allowances; the DIN 3967 'cd25' values are not held (BACKLOG)",
+   "fills_with": "DIN 3967 table / drawing",
+   "added_by_builder": true
+  }
+ ]
+}

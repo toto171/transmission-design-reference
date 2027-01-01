@@ -1,0 +1,553 @@
+{
+  "code": "B4",
+  "name": "Ford 10R80 / GM 10L80 / GM 10L90",
+  "variants": [
+    "Ford 10R80",
+    "GM 10L80",
+    "GM 10L90"
+  ],
+  "type": "10-speed automatic, longitudinal",
+  "pack_version": "0.2",
+  "built_utc": "2026-10-31T07:28:39Z",
+  "values": {
+    "designations": {
+      "value": [
+        "10L90 (GM, Camaro ZL1; Chevrolet Performance 10L90-E)",
+        "10-speed SelectShift (Ford; \"10R80\" name not printed in the retrieved Ford documents)",
+        "10L80 (name not printed in retrieved GM documents)"
+      ],
+      "unit": "-",
+      "source": "B4-S10,B4-S06",
+      "confidence": "Medium-high",
+      "note": "Name 10L90 confirmed by GM documents; 10R80 and 10L80 names remain from the request only."
+    },
+    "type": {
+      "value": "10-speed automatic, longitudinal, rear/all-wheel drive",
+      "unit": "-",
+      "source": "B4-S01,B4-S02,B4-S03,B4-S10",
+      "confidence": "High",
+      "note": "EPA test lists: \"# of Gears\" = 10, rear-drive cars/trucks; torque-converter lock-up column = yes. Pass 2: GM 10L90 kit guide (B4-S10) adds four simple planetary sets, two brakes + four rotating clutches."
+    },
+    "supplier_plant": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "Ford Livonia/Sharonville and GM Romulus/Silao plants are only in trade/wiki sources; not retrieved from primary documents."
+    },
+    "production_years": {
+      "value": null,
+      "unit": "year",
+      "source": "",
+      "confidence": "",
+      "note": "First model years in EPA lists: 2017 (F-150 3.5, Camaro 6.2), 2018 (Mustang, Expedition, Navigator, Escalade), 2019 (Silverado/Sierra 6.2) - these are EPA test-list years, not start of production."
+    },
+    "ratios": {
+      "value": [
+        4.696,
+        2.985,
+        2.146,
+        1.769,
+        1.52,
+        1.275,
+        1.0,
+        0.854,
+        0.689,
+        0.636
+      ],
+      "unit": "-",
+      "source": "B4-S06,B4-S08",
+      "confidence": "High",
+      "note": "Ford 10-speed SelectShift (10R80) forward ratios, 3 dp, from the 2020 and 2021 F-150 technical specifications (read via summariser; identical in both). GM variants differ in 3rd-6th gear: see ratios_10L90_gm_kit and ratios_10L90_chevrolet_performance_web. Ford EU Mustang sheet (2 dp) matches Ford: [4.7, 2.99, 2.15, 1.77, 1.52, 1.28, 1.0, 0.85, 0.69, 0.64]."
+    },
+    "reverse_ratio": {
+      "value": 4.866,
+      "unit": "-",
+      "source": "B4-S06",
+      "confidence": "High",
+      "note": "Ford 10-speed reverse from 2020 F-150 spec (also in 2021 spec). GM reverse not printed in any retrieved GM document."
+    },
+    "final_drive_ratios_observed": {
+      "value": {
+        "2017 Ford F-150 3.5 EcoBoost": [
+          3.15,
+          3.31
+        ],
+        "2018 Ford Mustang 5.0 V8": 3.15,
+        "2018 Ford Expedition 3.5": [
+          3.15,
+          3.31
+        ],
+        "2017 Chevrolet Camaro 6.2 SC (650 hp)": [
+          2.77,
+          2.85
+        ],
+        "2018 Cadillac Escalade 6.2": 3.23,
+        "2019 Chevrolet Silverado 6.2": 3.23
+      },
+      "unit": "-",
+      "source": "B4-S01,B4-S02,B4-S03",
+      "confidence": "High",
+      "note": "Axle ratios of the EPA test vehicles, not the complete options list."
+    },
+    "spread": {
+      "value": 7.384,
+      "unit": "-",
+      "source": "B4-S06,B4-S08",
+      "confidence": "Medium-high",
+      "note": "DERIVED: 1st/10th = 4.696/0.636 = 7.384. Ford 10R80 set."
+    },
+    "planetary_sets_production": {
+      "value": 4,
+      "unit": "-",
+      "source": "B4-S10,B4-S09",
+      "confidence": "High",
+      "note": "'Four simple planetary gearsets' (GM kit guide); Chevrolet page: 'Four gearsets, six clutches'. Matches the GM patent US 8,047,951 architecture in B4-S04 (4 planetaries, 2 brakes + 4 clutches) but the patent is still not proven to be the production layout."
+    },
+    "patent_example_ratios_GM_US8047951": {
+      "value": [
+        4.6,
+        2.957,
+        2.218,
+        1.9,
+        1.558,
+        1.227,
+        1.0,
+        0.792,
+        0.643,
+        0.599
+      ],
+      "unit": "-",
+      "source": "B4-S04",
+      "confidence": "Medium",
+      "note": "Fig. 3 of US 8,047,951: 1st 4.600 ... 10th 0.599. Example embodiment of a GM ten-speed, not confirmed as 10L80/10L90."
+    },
+    "patent_example_reverse": {
+      "value": 4.929,
+      "unit": "-",
+      "source": "B4-S04",
+      "confidence": "Medium",
+      "note": "Fig. 3 prints -4.929."
+    },
+    "patent_example_steps_derived": {
+      "value": [
+        1.556,
+        1.333,
+        1.167,
+        1.22,
+        1.27,
+        1.227,
+        1.263,
+        1.232,
+        1.073
+      ],
+      "unit": "-",
+      "source": "B4-S04",
+      "confidence": "Medium",
+      "note": "Derived i_k/i_k+1; patent prints 1.56, 1.33, 1.17, 1.22, 1.27, 1.23, 1.26, 1.23, 1.07 (to 2 dp)."
+    },
+    "patent_example_spread_derived": {
+      "value": 7.68,
+      "unit": "-",
+      "source": "B4-S04",
+      "confidence": "Medium",
+      "note": "Derived 4.600/0.599."
+    },
+    "patent_example_engagement": {
+      "value": {
+        "elements_order": [
+          "34 (brake)",
+          "36 (brake)",
+          "26",
+          "28",
+          "30",
+          "32"
+        ],
+        "engaged_elements_per_gear": {
+          "Rev": "36 26 30",
+          "1": "36 26 28",
+          "2": "34 36 28",
+          "3": "34 36 26",
+          "4": "34 36 32",
+          "5": "34 26 32",
+          "6": "34 28 32",
+          "7": "28 30 32",
+          "8": "34 30 32",
+          "9": "34 28 30",
+          "10": "34 26 30"
+        },
+        "architecture": "4 planetary sets, 6 torque-transmitting elements (2 brakes, 4 clutches), three engaged per gear; no one-way clutch in the patent"
+      },
+      "unit": "-",
+      "source": "B4-S04",
+      "confidence": "Medium",
+      "note": "Read from Fig. 3; adjacent forward gears share two engaged elements (checked in code). Brake/clutch split from the patent summary. The request describes the production unit as having a one-way clutch: unverified (patent has none)."
+    },
+    "max_input_torque_10R80_10L80_10L90": {
+      "value": {
+        "10L90": 881.3
+      },
+      "unit": "Nm",
+      "source": "B4-S10,B4-S09",
+      "confidence": "High",
+      "note": "650 lb-ft x 1.35582 = 881.3 Nm (DERIVED conversion). Chevrolet Performance 'torque rating'/'torque limit' of the 10L90(-E) crate kit; the wiki 800/900 Nm for 10R80/10L80 is not confirmed by any open document. 10R80 and 10L80 ratings still not found."
+    },
+    "max_input_speed": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "max_vehicle_mass_GVW": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "mass_dry_or_wet": {
+      "value": 107.586,
+      "unit": "kg",
+      "source": "B4-S10",
+      "confidence": "High",
+      "note": "'The weight of the transmission is approximately 107.586 kg (237.19 lb)' for the Supermatic 10L90 kit; fluid/converter state not stated (kit ships filled with oil). 10R80/10L80 mass not found."
+    },
+    "length": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "centre_distance": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "Coaxial epicyclic design: not applicable."
+    },
+    "housing_material": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "shift_elements_production": {
+      "value": {
+        "brakes": 2,
+        "rotating_clutches": 4,
+        "total_friction_elements": 6,
+        "one_way_clutch": "none mentioned in GM kit guide"
+      },
+      "unit": "-",
+      "source": "B4-S10,B4-S09",
+      "confidence": "High",
+      "note": "'Two brake clutches and four rotating clutches' = 6 multiple-disc elements delivering 11 ratios (10 fwd + R). GM guide mentions no one-way clutch, which contradicts the OWC described in the request (10R80/10L80 may differ; unverified). Four rotating clutches are placed forward of the gearsets to shorten oil feeds."
+    },
+    "actuation_pump_pressure": {
+      "value": {
+        "pump": "off-axis, gear-driven, variable-vane, located in the valve body",
+        "valve_body_assemblies": 2,
+        "tcm": "externally mounted",
+        "speed_sensors": 3,
+        "line_pressure": null
+      },
+      "unit": "-",
+      "source": "B4-S10",
+      "confidence": "High",
+      "note": "Hydraulic actuation; pump type from GM kit guide. Line pressure range and pump displacement are not published."
+    },
+    "fluid_specification": {
+      "value": "DEXRON ULV (GM P/N 19352619; Canada 19352620)",
+      "unit": "-",
+      "source": "B4-S10,B4-S11,B4-S12",
+      "confidence": "High",
+      "note": "10L90/10L80 family. Chevrolet Performance guide: use ONLY DEXRON ULV, not DEXRON VI or HP. Ford MERCON ULV for 10R80 remains unverified (Ford owner-manual pages could not be assigned to a vehicle)."
+    },
+    "fill_quantity": {
+      "value": {
+        "pan_removal_and_filter_service_L": 7.7,
+        "overhaul_transmission_only_L": 10.95,
+        "complete_system_incl_cooler_L": 12.52
+      },
+      "unit": "L",
+      "source": "B4-S10",
+      "confidence": "High",
+      "note": "'Approximate Fluid Capacities' table of the 10L90 kit guide (8.1 / 11.6 / 13.23 US qt). 10R80 not found."
+    },
+    "service_interval": {
+      "value": "ZL1 track use: change after every 15 hours of track usage; road-service interval not extracted",
+      "unit": "-",
+      "source": "B4-S11",
+      "confidence": "High",
+      "note": "Camaro HP supplement p.15. Silverado 2019 Maintenance Schedule lists 'Change automatic transmission fluid and filter' but the mileage columns are not recoverable from the PDF text; left unquoted."
+    },
+    "cooler": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "torque_converter_data": {
+      "value": {
+        "elements": 4,
+        "lockup": "pressure plate splined to turbine (mechanical lock-up)",
+        "style": "squashed converter",
+        "k_factor": null,
+        "stall_ratio": null,
+        "diameter_mm": null
+      },
+      "unit": "-",
+      "source": "B4-S10",
+      "confidence": "High",
+      "note": "Description only; K-factor, stall torque ratio and diameter not published."
+    },
+    "efficiency_maps_ANL_D3": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "Argonne D3 pages return a bot-check (not bypassed); whether a 10-speed vehicle is in D3 not confirmed."
+    },
+    "shift_times_nvh": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in documents retrieved"
+    },
+    "teardown_cost_part_count": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "No EPA/FEV/ICCT teardown of a 10-speed found."
+    },
+    "sae_joint_paper": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "The Ford/GM SAE paper was not identified (web search allowance exhausted); trade-press pointer in pack_report."
+    },
+    "design_observations": {
+      "value": [
+        "case with integral bell housing for powertrain stiffness",
+        "off-axis pump drive low in the transmission",
+        "four rotating clutches forward of the gearsets to shorten oil feeds",
+        "squashed torque converter, four close-coupled gearsets",
+        "externally mounted TCM, three speed sensors"
+      ],
+      "unit": "-",
+      "source": "B4-S10",
+      "confidence": "High",
+      "note": "All from the GM kit description; no teardown or field-issue data (only official recalls/TSBs would qualify)."
+    },
+    "ratios_steps_derived_10R80": {
+      "value": [
+        1.573,
+        1.391,
+        1.213,
+        1.164,
+        1.192,
+        1.275,
+        1.171,
+        1.239,
+        1.083
+      ],
+      "unit": "-",
+      "source": "B4-S06",
+      "confidence": "Medium-high",
+      "note": "DERIVED i_k/i_k+1 from the Ford ratio set."
+    },
+    "ratios_10L90_gm_kit": {
+      "value": [
+        4.696,
+        2.985,
+        2.156,
+        1.779,
+        1.526,
+        1.278,
+        1.0,
+        0.854,
+        0.689,
+        0.636
+      ],
+      "unit": "-",
+      "source": "B4-S10",
+      "confidence": "High",
+      "note": "GM Chevrolet Performance 10L90 kit guide, sheet 3 ('gear ratios of the transmission are as follows'); reverse not printed. 3rd 2.156, 4th 1.779, 5th 1.526, 6th 1.278 differ from the Ford set in the 3rd decimal (possible typing differences in the kit sheet)."
+    },
+    "ratios_10L90_chevrolet_performance_web": {
+      "value": [
+        4.7,
+        2.99,
+        2.15,
+        1.8,
+        1.52,
+        1.28,
+        1.0,
+        0.85,
+        0.69,
+        0.64
+      ],
+      "unit": "-",
+      "source": "B4-S09",
+      "confidence": "High",
+      "note": "Chevrolet Performance 'SuperMatic 10L90-E' product page, 2 dp. 4th gear 1.80 differs from Ford's 1.769/1.77: genuine GM/Ford difference or rounding, not resolved."
+    },
+    "final_drive_ratios_observed_pass2_axle_options_F150": {
+      "value": {
+        "5.0L V8": [
+          3.15,
+          3.31,
+          3.73
+        ],
+        "3.5L EcoBoost": [
+          3.31,
+          3.55,
+          3.73
+        ]
+      },
+      "unit": "-",
+      "source": "B4-S08",
+      "confidence": "High",
+      "note": "Axle ratios listed in the tow tables of the MY2021 F-150 spec (options per engine, not complete production list). MY2017-2019 EPA axle ratios remain in final_drive_ratios_observed."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "2017 Ford F-150 (RWD) 3.5 L EcoBoost",
+      "engine": "3.5 L V6 twin-turbo",
+      "transmission_family": "Ford 10R80",
+      "engine_torque_Nm": 637,
+      "rated_power_hp": 375,
+      "rated_power_kW": 280,
+      "axle_ratio": 3.15,
+      "etw_lb": 4750,
+      "etw_kg": 2155,
+      "kerb_mass_kg": null,
+      "tyre": "245/70R17 standard (MY2021 spec; others 17-22 in)",
+      "nv_ratio_epa": 22.8,
+      "drive": "RWD",
+      "source": "B4-S01,B4-S06,B4-S08",
+      "note": "Test ID HKC00006, engine code HFC1W20509. Other rows: axle 3.15/3.31, ETW 4750-5500 lb. Torque null. Power = EPA rated hp field; ETW is a test weight, not kerb mass; tyre size not in the EPA list. Pass 2: 470 lb-ft x 1.3558 = 637 Nm from the MY2020 spec for the 375 hp 3.5 L EcoBoost (MY2017 spec sheet not retrieved). Kerb mass: MY2021 sheet lists 4,021-5,540 lb across configurations, not assignable to this one, so left null.",
+      "final_drive": "3.15 / 3.31 (EPA test cars)"
+    },
+    {
+      "vehicle": "2018 Ford Mustang 5.0 L V8 (RWD)",
+      "engine": "5.0 L V8",
+      "transmission_family": "Ford 10R80",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 460,
+      "rated_power_kW": 343,
+      "axle_ratio": 3.15,
+      "etw_lb": 4000,
+      "etw_kg": 1814,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 25.7,
+      "drive": "RWD",
+      "source": "B4-S02,B4-S07",
+      "note": "Test ID J5100034; ETW 4000 and 4250 lb rows. Torque null. Power = EPA rated hp field; ETW is a test weight, not kerb mass; tyre size not in the EPA list. Pass 2: US torque still null; see the added EU-spec row for a complete record."
+    },
+    {
+      "vehicle": "2018 Ford Expedition 3.5 L EcoBoost",
+      "engine": "3.5 L V6 twin-turbo",
+      "transmission_family": "Ford 10R80",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 375,
+      "rated_power_kW": 280,
+      "axle_ratio": 3.15,
+      "etw_lb": 6000,
+      "etw_kg": 2722,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 21.7,
+      "drive": "RWD",
+      "source": "B4-S02",
+      "note": "Axle 3.15 and 3.31 rows (N/V 21.7 and 22.9). Torque null. Power = EPA rated hp field; ETW is a test weight, not kerb mass; tyre size not in the EPA list."
+    },
+    {
+      "vehicle": "2017 Chevrolet Camaro 6.2 L supercharged (ZL1)",
+      "engine": "6.2 L V8 supercharged",
+      "transmission_family": "GM 10L90",
+      "engine_torque_Nm": 881,
+      "rated_power_hp": 650,
+      "rated_power_kW": 485,
+      "axle_ratio": 2.85,
+      "etw_lb": 4250,
+      "etw_kg": 1928,
+      "kerb_mass_kg": null,
+      "tyre": "front 285/30ZR20, rear 305/30ZR20",
+      "nv_ratio_epa": 23.3,
+      "drive": "RWD",
+      "source": "B4-S01,B4-S11,B4-S13",
+      "note": "Rows: axle 2.85 ETW 4250 lb (N/V 23.3) and axle 2.77 ETW 4500 lb (N/V 22.6). 650 hp identifies the ZL1 (10L90). Torque null. Power = EPA rated hp field; ETW is a test weight, not kerb mass; tyre size not in the EPA list. Pass 2: 650 lb-ft x 1.3558 = 881 Nm (GM press sheet, MY2024 document; LT4 unchanged); the 2017 owner-manual supplement prints 640 hp/640 lb-ft (868 Nm), a GM-internal conflict. Tyres from the supplement (ZL1 and SS 1LE). Kerb mass not found in a retrieved primary document. Final drive 2.85 from EPA (pass 1).",
+      "final_drive": 2.85
+    },
+    {
+      "vehicle": "2018 Cadillac Escalade 6.2 L V8 (2WD)",
+      "engine": "6.2 L V8",
+      "transmission_family": "GM 10L80",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 420,
+      "rated_power_kW": 313,
+      "axle_ratio": 3.23,
+      "etw_lb": 6000,
+      "etw_kg": 2722,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 22.3,
+      "drive": "RWD",
+      "source": "B4-S02",
+      "note": "Test ID 62CUJN6005. Torque null. Power = EPA rated hp field; ETW is a test weight, not kerb mass; tyre size not in the EPA list."
+    },
+    {
+      "vehicle": "2019 Chevrolet Silverado 1500 6.2 L V8 (4WD row)",
+      "engine": "6.2 L V8",
+      "transmission_family": "GM 10L80",
+      "engine_torque_Nm": null,
+      "rated_power_hp": 425,
+      "rated_power_kW": 317,
+      "axle_ratio": 3.23,
+      "etw_lb": 5500,
+      "etw_kg": 2495,
+      "kerb_mass_kg": null,
+      "tyre": null,
+      "nv_ratio_epa": 21.7,
+      "drive": "RWD in list (4WD truck)",
+      "source": "B4-S03",
+      "note": "Test ID 62KPKVT459; EPA drive-system field says 2-wheel drive, rear. Torque null. Power = EPA rated hp field; ETW is a test weight, not kerb mass; tyre size not in the EPA list."
+    },
+    {
+      "vehicle": "2018 Ford Mustang GT 5.0 V8, 10-speed automatic (EU specification)",
+      "engine": "5.0 L V8",
+      "transmission_family": "Ford 10R80",
+      "engine_torque_Nm": 529,
+      "rated_power_kW": 331,
+      "rated_power_hp": null,
+      "final_drive": 3.35,
+      "kerb_mass_kg": 1756,
+      "tyre": "front 255/40R19 on 19x9, rear 275/40R19 on 19x9.5",
+      "drive": "RWD",
+      "source": "B4-S07",
+      "note": "EU-market rating (331 kW / 450 PS, 529 Nm @ 4600 rpm); kerb 1756 kg fastback (1818 kg convertible). Ratios in this sheet match the Ford set (4th 1.77). Read via summariser; US cars are rated 460 hp (EPA list)."
+    },
+    {
+      "vehicle": "2019 Chevrolet Silverado 1500 6.2 L V8 (L87), 10-speed automatic",
+      "engine": "6.2 L V8",
+      "transmission_family": "GM 10L80",
+      "engine_torque_Nm": null,
+      "final_drive": 3.23,
+      "kerb_mass_kg": null,
+      "tyre": "275/60R20 among sizes named in the manual",
+      "source": "B4-S12,B4-S03",
+      "note": "Manual confirms 10-speed = DEXRON ULV and the 6.2 L option; engine torque, kerb mass and standard tyre per trim not in the manual text retrieved."
+    }
+  ],
+  "sources_file": "sources.csv"
+}

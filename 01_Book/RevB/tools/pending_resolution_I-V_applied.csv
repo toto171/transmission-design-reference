@@ -1,0 +1,508 @@
+file,line,nth,sheet,printed,lanec_status,lanec_row,outcome,row,new_printed,lanec_reason
+ch01_what-a-transmission-is-for.tex,177,1,S01,"71\,km/h",remainder,,"resolved, same-sheet row by recomputed value",I-1.03,,"no S01 row with this value; row II-5.40 carries it under sheet ""S07"" (not a S01 result)"
+ch01_what-a-transmission-is-for.tex,341,1,S01,3.74,patch,I-1.04,patch as given,I-1.04,,
+ch01_what-a-transmission-is-for.tex,342,1,S01,1.16,patch,I-1.05,patch as given,I-1.05,,
+ch01_what-a-transmission-is-for.tex,345,1,S01,1278\unit{N},patch,I-1.06,patch as given,I-1.06,,
+ch01_what-a-transmission-is-for.tex,346,1,S01,162\unit{N},patch,I-1.07,patch as given,I-1.07,,
+ch01_what-a-transmission-is-for.tex,346,2,S01,1440\unit{N},patch,I-1.08,patch as given,I-1.08,,
+ch01_what-a-transmission-is-for.tex,347,1,S01,"461\unit{N\,m}",patch,I-1.09,patch as given,I-1.09,,
+ch01_what-a-transmission-is-for.tex,348,1,S01,2.48,patch,I-1.10,patch as given,I-1.10,,
+ch01_what-a-transmission-is-for.tex,348,2,S01,0.77,patch,I-1.11,patch as given,I-1.11,,
+ch01_what-a-transmission-is-for.tex,362,1,S01,16.70^\circ,remainder,,"resolved, same-sheet row by recomputed value",I-1.12,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch01_what-a-transmission-is-for.tex,363,1,S01,4383\unit{N},remainder,,"resolved, same-sheet row by recomputed value",I-1.13,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch01_what-a-transmission-is-for.tex,364,1,S01,"1403\unit{N\,m}",patch,I-T1.1-HD-7,"patch, row corrected",I-1.14,,
+ch01_what-a-transmission-is-for.tex,364,2,S01,7.54,remainder,,"resolved, same-sheet row by recomputed value",I-1.15,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch01_what-a-transmission-is-for.tex,365,1,S01,2.33,remainder,,"resolved, same-sheet row by recomputed value",I-1.16,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch01_what-a-transmission-is-for.tex,369,1,S01,8210\unit{N},patch,I-1.17,patch as given,I-1.17,,
+ch01_what-a-transmission-is-for.tex,370,1,S01,"2627\unit{N\,m}",patch,I-1.18,patch as given,I-1.18,,
+ch01_what-a-transmission-is-for.tex,371,1,S01,14.1,patch,I-1.19,patch as given,I-1.19,,
+ch01_what-a-transmission-is-for.tex,371,2,S01,4.37,patch,I-1.20,patch as given,I-1.20,,
+ch01_what-a-transmission-is-for.tex,405,1,S01,2.632,patch,I-1.21,patch as given,I-1.21,,
+ch01_what-a-transmission-is-for.tex,405,2,S01,1.759,patch,I-1.22,patch as given,I-1.22,,
+ch02_friction-film-and-traction.tex,117,1,S20,3.6 \times 10^9,patch,I-2.02,patch as given,I-2.02,,
+ch02_friction-film-and-traction.tex,159,1,S20,0.6093,patch,I-2.03,patch as given,I-2.03,,
+ch02_friction-film-and-traction.tex,166,1,S20,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch02_friction-film-and-traction.tex,180,1,S20,"2.689 \times 10^{8}\unit{Pa\,s}",patch,I-2.04,patch as given,I-2.04,,
+ch02_friction-film-and-traction.tex,181,1,S20,"1.139 \times 10^{5}\unit{Pa\,s}",patch,I-2.05,patch as given,I-2.05,,
+ch02_friction-film-and-traction.tex,190,1,S20,$10^{10.6}$,remainder,,"resolved, same-sheet row by recomputed value",I-2.05b,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+ch02_friction-film-and-traction.tex,335,1,S20,2.2747 \times 10^{11}\unit{Pa},patch,I-2.08,patch as given,I-2.08,,
+ch02_friction-film-and-traction.tex,356,1,S20,"0.017\,10\unit{m}",patch,I-2.09,patch as given,I-2.09,,
+ch02_friction-film-and-traction.tex,357,1,S20,"0.025\,65\unit{m}",patch,I-2.10,patch as given,I-2.10,,
+ch02_friction-film-and-traction.tex,358,1,S20,"0.010\,261\unit{m}",patch,I-2.11,patch as given,I-2.11,,
+ch02_friction-film-and-traction.tex,362,1,S20,0.4151\unit{mm},patch,I-2.12,patch as given,I-2.12,,
+ch02_friction-film-and-traction.tex,365,1,S20,2.301\unit{GPa},patch,I-2.13,patch as given,I-2.13,,
+ch02_friction-film-and-traction.tex,437,1,S20,5.3868\unit{m/s},patch,I-2.14,patch as given,I-2.14,,
+ch02_friction-film-and-traction.tex,444,1,S20,1.7310 \times 10^{-10},patch,I-2.15,patch as given,I-2.15,,
+ch02_friction-film-and-traction.tex,444,2,S20,5004.3,patch,I-2.16,patch as given,I-2.16,,
+ch02_friction-film-and-traction.tex,444,3,S20,9.3953 \times 10^{-4},patch,I-2.17,patch as given,I-2.17,,
+ch02_friction-film-and-traction.tex,445,1,S20,6.4268 \times 10^{-4},patch,I-2.18,patch as given,I-2.18,,
+ch02_friction-film-and-traction.tex,454,1,S20,0.9264\unit{\mu m},patch,I-2.20a,patch as given,I-2.20a,,
+ch02_friction-film-and-traction.tex,455,1,S20,1.1589\unit{\mu m},patch,I-2.20b,patch as given,I-2.20b,,
+ch02_friction-film-and-traction.tex,456,1,S20,0.9558\unit{\mu m},patch,I-2.20c,patch as given,I-2.20c,,
+ch02_friction-film-and-traction.tex,462,1,S20,2.18,patch,I-2.22,patch as given,I-2.22,,
+ch02_friction-film-and-traction.tex,463,1,S20,2.25,patch,I-2.23,patch as given,I-2.23,,
+ch02_friction-film-and-traction.tex,508,1,S20,1.03\unit{\mu m},remainder,,"resolved, same-sheet row by recomputed value",I-2.53,,"no S20 row with this value; row II-4.17 carries it under sheet ""S04"" (not a S20 result)"
+ch02_friction-film-and-traction.tex,508,2,S20,2.43,remainder,,"resolved, same-sheet row by recomputed value",I-2.54,,"no S20 row with this value; row II-5.93 carries it under sheet ""S07"" (not a S20 result)"
+ch02_friction-film-and-traction.tex,509,1,S20,"8\,\%",remainder,,"resolved, same-sheet row by recomputed value",I-2.55,,"no S20 row with this value; row I-T1.1-UB80E-spread carries it under sheet ""S01"" (not a S20 result)"
+ch02_friction-film-and-traction.tex,556,1,S20,9.617 \times 10^{-3},patch,I-2.37,patch as given,I-2.37,,
+ch02_friction-film-and-traction.tex,556,2,S20,2.188\unit{GPa},patch,I-2.38,patch as given,I-2.38,,
+ch02_friction-film-and-traction.tex,557,1,S20,"95\,\%",remainder,,"resolved, same-sheet row by recomputed value",I-2.39,,"no S20 row with this value; row IV-11.11-eta7 carries it under sheet ""S13"" (not a S20 result)"
+ch02_friction-film-and-traction.tex,774,1,S20,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch02_friction-film-and-traction.tex,812,1,S20,0.055,remainder,,"resolved, same-sheet row by recomputed value",I-2.44,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+ch02_friction-film-and-traction.tex,812,2,S20,1.66,remainder,,"resolved, same-sheet row by recomputed value",I-2.45,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+ch02_friction-film-and-traction.tex,813,1,S20,0.27\unit{mm},remainder,,"resolved, same-sheet row by recomputed value",I-2.46,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+ch02_friction-film-and-traction.tex,933,1,S20,"$2 \times 10^{10}$\,Pa\,s",remainder,,"resolved, same-sheet row by recomputed value",I-2.47b,,no recompute row and no matching value in results/S20.json (worked-example number outside the benchmark runs)
+ch02_friction-film-and-traction.tex,935,1,S20,5.9 \times 10^{10}\unit{Pa},patch,I-2.47,patch as given,I-2.47,,
+ch02_friction-film-and-traction.tex,982,1,S20,1.134,patch,I-2.48,patch as given,I-2.48,,
+ch03_gears-bearings-synchronisers-noise.tex,74,1,S03,17.1,patch,I-3.01,patch as given,I-3.01,,
+ch03_gears-bearings-synchronisers-noise.tex,382,1,S18,"75\,W",patch,I-3.18,patch as given,I-3.18,,
+ch03_gears-bearings-synchronisers-noise.tex,389,1,S18,"119.4\unit{N\,m}",patch,I-3.03,patch as given,I-3.03,,
+ch03_gears-bearings-synchronisers-noise.tex,390,1,S18,837.8\unit{rad/s},patch,I-3.04,patch as given,I-3.04,,
+ch03_gears-bearings-synchronisers-noise.tex,391,1,S18,7.451,patch,I-3.05,patch as given,I-3.05,,
+ch03_gears-bearings-synchronisers-noise.tex,393,1,S18,0.1257,remainder,,"resolved, row added",I-3.05a,,no recompute row and no matching value in results/S18.json (worked-example number outside the benchmark runs)
+ch03_gears-bearings-synchronisers-noise.tex,394,1,S18,0.1324,remainder,,"resolved, row added",I-3.05b,,no recompute row and no matching value in results/S18.json (worked-example number outside the benchmark runs)
+ch03_gears-bearings-synchronisers-noise.tex,395,1,S18,440\unit{W},patch,I-3.06,patch as given,I-3.06,,
+ch03_gears-bearings-synchronisers-noise.tex,396,1,S18,461\unit{W},patch,I-3.07,patch as given,I-3.07,,
+ch03_gears-bearings-synchronisers-noise.tex,399,1,S03,4704\unit{N},patch,I-3.09,patch as given,I-3.09,,
+ch03_gears-bearings-synchronisers-noise.tex,400,1,S03,1889\unit{N},patch,I-3.10,patch as given,I-3.10,,
+ch03_gears-bearings-synchronisers-noise.tex,400,2,S03,2193\unit{N},patch,I-3.11,patch as given,I-3.11,,
+ch03_gears-bearings-synchronisers-noise.tex,400,3,S03,"5069\,N",patch,I-3.12,patch as given,I-3.12,,
+ch03_gears-bearings-synchronisers-noise.tex,401,1,S03,8874\unit{N},patch,I-3.14,patch as given,I-3.14,,
+ch03_gears-bearings-synchronisers-noise.tex,401,2,S03,4718\unit{N},patch,I-3.15,patch as given,I-3.15,,
+ch03_gears-bearings-synchronisers-noise.tex,402,1,S03,"9598\,N",patch,I-3.16,patch as given,I-3.16,,
+ch03_gears-bearings-synchronisers-noise.tex,403,1,S18,"112\,W",patch,I-3.17,patch as given,I-3.17,,
+ch03_gears-bearings-synchronisers-noise.tex,403,2,S18,"188\,W",remainder,,"resolved, row added",I-3.17b,,no recompute row and no matching value in results/S18.json (worked-example number outside the benchmark runs)
+ch03_gears-bearings-synchronisers-noise.tex,404,1,S18,"58\,W",remainder,,"resolved, row added",I-3.17c,,"no S18 row with this value; row IV-12.54 carries it under sheet ""rc"" (not a S18 result)"
+ch03_gears-bearings-synchronisers-noise.tex,414,1,S18,"1.86\,kW",patch,I-3.20,patch as given,I-3.20,,
+ch03_gears-bearings-synchronisers-noise.tex,414,2,S18,"98.1\,\%",patch,I-3.21,patch as given,I-3.21,,
+ch03_gears-bearings-synchronisers-noise.tex,576,1,S09,"24.6\unit{N\,m}",patch,I-3.29,patch as given,I-3.29,,
+ch03_gears-bearings-synchronisers-noise.tex,580,1,S09,77\unit{ms},remainder,,"resolved, same-sheet row by recomputed value",I-3.31,,"no S09 row with this value; row IV-12.70 carries it under sheet ""rc"" (not a S09 result)"
+ch03_gears-bearings-synchronisers-noise.tex,581,1,S09,148\unit{J},patch,I-3.32,patch as given,I-3.32,,
+ch03_gears-bearings-synchronisers-noise.tex,583,1,S09,1508\unit{mm^2},patch,I-3.33,patch as given,I-3.33,,
+ch03_gears-bearings-synchronisers-noise.tex,583,2,S09,0.098\unit{J/mm^2},patch,I-3.34,patch as given,I-3.34,,
+ch04_gear-rating-and-micro-geometry.tex,31,1,S01,368,remainder,,"resolved, same-sheet row by recomputed value",II-4.01-0.9,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,31,2,S01,417,remainder,,"resolved, same-sheet row by recomputed value",II-4.01-1.0,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,32,1,S01,"523\,N\,m",remainder,,"resolved, same-sheet row by recomputed value",II-4.01-1.2,,no recompute row and no matching value in results/S01.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,32,2,S01,0.42,remainder,,"resolved, row added",II-4.02a,,"no S01 row with this value; row I-2.12 carries it under sheet ""S20"" (not a S01 result)"
+ch04_gear-rating-and-micro-geometry.tex,32,3,S01,0.59,remainder,,"resolved, row added",II-4.02b,,"no S01 row with this value; row III-9.38 carries it under sheet ""rc"" (not a S01 result)"
+ch04_gear-rating-and-micro-geometry.tex,54,1,S01,8.80,remainder,,"resolved, row added",II-4.04b,,no recompute row; value found only as a coincidence in S01.json (runs[B1].outputs.first_gear.first_gear_speed = 8.79954)
+ch04_gear-rating-and-micro-geometry.tex,54,2,S01,2.36,remainder,,"resolved, same-sheet row by recomputed value",II-4.04,,"no S01 row with this value; row IV-13.28 carries it under sheet ""S14"" (not a S01 result)"
+ch04_gear-rating-and-micro-geometry.tex,55,1,S01,"3\,\%",remainder,I-1.23,"resolved, row added",II-4.04c,,"ambiguous: 5 rows carry this value (I-1.23, V-15.11, V-15.27, V-15.28) and the section does not separate them"
+ch04_gear-rating-and-micro-geometry.tex,55,2,S01,"98\,km/h",remainder,,"resolved, same-sheet row by recomputed value",II-4.03,,"no S01 row with this value; row II-7.40 carries it under sheet ""S03"" (not a S01 result)"
+ch04_gear-rating-and-micro-geometry.tex,98,1,S03,"3.3\,\%",patch,II-4.41,patch as given,II-4.41,,
+ch04_gear-rating-and-micro-geometry.tex,103,1,S03,1.344,patch,II-4.40,patch as given,II-4.40,,
+ch04_gear-rating-and-micro-geometry.tex,104,1,S03,1.88,patch,II-4.48,patch as given,II-4.48,,
+ch04_gear-rating-and-micro-geometry.tex,104,2,S03,2.09,patch,II-4.49,patch as given,II-4.49,,
+ch04_gear-rating-and-micro-geometry.tex,106,1,S03,79.7,patch,II-4.42,patch as given,II-4.42,,
+ch04_gear-rating-and-micro-geometry.tex,106,2,S03,"87.1\,mm",patch,II-4.43,patch as given,II-4.43,,
+ch04_gear-rating-and-micro-geometry.tex,106,3,S03,$-6.2$,patch,II-4.44,patch as given,II-4.44,,
+ch04_gear-rating-and-micro-geometry.tex,106,4,S03,"$+2.4$\,\%",patch,II-4.45,patch as given,II-4.45,,
+ch04_gear-rating-and-micro-geometry.tex,107,1,S03,97,patch,II-4.46,patch as given,II-4.46,,
+ch04_gear-rating-and-micro-geometry.tex,107,2,S03,"106\,mm",patch,II-4.47,patch as given,II-4.47,,
+ch04_gear-rating-and-micro-geometry.tex,146,1,S04,1.0254,patch,II-4.17,patch as given,II-4.17,,
+ch04_gear-rating-and-micro-geometry.tex,149,1,S04,18.747,patch,II-4.15,patch as given,II-4.15,,
+ch04_gear-rating-and-micro-geometry.tex,150,1,S04,15.935,remainder,,"resolved, same-sheet row by recomputed value",II-4.16,,no recompute row; value found only as a coincidence in S04.json (runs[worked example].checks[c_gb within 1 %].public = 1
+ch04_gear-rating-and-micro-geometry.tex,161,1,S04,"18\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-4.24,,"no S04 row with this value; row III-8.14 carries it under sheet ""rc"" (not a S04 result)"
+ch04_gear-rating-and-micro-geometry.tex,170,1,S04,"110\,N/(mm\,\textmu m)",remainder,,"resolved, same-sheet row by recomputed value",II-4.19,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,171,1,S04,"15.7\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-4.20,,"no S04 row with this value; row I-T2.2-0.5x carries it under sheet ""S20"" (not a S04 result)"
+ch04_gear-rating-and-micro-geometry.tex,171,2,S04,3.4,remainder,,"resolved, same-sheet row by recomputed value",II-4.21,,"no S04 row with this value; row I-3.39a carries it under sheet ""rc"" (not a S04 result)"
+ch04_gear-rating-and-micro-geometry.tex,172,1,S04,2.6,remainder,,"resolved, same-sheet row by recomputed value",II-4.22,,"no S04 row with this value; row I-1.21 carries it under sheet ""S01"" (not a S04 result)"
+ch04_gear-rating-and-micro-geometry.tex,197,1,S04,3.46,remainder,,"resolved, row added",II-4.14-3s,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,197,2,S04,2.45,remainder,,"resolved, same-sheet row by recomputed value",II-4.14-3,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,198,1,S04,"19\,\%",patch,II-4.15,"patch, row corrected",II-4.14b,,
+ch04_gear-rating-and-micro-geometry.tex,204,1,S04,0.922,patch,II-4.10,patch as given,II-4.10,,
+ch04_gear-rating-and-micro-geometry.tex,204,2,S04,1.0884,remainder,II-4.11,"resolved, same-sheet row by recomputed value",II-4.11,,"ambiguous: 2 rows carry this value (II-4.11, II-4.12) and the section does not separate them"
+ch04_gear-rating-and-micro-geometry.tex,205,1,S04,1.0005,remainder,,"resolved, same-sheet row by recomputed value",II-4.12,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+ch04_gear-rating-and-micro-geometry.tex,282,1,S04,1.49,remainder,,"resolved, same-sheet row by recomputed value",II-4.23,,"no S04 row with this value; row III-8.07a carries it under sheet ""S01"" (not a S04 result)"
+ch05_shafts-splines-and-bearings.tex,34,1,S06,"6.25\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-5.01,,no recompute row and no matching value in results/S06.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,35,1,S06,"25\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-5.02,,"no S06 row with this value; row I-3.29 carries it under sheet ""S09"" (not a S06 result)"
+ch05_shafts-splines-and-bearings.tex,54,1,S06,0.886,remainder,,"resolved, same-sheet row by recomputed value",II-5.03,,no recompute row and no matching value in results/S06.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,88,1,S07,0.417,remainder,,"resolved, same-sheet row by recomputed value",II-5.16,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,89,1,S07,2.4,patch,II-5.93,"resolved, row added",II-5.16b,,
+ch05_shafts-splines-and-bearings.tex,176,1,S07,3.857,remainder,,"resolved, same-sheet row by recomputed value",II-5.12,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,190,1,S07,9.55\unit{kN},patch,II-5.30,patch as given,II-5.30,,
+ch05_shafts-splines-and-bearings.tex,191,1,S07,10.16\unit{kN},patch,II-5.31,patch as given,II-5.31,,
+ch05_shafts-splines-and-bearings.tex,193,1,S07,5.98\unit{kN},patch,II-5.32,patch as given,II-5.32,,
+ch05_shafts-splines-and-bearings.tex,194,1,S07,4.18\unit{kN},patch,II-5.33,patch as given,II-5.33,,
+ch05_shafts-splines-and-bearings.tex,198,1,S07,1600\unit{h},patch,II-5.34,patch as given,II-5.34,,
+ch05_shafts-splines-and-bearings.tex,230,1,S07,"9.0\,mm$^2$/s",remainder,,"resolved, same-sheet row by recomputed value",II-5.13,,"no S07 row with this value; row I-2.05b carries it under sheet ""S20"" (not a S07 result)"
+ch05_shafts-splines-and-bearings.tex,257,1,S07,"56\,007.6\unit{N}",patch,II-5.20-22322E,patch as given,II-5.20-22322E,,
+ch05_shafts-splines-and-bearings.tex,259,1,S07,"14\,338\unit{Mrev}",patch,II-5.21-22322E,patch as given,II-5.21-22322E,,
+ch05_shafts-splines-and-bearings.tex,260,1,S07,"165\,953\,h",patch,II-5.22-22322E,patch as given,II-5.22-22322E,,
+ch05_shafts-splines-and-bearings.tex,260,2,S07,"164\,647\,Mrev",patch,II-5.21-23122,patch as given,II-5.21-23122,,
+ch05_shafts-splines-and-bearings.tex,262,1,S07,0.2483,remainder,,"resolved, same-sheet row by recomputed value",II-5.11,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,263,1,S07,1068\unit{Mrev},patch,II-5.23-22322E,patch as given,II-5.23-22322E,,
+ch05_shafts-splines-and-bearings.tex,263,2,S07,"12\,363\,h",patch,II-5.24-22322E,patch as given,II-5.24-22322E,,
+ch05_shafts-splines-and-bearings.tex,267,1,S07,0.893,remainder,,"resolved, row added",II-5.27a,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,268,1,S07,12.8,patch,II-5.90,patch as given,II-5.90,,
+ch05_shafts-splines-and-bearings.tex,269,1,S07,43,patch,II-5.91,patch as given,II-5.91,,
+ch05_shafts-splines-and-bearings.tex,273,1,S07,0.40,patch,II-5.92,patch as given,II-5.92,,
+ch05_shafts-splines-and-bearings.tex,273,2,S07,2.43,patch,II-5.93,patch as given,II-5.93,,
+ch05_shafts-splines-and-bearings.tex,282,1,S07,0.638,remainder,,"resolved, same-sheet row by recomputed value",II-5.10,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,283,1,S07,0.248,remainder,,"resolved, same-sheet row by recomputed value",II-5.11,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,288,1,S07,0.842,remainder,,"resolved, same-sheet row by recomputed value",II-5.25,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,288,2,S07,0.846,remainder,,"resolved, same-sheet row by recomputed value",II-5.26,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch05_shafts-splines-and-bearings.tex,317,1,S07,"6\,\textmu m",patch,II-5.41,patch as given,II-5.41,,
+ch06_housings-fits-and-tolerance-stacks.tex,8,1,S22,"88\,\textmu m",patch,II-6.30100,patch as given,II-6.30100,,
+ch06_housings-fits-and-tolerance-stacks.tex,9,1,S23,"64\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.32,,"no S23 row with this value; row V-16.43 carries it under sheet ""rc"" (not a S23 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,58,1,S22,21.9\unit{N/\mu m},remainder,,"resolved, same-sheet row by recomputed value",II-6.01,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,60,1,S22,"230\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.02,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,61,1,S22,"2.9\,mm",remainder,,"resolved, same-sheet row by recomputed value",II-6.03,,"no S22 row with this value; row IV-14.124 carries it under sheet ""S15"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,62,1,S22,"56\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-6.05,,"no S22 row with this value; row IV-11.41 carries it under sheet ""S13"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,69,1,S22,"16\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-6.04-70,,"no S22 row with this value; row I-T2.2-0.5x carries it under sheet ""S20"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,69,2,S22,"26\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-6.04-140,,"no S22 row with this value; row V-15.02 carries it under sheet ""rc"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,157,1,S22,0.115,patch,II-6.10,patch as given,II-6.10,,
+ch06_housings-fits-and-tolerance-stacks.tex,158,1,S22,0.035,patch,II-6.11,patch as given,II-6.11,,
+ch06_housings-fits-and-tolerance-stacks.tex,160,1,S22,1.48\unit{kN},patch,II-6.12,patch as given,II-6.12,,
+ch06_housings-fits-and-tolerance-stacks.tex,162,1,S22,42.4\unit{kN},patch,II-6.13,patch as given,II-6.13,,
+ch06_housings-fits-and-tolerance-stacks.tex,164,1,S22,26.5\unit{kN},remainder,,"resolved, same-sheet row by recomputed value",II-6.14,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,167,1,S22,0.86\unit{kN},remainder,,"resolved, same-sheet row by recomputed value",II-6.15,,"no S22 row with this value; row I-1.34 carries it under sheet ""rc"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,168,1,S22,7.92\unit{kN},remainder,,"resolved, same-sheet row by recomputed value",II-6.16,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,169,1,S22,691\unit{MPa},patch,II-6.17,patch as given,II-6.17,,
+ch06_housings-fits-and-tolerance-stacks.tex,172,1,S22,"108\unit{N\,m}",remainder,,"resolved, same-sheet row by recomputed value",II-6.18,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,173,1,S22,13.9\unit{mm},remainder,,"resolved, same-sheet row by recomputed value",II-6.19,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,208,1,S22,"48.9\,MPa",remainder,,"resolved, same-sheet row by recomputed value",II-6.20,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,209,1,S22,"75.1\,MPa",remainder,,"resolved, same-sheet row by recomputed value",II-6.24,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,209,2,S22,"54\,\%",remainder,,"resolved, row added",II-6.24b,,"no S22 row with this value; row IV-11.12-Tp7 carries it under sheet ""S13"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,210,1,S22,"51.2\,MPa",remainder,,"resolved, same-sheet row by recomputed value",II-6.21,,no recompute row and no matching value in results/S22.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,231,1,S22,"88\,\textmu m",patch,II-6.30100,patch as given,II-6.30100,,
+ch06_housings-fits-and-tolerance-stacks.tex,232,1,S22,"90\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.31,,"no S22 row with this value; row IV-11.11-eta6 carries it under sheet ""S13"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,232,2,S22,"44\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.30-50,,"no S22 row with this value; row I-T2.2-0.2R carries it under sheet ""S20"" (not a S22 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,246,1,S22,"88\,\textmu m",patch,II-6.30100,patch as given,II-6.30100,,
+ch06_housings-fits-and-tolerance-stacks.tex,247,1,S23,"64\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.32,,"no S23 row with this value; row V-16.43 carries it under sheet ""rc"" (not a S23 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,251,1,S07,"132\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.33,,no recompute row and no matching value in results/S07.json (worked-example number outside the benchmark runs)
+ch06_housings-fits-and-tolerance-stacks.tex,269,1,S23,"10.9, 15.6, 25.0",remainder,,compound split into three rows (rows added),II-6.40-30-IT5/IT6/IT7,,compound value (several numbers in one marker); lane B splits it
+ch06_housings-fits-and-tolerance-stacks.tex,307,1,S23,"17.1\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.41,,"no S23 row with this value; row I-3.01 carries it under sheet ""S03"" (not a S23 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,307,2,S23,"10.5\,\textmu m",remainder,,"resolved, same-sheet row by recomputed value",II-6.42,,"no S23 row with this value; row I-T1.1-HD-spread carries it under sheet ""S01"" (not a S23 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,307,3,S23,1.64,remainder,,"resolved, same-sheet row by recomputed value",II-6.43,,"no S23 row with this value; row I-T1.1-NAG1-1 carries it under sheet ""S01"" (not a S23 result)"
+ch06_housings-fits-and-tolerance-stacks.tex,363,1,S23,"2.695\,mm",patch,II-6.51,patch as given,II-6.51,,
+ch06_housings-fits-and-tolerance-stacks.tex,363,2,S23,"2.320\,mm",remainder,,"resolved, same-sheet row by recomputed value",II-6.52,,"no S23 row with this value; row IV-14.72 carries it under sheet ""rc"" (not a S23 result)"
+ch07_materials-and-heat-treatment.tex,66,1,S04,1711\unit{MPa},remainder,,"resolved, same-sheet row by recomputed value",II-7.01,,no recompute row and no matching value in results/S04.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,67,1,S24,0.229\unit{mm},remainder,,"resolved, same-sheet row by recomputed value",II-7.02,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,68,1,S24,179\unit{\mu m},remainder,,"resolved, same-sheet row by recomputed value",II-7.03,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,77,1,S24,0.48,remainder,,"resolved, same-sheet row by recomputed value",II-7.1-0.15,,"no S24 row with this value; row I-T2.6-0.7-2.0 carries it under sheet ""S20"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,78,1,S24,0.95,remainder,,"resolved, same-sheet row by recomputed value",II-7.1-0.3,,"no S24 row with this value; row I-2.32 carries it under sheet ""S20"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,79,1,S24,1.27,remainder,,"resolved, same-sheet row by recomputed value",II-7.1-0.4,,"no S24 row with this value; row V-16.115 carries it under sheet ""S12"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,81,1,S24,0.38,patch,II-7.5-ground 1%,"patch, row corrected",II-7.1-2.1,,
+ch07_materials-and-heat-treatment.tex,82,1,S24,0.57,remainder,,"resolved, same-sheet row by recomputed value",II-7.1-3.2,,"no S24 row with this value; row IV-14.105 carries it under sheet ""S12"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,83,1,S24,0.64,remainder,II-7.29c,"resolved, same-sheet row by recomputed value",II-7.1-MAAG,,"row II-7.29c: recomputed 0.634154 vs printed 0.64, +0.92 % (beyond 0.5 %); row status ""ok"""
+ch07_materials-and-heat-treatment.tex,84,1,S24,0.97,remainder,,"resolved, same-sheet row by recomputed value",II-7.1-MAAGb,,"no S24 row with this value; row IV-11.24 carries it under sheet ""rc"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,85,1,S24,0.70,remainder,,"resolved, same-sheet row by recomputed value",II-7.1-Tobie,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,113,1,S24,0.78,remainder,,"resolved, same-sheet row by recomputed value",II-7.3-EhtC1E,,"no S24 row with this value; row I-1.33 carries it under sheet ""rc"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,113,2,S24,"0.80\,mm",remainder,,"resolved, same-sheet row by recomputed value",II-7.3-EhtC2E,,"no S24 row with this value; row I-2.36 carries it under sheet ""rc"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,123,1,S24,0.54,patch,II-4.50,patch as given,II-4.50,,
+ch07_materials-and-heat-treatment.tex,125,1,S24,"1.53\,mm",remainder,,"resolved, same-sheet row by recomputed value",II-7.28,,"no S24 row with this value; row IV-13.29 carries it under sheet ""S14"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,126,1,S24,0.63,remainder,,corrected (printed value moved),II-7.29,0.635,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,127,1,S24,"0.92\,mm",remainder,,"resolved, same-sheet row by recomputed value",II-7.29b,,"no S24 row with this value; row I-2.35 carries it under sheet ""S20"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,127,2,S24,"5\,\%",remainder,,corrected (printed value moved),II-7.29e,"5.5\,\%","no S24 row with this value; row I-2.14 carries it under sheet ""S20"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,134,1,S03,"100.00\,mm",remainder,,"resolved, same-sheet row by recomputed value",II-7.40,,"no S03 row with this value; row IV-11.11-eta8 carries it under sheet ""S13"" (not a S03 result)"
+ch07_materials-and-heat-treatment.tex,183,1,S24,"26\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-7.5-duplex-peened 50%,,"no S24 row with this value; row V-15.02 carries it under sheet ""rc"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,184,1,S24,"31\,\%",remainder,,"resolved, same-sheet row by recomputed value",II-7.5-duplex-peened 1%,,"no S24 row with this value; row I-2.49 carries it under sheet ""rc"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,200,1,S24,3.8,patch,II-7.60,patch as given,II-7.60,,
+ch07_materials-and-heat-treatment.tex,200,2,S24,4.0,patch,II-7.61,patch as given,II-7.61,,
+ch07_materials-and-heat-treatment.tex,215,1,S24,1.71\unit{GPa},patch,II-7.23c,patch as given,II-7.23c,,
+ch07_materials-and-heat-treatment.tex,217,1,S24,0.513\unit{GPa},remainder,,"resolved, same-sheet row by recomputed value",II-7.23,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,218,1,S24,1.88,remainder,,"resolved, tag switched S24 -> rc",II-7.23b,,"no S24 row with this value; row II-4.48 carries it under sheet ""S03"" (not a S24 result)"
+ch07_materials-and-heat-treatment.tex,220,1,S24,2.29,remainder,,"resolved, same-sheet row by recomputed value",II-7.24,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch07_materials-and-heat-treatment.tex,227,1,S24,0.787\unit{GPa},remainder,,"resolved, same-sheet row by recomputed value",II-7.25,,no recompute row and no matching value in results/S24.json (worked-example number outside the benchmark runs)
+ch08_layouts-and-the-shift-system.tex,65,1,S01,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch08_layouts-and-the-shift-system.tex,148,1,S09,17.75\unit{N},remainder,,"resolved, same-sheet row by recomputed value",III-8.40,,"no S09 row with this value; row III-8.14 carries it under sheet ""rc"" (not a S09 result)"
+ch08_layouts-and-the-shift-system.tex,150,1,S09,22.2\unit{N},remainder,,"resolved, same-sheet row by recomputed value",III-8.18,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+ch08_layouts-and-the-shift-system.tex,151,1,S09,27.2\unit{N},remainder,,"resolved, same-sheet row by recomputed value",III-8.41,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+ch08_layouts-and-the-shift-system.tex,151,2,S09,30.2\unit{N},remainder,,"resolved, same-sheet row by recomputed value",III-8.42,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+ch08_layouts-and-the-shift-system.tex,153,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,126,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,163,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,181,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,190,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,191,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,192,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,195,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,220,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,230,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,345,1,S09,"14.36\unit{N\,m}",patch,III-9.04,patch as given,III-9.04,,
+ch09_synchronisers.tex,346,1,S09,519\unit{N},patch,III-9.05,patch as given,III-9.05,,
+ch09_synchronisers.tex,347,1,S09,268\unit{N},patch,III-9.07,patch as given,III-9.07,,
+ch09_synchronisers.tex,349,1,S09,1.46,patch,III-9.08,patch as given,III-9.08,,
+ch09_synchronisers.tex,350,1,S09,0.0777,patch,III-9.09,patch as given,III-9.09,,
+ch09_synchronisers.tex,351,1,S09,0.0696,patch,III-9.10,patch as given,III-9.10,,
+ch09_synchronisers.tex,354,1,S09,201\unit{J},patch,III-9.14,patch as given,III-9.14,,
+ch09_synchronisers.tex,354,2,S09,0.111\unit{J/mm^2},patch,III-9.15,patch as given,III-9.15,,
+ch09_synchronisers.tex,355,1,S09,0.443\unit{W/mm^2},patch,III-9.16,patch as given,III-9.16,,
+ch09_synchronisers.tex,355,2,S09,2.19\unit{N/mm^2},patch,III-9.17,patch as given,III-9.17,,
+ch09_synchronisers.tex,356,1,S09,4.11\unit{m/s},patch,III-9.18,patch as given,III-9.18,,
+ch09_synchronisers.tex,356,2,S09,9.0 \times 10^3,remainder,,"resolved, same-sheet row by recomputed value",III-9.56,,no recompute row and no matching value in results/S09.json (worked-example number outside the benchmark runs)
+ch09_synchronisers.tex,358,1,S09,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch09_synchronisers.tex,362,1,S09,0.219\unit{s},patch,III-9.21,patch as given,III-9.21,,
+ch09_synchronisers.tex,362,2,S09,177\unit{J},patch,III-9.22,patch as given,III-9.22,,
+ch09_synchronisers.tex,363,1,S09,0.203\unit{s},patch,III-9.24,patch as given,III-9.24,,
+ch09_synchronisers.tex,363,2,S09,115\unit{J},patch,III-9.25,patch as given,III-9.25,,
+ch09_synchronisers.tex,364,1,S09,446\unit{N},patch,III-9.28,patch as given,III-9.28,,
+ch09_synchronisers.tex,364,2,S09,435\unit{N},patch,III-9.29,patch as given,III-9.29,,
+ch10_dry-clutch-dmf-and-amt.tex,64,1,S11,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch10_dry-clutch-dmf-and-amt.tex,177,1,S11,"174.8\unit{N\,m}",remainder,,"resolved, same-sheet row by recomputed value",III-10.20,,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[T_load].ours = 174.78), no "
+ch10_dry-clutch-dmf-and-amt.tex,178,1,S11,"222.4\unit{N\,m}",remainder,,"resolved, same-sheet row by recomputed value",III-10.21,,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[T_c,launch].ours = 222.367)"
+ch10_dry-clutch-dmf-and-amt.tex,180,1,S11,"3.26\unit{kg\,m^2}",remainder,,"resolved, same-sheet row by recomputed value",III-10.22,,"no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[J_veh,ref (eta_dl in the de"
+ch10_dry-clutch-dmf-and-amt.tex,181,1,S11,14.3\unit{s},remainder,,"resolved, same-sheet row by recomputed value",III-10.23,,"no S11 row with this value; row II-7.3-EhtB1 carries it under sheet ""S24"" (not a S11 result)"
+ch10_dry-clutch-dmf-and-amt.tex,184,1,S11,334\unit{kJ},remainder,,"resolved, same-sheet row by recomputed value",III-10.24,,no recompute row and no matching value in results/S11.json (worked-example number outside the benchmark runs)
+ch10_dry-clutch-dmf-and-amt.tex,188,1,S11,139\unit{K},remainder,,"resolved, same-sheet row by recomputed value",III-10.27,,no recompute row; value found only as a coincidence in S11.json (runs[worked example].checks[adiabatic plate rise].publi
+ch10_dry-clutch-dmf-and-amt.tex,268,1,S11,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch10_dry-clutch-dmf-and-amt.tex,269,1,S11,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch10_dry-clutch-dmf-and-amt.tex,270,1,S11,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch10_dry-clutch-dmf-and-amt.tex,271,1,S11,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch10_dry-clutch-dmf-and-amt.tex,284,1,S21,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch10_dry-clutch-dmf-and-amt.tex,288,1,S11,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch11_the-torque-converter.tex,157,1,S13,166.9,remainder,,"resolved, same-sheet row by recomputed value",IV-11.04,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,159,1,S13,185.1,patch,IV-11.05,patch as given,IV-11.05,,
+ch11_the-torque-converter.tex,159,2,S13,184.9,patch,IV-11.06,patch as given,IV-11.06,,
+ch11_the-torque-converter.tex,162,1,S13,2.66 \times 10^{-3},patch,IV-11.07,patch as given,IV-11.07,,
+ch11_the-torque-converter.tex,162,2,S13,"19\,\%",remainder,,"resolved, tag switched S13 -> rc",IV-11.08,,"no S13 row with this value; row II-4.15 carries it under sheet ""S04"" (not a S13 result)"
+ch11_the-torque-converter.tex,163,1,S13,"11\,\%",remainder,,"resolved, same-sheet row by recomputed value",IV-11.09,,"no S13 row with this value; row V-17.69 carries it under sheet ""rc"" (not a S13 result)"
+ch11_the-torque-converter.tex,208,1,S13,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch11_the-torque-converter.tex,225,1,S13,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch11_the-torque-converter.tex,273,1,S13,146.0,patch,IV-11.100,patch as given,IV-11.100,,
+ch11_the-torque-converter.tex,276,1,S13,0.276\unit{m},patch,IV-11.80,patch as given,IV-11.80,,
+ch11_the-torque-converter.tex,277,1,S13,0.251\unit{m},remainder,,"resolved, same-sheet row by recomputed value",IV-11.81,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,280,1,S13,0.788,remainder,,"resolved, same-sheet row by recomputed value",IV-11.82,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,280,2,S13,1.61,remainder,,"resolved, row added",IV-11.82b,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,283,1,S13,"23.0\,N\,m",remainder,,"resolved, same-sheet row by recomputed value",IV-11.83-146,,no recompute row and no matching value in results/S13.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,283,2,S13,"1.7\,kW",remainder,,"resolved, same-sheet row by recomputed value",IV-11.84-146,,"no S13 row with this value; row I-T1.1-UB80E-1 carries it under sheet ""S01"" (not a S13 result)"
+ch11_the-torque-converter.tex,283,3,S13,"14.3\,N\,m",remainder,,"resolved, same-sheet row by recomputed value",IV-11.83-185,,"no S13 row with this value; row II-7.3-EhtB1 carries it under sheet ""S24"" (not a S13 result)"
+ch11_the-torque-converter.tex,283,4,S13,"1.0\,kW",remainder,,"resolved, same-sheet row by recomputed value",IV-11.84-185,,"no S13 row with this value; row I-2.20c carries it under sheet ""S20"" (not a S13 result)"
+ch11_the-torque-converter.tex,310,1,S13,146,patch,IV-11.100,patch as given,IV-11.100,,
+ch11_the-torque-converter.tex,310,2,S13,166,patch,IV-11.101,patch as given,IV-11.101,,
+ch11_the-torque-converter.tex,310,3,S13,151,patch,IV-11.102,patch as given,IV-11.102,,
+ch11_the-torque-converter.tex,317,1,S13,"61\,\%",remainder,,"resolved, same-sheet row by recomputed value",IV-11.16,,"no S13 row with this value; row IV-14.17 carries it under sheet ""rc"" (not a S13 result)"
+ch11_the-torque-converter.tex,474,1,S13,56.2\unit{kW},patch,IV-11.41,patch as given,IV-11.41,,
+ch11_the-torque-converter.tex,476,1,S19,33.5\unit{kJ/K},remainder,,"resolved, same-sheet row by recomputed value",IV-11.87,,"no S19 row with this value; row IV-14.103 carries it under sheet ""S14"" (not a S19 result)"
+ch11_the-torque-converter.tex,477,1,S19,1.68\unit{K/s},remainder,,"resolved, same-sheet row by recomputed value",IV-11.88,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,477,2,S19,36\unit{s},remainder,,"resolved, same-sheet row by recomputed value",IV-11.89,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,480,1,S19,3.76\unit{K/s},remainder,,"resolved, same-sheet row by recomputed value",IV-11.90,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,480,2,S19,16\unit{s},remainder,,"resolved, same-sheet row by recomputed value",IV-11.91,,"no S19 row with this value; row I-T2.2-0.5x carries it under sheet ""S20"" (not a S19 result)"
+ch11_the-torque-converter.tex,482,1,S19,406\unit{K},remainder,,"resolved, same-sheet row by recomputed value",IV-11.94,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,482,2,S19,203\unit{K},remainder,,"resolved, same-sheet row by recomputed value",IV-11.48,,no recompute row and no matching value in results/S19.json (worked-example number outside the benchmark runs)
+ch11_the-torque-converter.tex,488,1,S19,9\unit{kW},remainder,,"resolved, same-sheet row by recomputed value",IV-11.92,,"no S19 row with this value; row I-1.30 carries it under sheet ""rc"" (not a S19 result)"
+ch12_lock-up-dampers-and-shudder.tex,11,1,S13,"85.0\,\%",remainder,IV-11.11-eta5,"resolved, same-sheet row by recomputed value",IV-12.80,,"ambiguous: 2 rows carry this value (IV-11.11-eta5, IV-12.80) and the section does not separate them"
+ch12_lock-up-dampers-and-shudder.tex,574,1,S21,291,patch,IV-12.71,patch as given,IV-12.71,,
+ch12_lock-up-dampers-and-shudder.tex,575,1,S21,978,remainder,,"resolved, same-sheet row by recomputed value",IV-12.72,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+ch12_lock-up-dampers-and-shudder.tex,575,2,S21,2454,remainder,,"resolved, same-sheet row by recomputed value",IV-12.73,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+ch12_lock-up-dampers-and-shudder.tex,575,3,S21,"7200\,rpm",remainder,,"resolved, same-sheet row by recomputed value",IV-12.74,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+ch12_lock-up-dampers-and-shudder.tex,575,4,S21,30,remainder,,"resolved, same-sheet row by recomputed value",IV-12.75,,"no S21 row with this value; row I-3.19 carries it under sheet ""S18"" (not a S21 result)"
+ch12_lock-up-dampers-and-shudder.tex,576,1,S21,"66.7\,Hz",remainder,,"resolved, same-sheet row by recomputed value",IV-12.76,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+ch12_lock-up-dampers-and-shudder.tex,578,1,S21,"1304\,rpm",patch,IV-12.95,patch as given,IV-12.95,,
+ch12_lock-up-dampers-and-shudder.tex,579,1,S21,"1956\,rpm",patch,IV-12.96,patch as given,IV-12.96,,
+ch12_lock-up-dampers-and-shudder.tex,647,1,S21,"978\,rpm",remainder,,"resolved, same-sheet row by recomputed value",IV-12.72,,no recompute row and no matching value in results/S21.json (worked-example number outside the benchmark runs)
+ch13_planetary-gearsets.tex,59,1,S14,3.0,remainder,IV-13.02,"resolved, same-sheet row by recomputed value",IV-13.02,,"ambiguous: 3 rows carry this value (IV-13.02, IV-13.94, IV-13.95) and the section does not separate them"
+ch13_planetary-gearsets.tex,60,1,S14,1.5,patch,IV-13.129,"patch, row corrected",IV-13.01,,
+ch13_planetary-gearsets.tex,81,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,82,1,S14,"900\,N\,m",patch,IV-13.03,patch as given,IV-13.03,,
+ch13_planetary-gearsets.tex,219,1,S14,20,patch,IV-13.14,patch as given,IV-13.14,,
+ch13_planetary-gearsets.tex,223,1,S14,18,patch,IV-13.184,"patch, row corrected",IV-13.15,,
+ch13_planetary-gearsets.tex,223,2,S14,40,patch,IV-13.16,patch as given,IV-13.16,,
+ch13_planetary-gearsets.tex,225,1,S14,19,remainder,IV-13.17,"resolved, same-sheet row by recomputed value",IV-13.18,,"ambiguous: 3 rows carry this value (IV-13.17, IV-13.18, IV-14.99) and the section does not separate them"
+ch13_planetary-gearsets.tex,228,1,S14,6.47,patch,IV-13.180,patch as given,IV-13.180,,
+ch13_planetary-gearsets.tex,228,2,S14,8.37,patch,IV-13.181,patch as given,IV-13.181,,
+ch13_planetary-gearsets.tex,230,1,S14,3.0769,patch,IV-13.19,patch as given,IV-13.19,,
+ch13_planetary-gearsets.tex,231,1,S14,1.692,patch,IV-13.20,patch as given,IV-13.20,,
+ch13_planetary-gearsets.tex,231,2,S14,0.667,remainder,IV-13.21,"resolved, same-sheet row by recomputed value",IV-13.21,,"ambiguous: 2 rows carry this value (IV-13.21, IV-13.32) and the section does not separate them"
+ch13_planetary-gearsets.tex,275,1,S14,10,patch,IV-13.185,"patch, row corrected",IV-13.22,,
+ch13_planetary-gearsets.tex,284,1,S14,7,patch,IV-13.122,patch as given,IV-13.122,,
+ch13_planetary-gearsets.tex,285,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,313,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,360,1,S14,-1.87970,patch,IV-13.196,patch as given,IV-13.196,,
+ch13_planetary-gearsets.tex,361,1,S14,-2.00000,patch,IV-13.197,patch as given,IV-13.197,,
+ch13_planetary-gearsets.tex,361,2,S14,2.62859,patch,IV-13.26,patch as given,IV-13.26,,
+ch13_planetary-gearsets.tex,365,1,S14,2.3637,remainder,IV-13.28,"resolved, same-sheet row by recomputed value",IV-13.43,,"ambiguous: 2 rows carry this value (IV-13.28, IV-13.43) and the section does not separate them"
+ch13_planetary-gearsets.tex,365,2,S14,1.1522,patch,IV-13.30,patch as given,IV-13.30,,
+ch13_planetary-gearsets.tex,366,1,S14,0.8521,patch,IV-13.31,patch as given,IV-13.31,,
+ch13_planetary-gearsets.tex,366,2,S14,0.6667,patch,IV-13.32,patch as given,IV-13.32,,
+ch13_planetary-gearsets.tex,369,1,S14,1.5429,patch,IV-13.41,patch as given,IV-13.41,,
+ch13_planetary-gearsets.tex,370,1,S14,4.0270,remainder,IV-13.27,"resolved, same-sheet row by recomputed value",IV-13.42,,"ambiguous: 2 rows carry this value (IV-13.27, IV-13.42) and the section does not separate them"
+ch13_planetary-gearsets.tex,371,1,S14,2.3637,remainder,IV-13.43,"resolved, same-sheet row by recomputed value",IV-13.43,,"ambiguous: 2 rows carry this value (IV-13.43, IV-13.28) and the section does not separate them"
+ch13_planetary-gearsets.tex,371,2,S14,$-3.0640$,remainder,IV-13.33,"resolved, same-sheet row by recomputed value",IV-13.44,,"ambiguous: 2 rows carry this value (IV-13.33, IV-13.44) and the section does not separate them"
+ch13_planetary-gearsets.tex,372,1,S01,1.50,patch,IV-13.45,patch as given,IV-13.45,,
+ch13_planetary-gearsets.tex,374,1,S01,6.04,patch,IV-13.136,patch as given,IV-13.136,,
+ch13_planetary-gearsets.tex,374,2,S01,1.704,patch,IV-13.47,patch as given,IV-13.47,,
+ch13_planetary-gearsets.tex,374,3,S01,1.543,patch,IV-13.48,patch as given,IV-13.48,,
+ch13_planetary-gearsets.tex,374,4,S01,1.330,patch,IV-13.49,patch as given,IV-13.49,,
+ch13_planetary-gearsets.tex,375,1,S01,1.352,patch,IV-13.50,patch as given,IV-13.50,,
+ch13_planetary-gearsets.tex,375,2,S01,1.278,patch,IV-13.51,patch as given,IV-13.51,,
+ch13_planetary-gearsets.tex,392,1,S14,1.9194,patch,IV-13.54,patch as given,IV-13.54,,
+ch13_planetary-gearsets.tex,393,1,S14,2.2362,patch,IV-13.55,patch as given,IV-13.55,,
+ch13_planetary-gearsets.tex,393,2,S14,2.7396,remainder,IV-13.56,"resolved, same-sheet row by recomputed value",IV-13.56,,"ambiguous: 2 rows carry this value (IV-13.56, IV-13.86) and the section does not separate them"
+ch13_planetary-gearsets.tex,394,1,S14,1.1429,patch,IV-13.58,patch as given,IV-13.58,,
+ch13_planetary-gearsets.tex,394,2,S14,0.8672,patch,IV-13.131,patch as given,IV-13.131,,
+ch13_planetary-gearsets.tex,394,3,S14,-3.401,patch,IV-13.57,patch as given,IV-13.57,,
+ch13_planetary-gearsets.tex,395,1,S01,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,410,1,S14,"0.5\,rpm",patch,IV-13.125,patch as given,IV-13.125,,
+ch13_planetary-gearsets.tex,410,2,S14,"0.1\,N\,m",patch,IV-13.126,patch as given,IV-13.126,,
+ch13_planetary-gearsets.tex,412,1,S14,4.1708,patch,IV-13.127,patch as given,IV-13.127,,
+ch13_planetary-gearsets.tex,412,2,S14,2.3397,patch,IV-13.128,patch as given,IV-13.128,,
+ch13_planetary-gearsets.tex,412,3,S14,1.5211,patch,IV-13.129,patch as given,IV-13.129,,
+ch13_planetary-gearsets.tex,413,1,S14,1.1428,patch,IV-13.130,patch as given,IV-13.130,,
+ch13_planetary-gearsets.tex,413,2,S14,0.8672,patch,IV-13.131,patch as given,IV-13.131,,
+ch13_planetary-gearsets.tex,413,3,S14,0.6911,patch,IV-13.132,patch as given,IV-13.132,,
+ch13_planetary-gearsets.tex,413,4,S14,$-3.4025$,patch,IV-13.133,patch as given,IV-13.133,,
+ch13_planetary-gearsets.tex,414,1,S01,6.035,patch,IV-13.136,patch as given,IV-13.136,,
+ch13_planetary-gearsets.tex,415,1,S14,"0.09\,\%",remainder,,"resolved, row added",IV-13.195b,,"no S14 row with this value; row I-3.27 carries it under sheet ""rc"" (not a S14 result)"
+ch13_planetary-gearsets.tex,415,2,S14,"0.13\,\%",patch,IV-13.195,patch as given,IV-13.195,,
+ch13_planetary-gearsets.tex,431,1,S14,-1.96774,patch,IV-13.198,patch as given,IV-13.198,,
+ch13_planetary-gearsets.tex,431,2,S14,1.50820,remainder,IV-13.71,"resolved, same-sheet row by recomputed value",IV-13.71,,"ambiguous: 2 rows carry this value (IV-13.71, IV-13.74) and the section does not separate them"
+ch13_planetary-gearsets.tex,433,1,S14,2.84689,patch,IV-13.68,patch as given,IV-13.68,,
+ch13_planetary-gearsets.tex,435,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,436,1,S01,6.365,patch,IV-13.79,patch as given,IV-13.79,,
+ch13_planetary-gearsets.tex,437,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,452,1,S14,15,patch,IV-13.87,patch as given,IV-13.87,,
+ch13_planetary-gearsets.tex,472,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,473,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,475,1,S14,7,patch,IV-13.182,patch as given,IV-13.182,,
+ch13_planetary-gearsets.tex,488,1,S14,28,patch,IV-13.183,patch as given,IV-13.183,,
+ch13_planetary-gearsets.tex,488,2,S14,18,patch,IV-13.184,patch as given,IV-13.184,,
+ch13_planetary-gearsets.tex,489,1,S14,10,patch,IV-13.188,"patch, row corrected",IV-13.185,,
+ch13_planetary-gearsets.tex,491,1,S14,10,patch,IV-13.185,"patch, row corrected",IV-13.188,,
+ch13_planetary-gearsets.tex,495,1,S01,1.297,patch,IV-13.190,patch as given,IV-13.190,,
+ch13_planetary-gearsets.tex,495,2,S01,1.262,patch,IV-13.189,patch as given,IV-13.189,,
+ch13_planetary-gearsets.tex,534,1,S14,"1058.4\,N\,m",patch,IV-13.84,patch as given,IV-13.84,,
+ch13_planetary-gearsets.tex,534,2,S14,"1059.9\,N\,m",patch,IV-13.137,patch as given,IV-13.137,,
+ch13_planetary-gearsets.tex,535,1,S14,2.65,patch,IV-13.139,patch as given,IV-13.139,,
+ch13_planetary-gearsets.tex,552,1,S14,0.9603,patch,IV-13.96,patch as given,IV-13.96,,
+ch13_planetary-gearsets.tex,552,2,S14,0.93149,patch,IV-13.97,patch as given,IV-13.97,,
+ch13_planetary-gearsets.tex,562,1,S14,0.9864,patch,IV-13.142,patch as given,IV-13.142,,
+ch13_planetary-gearsets.tex,567,1,S14,5.3,remainder,,"resolved, same-sheet row by recomputed value",IV-13.105,,"no S14 row with this value; row III-8.08 carries it under sheet ""S01"" (not a S14 result)"
+ch13_planetary-gearsets.tex,567,2,S14,"8.1\,\%",remainder,,"resolved, same-sheet row by recomputed value",IV-13.106,,"no S14 row with this value; row V-17.77 carries it under sheet ""rc"" (not a S14 result)"
+ch13_planetary-gearsets.tex,568,1,S14,0.91,patch,IV-13.173,patch as given,IV-13.173,,
+ch13_planetary-gearsets.tex,568,2,S14,"1.36\,\%",patch,IV-13.174,patch as given,IV-13.174,,
+ch13_planetary-gearsets.tex,570,1,S14,3.9,remainder,,"resolved, same-sheet row by recomputed value",IV-13.107,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+ch13_planetary-gearsets.tex,570,2,S14,8.9,patch,IV-13.175,patch as given,IV-13.175,,
+ch13_planetary-gearsets.tex,594,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,609,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,609,2,S14,0.0016,patch,IV-13.170,patch as given,IV-13.170,,
+ch13_planetary-gearsets.tex,614,1,S14,0.0003,patch,IV-13.172,patch as given,IV-13.172,,
+ch13_planetary-gearsets.tex,624,1,S14,0.918,patch,IV-13.150,patch as given,IV-13.150,,
+ch13_planetary-gearsets.tex,624,2,S14,0.952,patch,IV-13.160,patch as given,IV-13.160,,
+ch13_planetary-gearsets.tex,624,3,S14,0.034,patch,IV-13.177,patch as given,IV-13.177,,
+ch13_planetary-gearsets.tex,655,1,S15,"2\,N\,m",patch,IV-13.111,patch as given,IV-13.111,,
+ch13_planetary-gearsets.tex,663,1,S13,"10.5\,N\,m",remainder,,"resolved, same-sheet row by recomputed value",IV-13.110,,"no S13 row with this value; row I-T1.1-HD-spread carries it under sheet ""S01"" (not a S13 result)"
+ch13_planetary-gearsets.tex,663,2,S13,"77\,\%",remainder,,"resolved, same-sheet row by recomputed value",IV-13.192,,"no S13 row with this value; row IV-12.70 carries it under sheet ""rc"" (not a S13 result)"
+ch13_planetary-gearsets.tex,672,1,S13,"3\,\%",patch,IV-11.07,"patch, row corrected",IV-13.112,,
+ch13_planetary-gearsets.tex,685,1,S01,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,695,1,S01,7.38,patch,IV-13.194,patch as given,IV-13.194,,
+ch13_planetary-gearsets.tex,711,1,S14,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch13_planetary-gearsets.tex,721,1,S14,5.3,remainder,,"resolved, same-sheet row by recomputed value",IV-13.105,,"no S14 row with this value; row III-8.08 carries it under sheet ""S01"" (not a S14 result)"
+ch13_planetary-gearsets.tex,721,2,S14,"8.1\,\%",remainder,,"resolved, same-sheet row by recomputed value",IV-13.106,,"no S14 row with this value; row V-17.77 carries it under sheet ""rc"" (not a S14 result)"
+ch13_planetary-gearsets.tex,721,3,S14,3.9,remainder,,"resolved, same-sheet row by recomputed value",IV-13.107,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+ch13_planetary-gearsets.tex,721,4,S14,8.9,patch,IV-13.175,patch as given,IV-13.175,,
+ch13_planetary-gearsets.tex,723,1,S14,2.65,patch,IV-13.139,patch as given,IV-13.139,,
+ch14_hydraulic-control-and-the-shift.tex,63,1,S12,"42\,cm$^3$",patch,V-17.100,"patch, row corrected",IV-14.82,,
+ch14_hydraulic-control-and-the-shift.tex,65,1,S15,50,patch,V-17.103,"patch, row corrected",IV-14.83,,
+ch14_hydraulic-control-and-the-shift.tex,65,2,S15,"14\,L/min",patch,V-16.97,"patch, row corrected",IV-14.84,,
+ch14_hydraulic-control-and-the-shift.tex,129,1,S15,"40.6\,dm$^3$/min",patch,IV-14.05,patch as given,IV-14.05,,
+ch14_hydraulic-control-and-the-shift.tex,143,1,S15,"13.5\,cm$^3$/rev",remainder,,"resolved, same-sheet row by recomputed value",IV-14.85,,"no S15 row with this value; row IV-11.38 carries it under sheet ""rc"" (not a S15 result)"
+ch14_hydraulic-control-and-the-shift.tex,145,1,S15,"8.5\,L/min",patch,IV-14.114,patch as given,IV-14.114,,
+ch14_hydraulic-control-and-the-shift.tex,146,1,S15,"40\,\%",remainder,IV-14.117,corrected (printed value moved),IV-14.117,"40.5\,\%","row IV-14.117: recomputed 40.5263 vs printed 40\,\%, -1.30 % (beyond 0.5 %); row status ""deviates"""
+ch14_hydraulic-control-and-the-shift.tex,146,2,S15,"36.7\,cm$^3$/rev",remainder,,"resolved, same-sheet row by recomputed value",IV-14.86,,no recompute row and no matching value in results/S15.json (worked-example number outside the benchmark runs)
+ch14_hydraulic-control-and-the-shift.tex,149,1,S15,"28.5\,L/min",patch,IV-14.113,patch as given,IV-14.113,,
+ch14_hydraulic-control-and-the-shift.tex,150,1,S15,"0.59\,kW",patch,IV-14.128,patch as given,IV-14.128,,
+ch14_hydraulic-control-and-the-shift.tex,151,1,S18,"0.28\,N\,m/bar",remainder,,"resolved, same-sheet row by recomputed value",IV-14.88,,"no S18 row with this value; row IV-11.80 carries it under sheet ""S13"" (not a S18 result)"
+ch14_hydraulic-control-and-the-shift.tex,154,1,S15,"85.5\,L/min",patch,IV-14.120,patch as given,IV-14.120,,
+ch14_hydraulic-control-and-the-shift.tex,154,2,S15,"2.85\,kW",patch,IV-14.124,patch as given,IV-14.124,,
+ch14_hydraulic-control-and-the-shift.tex,155,1,S15,"3.53\,kW",patch,IV-14.125,patch as given,IV-14.125,,
+ch14_hydraulic-control-and-the-shift.tex,247,1,S14,"1058\,N\,m",patch,IV-13.84,patch as given,IV-13.84,,
+ch14_hydraulic-control-and-the-shift.tex,251,1,S12,"94.7\,mm",patch,IV-14.42,patch as given,IV-14.42,,
+ch14_hydraulic-control-and-the-shift.tex,253,1,S12,"22\,400\,N",patch,IV-14.45,patch as given,IV-14.45,,
+ch14_hydraulic-control-and-the-shift.tex,254,1,S12,"1273\,N\,m",patch,IV-14.46,patch as given,IV-14.46,,
+ch14_hydraulic-control-and-the-shift.tex,256,1,S12,1.203,remainder,,"resolved, tag switched S12 -> S12/S14",IV-14.47,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch14_hydraulic-control-and-the-shift.tex,257,1,S15,"0.865\,MPa",patch,IV-14.93,patch as given,IV-14.93,,
+ch14_hydraulic-control-and-the-shift.tex,257,2,S15,"8\,\%",remainder,IV-14.114,"resolved, same-sheet row by recomputed value",IV-14.94,,"row IV-14.114: recomputed 8.51053 vs printed 8\,\%, -6.00 % (beyond 0.5 %); row status ""ok"""
+ch14_hydraulic-control-and-the-shift.tex,258,1,S12,0.083,patch,IV-14.48,patch as given,IV-14.48,,
+ch14_hydraulic-control-and-the-shift.tex,259,1,S12,"1527\,N\,m",remainder,,"resolved, same-sheet row by recomputed value",IV-14.50,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch14_hydraulic-control-and-the-shift.tex,259,2,S12,1.44,patch,IV-14.90,patch as given,IV-14.90,,
+ch14_hydraulic-control-and-the-shift.tex,261,1,S12,"1.17\,MPa",remainder,,"resolved, same-sheet row by recomputed value",IV-14.51,,"no S12 row with this value; row I-1.24bc carries it under sheet ""rc"" (not a S12 result)"
+ch14_hydraulic-control-and-the-shift.tex,263,1,S12,1.46,remainder,,"resolved, same-sheet row by recomputed value",IV-14.52,,"no S12 row with this value; row III-9.08 carries it under sheet ""S09"" (not a S12 result)"
+ch14_hydraulic-control-and-the-shift.tex,267,1,S12,"2545\,N\,m",patch,IV-14.91,patch as given,IV-14.91,,
+ch14_hydraulic-control-and-the-shift.tex,268,1,S12,2.41,patch,IV-14.92,patch as given,IV-14.92,,
+ch14_hydraulic-control-and-the-shift.tex,291,1,S15,"1.05\,L/min",remainder,,"resolved, same-sheet row by recomputed value",IV-14.81,,"no S15 row with this value; row I-1.24ba carries it under sheet ""rc"" (not a S15 result)"
+ch14_hydraulic-control-and-the-shift.tex,315,1,S18,"6\,N\,m",patch,IV-14.15,patch as given,IV-14.15,,
+ch14_hydraulic-control-and-the-shift.tex,317,1,S18,"70\,\%",patch,IV-14.112,patch as given,IV-14.112,,
+ch14_hydraulic-control-and-the-shift.tex,503,1,S15,"0.020\,cm$^3$",patch,IV-14.126,patch as given,IV-14.126,,
+ch14_hydraulic-control-and-the-shift.tex,594,1,S14,"1611\,N\,m",patch,IV-14.53,patch as given,IV-14.53,,
+ch14_hydraulic-control-and-the-shift.tex,595,1,S14,"946\,N\,m",patch,IV-14.54,patch as given,IV-14.54,,
+ch14_hydraulic-control-and-the-shift.tex,596,1,S14,"41\,\%",patch,IV-14.55,patch as given,IV-14.55,,
+ch14_hydraulic-control-and-the-shift.tex,599,1,S14,2014,patch,IV-14.56,patch as given,IV-14.56,,
+ch14_hydraulic-control-and-the-shift.tex,599,2,S14,"1182\,rpm",patch,IV-14.57,patch as given,IV-14.57,,
+ch14_hydraulic-control-and-the-shift.tex,599,3,S14,"87.1\,rad/s",patch,IV-14.58,patch as given,IV-14.58,,
+ch14_hydraulic-control-and-the-shift.tex,600,1,S14,"$-$348.3\,rad/s$^2$",remainder,,"resolved, same-sheet row by recomputed value",IV-14.59,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+ch14_hydraulic-control-and-the-shift.tex,601,1,S14,"158.5\,N\,m",remainder,,"resolved, same-sheet row by recomputed value",IV-14.63,,no recompute row and no matching value in results/S14.json (worked-example number outside the benchmark runs)
+ch14_hydraulic-control-and-the-shift.tex,602,1,S14,"1104\,N\,m",patch,IV-14.95,patch as given,IV-14.95,,
+ch14_hydraulic-control-and-the-shift.tex,602,2,S14,"16.8\,\%",patch,IV-14.96,patch as given,IV-14.96,,
+ch14_hydraulic-control-and-the-shift.tex,607,1,S14,"181\,N\,m",patch,IV-14.98,patch as given,IV-14.98,,
+ch14_hydraulic-control-and-the-shift.tex,607,2,S14,"19.1\,\%",patch,IV-14.99,patch as given,IV-14.99,,
+ch14_hydraulic-control-and-the-shift.tex,766,1,S14,"467\,N\,m",patch,IV-14.101,patch as given,IV-14.101,,
+ch14_hydraulic-control-and-the-shift.tex,769,1,S12,"5080\,J",patch,IV-14.100,patch as given,IV-14.100,,
+ch14_hydraulic-control-and-the-shift.tex,771,1,S14,"697\,rad/s$^2$",patch,IV-14.102,patch as given,IV-14.102,,
+ch14_hydraulic-control-and-the-shift.tex,772,1,S14,"33.5\,\%",patch,IV-14.103,patch as given,IV-14.103,,
+ch14_hydraulic-control-and-the-shift.tex,772,2,S12,"2910\,J",patch,IV-14.104,patch as given,IV-14.104,,
+ch14_hydraulic-control-and-the-shift.tex,773,1,S12,0.57,patch,IV-14.105,patch as given,IV-14.105,,
+ch14_hydraulic-control-and-the-shift.tex,856,1,S14,"16.8\,\%",patch,IV-14.96,patch as given,IV-14.96,,
+ch15_the-dual-clutch-architecture.tex,554,1,S15,"1.14\,cm$^3$",patch,V-15.128,patch as given,V-15.128,,
+ch15_the-dual-clutch-architecture.tex,554,2,S15,"2.7\,\%",patch,V-15.141,patch as given,V-15.141,,
+ch15_the-dual-clutch-architecture.tex,554,3,S15,"1.02\,cm$^3$",patch,V-15.142,patch as given,V-15.142,,
+ch16_the-wet-clutch.tex,101,1,S12,89.21\unit{mm},remainder,,"resolved, same-sheet row by recomputed value",V-16.81,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,101,2,S12,89.00\unit{mm},patch,V-16.99,patch as given,V-16.99,,
+ch16_the-wet-clutch.tex,102,1,S12,"0.24\,\%",remainder,,"resolved, same-sheet row by recomputed value",V-16.82,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,104,1,S12,60.85\unit{mm},remainder,,"resolved, same-sheet row by recomputed value",V-16.83,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,104,2,S12,60.50\unit{mm},patch,V-16.100,patch as given,V-16.100,,
+ch16_the-wet-clutch.tex,104,3,S12,"0.58\,\%",remainder,,"resolved, same-sheet row by recomputed value",V-16.84,,"no S12 row with this value; row I-T2.6-1.0-0.5 carries it under sheet ""S20"" (not a S12 result)"
+ch16_the-wet-clutch.tex,111,1,S12,"5.5\,\%",patch,V-16.10,patch as given,V-16.10,,
+ch16_the-wet-clutch.tex,134,1,S12,6.0\unit{bar},remainder,,"resolved, same-sheet row by recomputed value",V-16.87,,"no S12 row with this value; row I-3.38 carries it under sheet ""rc"" (not a S12 result)"
+ch16_the-wet-clutch.tex,135,1,S12,2.2\unit{bar},remainder,,"resolved, same-sheet row by recomputed value",V-16.88,,"no S12 row with this value; row I-2.22 carries it under sheet ""S20"" (not a S12 result)"
+ch16_the-wet-clutch.tex,165,1,S12,2.68\unit{bar},remainder,,"resolved, same-sheet row by recomputed value",V-16.11,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,166,1,S12,671\unit{N},remainder,,"resolved, same-sheet row by recomputed value",V-16.12,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,166,2,S12,1.34\unit{bar},remainder,,"resolved, same-sheet row by recomputed value",V-16.13,,"no S12 row with this value; row I-T1.1-6T40-5 carries it under sheet ""S01"" (not a S12 result)"
+ch16_the-wet-clutch.tex,167,1,S12,4.13,remainder,,"resolved, same-sheet row by recomputed value",V-16.14,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,186,1,S12,4900\unit{N},patch,V-16.17,patch as given,V-16.17,,
+ch16_the-wet-clutch.tex,187,1,S12,80.94\unit{mm},patch,V-16.05,patch as given,V-16.05,,
+ch16_the-wet-clutch.tex,187,2,S12,"476\unit{N\,m}",patch,V-16.18,patch as given,V-16.18,,
+ch16_the-wet-clutch.tex,188,1,S12,1.36,patch,V-16.19,patch as given,V-16.19,,
+ch16_the-wet-clutch.tex,188,2,S12,"470\unit{N\,m}",remainder,,"resolved, same-sheet row by recomputed value",V-16.21,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,191,1,S12,"397\unit{N\,m}",patch,V-16.94,patch as given,V-16.94,,
+ch16_the-wet-clutch.tex,192,1,S12,1.13,patch,V-16.95,patch as given,V-16.95,,
+ch16_the-wet-clutch.tex,193,1,S15,16.8\unit{bar},patch,V-16.96,patch as given,V-16.96,,
+ch16_the-wet-clutch.tex,193,2,S15,14.5\unit{bar},patch,V-16.97,patch as given,V-16.97,,
+ch16_the-wet-clutch.tex,196,1,S12,"15\,080\unit{mm^2}",remainder,,"resolved, same-sheet row by recomputed value",V-16.125,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,197,1,S12,0.32\unit{MPa},patch,V-16.93,patch as given,V-16.93,,
+ch16_the-wet-clutch.tex,198,1,S12,2.75\unit{bar},patch,V-16.20,patch as given,V-16.20,,
+ch16_the-wet-clutch.tex,201,1,S12,15.1\unit{bar},remainder,,"resolved, same-sheet row by recomputed value",V-16.85,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,201,2,S12,10.2\unit{bar},remainder,,"resolved, same-sheet row by recomputed value",V-16.86,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,202,1,S12,"40\,\%",remainder,V-16.102,"resolved, same-sheet row by recomputed value",V-16.102,,"row V-16.102: recomputed 0.397833 vs printed 40\,\%, +9954.47 % (beyond 0.5 %); row status ""ok"""
+ch16_the-wet-clutch.tex,279,1,S12,,remainder,,valueless tag rewritten,,,"valueless marker: a sentence-level status tag, no number to compare; lane B rewrites the sentence"
+ch16_the-wet-clutch.tex,353,1,S12,"1.4\unit{N\,m}",patch,V-16.113,patch as given,V-16.113,,
+ch16_the-wet-clutch.tex,353,2,S12,"14.2\unit{N\,m}",patch,V-16.114,patch as given,V-16.114,,
+ch16_the-wet-clutch.tex,388,1,S12,1062\unit{rpm},remainder,,"resolved, same-sheet row by recomputed value",V-16.89,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,390,1,S12,"0.294\unit{N\,m}",remainder,,"resolved, same-sheet row by recomputed value",V-16.90,,no recompute row and no matching value in results/S12.json (worked-example number outside the benchmark runs)
+ch16_the-wet-clutch.tex,444,1,S12,"0.709\unit{kg\,m^2}",patch,V-16.47,patch as given,V-16.47,,
+ch16_the-wet-clutch.tex,445,1,S12,"150\,800\unit{mm^2}",patch,V-16.50,patch as given,V-16.50,,
+ch16_the-wet-clutch.tex,448,1,S12,24.3\unit{kJ},patch,V-16.48,patch as given,V-16.48,,
+ch16_the-wet-clutch.tex,449,1,S12,0.161\unit{J/mm^2},patch,V-16.51,patch as given,V-16.51,,
+ch16_the-wet-clutch.tex,451,1,S12,62.2\unit{kJ},patch,V-16.52,patch as given,V-16.52,,
+ch16_the-wet-clutch.tex,452,1,S12,0.413\unit{J/mm^2},patch,V-16.53,patch as given,V-16.53,,
+ch16_the-wet-clutch.tex,452,2,S12,"28\,\%",remainder,V-16.121,corrected (printed value moved),V-16.121,"27.5\,\%","row V-16.121: recomputed 27.4942 vs printed 28\,\%, +1.84 % (beyond 0.5 %); row status ""deviates"""
+ch16_the-wet-clutch.tex,454,1,S12,0.85\unit{s},patch,V-16.119,patch as given,V-16.119,,
+ch16_the-wet-clutch.tex,454,2,S12,0.97\unit{W/mm^2},patch,V-16.120,patch as given,V-16.120,,
+ch16_the-wet-clutch.tex,457,1,S12,1.27\unit{kg},patch,V-16.115,patch as given,V-16.115,,
+ch16_the-wet-clutch.tex,459,1,S12,35\unit{K},patch,V-16.116,patch as given,V-16.116,,
+ch16_the-wet-clutch.tex,459,2,S12,90\unit{K},patch,V-16.117,patch as given,V-16.117,,
+ch16_the-wet-clutch.tex,460,1,S12,"180\,\textdegree C",patch,V-16.118,patch as given,V-16.118,,
+ch16_the-wet-clutch.tex,518,1,S19,810\unit{W},patch,V-16.68,patch as given,V-16.68,,
+ch16_the-wet-clutch.tex,518,2,S19,2.4\unit{kW},patch,V-16.69,patch as given,V-16.69,,
+ch16_the-wet-clutch.tex,519,1,S19,6.2\unit{kW},patch,V-16.71,patch as given,V-16.71,,
+ch16_the-wet-clutch.tex,519,2,S12,628\unit{W},remainder,V-16.70,"resolved, same-sheet row by recomputed value",V-16.70,,"ambiguous: 2 rows carry this value (V-16.70, V-17.92) and the section does not separate them"
+ch16_the-wet-clutch.tex,529,1,S15,7.3\unit{L/min},patch,V-16.122,patch as given,V-16.122,,
+ch17_controlling-the-dual-clutch-shift.tex,200,1,S12,"42\,cm$^3$",patch,V-17.100,patch as given,V-17.100,,
+ch17_controlling-the-dual-clutch-shift.tex,207,1,S12,"105\,cm$^3$/s",patch,V-17.101,patch as given,V-17.101,,
+ch17_controlling-the-dual-clutch-shift.tex,207,2,S12,"6.3\,L/min",patch,V-17.102,patch as given,V-17.102,,
+ch17_controlling-the-dual-clutch-shift.tex,207,3,S15,"50\,L/min",patch,V-17.103,patch as given,V-17.103,,
+ch17_controlling-the-dual-clutch-shift.tex,509,1,S11,"1641\,J",remainder,,"resolved, tag switched S11 -> S12",V-17.85,,no recompute row and no matching value in results/S11.json (worked-example number outside the benchmark runs)
+ch17_controlling-the-dual-clutch-shift.tex,513,1,S12,"7.9\,kW",remainder,,"resolved, same-sheet row by recomputed value",V-17.87,,"no S12 row with this value; row V-17.49 carries it under sheet ""rc"" (not a S12 result)"
+ch17_controlling-the-dual-clutch-shift.tex,547,1,S12,"628\,W",remainder,V-17.92,"resolved, same-sheet row by recomputed value",V-17.92,,"ambiguous: 2 rows carry this value (V-17.92, V-16.70) and the section does not separate them"
+ch17_controlling-the-dual-clutch-shift.tex,664,1,S11,"1641\,J",remainder,,"resolved, tag switched S11 -> S12",V-17.85,,no recompute row and no matching value in results/S11.json (worked-example number outside the benchmark runs)

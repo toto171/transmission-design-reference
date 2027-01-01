@@ -1,0 +1,329 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S19_thermal-balance/schema.json",
+ "title": "S19 Thermal balance — transmission design calculation sheet",
+ "version": "0.1.1",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "P_loss": {
+     "type": "object",
+     "description": "heat generation by source [kW]: mesh, churning, bearings, seals from S18's engine (Imports); clutch heat per event [kJ] (S12); converter heat (S13)"
+    },
+    "P_loss_motinv": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "motor-plus-inverter heat for the motor/inverter node [kW] (S17, round 8 §183); SYNTHETIC (S17 synthetic_loss) until a motor map is held (RULINGS round 12 §278(h))",
+     "x-symbol": "P_loss,mot+inv"
+    },
+    "T_engine_series": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "optional T_engine(t) [(s, °C)] for the cold start; absent: CAL_S19_T_engine, and on a cold start the ambient, so the warm-up time is an upper bound (RULINGS round 12 §278(e))",
+     "x-symbol": "T_engine(t)"
+    },
+    "T_coolant_series": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "optional T_coolant(t) [(s, °C)], the cooler sink on a cold start; absent: ambient (§278(e))",
+     "x-symbol": "T_coolant(t)"
+    },
+    "E_launch": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clutch energy per launch event [kJ], a labelled input (S12 via Imports is v1.1, §278(g))",
+     "x-symbol": "E_event"
+    },
+    "housing": {
+     "type": "object",
+     "description": "A_h [m²], ε [–], masses [kg] (S22); bay share of the area (CAL_S19_bay_fraction)"
+    },
+    "h_ext": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "external convection h(v_air) [W/(m² K)] (CAL_S19_h_ext)",
+     "x-symbol": "h_ext"
+    },
+    "T_amb": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "ambient air temperature [°C] (user)",
+     "x-symbol": "T_amb"
+    },
+    "T_bay": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "engine-bay air temperature [°C] (CAL_S19_T_bay)",
+     "x-symbol": "T_bay"
+    },
+    "v_air": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "airflow speed over the housing [m/s] (user)",
+     "x-symbol": "v_air"
+    },
+    "conduction": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "engine/bell-housing conductance [W/K] (CAL_S19_G_cond) and engine temperature [°C]",
+     "x-symbol": "G_cond"
+    },
+    "oil": {
+     "type": "object",
+     "description": "m_oil [kg], c_p [J/(kg K)], ρ [kg/m³] (S15/S20); ν(T) from S20's engine"
+    },
+    "cooler": {
+     "type": "object",
+     "description": "UA [W/K], oil flow [L/min] (S15), coolant/sink temperature [°C], thermostat temperature [°C] (CAL_S19_thermostat 80 °C: on/off in the transient, a duty factor in the steady state)"
+    },
+    "T_oil_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "permissible sustained oil temperature [°C] (CAL_S19_T_oil_max)",
+     "x-symbol": "T_oil,max"
+    },
+    "missions": {
+     "type": "object",
+     "description": "towing, repeated launches, track, cold start (−7, −30 °C), hot soak (S02)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "T_oil_ss": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "steady-state oil temperature map T_oil,ss(T_in, n, gear, T_amb, v) [°C]",
+     "x-symbol": "T_oil,ss",
+     "x-source": "S19.1 steady state; coupling with S18 step 4",
+     "x-confidence": "High"
+    },
+    "T_transient": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "T_oil(t), T_housing(t), T_clutch(t) on the missions [°C]",
+     "x-symbol": "T(t)",
+     "x-source": "S19.1 backward Euler, 1 s",
+     "x-confidence": "High"
+    },
+    "Q_cooler_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cooler heat rejection required at the worst sustained case [kW] and UA required [W/K]",
+     "x-symbol": "Q_cooler,req",
+     "x-source": "S19.3 inverted",
+     "x-confidence": "High"
+    },
+    "warm_up": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "oil temperature vs time on a cold start [°C vs s], time to 60/80 °C [s] (an upper bound unless T_engine(t), T_coolant(t) are given) and the extra loss energy [kJ]",
+     "x-symbol": "warm-up",
+     "x-source": "S19.1 with S18 and S20 at each step; RULINGS round 12 §278(e)",
+     "x-confidence": "Medium"
+    },
+    "node_temperatures": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "bearing, gear bulk, housing wall [°C]; motor/inverter node SYNTHETIC, not a design value",
+     "x-symbol": "T_node",
+     "x-source": "step 6",
+     "x-confidence": "High"
+    },
+    "radiation_identity": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "converged balance: network radiation against ε σ A (T_h⁴ − T_amb⁴), |q_net/q_T⁴ − 1| [–]",
+     "x-symbol": "q_rad",
+     "x-source": "S19.2; SPEC v0.2.0 §8 (RULINGS round 12 §278(b))",
+     "x-confidence": "High"
+    },
+    "limits": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "margin to T_oil,max and to the clutch limit per mission [K]",
+     "x-symbol": "margin",
+     "x-source": "step 5",
+     "x-confidence": "High"
+    },
+    "fluid_life": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "equivalent hours at 100 °C [h], factor 2^((T − 100)/10) at every T",
+     "x-symbol": "h_100",
+     "x-source": "step 7 (CAL_S19_ageing; §278(f))",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S19_h_ext",
+   "default": {
+    "still": 15.0,
+    "v100kmh": 45.0,
+    "exponent": 0.6
+   },
+   "unit": "W/(m² K); –",
+   "basis": "builder reading; Low: h_ext(v) = 15 + 30 (v/27.78)^0.6 W/m²K, 15 still and 45 at 100 km/h underbody (SPEC §6; RULINGS round 12 §278(c)). At 27.78 m/s the whole h, 45, equals 6.12 v^0.6, inside step 2's 5–8 v^0.6; the forced part alone is 30/27.78^0.6 = 4.08 v^0.6, below that band (§6's 'forced part 6.12' is the whole h: ERRATA 2026-11-08, BACKLOG 299(b))",
+   "fills_with": "thermocoupled vehicle test (oil and housing temperatures vs speed)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_G_int",
+   "default": {
+    "internals_oil": 500.0,
+    "oil_housing": 300.0
+   },
+   "unit": "W/K",
+   "basis": "SPEC §6 (thermal-network literature)",
+   "fills_with": "rig warm-up test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_G_cond",
+   "default": 15.0,
+   "unit": "W/K",
+   "basis": "SPEC §6: 15 W/K to the engine (no basis printed)",
+   "fills_with": "vehicle test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_T_bay",
+   "default": 30.0,
+   "unit": "K above T_amb",
+   "basis": "SPEC §6: T_amb + 30 K, typical",
+   "fills_with": "vehicle test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_T_oil_max",
+   "default": {
+    "sustained": 130.0,
+    "peak": 150.0,
+    "efluid": [
+     110.0,
+     120.0
+    ]
+   },
+   "unit": "°C",
+   "basis": "fluid supplier (ATF/DCTF 130 sustained, 150 peak); e-fluid band: no held source (RULINGS round 8 §183)",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_ageing",
+   "default": {
+    "T_ref": 100.0,
+    "doubling_K": 10.0
+   },
+   "unit": "°C; K",
+   "basis": "oil chemistry rule; Low: factor 2^((T − 100)/10) at every T, 100 °C the reference point and not a cut-off (an hour at 80 °C counts 0.25 h) (SPEC §6, step 7; RULINGS round 12 §278(f))",
+   "fills_with": "fluid analysis",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_bay_fraction",
+   "default": 0.5,
+   "unit": "–",
+   "basis": "builder reading; Low: engine-bay share of the housing area (SPEC §6; RULINGS round 12 §278(d))",
+   "fills_with": "vehicle test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_h_bay",
+   "default": 12.5,
+   "unit": "W/(m² K)",
+   "basis": "builder reading; Low: inside step 2's 10–15 (SPEC §6; RULINGS round 12 §278(d))",
+   "fills_with": "vehicle test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_T_engine",
+   "default": 90.0,
+   "unit": "°C",
+   "basis": "builder reading; Low: lower edge of step 2's 90–110 °C (SPEC §6; RULINGS round 12 §278(d))",
+   "fills_with": "vehicle test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_G_clutch",
+   "default": 150.0,
+   "unit": "W/K",
+   "basis": "builder reading; Low: clutch→oil (SPEC §6; RULINGS round 12 §278(d))",
+   "fills_with": "rig test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_motor_node",
+   "default": {
+    "G_motor_oil": 100.0,
+    "C_motor": 9600.0
+   },
+   "unit": "W/K; J/K",
+   "basis": "builder reading; Low: motor→oil 100 W/K, motor capacity 9,600 J/K; motor-node temperatures are not design values until a motor map is held (S17 CAL_S17_motor_loss_map) (SPEC §6; RULINGS round 12 §278(d)(h))",
+   "fills_with": "motor rig thermal test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_thermostat",
+   "default": 80.0,
+   "unit": "°C",
+   "basis": "step 3: cooler active above 80 °C; on/off in the transient, a duty factor in the steady state (SPEC §6; RULINGS round 12 §278(d)(i))",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S19_c_p",
+   "default": {
+    "oil": 2000.0,
+    "steel": 480.0,
+    "Al": 900.0
+   },
+   "unit": "J/(kg K)",
+   "basis": "§3 typicals: Al 900, steel 480, oil about 2,000 J/kg K (SPEC §6; RULINGS round 12 §278(d)); the case's oil c_p and ρ are S15's fluid stand-in",
+   "fills_with": "—",
+   "added_by_builder": false
+  }
+ ]
+}

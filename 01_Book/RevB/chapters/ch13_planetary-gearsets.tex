@@ -1,0 +1,795 @@
+% Chapter 13 -- Planetary gearsets
+% Rebuilt from Revision A Part II chapter 6 (raw text lines 1685-2992).
+% Evidence: partIV brief ch13 (2026-11-02); agent script tools/partIV_checks/ch13_recompute.py (rows IV-13.01 to
+% IV-13.117); lane-B book rows tools/partIV_checks/ch13_bookrows.py (rows IV-13.120 to IV-13.194).
+\chapter{Planetary gearsets}
+\label{ch:planetary}
+
+A planetary set changes ratio without disengaging a single gear. Its sun, carrier and ring are permanently in mesh;
+what changes is which member is driven, which is held and which is taken off. The elements that do the holding are
+friction clutches and brakes, and a friction element can be brought up to capacity while it slips. One element
+takes over the torque as another lets it go, and the torque path to the wheels never opens. That is the property a
+layshaft gearbox lacks (Chapter~\ref{ch:mtlayout}) and the reason a torque-converter automatic is built from
+planetary sets.
+
+This chapter starts with the one constraint that governs a single set, turns it into the lever picture that makes
+compound sets readable, and builds the Ravigneaux and the Lepelletier six-speed from it. It then runs the method
+backwards: given a published ratio table, recover the tooth ratios, and check them against tooth counts where the
+counts are published. The last third covers the engagement table, which decides how hard each shift is, and the
+torque and efficiency of each gear. Sheet \sheet{S14} (planetary synthesis) implements all of it; this chapter
+says where it agrees with the sources and where it does not.
+
+\emph{Notation in this chapter.} A set has a sun (s), a ring (r) and a carrier (c) with tooth counts $z_s$, $z_r$
+and planet tooth count $z_p$; the number of planets is $n_p$ (Revision~A's $N$). Speeds are $\omega$ (rad/s) or $n$
+(rpm) and $T$ is the external torque on a member; without losses the three torques on a set sum to zero. The
+\emph{basic ratio} (also called the standing or fixed-carrier ratio) is $i_0 = \omega_s/\omega_r$ with the carrier
+held. It is signed: $i_0 = -z_r/z_s$ for a single-star set, as \sheet{S14} writes it, and $i_0 = +z_r/z_s$ for a
+double-star path, in which two planets mesh with each other between sun and ring. Revision~A and the papers it
+follows write a positive $\alpha = z_r/z_s$; this book uses $i_0$ throughout, because $\alpha$ is the pressure
+angle (Chapter~\ref{ch:gearrating}) and Revision~A had used $\alpha_1$ for three different quantities in this one
+chapter. In a train the sets are numbered, $i_{0,1}$, $i_{0,2}$, $i_{0,3}$, and $|i_{0,j}|$ is the tooth ratio the
+sources call $\alpha_j$. The fixed reduction of a Lepelletier front set is $i_{\mathrm{fr}}$ (Revision~A's $k$, which
+in this book is the gear index); the bare Ravigneaux ratios are $i_{\mathrm{Rav},n}$; gear ratios are $i_1$ to
+$i_6$ and $i_R$, and the step between gears is $\varphi_{k,k+1} = i_k/i_{k+1}$ as in Chapter~\ref{ch:purpose}. Mesh
+efficiencies are $\eta_w$ (external) and $\eta_n$ (internal) after the source; \sheet{S14} holds them as one
+calibration pair. A set's efficiency is $\eta_{d,j}$ and the sensitivity sign is $s_j$ (the source's $y_j$; $y$ is
+shaft deflection in this book). Mobility is $F_{\mathrm{mob}}$, so that $F$ stays a force, and the satellite angle
+of the Ravigneaux synthesis is $\psi_{\mathrm{sat}}$ (the source's $\alpha_1$).
+
+\section{The simple set}
+\label{sec:plnsimple}
+
+Each planet meshes externally with the sun and internally with the ring. Its own tooth count does not enter the
+ratio, because a planet is an idler; it is fixed by coaxiality, $z_p = (z_r - z_s)/2$ for a standard set. The
+kinematic constraint is one equation in three speeds, the Willis equation:
+\begin{equation}
+\omega_s - i_0\,\omega_r - (1 - i_0)\,\omega_c = 0, \qquad
+i_0 = -\frac{z_r}{z_s}\ \text{(single star)}, \quad i_0 = +\frac{z_r}{z_s}\ \text{(double star)}
+\sheq{S14.1}
+\label{eq:plnwillis}
+\end{equation}
+For a single-star set this is $z_s\omega_s + z_r\omega_r = (z_s + z_r)\,\omega_c$
+\src{Liao 2006}{eq.~15, p.5}, and \sheet{S14} writes it as $\omega_s + (z_r/z_s)\,\omega_r - (1 + z_r/z_s)\,\omega_c = 0$.
+Read it as a weighted average: the carrier turns at the tooth-weighted mean of the sun and ring speeds. That
+reading is the lever of \S\ref{sec:plnlever}.
+
+Holding one member gives the three uses of a single-star set:
+\begin{itemize}
+\item \emph{Ring held}: $\omega_s/\omega_c = 1 - i_0 = 1 + z_r/z_s$, the largest reduction one set can give,
+3.0\,\rc{IV-13.02} at $z_r/z_s = 2$.
+\item \emph{Sun held}: $\omega_r/\omega_c = 1 - 1/i_0 = 1 + z_s/z_r$, 1.5\,\rc{IV-13.01} at $z_r/z_s = 2$. Driven from
+the ring it is a reduction; driven from the carrier it is an overdrive. \sheet{S14} uses the same expression for the
+Lenco-type set of drag-racing gearboxes (step~5).
+\item \emph{Carrier held}: $\omega_r/\omega_s = 1/i_0 = -z_s/z_r$. The output reverses, with no extra gear pair.
+\end{itemize}
+Locking any two members together makes all three turn as one: direct drive, ratio one, with no relative motion in
+any mesh. In that gear the set loses only what its bearings and the oil cost.
+
+\begin{keyidea}{One set, four outputs}
+A single planetary set gives a reduction, an overdrive, a reverse and a direct drive, chosen only by which member is
+held and which two are driven or locked. Nothing engages or disengages; the teeth stay in mesh.
+\end{keyidea}
+
+\emph{Torque split.} Without losses, power balance and \eqref{eq:plnwillis} fix the member torques:
+\begin{equation}
+T_s : T_r : T_c = 1 : -i_0 : (i_0 - 1)
+\sheq{S14.1}
+\label{eq:plntorque}
+\end{equation}
+For a single-star set that is $1 : z_r/z_s : -(1 + z_r/z_s)$ \src{Xue and Li 2023}{eq.~5, p.6}, the form \sheet{S14}
+prints; for a double-star set, $1 : -z_r/z_s : (z_r/z_s - 1)$ \src{Xue and Li 2023}{eq.~6, p.6}. The signed basic
+ratio covers both with one expression, and \sheet{S14} reproduces both source equations exactly (row IV-13.120). In a single-star set the carrier carries the largest torque
+and opposes the other two: with $z_r/z_s = 2$ and 300\,N\,m on the sun it carries 900\,N\,m\,\rc{IV-13.03}. That
+torque is shared among $n_p$ planet pins, unequally in practice; \sheet{S14} carries the sharing as a factor of 1.0
+to 1.25 by planet count \calib{S14}{CAL_S14_Kgamma} when it rates the meshes and pins (Chapter~\ref{ch:gearrating},
+Chapter~\ref{ch:shafts}).
+
+\subsection{Degrees of freedom}
+\label{sec:plnmobility}
+
+A single set has three member speeds and one constraint, so two degrees of freedom: one input and one held member
+define a ratio. For a compound train the count tells you how many shift elements must be applied in every gear,
+which is why it comes before any ratio. \sheet{S14} (step~3) counts it as the number of member speeds less the rank
+of the constraint matrix,
+\begin{equation}
+F_{\mathrm{mob}} = N_\omega - \operatorname{rank}(\mathbf{A}),
+\label{eq:plnmob}
+\end{equation}
+where the rows of $\mathbf{A}$ are the Willis equations of the sets and the permanent connections between members.
+The Lepelletier six-speed of \S\ref{sec:plnlep}, written as its source writes it, has nine member speeds, three
+Willis rows and three connection rows (front sun grounded, ring and carrier common to the two Ravigneaux paths)
+\src{Xue and Li 2023}{p.12}: $F_{\mathrm{mob}} = 9 - 6 = 3$. One degree is taken by the input, so two shift elements
+must be applied in every gear.
+
+\begin{conflict}{how many degrees of freedom has a Lepelletier train?}
+Revision~A gave two counting formulas, the planar Gr\"ubler--Kutzbach count $F = 3(N - 1) - 2R - G$ and Davies' count
+$F_N = d(n - j - 1) + \sum f_i$ \src{Cazangi and Martins 2007}{eq.~1}, and said both give 3 for the Lepelletier.
+They do not. With the paper's own network of ten links and seventeen one-freedom joints (eleven revolute, six gear
+pairs) \src{Cazangi and Martins 2007}{p.8}, Davies' count gives 1 \rc{IV-13.94} and the planar count $-1$ \rc{IV-13.95}. The paper reaches 3 by the rank of its
+network matrix: seventeen freedoms less a rank of fourteen \src{Cazangi and Martins 2007}{p.8}. The counting
+formula assumes that the eight independent loops each impose $d = 2$ independent constraints, sixteen in all; two
+of them are redundant, and only the rank shows it. On the Ravigneaux both counts give the right answer, 2
+(\rc{IV-13.92}, \rc{IV-13.93}), which is no evidence that they will on a larger train. \sheet{S14} adopts the
+rank, as \eqref{eq:plnmob} does, and so does this book.
+\end{conflict}
+
+\section{The lever analogy}
+\label{sec:plnlever}
+
+A weighted average of two numbers is what a straight line gives at an intermediate point. The lever analogy draws
+each set as a vertical bar with three nodes; any straight line across it is an admissible speed state, with the
+horizontal offset of each node proportional to its speed. The rules:
+\begin{enumerate}
+\item The node order is ring, carrier, sun. The carrier is never at an end, because by \eqref{eq:plnwillis} its speed
+lies between the other two.
+\item The ring-to-carrier spacing is proportional to $z_s$ and the carrier-to-sun spacing to $z_r$. The subscripts
+cross. \sheet{S14} (step~2) uses the same rule.
+\item A held member is a node pinned at zero speed; the lever pivots about it.
+\item Torques are forces at the nodes, and the lever is in moment equilibrium about any point.
+\end{enumerate}
+With $z_s = 33$ and $z_r = 65$ \src{Liao 2006}{Fig.~5, pp.6--7} the spacings are 33 and 65 units. Hold the ring and
+drive the sun, and the carrier moves $33/(33 + 65) = 0.337$ \rc{IV-13.04} times as far as the sun: a ratio of
+$1 + 65/33 = 2.970$ \rc{IV-13.05}, the ring-held reduction of \S\ref{sec:plnsimple} read off a picture.
+
+\begin{keyidea}{Speed and torque on one drawing}
+For a single set the lever says nothing the Willis equation does not. For a compound set of four or five nodes it
+replaces a linear system with a picture and shows the torque at each node with the speed. A ratio that looks fine in
+a table but puts a large force on one node is obvious on the lever.
+\end{keyidea}
+
+\emph{Two sets, one lever.} Two sets joined by two pairs of members reduce to one four-node lever. Draw each set to
+its own scale; rescale one so that the distance between its two shared nodes equals the distance between the
+matching nodes of the other (only ratios of spacings matter); superimpose, merging the shared nodes. In Liao's
+example the first set has $z_r = 65$, $z_s = 33$ and the second $z_r = 55$, $z_s = 21$, with sun~1 tied to sun~2
+\src{Liao 2006}{Fig.~5(a), p.6}. The second lever is scaled by $65/76$, so that its 21 and 55 become
+$65 \times 21/76 = 17.96$ \rc{IV-13.06} and $65 \times 55/76 = 47.04$ \rc{IV-13.07}; the paper rounds them to 18 and 47
+and reads the merged lever as spacings 33, 18 and 47 from ring~1 \src{Liao 2006}{Fig.~5(c), p.7}. Every ratio of the
+compound set can then be read by pinning one node and driving another. The arithmetic is trivial. Matching the
+shared spacing before superimposing is the step that must not be skipped.
+
+\section{Compound sets}
+\label{sec:plncompound}
+
+One set gives only two useful forward reductions, so production automatics combine two or more. Two combinations
+dominate.
+
+\emph{The Simpson set} is two simple sets on one long common sun. It gives three forward speeds and a reverse from two
+sets and few elements. Because the sun is shared, so is a tooth count: the two sets' ratios cannot be chosen
+independently.
+
+\emph{The Ravigneaux set} has two suns of different size, a short and a long planet, one ring and one carrier holding
+both planets. The short planet meshes with the small sun and with the long planet; the long planet meshes with the
+large sun and with the ring. The large sun reaches the ring through one planet, a single-star path with
+$i_{0,2} = -z_r/z_{s,\mathrm{large}}$; the small sun reaches it through two, a double-star path with
+$i_{0,3} = +z_r/z_{s,\mathrm{small}}$. The result is a four-node set (two suns, carrier, ring) with two degrees of
+freedom in about the axial length of one simple set. With the ring as output the bare Ravigneaux gives
+\begin{equation}
+\begin{aligned}
+i_{\mathrm{Rav},1} &= i_{0,3} & &\text{small sun in, carrier held}\\
+i_{\mathrm{Rav},2} &= \frac{i_{0,3} - i_{0,2}}{1 - i_{0,2}} & &\text{small sun in, large sun held}\\
+i_{\mathrm{Rav},3} &= 1 & &\text{any two members locked}\\
+i_{\mathrm{Rav},4} &= \frac{i_{0,2}}{i_{0,2} - 1} & &\text{carrier in, large sun held}\\
+i_{\mathrm{Rav},R} &= i_{0,2} & &\text{large sun in, carrier held}
+\end{aligned}
+\label{eq:plnrav}
+\end{equation}
+These are Revision~A's equations~6.9 to~6.13 in the signed ratios. Four forward ratios and a reverse come from four
+nodes: a first gear equal to the small-sun ratio alone, a direct drive, an overdrive below one, and a reverse whose
+magnitude is the large-sun tooth ratio. The Borg-Warner M85 runs 2.393, 1.45, 1, 0.677 and $-2.094$
+\src{Cukic 2026}{Table~1, p.4}. Check it: $i_{0,2} = -2.094$ gives $i_{\mathrm{Rav},4} = 2.094/3.094 = 0.677$
+\rc{IV-13.08}, and $i_{\mathrm{Rav},2} = (2.393 + 2.094)/3.094 = 1.450$ \rc{IV-13.09}. The tooth ratios can be read back
+from the ratios, which is the method of \S\ref{sec:plnfit}.
+
+\emph{Double-star sets in the specification (corrected 2026-11-02).} When this chapter was drafted, \sheet{S14} step~1 gave
+the Willis equation and torque split of a single-star set only, \sheq{S14.3} gave one assembly condition, $(z_s + z_r)
+\bmod n_p = 0$, and NOTATION had no basic ratio. The small-sun path of every Ravigneaux, and so of every Lepelletier, is
+double-star \src{Xue and Li 2023}{eq.~6, p.6}. \sheet{S14} v0.2 adopted the signed $i_0$ (now also a NOTATION row), the
+double-star relations, the two Ravigneaux assembly conditions and the planet--planet clearance
+\src{Cukic 2026}{eqs.~14--16, p.7; eqs.~19--20}, which is how this chapter has used them throughout. For the
+double-star coaxiality, use the triangle closure of the three centre distances at the satellite angle,
+the short-planet condition in \eqref{eq:plnsynth} from \src{Cukic 2026}{eq.~8}. A linear sum $z_r = z_s + 2z_{p1} + 2z_{p2}$ holds only if sun, both planets
+and ring lie on one line, which they never do in a double-star set: on the first row of the source's Table~3,
+$26 + 38 + 40 = 104$ against $z_r = 80$. \sheet{S14} v0.3 replaced such a line with the triangle closure.
+
+\subsection{Tooth-number synthesis}
+\label{sec:plnsynthesis}
+
+Getting the ratios is the easy half. The hard half is integer tooth counts that are coaxial, free of interference,
+assemblable with the planets equally spaced, and leave the planets clear of each other. For a Ravigneaux with small
+sun $z_1$, short planet $z_2$, long planet $z_3$, large sun $z_4$ and ring $z_5$ (the source's labels) and $n_p$ planet
+pairs, the conditions are \src{Cukic 2026}{eqs.~4, 8, 12--13, 19--20}:
+\begin{align}
+&\text{coaxiality:} & z_3 &= \tfrac12 (z_5 - z_4) \\
+&\text{short planet:} & z_2 &= \operatorname{INT}\left\{\tfrac12\left[\sqrt{(z_1 - z_3)^2 + \frac{2\left[(z_3 + z_4)^2 - (z_1 - z_3)^2\right]}{1 + \cos\psi_{\mathrm{sat}}}} - (z_1 + z_3)\right]\right\}
+\label{eq:plnsynth}\\
+&\text{adjacency:} & n_p &< \frac{\pi}{\arcsin\dfrac{z_2 + 2}{z_1 + z_2}}, \qquad n_p < \frac{\pi}{\arcsin\dfrac{z_3 + 2}{z_3 + z_4}} \\
+&\text{interference:} & z_4 &> z_1 + 4 \\
+&\text{assembly:} & &\frac{z_5 - z_1}{n_p} \in \mathbb{Z}, \qquad \frac{z_4 + z_5}{n_p} \in \mathbb{Z}
+\end{align}
+plus the planet-to-planet clearance of the paper's equations~14 to~16. Coaxiality and adjacency are the
+\sheq{S14.3} conditions $z_r = z_s + 2z_p$ and $(z_s + z_p)\sin(\pi/n_p) > z_p + 2h_a^*$ at $h_a^* = 1$. The
+satellite angle $\psi_{\mathrm{sat}}$ is the angle the source uses to place the outer satellite, a geometric choice
+between 90 and 120\textdegree{} \src{Cukic 2026}{}, and 90\textdegree{} in the paper's first result \src{Cukic 2026}{Table~3, p.9}. The assembly conditions are the ones that bite: they say
+that after the carrier turns by $2\pi/n_p$ the teeth still line up. Violate them and the last planet will not go in.
+
+\begin{workedexample}{a Ravigneaux with a reverse of exactly $-2$ (\sheet{S14})}
+\textbf{Given.} The first row of the synthesis paper's results: $z_1 = 26$, $z_4 = 40$, $z_5 = 80$, three planet pairs,
+satellite angle 90\textdegree{} \src{Cukic 2026}{Table~3, p.9}.
+
+\textbf{Coaxiality.} $z_3 = (80 - 40)/2 = 20\,\rc{IV-13.14}$.
+
+\textbf{Interference.} $z_4 = 40 > z_1 + 4 = 30$.
+
+\textbf{Assembly.} $(80 - 26)/3 = 18\,\rc{IV-13.15}$ and $120/3 = 40\,\rc{IV-13.16}$, both integers.
+
+\textbf{Short planet} by \eqref{eq:plnsynth} at $\psi_{\mathrm{sat}} = 90$\textdegree: $z_2 = 19\,\rc{IV-13.18}$, as the
+paper's table prints.
+
+\textbf{Adjacency.} $n_p < 6.47\,\rc{IV-13.180}$ and $n_p < 8.37\,\rc{IV-13.181}$; three pairs pass.
+
+\textbf{Ratios.} $i_{0,2} = -80/40 = -2$ and $i_{0,3} = 80/26 = 3.0769\,\rc{IV-13.19}$. By \eqref{eq:plnrav}:
+$i_{\mathrm{Rav},2} = (3.0769 + 2)/3 = 1.692\,\rc{IV-13.20}$, $i_{\mathrm{Rav},4} = 2/3 = 0.667\,\rc{IV-13.21}$, and the set runs
+3.077, 1.692, 1, 0.667 and $-2$: a usable four-speed from five integers.
+
+\textbf{Reading.} The short planet is the one free choice the other conditions leave, and \eqref{eq:plnsynth} ties it to
+the satellite angle. The paper's results table lists short planets of 14 to 19 teeth \src{Cukic 2026}{Table~3, p.9}.
+\end{workedexample}
+
+\section{The Lepelletier six-speed}
+\label{sec:plnlep}
+
+A Ravigneaux four-speed can be turned into a six-speed with one more simple set and no more shift elements. That is
+Lepelletier's layout (US 5,106,352, cited by \src{Cazangi and Martins 2007}{}; the patent is not held):
+\begin{itemize}
+\item a front simple set with its sun grounded and its ring driven by the turbine, so that its carrier turns at a
+fixed fraction of turbine speed, a reduction $i_{\mathrm{fr}} = 1 - 1/i_{0,1} = 1 + z_{s1}/z_{r1}$;
+\item a Ravigneaux behind it with the ring as output;
+\item five shift elements, three rotating clutches and two brakes, which decide which of the two input speeds,
+turbine and reduced, reaches which Ravigneaux node.
+\end{itemize}
+Table~\ref{tab:plnelements} gives the elements with the names GM uses on its 6L family and ZF on the 6HP26. Each
+name lists the gears in which that element is applied.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The five shift elements of the Lepelletier six-speed. GM names \src{Sonnax 6L valve body layout}{p.1}; ZF
+names, connections and engagement for the 6HP26 \src{Xue and Li 2023}{Table~2, p.10; p.12}. Revision~A gives the same
+assignment for the GM 6L family.}
+\label{tab:plnelements}
+\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Element & GM name & ZF name & Applied in & Connects\\
+\midrule
+C1 & 1-2-3-4 clutch & C1,2,3,4 & 1, 2, 3, 4 & front carrier (reduced speed) to small sun\\
+C2 & 4-5-6 clutch & C4,5,6 & 4, 5, 6 & input (turbine speed) to Ravigneaux carrier\\
+C3 & 3-5-reverse clutch & C3,5,R & 3, 5, R & front carrier (reduced speed) to large sun\\
+B1 & 2-6 brake & B2,6 & 2, 6 & large sun to case\\
+B2 & low/reverse brake & B1,R & 1, R & Ravigneaux carrier to case\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why seven gears, and not ten}
+
+The train has three degrees of freedom (\S\ref{sec:plnmobility}); the input takes one, so exactly two elements are
+applied in every gear. Five elements give $\binom{5}{2} = 10\,\rc{IV-13.22}$ pairs. Three of them do not give a gear
+\src{Cazangi and Martins 2007}{Table~4, p.8}:
+\begin{itemize}
+\item C2 + B2 drives the Ravigneaux carrier from the input and grounds it at once. The transmission is a brake.
+\item C3 + B1 drives the large sun at reduced speed and grounds it at once; the front set, whose sun is already
+grounded, would have to stop with the input turning.
+\item B1 + B2 grounds the large sun and the carrier. The output is locked; the input turns only the front set,
+whose carrier is connected to nothing.
+\end{itemize}
+That leaves 7\,\rc{IV-13.122}: six forward gears and a reverse. \sheet{S14} (step~4) finds the same split without being
+told: of the ten pairs, seven give a finite ratio (row IV-13.122), C2 + B2 and C3 + B1 make the
+kinematic system singular (IV-13.123), and B1 + B2 gives a regular system with the output at zero speed (IV-13.124).
+The enumeration is one of \sheet{S14}'s acceptance cases for step~4 on a two-element-per-gear train (v0.2), alongside
+the eight-speed case of \S\ref{sec:plnshift}.
+
+\begin{keyidea}{The Lepelletier bargain}
+One simple set, three gears and no extra shift element turn a Ravigneaux four-speed into a six-speed by supplying a
+second input speed. The number of gears comes from combinatorics, ten pairs less three contradictions; their values
+come from three tooth ratios. The two are independent, and confusing them is the commonest error in reading a ratio
+table.
+\end{keyidea}
+
+\subsection{The closed-form ratios}
+
+Solving \eqref{eq:plnwillis} for each of the seven pairs gives
+\begin{equation}
+\begin{gathered}
+i_1 = i_{\mathrm{fr}}\, i_{0,3}, \qquad
+i_2 = i_{\mathrm{fr}}\, \frac{i_{0,3} - i_{0,2}}{1 - i_{0,2}}, \qquad
+i_3 = i_{\mathrm{fr}}, \qquad
+i_4 = \frac{i_{\mathrm{fr}}\, i_{0,3}}{i_{\mathrm{fr}}\, i_{0,3} - i_{\mathrm{fr}} + 1}, \\
+i_5 = \frac{i_{\mathrm{fr}}\, i_{0,2}}{i_{\mathrm{fr}}\, i_{0,2} - i_{\mathrm{fr}} + 1}, \qquad
+i_6 = \frac{i_{0,2}}{i_{0,2} - 1}, \qquad
+i_R = i_{\mathrm{fr}}\, i_{0,2}, \qquad i_{\mathrm{fr}} = 1 - \frac{1}{i_{0,1}}
+\end{gathered}
+\label{eq:plnlep}
+\end{equation}
+These are the source's closed forms \src{Xue and Li 2023}{Table~3, p.10} rewritten in the signed ratios; the two agree
+to rounding error on all three gearsets of this chapter (row IV-13.121). Three things show in them. Third gear is the
+front reduction and nothing else: C1 and C3 drive both suns at the same speed and lock the Ravigneaux solid. Sixth
+gear contains no front set: C2 feeds turbine speed straight to the carrier. Fourth and fifth are the same function,
+$i_{\mathrm{fr}}\,x/(i_{\mathrm{fr}}\,x - i_{\mathrm{fr}} + 1)$, of the small-sun ratio and of the large-sun ratio. They
+are the only gears in which power reaches the Ravigneaux by two routes at once: reduced speed on a sun, turbine
+speed on the carrier.
+
+\subsection{The front-reduction decomposition}
+\label{sec:plndecomp}
+
+Divide the Lepelletier ratios \eqref{eq:plnlep} by $i_{\mathrm{fr}}$ and compare them with the bare Ravigneaux
+\eqref{eq:plnrav}:
+\begin{equation}
+\frac{i_1}{i_{\mathrm{fr}}} = i_{\mathrm{Rav},1}, \qquad \frac{i_2}{i_{\mathrm{fr}}} = i_{\mathrm{Rav},2}, \qquad
+\frac{i_3}{i_{\mathrm{fr}}} = i_{\mathrm{Rav},3} = 1, \qquad \frac{i_R}{i_{\mathrm{fr}}} = i_{\mathrm{Rav},R}, \qquad
+i_6 = i_{\mathrm{Rav},4}.
+\label{eq:plndecomp}
+\end{equation}
+Gears 1, 2, 3 and reverse are the bare four-speed geared down by the front reduction. Gear 6 is the four-speed's
+overdrive taken directly. Only gears 4 and 5 are new, and they need two input speeds at once, which a bare Ravigneaux
+cannot have.
+
+\begin{keyidea}{What Lepelletier bought}
+A Lepelletier six-speed is a Ravigneaux four-speed geared down by a fixed front reduction, plus its own top gear taken
+directly, plus two two-path gears that fill the gap between them. Four of the six gears are old gears in new clothes;
+two are new.
+\end{keyidea}
+
+\section{Reading a ratio table backwards}
+\label{sec:plnfit}
+
+Three tooth ratios, seven gear ratios: the system is overdetermined, which is what makes the exercise worth doing.
+Fit on three ratios, then check on the other four. The decomposition \eqref{eq:plndecomp} picks the three. Dividing
+gear 1 or reverse by third gear cancels the front set and leaves a pure Ravigneaux quantity:
+\begin{equation}
+i_{0,1} = \frac{1}{1 - i_3}, \qquad i_{0,2} = \frac{i_R}{i_3}, \qquad i_{0,3} = \frac{i_1}{i_3}
+\label{eq:plnfiteq}
+\end{equation}
+and, if reverse is not given, $i_{0,2} = i_6/(i_6 - 1)$. \sheet{S14} accepts a set of tooth counts when every ratio is
+within 1\,\% \calib{S14}{CAL_S14_ratio_tol} of its target.
+
+\begin{workedexample}{the tooth ratios of a GM 6L ratio set (\sheet{S14})}
+\textbf{Given.} Revision~A used the ratio set 4.027, 2.364, 1.532, 1.152, 0.852, 0.667 and $-3.064$ for the GM 6L45 to
+6L90 family and called it published everywhere \nosrc. No document in the library prints it, and the one held
+document that names the family's elements gives no ratios \src{Sonnax 6L valve body layout}{p.1}. Read the example as a
+demonstration of the method on a plausible set, not as GM data.
+
+\textbf{Fit} by \eqref{eq:plnfiteq}: $i_{0,1} = 1/(1 - 1.532) = -1.87970\,\rc{IV-13.196}$,
+$i_{0,2} = -3.064/1.532 = -2.00000\,\rc{IV-13.197}$, $i_{0,3} = 4.027/1.532 = 2.62859\,\rc{IV-13.26}$. A front-set tooth
+ratio of 1.880 could be 62/33 \rc{IV-13.52} (1.879) or 79/42 \rc{IV-13.53} (1.881); the fit cannot tell which, if
+either.
+
+\textbf{Check} by \eqref{eq:plnlep} on the four ratios not used: $i_2 = 2.3637\,\rc{IV-13.43}$, $i_4 = 1.1522\,\rc{IV-13.30}$,
+$i_5 = 0.8521\,\rc{IV-13.31}$, $i_6 = 0.6667\,\rc{IV-13.32}$ against 2.364, 1.152, 0.852 and 0.667, within 0.05\,\% \rc{IV-13.39},
+finer than the table's rounding. The set is a Lepelletier.
+
+\textbf{Decomposition.} The bare Ravigneaux gives $2.6286$, $(2.6286 + 2)/3 = 1.5429\,\rc{IV-13.41}$, 1, $2/3 = 0.6667$ and
+$-2$. Times $i_{\mathrm{fr}} = 1.532$ the first, second, third and reverse become 4.0270\,\rc{IV-13.42},
+2.3637\,\rc{IV-13.43}, 1.5320 and $-3.0640$\,\rc{IV-13.44}; the fourth, 0.6667, is $i_6$ as it stands. The bare four-speed had a
+step of 1.50\,\rc{IV-13.45} between 1 and 0.6667, and gears 4 and 5 land inside it.
+
+\textbf{Reading.} Spread 6.04\,\rc{IV-13.136} and steps 1.704\,\rc{IV-13.47}, 1.543\,\rc{IV-13.48}, 1.330\,\rc{IV-13.49},
+1.352\,\rc{IV-13.50}, 1.278\,\rc{IV-13.51}. The 4--5 step is larger than the 3--4 step. If the table is right, the large-sun
+ratio is exactly 2, a clean choice for the designers and the cause of the inversion (next paragraph).
+\end{workedexample}
+
+\emph{What the fit tells you that the table does not.} Gears 4 and 5 are not free. Once the three tooth ratios place
+gears 1, 2, 3, 6 and reverse, the two-path gears land where \eqref{eq:plnlep} puts them. In the set above that produces
+a 4--5 step larger than the 3--4 step, and a first step of 1.704, above the 1.1 to 1.7 band. \sheet{S01}'s progression
+check (\sheq{S01.6}, and the specification's \S7 rules) flags both: a step outside the band, and a step larger than
+the one below it (Chapter~\ref{ch:purpose}, \S\ref{sec:progression}). Neither can be calibrated away.
+
+\begin{keyidea}{The constraint you cannot calibrate away}
+In a Lepelletier six-speed you have three tooth ratios and seven ratios to place. Five of them you can aim at; the two
+two-path gears fall out. If the step pattern is unacceptable, the only remedies are to change the Ravigneaux ratios,
+which moves the five you had placed, or to change the architecture.
+\end{keyidea}
+
+\emph{The ZF 6HP26.} The same fit on the three ratios of the 6HP26 in the graph-theory paper, $i_1 = 4.167$,
+$i_3 = 1.521$ and $i_6 = 0.691$ \src{Xue and Li 2023}{Table~4, p.12}, gives $|i_{0,1}| = 1.9194\,\rc{IV-13.54}$,
+$|i_{0,2}| = 0.691/(1 - 0.691) = 2.2362\,\rc{IV-13.55}$ and $|i_{0,3}| = 4.167/1.521 = 2.7396\,\rc{IV-13.56}$, and predicts
+$i_4 = 1.1429\,\rc{IV-13.58}$, $i_5 = 0.8672\,\rc{IV-13.131}$ and $i_R = -3.401\,\rc{IV-13.57}$ against the paper's 1.143, 0.867
+and $-3.407$. The steps run 1.782, 1.537, 1.331, 1.318 and 1.255 (rows IV-13.61 to IV-13.65): they fall
+monotonically, but the first is above \sheet{S01}'s band too. Here, unlike the GM set, the fit can be checked against
+tooth counts, because the paper publishes them.
+
+\begin{workedexample}{the 6HP26 from its tooth counts: an acceptance case for \sheet{S14}}
+\textbf{Given.} Front set 37/71 (sun/ring), large sun and ring 38/85, small sun and ring 31/85; the engagement of
+Table~\ref{tab:plnelements}; turbine 4500\,rpm and 400\,N\,m \src{Xue and Li 2023}{p.10; Tables~5--6, pp.12--14}.
+
+\textbf{Method.} \sheq{S14.2}: kinematics $\mathbf{A}\boldsymbol{\omega} = \mathbf{b}$ and statics
+$\mathbf{B}\mathbf{T} = \mathbf{c}$. The nine member speeds take three Willis rows (two single-star, one double-star),
+three connection rows, two rows for the applied elements and one input row, so the system is square in every gear.
+The closed forms \eqref{eq:plnlep} are special cases of it and are its unit tests.
+
+\textbf{Against the paper.} With the paper's own parameters as printed, $|i_{0,j}| = 1.92$, 2.24 and 2.74
+\src{Xue and Li 2023}{p.12}, the solution reproduces its member-speed table (seven gears by nine members) to within
+0.5\,rpm\,\rc{IV-13.125} and its member-torque table to within 0.1\,N\,m\,\rc{IV-13.126} (rows IV-13.125, IV-13.126).
+
+\textbf{From the tooth counts.} The ratios are 4.1708\,\rc{IV-13.127}, 2.3397\,\rc{IV-13.128}, 1.5211\,\rc{IV-13.129},
+1.1428\,\rc{IV-13.130}, 0.8672\,\rc{IV-13.131}, 0.6911\,\rc{IV-13.132} and $-3.4025$\,\rc{IV-13.133} (rows IV-13.127 to IV-13.133), spread
+6.035\,\rc{IV-13.136}. The paper's ratio table, 4.167 to $-3.407$, is computed from the parameters rounded to two decimals,
+and differs from the tooth-count values by 0.09\,\%\,\rc{IV-13.195b} in first gear and 0.13\,\%\,\rc{IV-13.195} in reverse
+(rows IV-13.66, IV-13.195). The fit
+above, from three rounded ratios, lands within the same margin. All of them are inside the 1\,\% tolerance; the tooth
+counts are the reference.
+
+\textbf{One count does not close.} The second row's 38-tooth sun, 85-tooth ring and 23-tooth planet break
+$z_r = z_s + 2z_p$: $38 + 2 \times 23 = 84$ \rc{IV-13.134}. \sheet{S14}'s pitfall list says not to correct such
+counts silently, and this chapter does not (published-source erratum below).
+
+\textbf{Reading.} No benchmark pack holds a six-speed, and the eight-speed pack holds no tooth counts, so this is the one
+Lepelletier case in the library that can be checked end to end. \sheet{S14} v0.2 takes it as its Lepelletier acceptance
+case for kinematics, statics and efficiency, with tolerances of 0.5\,rpm, 0.1\,N\,m and $10^{-4}$ on efficiency
+(\S\ref{sec:plneff}).
+\end{workedexample}
+
+\emph{The Lepelletier patent example} as worked by Cazangi and Martins is a third check. Its front set has 61 and 31
+teeth \src{Cazangi and Martins 2007}{Table~5, p.9}, so $i_{0,1} = -1.96774\,\rc{IV-13.198}$ and $i_{\mathrm{fr}} = 1.50820\,\rc{IV-13.71}$. Its Ravigneaux has a ring of 85,
+a large sun of 41 and a small-sun path through a planet with two tooth counts, 14 and 22, so that
+$i_{0,3} = 14 \times 85/(19 \times 22) = 2.84689\,\rc{IV-13.68}$ rather than $85/19$ \src{Cazangi and Martins 2007}{Tables~2--3, p.7}.
+\eqref{eq:plnlep} then reproduces the paper's ratios, 4.2937, 2.4146, 1.5082, 1.1342, 0.8602, 0.6746 and $-3.1267$
+\src{Cazangi and Martins 2007}{Table~6, p.9}, to the fourth decimal (rows IV-13.72 to IV-13.78); spread
+6.365\,\rc{IV-13.79}. Its bare Ravigneaux, 2.8469, 1.6010, 1, 0.6746 and $-2.0732$ \src{Cazangi and Martins 2007}{Table~3, p.7},
+is \eqref{eq:plnrav} on the same counts (rows IV-13.10 to IV-13.13). The paper's own tooth table prints the
+small sun with the wrong count (published-source erratum below).
+
+\section{Engagement tables and the shift matrix}
+\label{sec:plnshift}
+
+The engagement table holds more than the ratio table, and the calibration engineer needs it first. A shift is
+\emph{single-transition} when one element releases, one applies, and the rest stay on: one off-going and one
+on-coming pressure to coordinate, the clutch-to-clutch shift of Chapter~\ref{ch:hydraulics}. Otherwise it is
+\emph{multi-transition}, with two or more handovers that cannot in general be simultaneous and an intermediate state
+that is either over- or under-constrained. With $m$ elements applied per gear, two gears are single-transition when
+they share $m - 1$ elements. \sheet{S14} (step~4) uses the one-off, one-on definition, which is this rule; Revision~A's
+``the two gears share an element'' is the case $m = 2$.
+
+For the Lepelletier ($m = 2$), Table~\ref{tab:plnshift} intersects the element sets of
+Table~\ref{tab:plnelements} for all 15\,\rc{IV-13.87} forward pairs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Shift matrix of the Lepelletier six-speed: the element the two gears share, or DTS (double-transition) where
+they share none. From Table~\ref{tab:plnelements}; \sheet{S14} \texttt{shift\_pattern\_check()}.}
+\label{tab:plnshift}
+\begin{tabular}{@{}c*{6}{c}@{}}
+\toprule
+ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+1 & -- & C1 & C1 & C1 & DTS & DTS\\
+2 & & -- & C1 & C1 & DTS & B1\\
+3 & & & -- & C1 & C3 & DTS\\
+4 & & & & -- & C2 & C2\\
+5 & & & & & -- & C2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four pairs are double-transition: 1--5, 1--6, 2--5 and 3--6 (row IV-13.88). Every adjacent shift is
+single-transition (row IV-13.89), so normal driving never needs a double transition; that is the first thing an
+element assignment must deliver, and one that fails it is dead. Every two-step skip is single-transition too, so the
+kickdowns 4--2 and 6--4 are ordinary clutch-to-clutch shifts. With reverse included, 7\,\rc{IV-13.182} pairs are
+multi-transition. A controller asked for a double transition normally splits it into two single transitions through an
+intermediate gear, trading shift time for control.
+
+\begin{caution}{Intersect the sets; never reason from gear numbers}
+Whether a skip is single- or double-transition depends on the element assignment, not on how many gears it skips. In
+this train 6--3 has element sets \{C2, B1\} and \{C1, C3\} and is double-transition, while 4--2, \{C1, C2\} and
+\{C1, B1\}, shares C1 and is not. A four-step skip, 2--6, is single-transition on B1 while a three-step skip, 3--6, is
+not.
+\end{caution}
+
+\emph{The eight-speed.} The ZF 8HP applies three of five elements in every gear: ABC, ABE, BCE, BDE, BCD, CDE, ACD
+and ADE for gears 1 to 8, ABD for reverse (pack B3, from US 7,789,792, Fig.~2). Here $m = 3$, and two gears are
+single-transition when they share two elements. Of the 28\,\rc{IV-13.183} forward pairs, 18\,\rc{IV-13.184} are and
+10\,\rc{IV-13.185} are not; every adjacent pair is (rows IV-13.183 to IV-13.186). Revision~A's rule cannot see any of this:
+two three-element sets drawn from five always share at least one element, so ``no shared element'' never happens
+(IV-13.187). The combinatorics also give the gear count. Three of five is 10\,\rc{IV-13.188} combinations; eight forward
+gears and reverse use nine, and the unused one is ACE (IV-13.188), as \sheet{S14}'s eight-speed acceptance case
+expects. The pack holds the ratios and the engagement, but no tooth counts and no member connections, so for \sheet{S14}
+the 8HP is a search for counts that reproduce the ratios, not a reproduction. Its steps also invert: in the ICCT ratio
+set of the pack, the 4--5 step, 1.297\,\rc{IV-13.190}, is larger than the 3--4 step, 1.262\,\rc{IV-13.189}; \sheet{S01} reports
+middle-gear inversions on eight or more speeds for information only (specification \S7).
+
+\subsection{The one-way clutch}
+\label{sec:plnowc}
+
+In the Lepelletier, first gear is reacted by B2, the low/reverse brake, which grounds the Ravigneaux carrier. In
+power-on first gear that reaction acts in one direction only, so a one-way clutch (sprag or roller) can supply it. With
+one fitted beside B2 the 1--2 upshift changes character: as soon as the on-coming B1 builds enough capacity, the reaction
+on the carrier reverses and the one-way clutch overruns, at exactly the right instant, with no control action. The
+hardest shift in the box, at the lowest turbine speed and the largest step, is left with only an on-coming pressure to
+calibrate.
+
+The price is engine braking. A one-way clutch overruns on coast, so first gear freewheels, and B2 is kept beside it and
+applied only where the driver has asked for engine braking, in a manual or low range. The stiff one-directional
+compliance used to simulate the one-way clutch, and its constants, belong to the shift simulation of
+Chapter~\ref{ch:hydraulics}.
+
+\begin{keyidea}{A control element that needs no controller}
+A one-way clutch applies and releases at the instant the torque reverses, which is the instant you want, with a
+bandwidth no hydraulic circuit can match. It is fitted where the torque direction is known and one-sided, which in a
+stepped automatic means first gear.
+\end{keyidea}
+
+\section{Reaction torque, power flow and efficiency}
+\label{sec:plnreaction}
+
+A planetary train in a fixed gear is not a chain of meshes in series. Power can split and recombine inside it, and a
+held element can carry several times the input torque.
+
+\emph{The reaction a held element carries.} In Lepelletier first gear the small sun receives the turbine torque times
+the front reduction, and the double-star path of \eqref{eq:plntorque} puts $(i_{0,3} - 1)$ times that on the carrier. The
+low/reverse brake B2 (or the one-way clutch beside it) must therefore hold
+\begin{equation}
+T_{\mathrm{B2}} = (i_{0,3} - 1)\, i_{\mathrm{fr}}\, T_t = (i_1 - i_{\mathrm{fr}})\, T_t
+\label{eq:plnreaction}
+\end{equation}
+with $T_t$ the turbine torque. For the 6HP26 with 400\,N\,m of turbine torque the small sun takes 608.3\,N\,m, the output
+ring delivers 1666.8\,N\,m and the carrier reacts 1058.5\,N\,m \src{Xue and Li 2023}{Table~6, p.14}; from the ratios,
+$400 \times (4.167 - 1.521) = 1058.4\,N\,m\,\rc{IV-13.84}$, and from the tooth counts 1059.9\,N\,m\,\rc{IV-13.137}. The brake holds
+2.65\,\rc{IV-13.139} times the turbine torque, and the grounded front sun another 208.3\,N\,m \src{Xue and Li 2023}{Table~6, p.14}.
+At launch the turbine torque is the converter's stall output, $\mathrm{TR}_{\mathrm{stall}}$ times the engine torque at
+stall (\sheq{S13.2}, Chapter~\ref{ch:converter}), so this is the element whose capacity the launch sets. Chapter~\ref{ch:hydraulics}
+sizes it from \eqref{eq:plnreaction}.
+
+\subsection{Efficiency by perturbing the basic ratios}
+\label{sec:plneff}
+
+The method of the graph-theory paper perturbs each set's tooth ratio by that set's efficiency and reads the change in the
+overall ratio \src{Xue and Li 2023}{eqs.~9--12, p.8}:
+\begin{equation}
+\eta_k = \frac{i_k\bigl(|i_{0,j}|\,\eta_{d,j}^{\,s_j}\bigr)}{i_k\bigl(|i_{0,j}|\bigr)}, \qquad
+s_j = \operatorname{sgn}\!\left(\frac{i_{0,j}}{i_k}\,\frac{\partial i_k}{\partial i_{0,j}}\right) \in \{-1, 0, +1\},
+\label{eq:plneta}
+\end{equation}
+with $\eta_{d,j} = \eta_w\eta_n$ for a single-star set (one external and one internal mesh) and $\eta_w^2\eta_n$ for a
+double-star path (two external, one internal). The paper takes $\eta_w = 0.97$ and $\eta_n = 0.99$ as the ``usual''
+values \src{Xue and Li 2023}{p.8}, so $\eta_{d} = 0.9603\,\rc{IV-13.96}$ single-star and 0.93149\,\rc{IV-13.97} double-star.
+The distinction between the two set types is the whole trick: the small-sun path of a Ravigneaux has one more external
+mesh than the large-sun path.
+
+\begin{workedexample}{the 6HP26 efficiency table (\sheet{S14})}
+\textbf{Given.} The paper's parameters $|i_{0,j}| = 1.92$, 2.24, 2.74 \src{Xue and Li 2023}{p.12} and the mesh values
+above.
+
+\textbf{Third gear by hand.} $i_3 = 1 + 1/|i_{0,1}|$ depends on the front set alone and falls as $|i_{0,1}|$ rises, so
+$s_1 = -1$ and $|i_{0,1}| \to |i_{0,1}|/\eta_{d,1}$:
+$\eta_3 = (1 + \eta_{d,1}/|i_{0,1}|)/(1 + 1/|i_{0,1}|) = (|i_{0,1}| + \eta_{d,1})/(|i_{0,1}| + 1) = 0.9864\,\rc{IV-13.142}$.
+
+\textbf{All seven gears.} Table~\ref{tab:plneff}. The perturbation column reproduces the paper's table to the fourth
+decimal in every gear.
+
+\textbf{Reading.} Gears 1, 2 and reverse lose 5.3\,\rc{IV-13.105} to 8.1\,\%\,\rc{IV-13.106}: all the power passes through the front
+reduction and then through the Ravigneaux. Gears 3 to 6 lose 0.91\,\rc{IV-13.173} to 1.36\,\%\,\rc{IV-13.174}: in third only the front
+set rolls, in fourth and fifth the power splits between two paths, and sixth bypasses the front set. The loss ratio
+between the two groups is 3.9\,\rc{IV-13.107} (reverse against third) to 8.9\,\rc{IV-13.175} (first against fifth).
+\end{workedexample}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Efficiency of the 6HP26 gear train by gear, $\eta_w = 0.97$, $\eta_n = 0.99$ unless stated. Sensitivity signs and
+the perturbation column by \eqref{eq:plneta}; rolling power by \eqref{eq:plnroll}; the last column at the \sheet{S14}
+default \calib{S14}{CAL_S14_eta_mesh}. Published column \src{Xue and Li 2023}{Table~7, p.14}.}
+\label{tab:plneff}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Gear & Sets rolling & $s_1, s_2, s_3$ & Published & Perturbation & Rolling power & at $\eta_w = 0.985$\\
+\midrule
+1 & front, small sun & $-1, 0, +1$ & 0.9188 & 0.9188 & 0.9179 & 0.952\\
+2 & all three & $-1, -1, +1$ & 0.9407 & 0.9407 & 0.9391 & 0.964\\
+3 & front & $-1, 0, 0$ & 0.9864 & 0.9864 & 0.9864 & 0.992\\
+4 & front, small sun & $-1, 0, -1$ & 0.9869 & 0.9869 & 0.9865 & 0.992\\
+5 & front, large sun & $+1, +1, 0$ & 0.9909 & 0.9909 & 0.9913 & 0.9945\\
+6 & large sun & $0, +1, 0$ & 0.9874 & 0.9874 & 0.9877 & 0.992\\
+R & front, large sun & $-1, +1, 0$ & 0.9472 & 0.9472 & 0.9467 & 0.967\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Computed columns: the \sheet{S14} forms, rows IV-13.140 to IV-13.146, IV-13.150 to IV-13.156 and IV-13.160 to
+IV-13.166; the signs are row IV-13.108. ``Sets rolling'' from the member speeds and torques of the acceptance case.}
+\end{table}
+
+\emph{Efficiency by rolling power.} \sheet{S14} (step~7) takes another route. It solves the lossless train first, then
+charges each set with its basic loss on the power that rolls through its meshes, the sun torque times the sun speed
+relative to the carrier:
+\begin{equation}
+\eta_k = 1 - \frac{1}{P_{\mathrm{in}}}\sum_j \bigl(1 - \eta_{d,j}\bigr)\,\bigl|T_{s,j}\,(\omega_{s,j} - \omega_{c,j})\bigr|
+\label{eq:plnroll}
+\end{equation}
+and flags any set in which power recirculates. On the same inputs it gives the rolling-power column of
+Table~\ref{tab:plneff}.
+
+\emph{Two equations for one efficiency.} The perturbation method \eqref{eq:plneta} and the rolling-power sum
+\eqref{eq:plnroll} give the same number in third gear (row IV-13.171) and differ by up to 0.0016\,\rc{IV-13.170}
+elsewhere (IV-13.170), the rolling-power value lower in gears 1, 2, 4 and reverse and higher in 5 and 6. For one loaded
+set the Willis power-flow result is exact, and it is \eqref{eq:plneta}. In third gear the front set works as a reduction
+and both give $(|i_{0,1}| + \eta_d)/(|i_{0,1}| + 1)$. In sixth the large-sun set alone rolls, but as an overdrive, sun
+held and carrier driven, with $k = |i_{0,2}|$: the exact result is $\eta = \eta_d(1 + k)/(1 + k\eta_d)$, which is
+\eqref{eq:plneta}, while \eqref{eq:plnroll} gives $(k + \eta_d)/(k + 1)$, an approximation there, 0.0003\,\rc{IV-13.172}
+higher (IV-13.172, IV-13.176). Where several sets roll, \eqref{eq:plnroll} adds losses computed on lossless power while
+\eqref{eq:plneta} compounds them through the ratio. The published table was computed by \eqref{eq:plneta}. \sheet{S14}
+v0.2 makes this standing-ratio (basic-efficiency) method its primary route and keeps the rolling-power sum as a
+cross-check at 0.002, which the 0.0016 maximum difference passes. Neither has been checked against a measured gear-train
+efficiency in the library, and the differences are less than a twentieth of what the choice of mesh efficiency moves.
+
+\emph{Which mesh efficiency.} The graph-theory paper takes $\eta_w = 0.97$ external and $\eta_n = 0.99$ internal as
+``usual'' values and cites nothing for them \src{Xue and Li 2023}{p.8}. \sheet{S14} defaults to 0.985 and 0.99
+\calib{S14}{CAL_S14_eta_mesh} and, since v0.2, states that basis and that the source's Table~7 runs at 0.97. The choice
+moves first gear from 0.918\,\rc{IV-13.150} to 0.952\,\rc{IV-13.160} (Table~\ref{tab:plneff}), 0.034\,\rc{IV-13.177}, more than any
+difference between methods. Only 0.97 reproduces the published table, so the acceptance case of \S\ref{sec:plnfit} runs
+with $\eta_w = 0.97$ set explicitly. Neither value is a measurement held in the library; both are inputs to be calibrated.
+
+The paper screens candidate layouts at $\eta \ge 0.925$ in the forward gears, relaxed to 0.87 for first and reverse
+because they are used less, ``according to experience'' and with no reference \src{Xue and Li 2023}{p.8}. The 6HP26's first
+gear, 0.9188, passes only the relaxed floor.
+
+\begin{keyidea}{Where the gear-train losses live}
+In a Lepelletier six-speed, first, second and reverse lose several times what third to sixth lose, because they route all
+the power through both the front set and the longer mesh chain of the Ravigneaux. The loss is architectural. It is one
+reason ratio ladders keep the vehicle in the low gears as briefly as possible.
+\end{keyidea}
+
+\section{What the gears cost and what everything else costs}
+\label{sec:plnother}
+
+The mesh efficiencies above describe only the gear train. A real automatic also carries a pump, open clutches dragging
+in oil, seals, bearings and churning, and they outweigh the meshes. One loss study, quoting Naunheimer, puts wet
+multi-disc clutch losses at ``even more than 50\,\%'' of the total power loss of an automatic, and gives full-load
+efficiency bands of 92 to 97\,\% for manual gearboxes, 90 to 95\,\% for planetary automatics, 87 to 93\,\% for mechanical
+CVTs and 80 to 86\,\% for hydrostatic drives \src{Schlegel 2009}{p.435}. Measured magnitudes worth carrying:
+\begin{itemize}
+\item An 845RE eight-speed (8HP family) at 100\,\textdegree C exceeds 95\,\% peak efficiency and stays above 90\,\% whenever input
+torque exceeds 60 to 70\,N\,m \src{EPA SAE 2016-01-1142}{p.5}. Below that the fixed losses dominate, which is why a
+drive-cycle result depends on light-load efficiency, not on peak efficiency.
+\item On a Toyota UB80E, torque loss is nearly independent of speed: 90\,\% of the data lie within $\pm 1.0$\,N\,m of the
+mean for each gear \src{Stuhldreher 2020}{p.6}. Temperature buys about 1\,N\,m of loss per 15\,\textdegree C over 70 to
+90\,\textdegree C \src{Stuhldreher 2020}{p.4}.
+\item On a GM 6T40 in a 2013 Malibu, cold oil costs more: 37\,\textdegree C against 93\,\textdegree C adds 3\,N\,m in first
+gear rising to 5\,N\,m in sixth, and line pressure costs about 0.4\,N\,m per bar, so 10 rather than 5\,bar adds
+2\,N\,m\,\rc{IV-13.111} \src{EPA SAE 2015-01-0589}{pp.2, 6}. Chapter~\ref{ch:hydraulics} returns to this; it is the case for
+scheduling line pressure to torque demand.
+\end{itemize}
+
+\emph{Idle in Drive.} The UB80E's engine at idle carries 15.8\,N\,m at 601\,rpm in Drive and 2.1\,N\,m at 654\,rpm in
+Neutral \src{Stuhldreher 2020}{Table~5, p.5}, \rc{IV-13.109} 7.5 times as much. Most of the difference is not drag. The
+Drive figure was taken with the converter unlocked and the output held at zero \src{Stuhldreher 2020}{p.5}, so the
+converter was at stall, and by \sheq{S13.2} with the unit's own stall capacity $K = 185.1$\,rpm$/\sqrt{\mathrm{N\,m}}$
+\src{Stuhldreher 2020}{Table~4, p.5} (Chapter~\ref{ch:converter}) it absorbs $(601/185.1)^2 = 10.5\,N\,m\,\rc{IV-13.110}$. That is 77\,\%\,\rc{IV-13.192} of the
+13.7\,N\,m \rc{IV-13.191} difference, and the extra clutch and pump drag in Drive is at most the remaining 3.2\,N\,m
+\rc{IV-13.193}. Clutch drag is \sheet{S12}'s, by \sheq{S12.5} with \calib{S12}{CAL_S12_drag_coeffs}; \sheet{S14} supplies the
+slip speed of every open element in every gear, and the drag models disagree by a factor of two above the onset of
+aeration (\sheet{S12} specification, \S9).
+
+\begin{caution}{Bench efficiency is not road efficiency}
+The measured maps above were taken with the converter clutch locked. In-vehicle instrumentation of a 6T40 car found the
+converter clutch almost always slipping, a deliberate measure against chuggle \src{EPA SAE 2015-01-1140}{p.8}
+(Chapter~\ref{ch:lockup}). As an illustration, 60\,rpm of slip on a 2000\,rpm shaft costs 3\,\%\,\rc{IV-13.112} of the power
+through the converter. When a vehicle fuel result is worse than the bench map predicts, look at the slip before suspecting
+the gearset.
+\end{caution}
+
+\section{Why the ratio count rose}
+\label{sec:plncount}
+
+The spread, first gear over top, lets a small engine both launch a heavy car and cruise slowly; Chapter~\ref{ch:purpose}
+derived the two ends from road load and the engine map. Table~\ref{tab:plnspread} shows how it grew with the gear count.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Spread against gear count. Spreads computed by the \sheet{S01} definition, rows IV-13.113, IV-13.116, IV-13.117 and IV-13.136.}
+\label{tab:plnspread}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Unit & Gears & First / top & Spread\\
+\midrule
+Chrysler NAG1 & 5 & 3.59 / 0.83 \src{EPA SAE 2016-01-1142}{Table~1, p.2} & 4.33\\
+ZF 6HP26 & 6 & 4.1708 / 0.6911 (tooth counts, \S\ref{sec:plnfit}) & 6.035\\
+ZF 845RE (8HP) & 8 & 4.717 / 0.667 \src{Stuhldreher 2020}{Table~6, p.6} & 7.07\\
+Toyota UB80E & 8 & 5.250 / 0.673 \src{Stuhldreher 2020}{Table~6, p.6} & 7.80\\
+10R80 & 10 & (pack B4) & 7.38\,\rc{IV-13.194}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Replacing a five-speed with an eight-speed in the same vehicle gave 6.5\,\% lower combined fuel consumption, 5.9\,\% on the
+city cycle and 7.7\,\% on the highway cycle \src{EPA SAE 2016-01-1142}{p.3}. The same paper reports ZF's accounting for the
+second-generation eight-speed: about 1.8\,\% from wider spread plus reduced drag, of about 3\,\% in all for the 8HP50 against
+the 8HP45, and 1.4\,\% more for the generation after \src{EPA SAE 2016-01-1142}{p.6}. Spread and parasitic loss, not step
+count. Adding ratios inside an unchanged spread yields little, because the engine is already near its best operating line
+and each extra gear adds a clutch to drag, mass to accelerate and a shift to execute. That is the answer to the question a
+programme manager will ask about a ninth gear.
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 6}
+\emph{Equations.} Equation~6.5, the double-star torque split, printed $T_s : T_{pc} : T_r = 1 : -\alpha : (\alpha - 1)$, with
+carrier and ring swapped; the source order is sun, ring, carrier \src{Xue and Li 2023}{eq.~6, p.6}, and Revision~A's own
+reaction-torque example, $1058.4 = (\alpha_3 - 1) \times 608.4$ on the carrier, used the correct one (row
+IV-13.86). The same
+paragraph described a double-star set as two planets on a common pin; that is a stepped planet, and in a double-star set
+the two planets mesh with each other. The tooth-number constraint for $z_2$ was labelled ``long-planet size''; $z_2$ is the
+short planet.
+
+\emph{Numbers.} The synthesis example took $\alpha_1 = 20$\textdegree{} as a pressure angle. In the source $\alpha_1$ is the
+satellite angle, 90\textdegree{} in the row the example reproduces; at 20\textdegree{} the formula gives $z_2 = 7$ \rc{IV-13.17}, not 19. In the box on the impossible small-sun count, the conclusion ($z_1 = 19$) stands but the numbers do not: with
+31 teeth the paper's compound-mesh expression gives a small-sun ratio of 1.745 \rc{IV-13.80} and a first gear of 2.632 \rc{IV-13.81}; Revision~A's 2.742 and 4.136 came from $85/31$, a different formula. ``Both counts give $F = 3$'' for the
+Lepelletier: they give 1 and $-1$; only the rank gives 3 (\S\ref{sec:plnmobility}). The series gears ``lose 6 to 8\,\%'':
+5.3\,\rc{IV-13.105} to 8.1\,\%\,\rc{IV-13.106}; ``a factor of six or more'': 3.9\,\rc{IV-13.107} to 8.9\,\rc{IV-13.175}, depending on the
+pair. Idle drag ``eightfold, entirely clutch and pump drag'': the ratio is 7.5 and three quarters of
+the difference is converter torque at stall (\S\ref{sec:plnother}). The reaction ``2.6 times'' the input is 2.65\,\rc{IV-13.139}.
+
+\emph{Sources.} The GM 6L ratio table was called ``published everywhere''; no held document prints it, and it is now an
+input marked as unsourced. The 6HP26 ratios 2.340 and $-3.403$ and the spread 6.03 were called published; the held paper
+prints 2.338 and $-3.407$ from rounded parameters, and the tooth counts give 2.3397 and $-3.4025$. The 6HP26 row of the
+spread table was cited to EPA tables that do not contain it. ``Ten-speeds reach 7.4 to 10.0'' had no source; 7.38 is the
+held 10R80 and 10.0 is dropped. The one-way-clutch stiffness, $2.8 \times 10^5$\,N\,m/rad, and its model were cited to the
+Ohio State thesis; they are in a bond-graph study of variable-speed gearboxes \src{Bond graph 2022}{eq.~20, p.9; Table~3,
+p.16}, and move to Chapter~\ref{ch:hydraulics}. Revision~A's claim that one source prints the model's damping term against
+accelerations was not found. Liao's two-lever example ties sun~1 to sun~2, not ring~1 to carrier~2, and its 18 and 47 are
+rounded. The Ravigneaux 2.8469 to $-2.0732$ was presented as a production unit inside a Lepelletier; it is the patent example
+of a kinematics paper. The 0.925 and 0.87 screening floors were called design practice; the paper gives them ``according to
+experience''. The efficiency bands were tagged standard practice; they are from \src{Schlegel 2009}{p.435}. The 37 to
+93\,\textdegree C and line-pressure figures belong to a 6T40, not to the UB80E. Dropped as unsourced: planet counts that
+``went from three to four to five'', the Simpson set's dating, ``late 1990s'' for the Lepelletier, the ``most frequently
+commanded shifts'', and the total loss range of 0 to 14\,N\,m.
+
+\emph{Withdrawn from Revision~A's errata list.} Two items that Revision~A reported as errors in published sources are not
+errors. The lever-analogy paper's equation~20 does not transpose its subscripts: its equations~15, 19 and~20 are mutually
+consistent \src{Liao 2006}{eqs.~15, 19--20, pp.5--6}. The graph-theory paper's ratio expressions for second and sixth gear
+are correct and agree with its own ratio table \src{Xue and Li 2023}{Table~3, p.10}; the PDF carries an overlaid pre-print
+text layer that extracts as garble, a likely origin of the claim.
+\end{erratum}
+
+\begin{erratum}{tooth counts and a ratio in four published sources}
+\emph{A small sun with the front sun's count.} The kinematics paper's tooth table gives the small sun 31 teeth, the count of
+the front sun \src{Cazangi and Martins 2007}{Table~5, p.9}; its own earlier table gives 19 \src{Cazangi and Martins 2007}{Table~2,
+p.7}, and only 19 reproduces its ratio table (\S\ref{sec:plnfit}).
+
+\emph{A coaxiality that does not close.} The 6HP26's second row is printed as a 38-tooth sun, an 85-tooth ring and a
+23-tooth planet \src{Xue and Li 2023}{p.10}; $38 + 2 \times 23 = 84$ \rc{IV-13.134}, and coaxiality would need a planet of
+23.5 \rc{IV-13.135}. Whether the ring is profile-shifted or a count is misprinted is open. The ratios do not depend on the
+planet count.
+
+\emph{A range printed for the wrong gear.} The synthesis paper's prose gives the short planet as $z_2 = 65$ to 80; that is
+the ring range, and its own results table lists short planets of 14 to 19 \src{Cukic 2026}{p.9; Table~3, p.9}. The same
+paper's table caption calls the Borg-Warner M85 ``BMW85'' \src{Cukic 2026}{Table~1, p.4}.
+
+\emph{A transposed digit.} The UB80E benchmark's comparison table prints the 845RE's seventh gear as 0.893
+\src{Stuhldreher 2020}{Table~6, p.6}; the 845RE paper prints 0.84 \src{EPA SAE 2016-01-1142}{Table~1, p.2} and pack B3
+carries 0.839. This chapter uses only the first and top gears of that column.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A planetary set's members are always in mesh; ratio changes by which member is held, under load, so the torque path
+never opens.
+\item One Willis equation, $\omega_s - i_0\omega_r - (1 - i_0)\omega_c = 0$, and one torque split,
+$1 : -i_0 : (i_0 - 1)$, cover single-star ($i_0 = -z_r/z_s$) and double-star ($i_0 = +z_r/z_s$) sets, as \sheet{S14}
+writes them since v0.2.
+\item A single set gives a reduction, an overdrive, a reverse and a direct drive. The carrier carries the largest torque.
+\item Count degrees of freedom by the rank of the constraint matrix. The Lepelletier has three, so two elements in every
+gear; the two counting formulas get it wrong.
+\item The lever puts speed and torque on one drawing: node order ring--carrier--sun, spacings crossed.
+\item A Ravigneaux is four nodes and five ratios. Tooth-number synthesis is an integer search under coaxiality, adjacency,
+interference and assembly; assembly is the condition that stops otherwise good layouts.
+\item The Lepelletier adds one simple set with a grounded sun in front of a Ravigneaux. Ten element pairs less three
+contradictions give seven gears; gears 1, 2, 3 and reverse are the bare Ravigneaux times the front reduction, 6 is its
+overdrive taken directly, and 4 and 5 are new two-path gears.
+\item Three ratios give the three tooth ratios, $i_{0,1} = 1/(1 - i_3)$, $i_{0,2} = i_R/i_3$, $i_{0,3} = i_1/i_3$; the other four
+check them. The two-path gears cannot be tuned independently, which is why ladders such as the GM set's invert at 4--5.
+\item The 6HP26, with published tooth counts and member tables, is the one Lepelletier in the library that can be checked
+end to end, and \sheet{S14}'s acceptance case.
+\item Two gears are single-transition when they share all but one applied element. Intersect the sets; never reason from
+gear numbers.
+\item In Lepelletier first gear the low/reverse brake holds $(i_1 - i_{\mathrm{fr}})$ times the turbine torque, 2.65 times
+on the 6HP26, by \eqref{eq:plnreaction}.
+\item Gear-train efficiency is about 0.92 to 0.95 in first, second and reverse and about 0.99 above. Two methods differ by
+up to 0.0016; the mesh efficiency chosen moves first gear by 0.034. Clutch drag, the pump and the converter's slip cost more
+than the meshes.
+\end{enumerate}

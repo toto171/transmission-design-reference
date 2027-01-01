@@ -1,0 +1,201 @@
+{
+ "sheet": "S05",
+ "runs": [
+  {
+   "benchmark": "internal",
+   "application": "ISO face-load factor vs strip model, appropriately crowned pair",
+   "inputs": {
+    "case": "L07-036 160 mm test gears with an illustrative budget (slopes 60/20 urad at T_max)"
+   },
+   "outputs": {
+    "1000.0": {
+     "K_Hb_strip": 1.287599319705024,
+     "K_Hb_ISO": 1.2440621434125378
+    },
+    "2000.0": {
+     "K_Hb_strip": 1.113609337144214,
+     "K_Hb_ISO": 1.0840435992711828
+    },
+    "3000.0": {
+     "K_Hb_strip": 1.0790918788687098,
+     "K_Hb_ISO": 1.0610940625054668
+    },
+    "4000.0": {
+     "K_Hb_strip": 1.0755086398075888,
+     "K_Hb_ISO": 1.0648142830966432
+    }
+   },
+   "checks": [
+    {
+     "name": "ISO K_Hbeta (B1 = B2 = 0.5) vs strip model within 15 % at 1000 Nm",
+     "ours": 1.2440621434125378,
+     "public": 1.287599319705024,
+     "deviation": -0.0338,
+     "tolerance": "±15 %",
+     "status": "PASS",
+     "note": "self-consistency on the L07-036 pair with an illustrative budget (no shaft data published)"
+    },
+    {
+     "name": "ISO K_Hbeta (B1 = B2 = 0.5) vs strip model within 15 % at 2000 Nm",
+     "ours": 1.0840435992711828,
+     "public": 1.113609337144214,
+     "deviation": -0.0265,
+     "tolerance": "±15 %",
+     "status": "PASS",
+     "note": "self-consistency on the L07-036 pair with an illustrative budget (no shaft data published)"
+    },
+    {
+     "name": "ISO K_Hbeta (B1 = B2 = 0.5) vs strip model within 15 % at 3000 Nm",
+     "ours": 1.0610940625054668,
+     "public": 1.0790918788687098,
+     "deviation": -0.0167,
+     "tolerance": "±15 %",
+     "status": "PASS",
+     "note": "self-consistency on the L07-036 pair with an illustrative budget (no shaft data published)"
+    },
+    {
+     "name": "ISO K_Hbeta (B1 = B2 = 0.5) vs strip model within 15 % at 4000 Nm",
+     "ours": 1.0648142830966432,
+     "public": 1.0755086398075888,
+     "deviation": -0.0099,
+     "tolerance": "±15 %",
+     "status": "PASS",
+     "note": "self-consistency on the L07-036 pair with an illustrative budget (no shaft data published)"
+    }
+   ],
+   "status": "PASS",
+   "notes": "crown 10.4 um, B factors 0.5",
+   "sheet": "S05",
+   "sheet_version": "0.3.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "published TE",
+   "application": "L07-036 160 mm test gears (33/34, m 4.5, beta 18.35, 4,000 Nm): GATES loaded TE, five relief cases",
+   "inputs": {
+    "source": "L07-036 Table 1 (geometry, load) and Table 3 (TE pk-pk)",
+    "values": {
+     "z1": 33,
+     "z2": 34,
+     "mn": 4.5,
+     "alpha_n": 20.0,
+     "beta": 18.3535,
+     "b": 44.0,
+     "a": 160.0,
+     "T1": 4000.0,
+     "n1": 3000.0,
+     "da1": 166.61,
+     "da2": 171.39,
+     "df1": 145.01,
+     "df2": 149.79,
+     "Q": 5,
+     "Ft_printed": 50757.6
+    }
+   },
+   "outputs": {
+    "x1": 0.13428334769188022,
+    "x2": 0.13222900300867502,
+    "d_f1": 145.06731442647472,
+    "d_f2": 149.79000000000002,
+    "c_prime": 12.27448021737605,
+    "none": 1.9171701548166595,
+    "linear 82 from HPSTC": 0.25246446837601866,
+    "parabolic 82 from d": 0.5310679767647457,
+    "parabolic 90 from d": 0.3958384959791772,
+    "parabolic 100 from d": 0.28077174828538887
+   },
+   "checks": [
+    {
+     "name": "geometry: d_f1 from the printed d_a (x read at a = 160) within 0.1 mm of 145.01",
+     "ours": 145.06731442647472,
+     "public": 145.01,
+     "deviation": 0.0004,
+     "tolerance": "±0.069 %",
+     "status": "PASS",
+     "note": "x_sum 0.2665 from a = 160 mm; Table 1 prints x = 0, which contradicts its own d_a, d_f and centre distance"
+    },
+    {
+     "name": "TE_pp none within 30 % of the GATES prediction",
+     "ours": 1.9171701548166595,
+     "public": 1.27,
+     "deviation": 0.5096,
+     "tolerance": "±30 %",
+     "status": "FAIL",
+     "note": "reference is a 3-D FE/TCA prediction (L07-036 Table 3), not a measurement; the 30 % band is SPEC §7's band for measured TE; relief on both tips; c' ISO 12.27 N/(mm um), L07-036 assumed 14"
+    },
+    {
+     "name": "TE_pp linear 82 from HPSTC within 30 % of the GATES prediction",
+     "ours": 0.25246446837601866,
+     "public": 0.78,
+     "deviation": -0.6763,
+     "tolerance": "±30 %",
+     "status": "FAIL",
+     "note": "reference is a 3-D FE/TCA prediction (L07-036 Table 3), not a measurement; the 30 % band is SPEC §7's band for measured TE; relief on both tips; c' ISO 12.27 N/(mm um), L07-036 assumed 14"
+    },
+    {
+     "name": "TE_pp parabolic 82 from d within 30 % of the GATES prediction",
+     "ours": 0.5310679767647457,
+     "public": 0.95,
+     "deviation": -0.441,
+     "tolerance": "±30 %",
+     "status": "FAIL",
+     "note": "reference is a 3-D FE/TCA prediction (L07-036 Table 3), not a measurement; the 30 % band is SPEC §7's band for measured TE; relief on both tips; c' ISO 12.27 N/(mm um), L07-036 assumed 14"
+    },
+    {
+     "name": "TE_pp parabolic 90 from d within 30 % of the GATES prediction",
+     "ours": 0.3958384959791772,
+     "public": 0.8,
+     "deviation": -0.5052,
+     "tolerance": "±30 %",
+     "status": "FAIL",
+     "note": "reference is a 3-D FE/TCA prediction (L07-036 Table 3), not a measurement; the 30 % band is SPEC §7's band for measured TE; relief on both tips; c' ISO 12.27 N/(mm um), L07-036 assumed 14"
+    },
+    {
+     "name": "TE_pp parabolic 100 from d within 30 % of the GATES prediction",
+     "ours": 0.28077174828538887,
+     "public": 0.83,
+     "deviation": -0.6617,
+     "tolerance": "±30 %",
+     "status": "FAIL",
+     "note": "reference is a 3-D FE/TCA prediction (L07-036 Table 3), not a measurement; the 30 % band is SPEC §7's band for measured TE; relief on both tips; c' ISO 12.27 N/(mm um), L07-036 assumed 14"
+    }
+   ],
+   "status": "FAIL",
+   "notes": "The simple slice model with a parabolic single-pair stiffness (S05.4 as built) is 44-68 % from GATES: +51 % unmodified, -44 to -68 % with relief. eps_beta = 0.98, so the TE is set by end effects the model does not carry (ERRATA, BACKLOG). Relief lowers TE in both, as GATES shows.",
+   "sheet": "S05",
+   "sheet_version": "0.3.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "published TE",
+   "application": "measured TE and published K_Hbeta (SPEC §7)",
+   "inputs": {},
+   "outputs": {},
+   "checks": [
+    {
+     "name": "TE_pp within 30 % of a measured loaded TE",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: no held document gives measured TE with complete gear data and modifications (library request, BACKLOG)"
+    },
+    {
+     "name": "strip-model K_Hbeta within 10 % of a published load-distribution factor",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: no held case with the gap and stiffness data (L07-010 prints KISSsoft results for shafts not given in full)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "Recorded as NOT_RUN until a case is held.",
+   "sheet": "S05",
+   "sheet_version": "0.3.1",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

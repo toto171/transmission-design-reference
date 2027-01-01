@@ -1,0 +1,427 @@
+{
+ "sheet": "S22",
+ "runs": [
+  {
+   "benchmark": "B6",
+   "application": "SPEC §7(b) DCT housing plausibility (DQ381/DQ500)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "B6/B2 housing plausibility: 300–400 Nm transverse DCT, 12–16 M8/M10 10.9 split-line bolts pass sealing + slip at α_A 2.0",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN in v1.0 (R12 §276(h)). What would run it: from the B6 or B2 pack, the split-line bolt count and size, the bolt circle or pattern, the sealed area A_seal, and a per-bolt F_Q and F_A for the 300–400 N m case; no pack holds them today"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "NOT_RUN: no held data (R12 §276(h))",
+   "sheet": "S22",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "hand check",
+   "application": "SPEC §7(c) thermal fit, d = 80 mm bore, ΔT = 100 K",
+   "inputs": {
+    "d": {
+     "value": 80.0,
+     "unit": "mm",
+     "source": "SPEC §7(c)",
+     "confidence": "High"
+    },
+    "T": {
+     "value": 120.0,
+     "unit": "°C",
+     "source": "SPEC §7(c) (20 + 100 K)",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "Δd_fit, d = 80 mm, ΔT = 100 K (S22.4)",
+     "ours": 88.0,
+     "public": 88.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "SPEC §7(c) hand check: (23 − 12)e-6 × 80 × 100 = 88 µm"
+    }
+   ],
+   "status": "PASS",
+   "notes": "",
+   "sheet": "S22",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-081 §6 VDI 2230 example (piston/piston rod, M12x60 10.9) — SPEC §7(a)",
+   "inputs": {
+    "d": {
+     "value": 12.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "P": {
+     "value": 1.75,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "d_2": {
+     "value": 10.863,
+     "unit": "",
+     "source": "ISO 724 (M12 coarse; not printed on the page)",
+     "confidence": "Medium-high"
+    },
+    "d_W": {
+     "value": 17.23,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "d_h": {
+     "value": 13.5,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "A_d3": {
+     "value": 76.2,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "A_N": {
+     "value": 113.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "E_S": {
+     "value": 205000.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "E_P": {
+     "value": 205000.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "sections": {
+     "value": [
+      [
+       24.0,
+       113.0
+      ],
+      [
+       18.0,
+       76.2
+      ]
+     ],
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "l_K": {
+     "value": 42.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "D_A": {
+     "value": 80.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "mu_G": {
+     "value": 0.14,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "mu_K": {
+     "value": 0.1,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "alpha_A": {
+     "value": 1.6,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "F_Q": {
+     "value": 0.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "q_F": {
+     "value": 1,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "mu_T": {
+     "value": 0.12,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "p_seal": {
+     "value": 1.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "A_seal": {
+     "value": 1000.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "n_bolts": {
+     "value": 1,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "F_KA": {
+     "value": 0.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "F_A": {
+     "value": 24900.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "n": {
+     "value": 0.3,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "f_Z": {
+     "value": 5.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "alpha_P": {
+     "value": 1.2e-05,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "alpha_S": {
+     "value": 1.2e-05,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "thermal_cases": {
+     "value": [],
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "F_M_zul": {
+     "value": 56000.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "nu": {
+     "value": 0.9,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "R_p02_bolt": {
+     "value": 940.0,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    },
+    "A_S": {
+     "value": 84.3,
+     "unit": "",
+     "source": "L07-081 pdf pp. 12–15",
+     "confidence": "Medium-high"
+    }
+   },
+   "checks": [
+    {
+     "name": "δ_S = δ_K + δ_1 + δ_3 + δ_GM",
+     "ours": 2.9868573788518177e-06,
+     "public": 2.99e-06,
+     "deviation": -0.0011,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 13 R4"
+    },
+    {
+     "name": "δ_P = l_K/(A_ers E_P), D_A = d_W + l_K",
+     "ours": 3.902013072656167e-07,
+     "public": 3.9e-07,
+     "deviation": 0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 14 R4"
+    },
+    {
+     "name": "Φ_K = δ_P/(δ_S + δ_P)",
+     "ours": 0.11554472205936896,
+     "public": 0.115,
+     "deviation": 0.0047,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 14 R4"
+    },
+    {
+     "name": "Φ_n = n Φ_K",
+     "ours": 0.03466341661781069,
+     "public": 0.035,
+     "deviation": -0.0096,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 14 R4; printed 0.035 = 0.3 × 0.115 rounded to two figures"
+    },
+    {
+     "name": "F_Z = f_Z/(δ_S + δ_P)",
+     "ours": 1480.5783567085246,
+     "public": 1480.0,
+     "deviation": 0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 14 R5"
+    },
+    {
+     "name": "F_K,req = max(F_K,Q, F_K,P, F_K,A)",
+     "ours": 1000.0,
+     "public": 1000.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 13 R3: F_Kerf = F_KR; fable-4 §276"
+    },
+    {
+     "name": "F_K,req VDI 2230:2015 form max(F_K,A + F_K,P, F_K,Q) (INFO, BACKLOG 291)",
+     "ours": 1000.0,
+     "public": 1000.0,
+     "deviation": 0.0,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "L07-014 p. 785 eq. 42.4; R12 'Escalated' 291"
+    },
+    {
+     "name": "F_M,min (S22.2)",
+     "ours": 26517.459282925036,
+     "public": 26500.0,
+     "deviation": 0.0007,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "42.4 kN / 1.6; not printed"
+    },
+    {
+     "name": "F_M,max = α_A F_M,min (S22.2)",
+     "ours": 42427.93485268006,
+     "public": 42400.0,
+     "deviation": 0.0007,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 14 R6"
+    },
+    {
+     "name": "M_A (S22.3) at F_M,zul = 56 kN, μ_G 0.14, μ_K,min 0.10",
+     "ours": 108.0982336,
+     "public": 104.0,
+     "deviation": 0.0394,
+     "tolerance": "±1 %",
+     "status": "FAIL",
+     "note": "terms at 56 kN: pitch 0.16 P 15.68 Nm, thread 0.58 d_2 μ_G 49.40 Nm, head (D_Km/2) μ_K 43.02 Nm; expected miss (ERRATA 2026-11-07): which term carries the excess is with lane D (fable-4 §276); no input tuned. | L07-081 pdf p. 14 R6; D_Km = (d_W + d_h)/2 from the printed 17.23/13.5"
+    },
+    {
+     "name": "R7 additional bolt load Φ_n F_A",
+     "ours": 863.1190737834861,
+     "public": 872.0,
+     "deviation": -0.0102,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 15 R7 (printed with Φ_n 0.035)"
+    },
+    {
+     "name": "R7 limit 0.1 R_p0.2 A_S",
+     "ours": 7924.2,
+     "public": 7924.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 15 R7"
+    },
+    {
+     "name": "σ_a = Φ_n F_A/(2 A_d3)",
+     "ours": 5.663510982831274,
+     "public": 5.718503937007875,
+     "deviation": -0.0096,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "L07-081 pdf p. 15 R9 expression (printed ±6 rounded)"
+    },
+    {
+     "name": "σ_A, L07-068 form 0.75(180/d + 52) vs the printed 51 (INFO)",
+     "ours": 50.25,
+     "public": 51.0,
+     "deviation": -0.0147,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "1986-edition value; L07-068 at 1e7; R12 §276(e)"
+    },
+    {
+     "name": "S_D, L07-068 form vs the printed 51/σ_a (INFO)",
+     "ours": 8.872588073428485,
+     "public": 8.918416523235798,
+     "deviation": -0.0051,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "R12 §276(e)"
+    },
+    {
+     "name": "S_D (VDI 2230:2015 σ_ASV, designed on, N_D 2e6)",
+     "ours": 8.62980581271278,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "σ_ASV = 48.875 MPa (cited, not held); no source value"
+    },
+    {
+     "name": "F_M,max ≤ F_M,zul",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "source: the selected bolt meets the requirement (42.4 kN < 56 kN), pdf p. 14 R6"
+    }
+   ],
+   "status": "FAIL",
+   "notes": "α_A = 1.6 (indicating torque wrench, 1986 band) is the example's input, not the default 2.0. F_M,zul = 56 kN is the source's Table 1 value at μ_G 0.14 and 90 % utilisation (R12 §276(c): an input). δ_S and δ_P by the pdf pp. 13–14 forms (D_A 80 mm > d_W + l_K, so D_A = d_W + l_K = 59.23 mm). n = 0.3 is the example's estimate (no default). Concentric: F_K,A = 0.",
+   "sheet": "S22",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

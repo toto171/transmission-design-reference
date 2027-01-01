@@ -1,0 +1,646 @@
+% Chapter 15 -- The dual-clutch architecture
+% Rebuilt from Revision A Part III chapter 8 (raw text lines 123--795).
+% Evidence: partV brief ch15 (2026-11-02); recomputations in tools/partV_checks/ch15_recompute.py (rows
+% V-15.01--V-15.89, agent script) and tools/partV_checks/ch15_bookrows.py (rows V-15.90--V-15.129, writer).
+\chapter{The dual-clutch architecture}
+\label{ch:dctarch}
+
+Part~IV put a fluid coupling between the engine and the gear set and built everything else around it. The
+dual-clutch transmission makes the opposite decision. There is no converter, and the gear set is not planetary: it is
+the layshaft gearbox of Part~III, with loose gears, synchronisers and dog teeth. What makes it a DCT is that there
+are two such gearboxes in one case, each with its own input shaft and its own clutch, driving one differential. The
+odd gears sit in one half and the even gears in the other, so the next gear can be engaged in the half that is not
+driving, and the shift itself becomes a handover of torque from one clutch to the other.
+
+That one idea decides the rest of the layout, and this chapter follows it through: the two input shafts and the two
+countershafts, the rule that fixes which gears may share a synchroniser, the dual final drive and how to read a ratio
+table built on it, the synchroniser's harder job in a DCT, the choice between wet and dry clutches, and what the
+hydraulics must add. The sheets are \sheet{S01} (ratios), \sheet{S09} (synchronisers), \sheet{S12} and \sheet{S15}
+(clutches and hydraulics). The wet clutch itself is Chapter~\ref{ch:wetclutch}; controlling the shift and the launch
+is Chapter~\ref{ch:dctshift}.
+
+\emph{Notation in this chapter.} $i_k$ is the box ratio of gear $k$ (input speed over countershaft speed), and
+$i_{\mathrm{fd},k}$ the final drive of the countershaft that gear $k$ drives through, as \sheet{S01} writes it since
+v0.5; the overall ratio is $i_{\mathrm{tot},k} = i_k i_{\mathrm{fd},k}$, and the step is $\varphi_{k,k+1}$. The synchroniser symbols are \sheet{S09}'s, as in
+Chapter~\ref{ch:synchro}: $J_{\mathrm{red}}$ the inertia reflected to the synchronised gear, $J_{\mathrm{in}}$ the idle
+input assembly, $J_g$ the loose gear, $T_c$ the cone torque, $\mu_c$ cone friction, $F_s$ sleeve force, $d_c$ mean cone
+diameter, $\alpha$ cone half-angle, $n_c$ the number of cones, $t_s$ the synchronisation time. Revision~A wrote
+$J_{\mathrm{ref}}$, $i_g$, $T_{\mathrm{syn}}$, $\mu$, $F_a$, $R_m$, $\alpha_c$ and $n$. The two clutches are K1 and K2, as
+the held sources on the C635 name them; Revision~A wrote C0 and C1. Pressures are $p$, piston area $A_p$, friction
+faces $n_f$ and mean friction radius $r_m$ (\sheet{S12}). The effective bulk modulus of the oil in a clutch circuit is
+$\beta_{\mathrm{eff}}$, subscripted because $\beta$ is the helix angle, as \sheet{S15} (v0.3) writes it; Revision~A
+wrote $K$. $V_{\mathrm{fill}}$ is the volume a clutch piston sweeps before the plates touch, as \sheet{S12} and
+\sheet{S15} use it.
+
+\section{Two gearboxes, one output}
+\label{sec:dctoutput}
+
+A single-clutch automated manual changes gear by disconnecting the engine, disengaging the old gear, synchronising
+and engaging the new one, and closing the clutch again. For the whole sequence no torque reaches the wheels, and the
+driver feels the hole (\S\ref{sec:amt}). A DCT removes the hole by doing the synchronising and engaging in advance. The
+oncoming gear is already locked to its shaft in the idle half before the shift starts; the shift is one clutch closing
+while the other opens. If the overlap is right, traction never falls to zero. A transmission that changes ratio
+without interrupting traction is a powershift transmission (\S\ref{sec:hydcases}): the planetary automatic is one, and
+the DCT is the other one in common use.
+
+\begin{keyidea}{What a DCT is}
+Two layshaft gearboxes in one case, odd gears on one input shaft and even gears on the other, each shaft with its own
+clutch, both driving the same differential. Because the next gear is preselected in the half that is not driving, a
+ratio change is a clutch-to-clutch handover, not a disconnect--shift--reconnect sequence. The difficulty leaves the
+gear set and goes into the clutches and the software.
+\end{keyidea}
+
+\emph{A long gestation.} Adolphe K\'egresse patented a twin-clutch gearbox, the Autoserve, in 1935 and installed it on
+a 1939 Citro\"en Traction Avant to test it \src{Olivi 2013}{p.5}. It came back in racing once electronics could run
+it: Porsche developed the PDK for its 956 and 962 racing cars, an Audi Sport quattro S1 with a twin-clutch gearbox won
+Pikes Peak in 1985, and a 962 won the Monza 360\,km race in 1986 \src{Olivi 2013}{p.6}. Volkswagen took it into
+series production in 2003, in the Golf IV R32, with BorgWarner's DualTronic wet multi-plate dual-clutch module under licence
+\srcs{\one{Olivi 2013}{p.7}; \one{Xu 2018}{p.194}}. That unit, the DQ250 (internal code 02E), was Revision~A's
+running example. The library holds no ratio set, synchroniser specification or cone allocation for it, so this
+chapter uses held production data instead: the CEVT seven-speed, the Porsche PDK of pack B5 and the DQ381 seven-speed
+of pack B6. The thesis gives the history from its own references, so it is a secondary source here.
+
+\subsection*{The bargain}
+
+Removing the converter buys three things. The first is efficiency: with a clutch closed, the power path is gear meshes
+and bearings, with no hydrodynamic slip, and \sheet{S01} takes the same driveline efficiency for a manual gearbox and a
+DCT, 0.95 \calib{S01}{CAL_S01_eta_dl}. Per-mesh efficiency is argued in \S\ref{sec:losses}. A converter automatic
+matches it only once its lock-up clutch is closed, and it cannot close it everywhere (Chapter~\ref{ch:lockup}). The
+second is shift speed. The oncoming gear is already mechanically engaged, so only the clutch has to move. The third
+is the gear set itself: it is a manual gearbox's, with the packaging of Chapter~\ref{ch:mtlayout}.
+
+It costs three things. The first is launch torque. A converter at stall multiplies torque by ``about 2''
+\src{Li and Sunden 2016}{p.18}, and a DCT has nothing that does. The second is launch energy. Every joule the converter
+dissipated in its torus now goes into a friction clutch, a much smaller thermal reservoir; that is why
+Chapter~\ref{ch:wetclutch} exists and why the dry clutch's limits in \S\ref{sec:clutchlaunch} matter here. The third is
+shift comfort. The converter's map damps driveline oscillation by itself (\S\ref{sec:whycoupling}); without it, every
+error in clutch pressure reaches the driver's seat.
+
+\begin{workedexample}{what the converter was worth at launch}
+\textbf{Given (assumed).} Revision~A compared an automatic with a first gear of 4.027 and a final drive of 3.20
+against a DCT with a first gear of 3.462 and a final drive of 4.118. No held document prints either set: the
+automatic's is the six-speed set that Chapter~\ref{ch:planetary} uses as a plausible illustration (\S\ref{sec:plnfit}),
+the 3.20 is untraced, and the DCT values are Revision~A's DQ250 figures. Read them as round illustrative inputs. The
+converter's stall torque ratio is taken as 2.0 \src{Li and Sunden 2016}{p.18}.
+
+\textbf{Automatic.} Overall first-gear ratio $4.027 \times 3.20 = 12.89$ \rc{V-15.01}; with the converter at stall the
+engine sees an effective ratio of 25.8 \rc{V-15.02}.
+
+\textbf{DCT.} $3.462 \times 4.118 = 14.26$ \rc{V-15.03}, with no multiplication. At stall the automatic delivers
+$25.8/14.26 = 1.81$ times the DCT's wheel torque for the same engine torque \rc{V-15.04}.
+
+\textbf{Check against held data.} The DQ381 in the 2022 US Golf GTI has a first gear of 3.4 and final drives of 4.16 and
+3.12 (pack B6). On the 4.16, which \S\ref{sec:dctratios} infers for first gear, its overall first ratio is 14.14
+\rc{V-15.92}, within 0.8\,\% of the assumed DCT \rc{V-15.109}, and the automatic's advantage becomes 1.82 \rc{V-15.108}.
+
+\textbf{Reading.} The converter is worth a factor of about 1.8 in wheel torque at stall. A DCT that tried to recover it by
+gearing would need a first gear 1.8 times shorter and, with the same top gear, a spread 1.8 times wider. It does not.
+It accepts the weaker launch, gears first somewhat shorter than the automatic, and makes the clutch slip, which is the
+launch-control problem of Chapter~\ref{ch:dctshift}.
+\end{workedexample}
+
+\section{Shafts, countershafts and which gear goes where}
+\label{sec:dctshafts}
+
+Two gearboxes need two input shafts, both driven from one crankshaft, and the solution is to make them coaxial: a
+solid inner shaft inside a hollow outer one, each carrying its clutch at the engine end. The geometry follows. The
+inner shaft has to emerge from the outer one to reach its gears at the far end of the case, so the hollow shaft is the
+shorter of the two: short, large in diameter and stiff. The inner shaft is long, and its diameter is limited by the
+bore of the outer shaft and the bearings between them. Its torsional compliance is a real term in the driveline model.
+Because the inner shaft is buried for most of its length,
+its bearings are fed through axial and radial drillings from the front of the case, and the same drillings usually
+carry clutch apply and cooling oil \std.
+
+Which gears go on which shaft is a design choice. Table~\ref{tab:dctshafts} gives two held assignments. They put
+reverse on opposite sides.
+
+\begin{table}[htbp]
+\centering
+\caption{Gear assignments in two production dual-clutch transmissions. CEVT \src{Bhat and Malghan 2016}{p.15};
+Porsche PDK from pack B5, which records the assignment by clutch, not by shaft, at medium confidence.}
+\label{tab:dctshafts}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Unit & One half & Other half\\
+\midrule
+CEVT seven-speed & solid inner shaft: 1, 3, 5, 7 & hollow outer shaft: 2, 4, 6, R\\
+Porsche PDK (7DT) & outer clutch: 1, 3, 5, 7, R & inner clutch: 2, 4, 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{erratum}{shaft inertias that are probably the wrong way round}
+The CEVT model's parameter table lists the solid inner shaft at 0.008\,kg\,m$^2$ and the hollow outer shaft at
+0.001\,kg\,m$^2$ \src{Bhat and Malghan 2016}{Table~1, p.31}, a factor of 8 \rc{V-15.06}. For a hollow shaft of the
+larger outside diameter, with its material at the larger radius, the ordering is the wrong way round unless the hollow
+shaft is much shorter, which it is, by the geometry above. The table gives no dimensions, so the transposition is
+probable, not proved. The thesis says the inertias were taken from one of its references; they are bare shafts, not the
+assemblies with clutch hubs and plates that a shift model needs. The same table gives an engine inertia of
+2.7\,kg\,m$^2$, which is implausible for a passenger-car engine. Check the inertia ordering against the geometry before
+trusting a simulated shift time built on a published set.
+\end{erratum}
+
+\emph{Two countershafts.} On the output side a transverse DCT normally has two countershafts, each with its own
+final-drive pinion, both meshing one differential ring gear \std. That is the second place where the two halves are
+joined, the crankshaft being the first, and it is what makes the handover possible: torque entering through either
+clutch arrives at the same differential. It also means that a countershaft is not a half. Gears from both input shafts
+can drive loose gears on the same countershaft, and \S\ref{sec:dctratios} infers that both of the held seven-speed ratio
+sets do exactly that.
+
+\emph{Gear sharing.} Two countershafts allow a trick a single-countershaft gearbox does not have: one driving gear on
+an input shaft can mesh loose gears on both countershafts and so serve two speeds. The Ferrari seven-speed built by
+Getrag, a wet DCT with two secondary shafts, uses four synchronisers for what the thesis describing it calls ``eight
+different gears'' \src{Olivi 2013}{pp.10--11}: seven forward speeds and reverse, two per sleeve, with no sleeve
+position left empty. Revision~A gave the gear pairs that share driving wheels in that unit; the held text does not, and
+they are left out.
+
+\emph{The synchroniser constraint.} A synchroniser sleeve serves two loose gears and can engage only one of them. During
+a shift from gear $n$ to gear $n+1$ both gears are engaged, one in each half, while the clutches hand over. So $n$ and
+$n+1$ may never share a sleeve. Revision~A argued that this is automatic because $n$ and $n+1$ are on different input
+shafts. That does not follow when the sleeves sit on the countershafts: two gears driven from different input shafts
+can sit on the same countershaft, side by side, and the inferred final-drive assignments of \S\ref{sec:dctratios} put
+fourth and fifth on one countershaft in the DQ381 and third and fourth in the published seven-speed. The rule has to be
+designed in.
+
+\begin{keyidea}{The sleeve rule}
+No sleeve may serve two gears that are adjacent in the shift sequence, because a handover needs both engaged at once.
+Gears in the same half are two apart, so they are the natural partners, and any pair the shift strategy can need
+simultaneously, including the gear held during a skip shift, must be on different sleeves.
+\end{keyidea}
+
+\emph{Skip shifts.} A shift by an odd number of gears, fourth to seventh for instance, crosses to the other half and is
+a single handover once the target is preselected. A shift by an even number, fourth to sixth, stays in the half that is
+driving. That half's clutch is closed and carrying torque, so its gear cannot be changed without first handing the
+torque to the other half: the controller shifts to fifth, preselects sixth in the now idle even half and hands over
+again, or it interrupts the torque. Either way an even skip takes two synchronisations or a torque hole, which is why
+DCT strategies limit them. A downshift under braking is the easier direction, because the idle shaft must be brought up
+towards engine speed and open-clutch drag pulls that way (\S\ref{sec:dctsync}).
+
+\section{Ratios and the dual final drive}
+\label{sec:dctratios}
+
+Because each countershaft carries its own pinion, the two need not share a final-drive ratio, and in transverse DCTs
+they usually do not. The overall ratio and the step are then
+\begin{equation}
+i_{\mathrm{tot},k} = i_k\, i_{\mathrm{fd},k}, \qquad \varphi_{k,k+1} = \frac{i_{\mathrm{tot},k}}{i_{\mathrm{tot},k+1}},
+\label{eq:dctoverall}
+\end{equation}
+and only the overall ratios have to fall monotonically. The box ratios need not. The pinions cost nothing extra, since
+each countershaft needs one anyway, and the benefit is that the box ratios on each countershaft span less than the whole
+range. Without the second final drive, the top gear of a wide-spread transverse box would need a driving gear too small
+and a driven gear too large for the centre distance. The price is a ratio table that cannot be read gear by gear.
+
+The DQ381 shows it. Its box ratios in the 2022 US Golf GTI are 3.4, 2.75, 1.76, 0.92, 0.70, 0.75 and 0.63, with final
+drives of 4.16 and 3.12 (pack B6). Fifth gear's box ratio is below sixth's. In a single-final-drive gearbox that would be
+an error: sixth would be lower geared than fifth. Here fifth runs through the 4.16 and sixth through the 3.12, so fifth is
+2.91 overall and sixth 2.34 \rc{V-15.84}, \rc{V-15.85}, a step of 1.244 \rc{V-15.86}. The published seven-speed set of
+Table~\ref{tab:dctratios} has the same inversion between fourth (1.268) and fifth (1.270).
+
+\emph{Which gear uses which final drive?} Ratio sheets print the two final drives and seldom say which gears use them.
+VW's sheets for the DQ381 print ``Final I'' and ``Final II'' without the assignment (pack B6), and the pack infers fourth and fifth on
+Final I and sixth and seventh on Final II from the inversion, and names as its smoothest candidate first, fourth and fifth on
+Final I and second, third, sixth and seventh on Final II, at low confidence; it notes that the Golf R breaks the progression
+at 6--7. The enumeration below agrees with the pack's candidate.
+The published seven-speed set prints its pair as ``[3.944, 3.227]'' \src{Guo 2024}{Table~1, pdf p.16}, and a second paper
+using the same ratios labels them ``3.944(odd)/3.227(even)'' \src{Pump-controlled DCT 2020}{App.~E, pdf p.23}. Revision~A
+assumed gears 1 to 4 on the 3.944. The progression decides between the readings.
+
+\begin{workedexample}{which final drive does each gear use? (\sheet{S01})}
+\textbf{Given.} Box ratios 4.214, 3.105, 1.724, 1.268, 1.270, 1.049 and 0.8917 and final drives 3.944 and 3.227
+\src{Guo 2024}{Table~1, pdf p.16}. A road-car set should have overall ratios that fall monotonically and steps that do
+not increase towards the top, except at overdrive steps (\sheq{S01.6}; \sheet{S01} specification, \S7).
+
+\textbf{The odd/even label.} Read literally, fourth runs on 3.227 and fifth on 3.944: fourth is 4.092 overall and fifth
+5.009 \rc{V-15.106}, \rc{V-15.107}, so the upshift from fourth to fifth would lower the gearing by 0.917 \rc{V-15.41}. The
+label is wrong.
+
+\textbf{Revision~A's assignment}, gears 1 to 4 on 3.944, gives monotonic ratios with a step of 1.801 at 2--3 between steps
+of 1.357 and 1.360 (Table~\ref{tab:dctratios}). Revision~A called that step a transcription error in the source.
+
+\textbf{All of them.} Each of the seven gears can run on either final drive: $2^7 = 128$ assignments. Eight give
+monotonic overall ratios \rc{V-15.36}. Exactly one also gives steps that never increase \rc{V-15.89}: gears 1, 3 and 4 on
+3.944 and gears 2, 5, 6 and 7 on 3.227. Its steps are 1.659, 1.474, 1.360, 1.220, 1.211 and 1.176 \rc{V-15.39},
+\rc{V-15.40}, \rc{V-15.31} to \rc{V-15.34}, with second gear at 10.020 overall \rc{V-15.38}. The spread, 5.78, does not
+change \rc{V-15.35}.
+
+\textbf{The same test on the DQ381.} With fourth and fifth on 4.16 and sixth and seventh on 3.12, as pack B6 infers, six
+of the eight ways of placing first to third give monotonic ratios \rc{V-15.90} and one gives non-increasing steps
+\rc{V-15.91}: first on 4.16, second and third on 3.12 (Table~\ref{tab:dctgti}).
+
+\textbf{Reading.} The 1.801 step is an artefact of Revision~A's assumption, not an error in the source. The source's ratios
+are consistent with one assignment, and the same pattern, first on the numerically higher final drive and second on the
+lower, comes out of the DQ381. Both assignments are this book's inference: neither source prints them, and a teardown or a
+parts list would settle them.
+\end{workedexample}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The published seven-speed set \src{Guo 2024}{Table~1, pdf p.16} with the final-drive assignment inferred in
+the worked example, and Revision~A's assignment for comparison. Overall ratios and steps recomputed (\rc{V-15.22} to
+\rc{V-15.40}).}
+\label{tab:dctratios}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Inferred assignment} & \multicolumn{2}{c}{Revision~A's assignment}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Gear & Box ratio & Final drive & Overall & Step & Overall & Step\\
+\midrule
+1 & 4.2140 & 3.944 & 16.620 & -- & 16.620 & --\\
+2 & 3.1050 & 3.227 & 10.020 & 1.659 & 12.246 & 1.357\\
+3 & 1.7240 & 3.944 & 6.799 & 1.474 & 6.799 & 1.801\\
+4 & 1.2680 & 3.944 & 5.001 & 1.360 & 5.001 & 1.360\\
+5 & 1.2700 & 3.227 & 4.098 & 1.220 & 4.098 & 1.220\\
+6 & 1.0490 & 3.227 & 3.385 & 1.211 & 3.385 & 1.211\\
+7 & 0.8917 & 3.227 & 2.878 & 1.176 & 2.878 & 1.176\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The DQ381 in the 2022 US Golf GTI: box ratios and final drives from pack B6; final drives of gears 4 to 7 as
+the pack infers them, of gears 1 to 3 as inferred in the worked example. Overall ratios and steps recomputed
+(\rc{V-15.92} to \rc{V-15.104}); spread 7.20 \rc{V-15.105}.}
+\label{tab:dctgti}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Gear & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Box ratio & 3.4 & 2.75 & 1.76 & 0.92 & 0.70 & 0.75 & 0.63\\
+Final drive & 4.16 & 3.12 & 3.12 & 4.16 & 4.16 & 3.12 & 3.12\\
+Overall & 14.14 & 8.58 & 5.49 & 3.83 & 2.91 & 2.34 & 1.97\\
+Step & & 1.648 & 1.562 & 1.435 & 1.314 & 1.244 & 1.190\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both inferred sets are progressive, steps closing up towards the top, which is the shape \sheq{S01.6} builds and the
+reason Chapter~\ref{ch:mtlayout} gave for manual gearboxes (\S\ref{sec:mtratios}): large steps are acceptable in the
+gears used for acceleration and costly in the gears used for cruise. In both, the 1--2 step exceeds 1.6, which
+\sheet{S01} flags for review (specification \S5, step~7), and both lie inside the 1.1 to 1.7 band of its benchmark test
+(specification \S7).
+
+A progression is a test, not a law. The Porsche PDK of pack B5 is longitudinal, with one final drive, and its 991.1 set
+widens at the top: the 5--6 step, 1.227, already exceeds the 4--5 step, 1.204, and the 6--7 step is 1.419 \rc{V-15.87},
+for a spread of 6.31 \rc{V-15.88}. Sixth (0.88) and seventh (0.62) are both overdrives, and \sheet{S01} exempts overdrive
+steps from the progression test for that reason.
+A step that breaks the progression is a question to ask of the table. In a DCT the first answer to check is the
+final-drive assignment.
+
+\begin{keyidea}{In a DCT the final drive belongs to the countershaft}
+Overall ratio is box ratio times the final drive of the countershaft the gear drives through, and a countershaft can carry
+gears from both input shafts. Read a DCT ratio table only after assigning the final drives, and when the source does not
+assign them, find the assignment that makes the set progressive and say that it is inferred.
+\end{keyidea}
+
+\section{Synchronisers in a DCT}
+\label{sec:dctsync}
+
+The synchroniser in a DCT is the one of Chapter~\ref{ch:synchro}: a cone brings the loose gear to shaft speed, a blocker
+ring holds the sleeve off until it has, and dog teeth lock the gear. It works under different conditions. An actuator
+with a fixed force capability replaces the driver's hand, the controller sets a deadline, and the synchroniser has to
+change the speed of the whole idle half: the idle input shaft, its clutch hub and, in a wet clutch, the plates splined to
+that hub. In \eqref{eq:jred} all of that is $J_{\mathrm{in}}$, and \sheet{S09} warns that leaving out the clutch disc
+under-predicts the synchronisation time by about 40\,\% (\sheet{S09} specification, \S9). In a wet DCT the clutch part of
+$J_{\mathrm{in}}$ is a plate pack, not a disc.
+
+\emph{Scaling.} $J_{\mathrm{in}}$ reaches the synchroniser multiplied by $i_k^2$. On the DQ381's box ratios first gear
+sees $(3.4/0.63)^2 = 29.1$ times the reflected input inertia of seventh \rc{V-15.123}. The torque demand scales less
+steeply. At a fixed engine speed, which is closer to how preselections happen, the speed step at the input shaft is
+roughly the same for every gear, the speed step at the countershaft is that divided by $i_k$, and the demand
+$J_{\mathrm{red}}\Delta\omega_{\mathrm{gear}}/t_s$ goes as $i_k$: a factor of 5.40 between first and seventh
+\rc{V-15.124}. Either way it rises monotonically as the gears get lower, and so does the cone count a gearbox needs.
+
+\emph{The start speed.} \sheq{S09.2} gives the speed step of a shift from the ratio before it: in a manual gearbox the
+input runs at engine speed in the old gear and must reach the new gear's speed. A DCT preselection is different. The
+idle input shaft has no gear engaged and is held by nothing but drag, and the speed it starts from is whatever that drag
+has made it. In a wet DCT the open clutch drags the idle shaft towards engine speed, because its plates are shearing oil
+against a basket that turns with the engine; bearing and churning drag in the idle half pull it the other way. Once the
+gear is engaged the output drives the idle shaft, and the same drag becomes a loss (\S\ref{sec:wcdrag}).
+\sheet{S09}'s preselection case (v0.5) starts from an idle-shaft speed computed from the drag equilibrium, or a default
+of 0.2 times engine speed with a low confidence until \sheet{S12}'s open-clutch drag is available
+\calib{S09}{CAL_S09_idle_shaft_speed}. The sign of the drag torque follows the drag's direction relative to the speed
+change, not the up- or downshift convention of a manual gearbox: written as the cone torque needed for a target time,
+\begin{equation}
+T_{c,\mathrm{req}} = \frac{J_{\mathrm{red}}\,\Delta\omega_{\mathrm{gear}}}{t_s} \pm i_k\, T_{\mathrm{d,cl}},
+\label{eq:dctsyncreq}
+\end{equation}
+with $T_{\mathrm{d,cl}}$ the open clutch's drag at the input shaft, the plus sign when the synchroniser has to slow the
+idle shaft against it and the minus sign when it has to raise it. \sheet{S09}'s drag default, 1 to 2\,N\,m hot at low
+gears \calib{S09}{CAL_S09_T_drag}, is the drag of Chapter~\ref{ch:synchro}'s manual gearbox; in a wet DCT the open
+clutch's share is to come from \sheet{S12}'s drag model \calib{S12}{CAL_S12_drag_coeffs}.
+
+\begin{workedexample}{sizing the cone count for a preselection (\sheet{S09})}
+\textbf{Given (assumed).} Revision~A's inputs, which have no held source: an idle input assembly of
+$J_{\mathrm{in}} = 0.030$\,kg\,m$^2$ (shaft, hub and plates), a loose gear and hub of $J_g = 0.002$\,kg\,m$^2$, a deadline
+of 0.3\,s, and the DQ250 ratios 3.462 (first), 2.050 (second) and 0.756 (sixth). A cone of $d_c = 70$\,mm (Revision~A's mean radius of 35\,mm) at
+$\alpha = 6.5^\circ$, $F_s = 1000$\,N and brass friction $\mu_c = 0.09$ \calib{S09}{CAL_S09_mu_c}.
+
+\textbf{Preselecting second in first at 6000\,rpm.} The countershaft turns at $6000/3.462 = 1733$\,rpm \rc{V-15.47}, so
+the even input shaft must reach $1733 \times 2.050 = 3553$\,rpm \rc{V-15.48}. Revision~A started it at 500\,rpm, which
+is an assumption: $\Delta\omega_{\mathrm{in}} = 319.7$\,rad/s \rc{V-15.49}. With $J_{\mathrm{red}} = J_g + i_2^2
+J_{\mathrm{in}} = 0.128$\,kg\,m$^2$ \rc{V-15.110} and the speed step at the countershaft, $\Delta\omega_{\mathrm{in}}/i_2$,
+the cone must deliver 66.6\,N\,m \rc{V-15.52}, drag neglected as in Revision~A: 65.5\,N\,m \rc{V-15.130} for the input
+assembly, $J_{\mathrm{in}}\, i_2\,
+\Delta\omega_{\mathrm{in}}/t_s$, and 1.04\,N\,m for the gear itself, $J_g (\Delta\omega_{\mathrm{in}}/i_2)/t_s$
+\rc{V-15.111}. Revision~A gave the total and not the gear's term.
+
+\textbf{The other start.} If the open clutch has dragged the idle shaft up to engine speed, the synchroniser must instead
+pull it down by $6000 - 3553 = 2447$\,rpm, 256.3\,rad/s \rc{V-15.113}, \rc{V-15.114}: 53.4\,N\,m of inertia torque at the
+cone \rc{V-15.115}. Now the drag opposes. Take 5\,N\,m at the input shaft, the reduction that separating springs are
+reported to achieve in an open wet clutch \src{Xu 2018}{p.195}, so a pack without them drags by at least that much.
+Referred to the synchroniser it is $2.05 \times 5 = 10.3$\,N\,m \rc{V-15.116}, and by \eqref{eq:dctsyncreq} the cone needs
+63.6\,N\,m \rc{V-15.117}. The real start lies somewhere between cases like these two, and they ask for about the same
+torque.
+
+\textbf{What a cone delivers.} By \sheq{S09.3} one cone gives $0.09 \times 1000 \times 0.070/(2 \sin 6.5^\circ) = 27.8$\,N\,m
+\rc{V-15.59}. A multi-cone unit adds torque in proportion to the sum of its diameters (\S\ref{sec:synccone}); on FZG's
+test units, 1 : 1.935 : 2.79 \src{Stockinger 2020}{Table~1, p.248}, a double cone gives 53.8\,N\,m \rc{V-15.119} and a triple
+77.6\,N\,m \rc{V-15.118}. Revision~A multiplied by the number of cones and got 55.7 and 83.5\,N\,m \rc{V-15.60},
+\rc{V-15.61}.
+
+\textbf{Margins.} On second, the triple cone has 1.17 with Revision~A's start \rc{V-15.66} and 1.22 with the engine-speed
+start and drag \rc{V-15.120}; the double cone falls short in both, 0.81 and 0.85 \rc{V-15.122}, \rc{V-15.121}. On sixth,
+with Revision~A's assumed 1500\,rpm step, the demand is 13.3\,N\,m \rc{V-15.56} (1.39\,N\,m of it the gear's own term
+\rc{V-15.112}), and a single cone has a margin of 2.1 \rc{V-15.64}.
+
+\textbf{Reading.} With these inputs second gear needs a triple cone and sixth is comfortable on a single. That is a
+consequence of the inputs, not a derivation of any production unit's cone allocation. The useful result is the
+structure: the demand rises with $i_k$, and in a wet DCT the open clutch's drag can add a sixth of it \rc{V-15.131}, with a
+sign that depends on where the idle shaft happens to be.
+\end{workedexample}
+
+\emph{Engaging the dogs.} Once the speeds match, the sleeve's dog teeth have to enter the gear's. The target is zero speed
+difference at the moment the teeth meet. The measurement Revision~A cited for this is on a dog clutch in a hybrid
+transmission, not a DCT synchroniser: the measured speed difference just before impact was $-20$\,rpm, drag brought it to zero by the
+impact, the theoretical optimum was 0\,rpm, and engagements between $+5$ and $-20$\,rpm were free of clonk
+\src{Piracha 2024}{pdf p.34}.
+
+\emph{Prediction.} The controller has to choose which gear to preselect before it knows which the driver will want, from
+pedal, brake, gradient and recent history. A wrong guess costs a synchronisation: if third is preselected and the driver
+demands first, the idle half must release third and synchronise and engage first before the shift can start, and the
+driver waits for all of it. Revision~A put numbers on the synchronisation time and the command latency; they have no
+held source. Chapter~\ref{ch:dctshift} takes up the strategy.
+
+\emph{Four sheets that now represent a DCT (specification corrected 2026-11-02).} This chapter found four gaps, and the
+specification owner closed each: \sheet{S01} carries a final drive per gear, $i_{\mathrm{fd},k}$, with the assignment
+recorded per gear where a pack holds it (v0.5); \sheet{S03} allows a centre distance per countershaft (v0.3);
+\sheet{S09} has a preselection case, synchronising the idle shaft from a drag-determined start speed
+\calib{S09}{CAL_S09_idle_shaft_speed} (v0.5); and \sheet{S02} counts preselections beside shifts (v0.4). A controller that guesses the next gear also guesses wrong,
+and a cancelled or mispredicted preselection is a synchroniser event too; \sheet{S02} adds a share of them to the count,
+20\,\% as practice with a low confidence \calib{S02}{CAL_S02_presel_cancel}, which no held source measures. The DCT ratio and
+preselection numbers of this chapter become sheet results once the method text carries the rulings; until then they keep
+their recomputation marks.
+
+
+\section{Wet or dry}
+\label{sec:dctwetdry}
+
+A DCT's two clutches may run dry, like a manual clutch, or in oil. The choice changes the hydraulics, the cooling, the
+efficiency, the torque capacity and the failure modes, and it is the first architectural decision after the ratio set.
+
+A dry clutch has no drag when open and needs no cooling flow and no pump capacity to supply one, so it is the more
+efficient arrangement in steady driving. Its limit is thermal: launch energy goes into the plates and the iron around
+them and from there to the air. \S\ref{sec:clutchlaunch} computes it with \sheq{S11.4}. One hard launch is no problem;
+repeated slipping in stop-and-go traffic, on a gradient or with a trailer is the case it is sized on. A wet clutch is a
+multi-plate pack in a controlled flow of oil. The oil carries launch energy away instead of storing it, and several
+friction faces in parallel raise the capacity for a given diameter. The price is drag: open, the plates shear oil in the
+gaps, and the pump that supplies the cooling flow takes power too. Chapter~\ref{ch:wetclutch} is about those two losses.
+
+\begin{conflict}{where is the wet/dry crossover?}
+The two held DCT theses put the line in different places. One states that ``wet clutches are used for high torque engines
+that can generate 350\,Nm, while the dry clutches can reach up to a maximum of 250\,Nm'', and gives 350\,N\,m as the maximum
+input torque of the C635 family it studies, a dry dual-clutch unit \src{Abdalla 2018}{pdf pp.12, 14}. The other develops dry
+clutches for B-segment cars transmitting up to 350\,N\,m and puts wet ones in high-performance cars
+\src{Olivi 2013}{p.7}. The wet Porsche PDK is a 450\,N\,m class unit (pack B5), and pack B6 records VW's wet seven-speeds in
+cars whose engines make 450 to 500\,N\,m. A clutch supplier puts the limit at about 300\,N\,m and says it depends on vehicle
+mass and the first-gear ratio \src{Reik CTI}{pdf p.7}, and the same supplier's dry double clutches span 150 to 350\,N\,m
+\src{Schaeffler 2010b}{p.162}. That is the reading this book takes: peak torque is the wrong variable, and what limits a dry
+clutch is energy per launch and launches per unit time, so a heavy car that tows can need a wet clutch at an engine torque a
+light car manages dry. Treat 250, 300 and 350\,N\,m as statements of where current products sit, and decide a real case on
+its launch duty with \sheq{S11.4} and \sheq{S12.4}.
+\end{conflict}
+
+\emph{What the wet clutches cost.} One study compares two-speed concepts for battery-electric vehicles on the WLTC: a
+single-speed reduction (C1), a two-speed unit with a wet double clutch on the driveshaft lubricated by an electric pump
+(C2), and a two-speed unit with its two wet clutches on the intermediate shafts (C3)
+\src{Hengst 2022}{Table~2, pdf p.10}. All the figures are simulated, not measured.
+
+\begin{conflict}{how much does a wet double clutch cost on a cycle?}
+With the study's 3D simulation model the cycle efficiencies are 92.08\,\% (C1), 89.56\,\% (C2) and 91.63\,\% (C3); with its
+second model (MSM) they are 95.64, 94.31 and 95.39\,\% \src{Hengst 2022}{Table~2, pdf p.10}. C2 trails C1 by 2.52 points on the
+first model and 1.33 on the second \rc{V-15.67}, \rc{V-15.69}, and trails C3 by 2.07 and 1.08 \rc{V-15.68},
+\rc{V-15.70}. The two models of one study disagree by a factor of two on the penalty. Two further limits apply: the
+concepts are battery-electric two-speeds, not combustion-engine passenger DCTs, and C3 also has two wet clutches, so the
+C2--C3 difference is clutch placement, not wet against none. Revision~A quoted only the first model, as two to two and a
+half points for a wet DCT. \sheet{S18} adopts no number and computes the loss from \sheet{S12}'s drag and \sheet{S15}'s
+pump power, which is the only way to get it for a particular unit.
+\end{conflict}
+
+\emph{Normally open or normally closed.} A clutch may rest open, held apart by a return spring, or closed, held by a
+spring and released by pressure. The failure mode decides it. A normally open clutch that loses pressure leaves the
+driveline disconnected; a normally closed one locks the engine to the road in whatever gear was engaged, unless the other
+clutch is open. The Ferrari wet unit has both clutches normally open, for that reason \src{Olivi 2013}{p.11}. The dry
+C635 does not: K1 is normally closed and K2 normally open \src{Abdalla 2018}{pdf p.14}. A normally closed clutch needs no
+pressure to hold torque at cruise, which is its one advantage. ``Almost every passenger DCT is normally open'', as
+Revision~A had it, is true of the wet units in the held sources and of two of the three dry ones the supplier documents: the
+DQ200 and the 6DCT250 run both clutches normally open, the C635 only its second \src{Schaeffler 2010b}{pp.155--157}.
+
+\emph{The torsional damper.} Removing the converter also removes the driveline's best torsional isolator, so a DCT needs a
+damper of its own, in practice a dual-mass flywheel as behind a manual gearbox \std. Its job and its placement rule are those
+of \S\ref{sec:dmf}, \sheq{S11.5}. The held dry units use an arc-spring damper on the flywheel, coupled to the double clutch
+through preloaded, clearance-free splines; a variant for low-excitation engines uses a rigid flywheel and two clutch-disc
+dampers \src{Schaeffler 2010b}{pp.156, 158}. Revision~A's stiffness figures had no held source and are left out.
+
+\section{Hydraulics and actuation}
+\label{sec:dcthyd}
+
+A DCT's hydraulics overlap with an automatic's (Chapter~\ref{ch:hydraulics}). The converter charge circuit and lock-up
+control are gone. The synchroniser actuators are new: a planetary automatic has nothing like them. The clutch-apply
+circuits are recognisably the same, and the pump, regulator, solenoids, leakage and fill of
+\S\ref{sec:hydpump} to \S\ref{sec:hydfill} apply unchanged. This section gives only what differs.
+
+\emph{Two pressure levels.} In the Ferrari--Getrag wet unit a high-pressure circuit regulated between 15 and 35\,bar, with
+a relief valve at 40\,bar, feeds the clutch pistons and the gear actuators, and a low-pressure circuit at about 5\,bar
+feeds lubrication and clutch cooling; the thesis assumes the 5\,bar constant, as ``a plausible pressure level''
+\src{Olivi 2013}{pp.20, 35}. The split follows from the two duties. Actuation wants high pressure and small,
+intermittent flow; cooling wants low pressure and large, continuous flow. Supplying the cooling flow at actuation pressure
+and throttling it down would waste most of the pump power that goes to it (\S\ref{sec:hydpumpsize}: pump loss is pressure
+times delivered flow).
+
+\emph{The actuation module.} The dry C635's module has four double-action pistons, five position sensors and five
+solenoid valves, four proportional pressure valves and one proportional flow valve \src{Abdalla 2018}{pdf p.14}. Its
+diagram labels the valves PPVS, PPV1, PPV2, PPV-K2 and QPV-K1, and the text says the flow valve is used for the position
+control of clutch K1 \src{Abdalla 2018}{Fig.~1.3, pdf p.14}. K1 is normally closed, so it is held open by position, which
+is why it has a flow valve and not a pressure valve. A dry unit has no cooling flow for it to meter.
+
+\emph{Two pumps.} A mechanical pump driven from the engine side is dead when the engine is off, which matters for
+stop--start and hybrid operation, and it has to be sized for the worst combined flow. Splitting the duty, a mechanical pump
+for the high-pressure circuit and an electric pump for lubrication and cooling, lets the electric pump run only when the
+cooling is needed. For automatic transmissions a driving simulation found that ``the energy consumption of the two-pump
+system could be reduced by 40\,\%'' against the original single mechanical pump \src{Xu 2018}{p.196}. That is energy
+over a cycle, in an automatic; it is not a pump-torque figure for a DCT.
+
+\emph{Separating springs.} Fitting springs between the plates of an open wet clutch, so that the pack spreads instead of
+floating, is reported to cut drag by up to 5\,N\,m \src{Xu 2018}{p.195}, citing a supplier paper the library does not
+hold. Open-clutch drag is Chapter~\ref{ch:wetclutch}'s subject.
+
+\emph{Solenoids.} The proportional valves are the variable-force solenoids of \S\ref{sec:hydsol}, with the same delay
+question. Revision~A's solenoid force law and its valve map (current range, accuracy and hysteresis) have no held source and
+are left out; the linearity of a production pressure valve is a property of the spool, feedback land and spring around the
+solenoid, and it has to be measured on the valve.
+
+\subsection*{The kiss point}
+
+Everything the controller does during a shift is a clutch pressure, and the pressure that matters most is the one at which
+torque first appears: the kiss point. Below it the piston is still crossing its clearance and the controller has no
+authority over torque; above it the capacity rises with pressure (\S\ref{sec:hydcap}). The physics of getting there is
+\S\ref{sec:hydregions}, \sheq{S12.3} and \sheq{S15.3}, and the calibration parameters are those of \S\ref{sec:hydfillcal}.
+Two things are different in a DCT.
+
+The first is that nothing hides the error. In an automatic the converter sits between the engine and the gear set and
+absorbs part of a fill error; in a DCT the kiss-point error goes straight into the handover. Too low and the engine flares;
+too high and the two clutches fight.
+
+The second is that the idle clutch is used again within seconds, and a drained chamber has to be refilled through the
+whole fill before it carries torque, at a fill time that changes with temperature. Keeping a small pressure on the
+parked clutch keeps its chamber from draining. The held DCT thesis applies 1.5\,bar to the off-going clutch after the
+shift \src{Olivi 2013}{p.92}, but it does not relate that pressure to the kiss point, and in its own trace the next
+fill still takes a measurable time (\S\ref{sec:dcsseq}). Revision~A's ``at or just below the kiss point'' was its own
+addition. A parked pressure above the kiss pressure of \sheq{S12.3} would make the parked clutch drag the idle shaft
+(Chapter~\ref{ch:wetclutch}); one well below it leaves part of the stroke to fill. Revision~A also gave release and
+piston-return times; they have no held source.
+
+\begin{keyidea}{The kiss point is where a DCT calibration lives}
+Above the kiss point the controller has authority; below it, none. Every error in where the controller thinks the kiss
+point is appears as a torque error at the start of the handover, with no converter to soften it. A DCT that shifts badly
+usually has a kiss point that has moved, not a control law that is wrong.
+\end{keyidea}
+
+\emph{It moves.} Wear moves the piston position at first contact, temperature changes the fill through viscosity, and
+the friction coefficient changes with temperature too. The measurement Revision~A quoted for the last effect is on a dry
+dual clutch, with the central disc's temperature as the variable. At full normalised throw-out position the measured torque
+rose by a factor of 3.85 between 20 and 243\,\textdegree C; at 0.67 of the travel the factor was 1.73
+\src{Pica 2016}{Table~1, p.139}, \rc{V-15.80}, \rc{V-15.81}. At part travel the effect is smaller, and that is where a
+clutch slips. \S\ref{sec:clutchmu} reads the same table at a third of the travel and shows the kiss point moving. Wet-clutch
+friction against temperature is Chapter~\ref{ch:wetclutch}'s; learning the kiss point in service is
+Chapter~\ref{ch:dctshift}'s.
+
+\emph{The oil's stiffness.} After the plates touch, the last rise to clamp pressure is set by the compliance of the oil
+in the chamber, \eqref{eq:hydcompliance}. A pure oil is stiff and air makes it soft. The held DCT thesis combines the two in
+series,
+\begin{equation}
+\frac{1}{\beta_{\mathrm{eff}}} = \frac{1}{\beta_{\mathrm{oil}}} + \frac{x_{\mathrm{air}}}{\beta_{\mathrm{air}}},
+\label{eq:dctbeta}
+\end{equation}
+with $x_{\mathrm{air}}$ the volume fraction of entrained air, $\beta_{\mathrm{oil}} = 16\,760$\,bar and $\beta_{\mathrm{air}}$
+about 1\,bar \src{Olivi 2013}{eqs.~4.4--4.5, p.57}. \sheet{S15} takes the same rule with the air term evaluated at the pressure,
+$x_{\mathrm{air},0}(p_0/p)^{1/n}/(p\,n)$ with $p$ absolute, and this thesis's $\beta_{\mathrm{oil}}$ \calib{S15}{CAL_S15_beta_eff}.
+
+\emph{The effective bulk modulus (specification corrected 2026-11-02).} Revision~A used $5 \times 10^7$\,Pa, 500\,bar
+\rc{V-15.73}, in its actuator model and called it an order of magnitude below the value for pure oil; against the
+thesis's 16\,760\,bar it is a factor of 33.5 \rc{V-15.74}. The thesis's 167.6\,bar \rc{V-15.75} is not a measured
+modulus: it reduced $\beta_{\mathrm{oil}}$ by a factor of 100 so that its model matched a measured pressure ramp, and used a
+factor of 230, 72.9\,bar \rc{V-15.76} at 1.4\,\% air, for stability in real time \src{Olivi 2013}{pp.57--58}. When this
+chapter was drafted, \sheet{S15} took a fixed 7000\,bar labelled ``3\,\% air'', which Chapter~\ref{ch:hydraulics} used.
+By \eqref{eq:dctbeta} 3\,\% air gives 33\,bar near atmospheric pressure \rc{V-15.78}; for 3\,\% air to give 7000\,bar the air
+would need a bulk modulus of 361\,bar \rc{V-15.125}, and the default was 42 times the thesis's fitted value \rc{V-15.129}.
+\sheet{S15} v0.3 replaced it with the function above.
+
+What the compliance costs depends on how it is integrated. Compressing the 42\,cm$^3$ clutch of \S\ref{sec:hydfill} by
+8\,bar takes 0.048\,cm$^3$ at 7000\,bar \rc{V-15.126}, 0.11\,\% of the stroke volume, and 2.0\,cm$^3$, 4.8\,\%, at
+167.6\,bar \rc{V-15.127}. At 3\,\% air the chamber holds 1.26\,cm$^3$ of air \rc{V-15.143}, and no more than that can be
+squeezed out. Raising the pressure from 1 to 9\,bar absolute with the air term evaluated at each pressure takes
+1.14\,cm$^3$\,\rc{V-15.128} isothermally, 2.7\,\%\,\rc{V-15.141} of the stroke, and 1.02\,cm$^3$\,\rc{V-15.142} at $n_{\mathrm{poly}} =
+1.4$. The first draft of this note applied 33\,bar to the whole 8\,bar step and got 10.1\,cm$^3$, more than the air there is.
+So Chapter~\ref{ch:hydraulics}'s conclusion holds with 3\,\% air as well: the spring balance governs the stroke, and the
+compliance only the last rise to clamp pressure, which the air slows. Check a fill model against a measured pressure trace
+before trusting any one value of the air content.
+
+\begin{caution}{Take the friction radius from the geometry}
+The mean friction radius of a clutch is $r_m = \tfrac23 (r_o^3 - r_i^3)/(r_o^2 - r_i^2)$ under uniform pressure
+(\sheq{S12.1}; \S\ref{sec:hydcap}). The ``$\tfrac23 R$'' that circulates is that formula with $r_i = 0$, a full disc, which no
+clutch facing is. Revision~A applied it to a radius from a published DCT parameter table whose source the library does not
+hold. Compute $r_m$ from both radii, and do not lift an ``effective radius'' from a parameter table without its equations.
+\end{caution}
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 8}
+\emph{Withdrawn.} The ``anomalous 2--3 step'' of the seven-speed table and the erratum box built on it (``read ratio tables
+as a progression''; Appendix~C) are withdrawn: the 1.801 step came from Revision~A's own final-drive assignment, and the
+source's ratios are progressive on the one assignment that the worked example in \S\ref{sec:dctratios} infers. The summary
+point that called it a transcription error falls with it, and the ``drop of nearly 800\,rpm'' implied a 2--3 shift at
+1800\,rpm \rc{V-15.42} that Revision~A never stated. Two literature errata are withdrawn as unverifiable: the valve
+nomenclature item (PPV and QPV ``interchanged'' and a caption reading ``Lucrication''; the held C635 thesis's figure agrees
+with its text) and the ``radius that is not a radius'' (89.58\,mm occurs in no held DCT text). The damper-versus-crankshaft
+stiffness item and its numbers had no held source and are dropped.
+
+\emph{Misreadings.} Dog teeth do not ``engage most reliably at about $-20$\,rpm'': the source measured $-20$\,rpm before
+impact on a dog clutch in a hybrid, with zero at impact and an optimum of 0\,rpm. The torque growth ``by a factor of 3.8 as
+oil temperature rose from 20 to 243\,\textdegree C'' in ``a wet DCT clutch'' is a dry clutch, the temperature is the disc's,
+and the factor is 3.85 at full travel and 1.73 at 0.67. The two-pump ``40\,\% cut in pump drive torque'' on wet DCTs is a
+40\,\% cut in energy consumption, simulated, for automatic transmissions. The C635 is a dry unit, not a ``production wet
+DCT''; its flow valve serves clutch K1, not a cooling circuit; and its K1 is normally closed, so ``almost every passenger DCT
+uses normally-open clutches'' holds only for the wet units held. The 15 to 35\,bar, 40\,bar relief and 5\,bar low-pressure
+figures belong to the Ferrari--Getrag wet unit, and the 5\,bar is an assumption there. K\'egresse's system was fitted to a 1939
+Traction Avant for testing; ``nothing was built'' is wrong. The efficiency comparison was a simulation of battery-electric
+two-speeds, and the other model in the same study halves its penalty.
+
+\emph{Numbers.} ``The DCT's final drive is a full unit numerically higher'': $4.118 - 3.20 = 0.918$ \rc{V-15.05}, on inputs
+that have no source. The 500\,bar bulk modulus is 33.5 times below the held 16\,760\,bar, not ``an order of magnitude''
+\rc{V-15.74}. The triple cone's margin is 1.17, not 1.25, once cone torque is summed over diameters \rc{V-15.66}, and the
+example's ``gear's own term'' is now stated.
+
+\emph{Sources and reasoning.} The DQ250 ratio table, its final-drive assignment, its synchroniser set and cone counts, the
+6L50 ratios and the 3.20 final drive have no held source; the ratio tables are replaced by held sets and the rest is
+printed only as assumed input. The cone-count example's ``precisely the cone distribution the 02E uses, arrived at from first
+principles'' is withdrawn. The 500\,rpm start of the idle shaft is reframed as an assumption, with the engine-speed start
+alongside. The gear-sharing argument that adjacent gears ``can never share a sleeve anyway'' assumed sleeves on the input
+shafts; the skip-shift sequence ``release 4, synchronise 6, engage 6'' behind ``the same open clutch'' overlooked that in
+fourth the even clutch is closed. The Ferrari sharing pairs, the solenoid force law and valve map, the fill pressure and
+times, the release and return times, the actuator parameter set, the 300\,ms and 3\,ms timing figures and the quadruple-upshift
+test have no held source and are dropped. ``Published shaft-inertia tables are frequently transposed'' rests on one table and
+is now ``probably transposed in one source''.
+\end{erratum}
+
+\begin{erratum}{a ratio label that its own ratios contradict}
+A paper on a pump-controlled wet DCT gives the seven-speed set of Table~\ref{tab:dctratios} with its final drives labelled
+``3.944(odd)/3.227(even)'' \src{Pump-controlled DCT 2020}{App.~E, pdf p.23}. Read that way, fifth gear is lower geared than
+fourth, 5.009 against 4.092 overall \rc{V-15.106}, \rc{V-15.107}, and no driver would accept the upshift. The original source
+prints the pair without an assignment \src{Guo 2024}{Table~1, pdf p.16}; the assignment that makes the set progressive puts
+gears 1, 3 and 4 on 3.944 (\S\ref{sec:dctratios}). Do not use the label.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A DCT is two layshaft gearboxes in one case, odd gears on one input shaft and even gears on the other, sharing a
+differential. The next gear is preselected in the idle half, so a ratio change is a clutch-to-clutch handover with no
+torque interruption.
+\item Removing the converter buys efficiency and shift speed and costs launch multiplication, about a factor of 1.8 at stall
+on illustrative ratios, launch energy, which the clutch must now absorb, and the converter's damping of calibration errors.
+\item The input shafts are coaxial: a short, stiff hollow shaft outside a long, compliant solid one. Which gears go on which
+is a design choice; the CEVT and the PDK put reverse on opposite sides.
+\item A countershaft is not a half. Gears from both input shafts can sit on one countershaft, so the sleeve rule, no sleeve on
+two gears that a handover needs at once, has to be designed in. Even-numbered skip shifts need two handovers or a torque hole.
+\item Each countershaft has its own final drive, so only overall ratios must fall monotonically; box ratios may invert, as the
+DQ381's fifth and sixth do.
+\item When a source does not say which gear uses which final drive, find the assignment that makes the set progressive. On the
+published seven-speed exactly one of 128 does, and it removes the ``anomalous'' 2--3 step; the same test fixes the DQ381's first
+three gears. Both are inferences until a source confirms them.
+\item A progression is a test, not a law: overdrive steps may widen, as the PDK's top two steps do.
+\item A DCT synchroniser accelerates the whole idle half, clutch hub and plates included, against a deadline. Its start speed is
+set by open-clutch drag, which in a wet DCT pulls the idle shaft towards engine speed, and the drag's sign follows the direction
+of the speed change. \sheet{S09} has a preselection case since v0.5.
+\item The wet/dry choice is a launch-duty decision. The two theses put the line at 250 and 350\,N\,m; held wet units run at
+450\,N\,m class. The cycle cost of a wet double clutch in the one held comparison is a simulated 1 to 2.5 points, depending on
+the model.
+\item DCT hydraulics split a high-pressure actuation circuit from a low-pressure cooling circuit, and add synchroniser actuators.
+Two pumps save energy and keep the circuit alive with the engine off.
+\item The kiss point is the centre of a DCT calibration, and nothing between the clutch and the driver hides an error in it.
+A parked clutch can be kept at a small pressure so that its chamber does not drain; the held thesis uses 1.5\,bar without
+relating it to the kiss point. The kiss point has to be learned in service.
+\item The effective bulk modulus of a clutch circuit depends on its air content and pressure (\sheet{S15} v0.3). At 3\,\% air
+compressing a 42\,cm$^3$ chamber from 1 to 9\,bar takes about 1.1\,cm$^3$, under 3\,\% of the stroke, so the spring balance
+still governs the stroke. The thesis's 167.6\,bar is a value fitted to a measured ramp, not a measured modulus.
+\end{enumerate}

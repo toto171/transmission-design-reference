@@ -1,0 +1,726 @@
+% Chapter 17 -- Controlling the dual-clutch shift
+% Rebuilt from Revision A Part III chapter 10 (raw text lines 1528--2683).
+% Evidence: partV brief ch17 (2026-11-02); recomputations in tools/partV_checks/ch17_recompute.py (rows
+% V-17.01--V-17.96, agent script) and tools/partV_checks/ch17_bookrows.py (rows V-17.97 upward, writer).
+% Generic clutch-to-clutch material (phases, fill, failure modes, adaptation, observers, metrics) is in
+% chapter 14 and is cross-referenced, not repeated.
+\chapter{Controlling the dual-clutch shift}
+\label{ch:dctshift}
+
+A dual-clutch transmission changes gear by handing the engine's torque from one friction clutch to the other while
+the next gear is already engaged on the idle shaft. The handover is a clutch-to-clutch shift, and
+Chapter~\ref{ch:hydraulics} has already worked through its phases, the fill, tie-up and flare, adaptive learning,
+observers and the measures of shift quality. That material applies to a DCT and is not repeated here.
+
+What a DCT adds is in this chapter. It has two input shafts, so its inertia depends on which one is driving and its
+controller must never let both clutches lock. It pre-selects, so a shift is a sequence of clutch and rod commands
+that ends by preparing the next one. Its friction elements drift over the life of the fluid, and a feedforward map
+built on new friction fails in a way that a controlled experiment has measured. It has no torque converter, so the
+launch is done by a slipping clutch under closed-loop control. And the calibration, hardware-in-the-loop testing and
+fault handling are shaped by both clutches sharing one gearbox.
+
+\begin{caution}{Much of the shift-control literature in the library is not DCT work}
+Several of the sources Revision~A used here describe planetary automatics: the adaptive fill study is a seven-speed
+planetary automatic \src{Zou 2022}{pp.2, 11}, the observer thesis a four-speed automatic \src{Watechagit 2004}{}, and
+the clutch-to-clutch model with the most complete gain set a four-speed automatic \src{Mishra 2016}{}. Their physics
+transfers, which is why they appear below, but each is labelled with the machine it came from. The DCT-specific
+sources are Olivi's control-oriented model of a wet DCT \src{Olivi 2013}{}, Barr's friction study on a wet DCT model
+\src{Barr 2014}{}, and two launch studies on dry DCTs \src{Voria 2019}{}, \src{Pica 2016}{}.
+\end{caution}
+
+\emph{Notation in this chapter.} The clutch that drives the odd gears is K1 and the one that drives the even gears is
+K2. Their torques are $T_{c1}$ and $T_{c2}$, their output (input-shaft) speeds $\omega_{c1}$ and $\omega_{c2}$, and the
+total ratio, gear times final drive, behind each is $i_{t1}$ and $i_{t2}$; with one gear $k$ engaged,
+$i_t = i_k i_{\mathrm{fd},k}$, with the final drive of the countershaft gear $k$ drives through (\sheet{S01} v0.5). Engine speed is $\omega_e$, wheel speed $\omega_w$, dynamic radius $r_{\mathrm{dyn}}$ and
+slip speed $\Delta\omega$. $J_{\mathrm{eq},e}(k)$ is the inertia referred to the engine side in gear $k$ and
+$J_{\mathrm{eq},w}$ the inertia on the wheel side, as Olivi writes them; \sheet{S01} carries the same physics as the
+per-gear mass factor $\delta_k$ (\sheq{S01.7}), with the driveline efficiency on the torque and not on the inertia since
+v0.5. Revision~A wrote ratios as $\tau$ and the slip indicator as $\delta$;
+here they are $i$ and $\chi_{sl}$, so that $\delta_k$ keeps its \sheet{S01} meaning and $\tau$ is free for time
+constants. The driveshaft stiffness is $k_{ds}$. As in Chapter~\ref{ch:hydraulics}, pressures are $p$, friction faces
+$n_f$, slip energy $E_s$ and jerk $j$. Barr writes the Coulomb and static coefficients of his Stribeck model as
+$\mu_C$ and $\mu_S$; here they are $\mu_d$ and $\mu_s$, \sheet{S12}'s dynamic and static coefficients, because $\mu_c$ is
+the cone friction of \sheet{S09}.
+
+\section{The DCT driveline as a switched system}
+\label{sec:dcsswitch}
+
+A DCT driveline cannot be written as one set of differential equations. With a clutch locked, engine and gearbox
+share a speed and the clutch carries whatever torque the kinematics demand: its torque is a constraint force, not an
+input. With a clutch slipping, the two sides have their own speeds and the clutch torque is set by the friction law.
+The number of degrees of freedom changes with the mode, and the controller has to know which equations are live. The
+models used for control are simple on purpose: ``the implemented dynamic equations consider shafts with infinite
+stiffness; being a control-oriented real-time model, there is no need (and probably no possibility) to simulate
+vibrations and shocks'' \src{Olivi 2013}{p.45}.
+
+\emph{Locked: one degree of freedom.} With one clutch locked and gear $k$ engaged, everything from crankshaft to tyre
+turns together. Reflecting the inertias to the engine,
+\begin{equation}
+\dot\omega_e = \frac{T_e - T_{\mathrm{res}}/i_t}{J_{\mathrm{eq},e}(k) + J_{\mathrm{eq},w}/i_t^2}, \qquad
+i_t = i_k i_{\mathrm{fd},k}, \qquad v = \omega_w r_{\mathrm{dyn}}, \qquad T_{\mathrm{res}} = F_{\mathrm{road}}\, r_{\mathrm{dyn}} + T_{\mathrm{brake}}
+\label{eq:dcsnoslip}
+\end{equation}
+with $F_{\mathrm{road}}$ the steady road load of \sheq{S01.2} \src{Olivi 2013}{eqs.~3.36--3.40, p.46}. The DCT-specific
+term is $J_{\mathrm{eq},e}(k)$: it takes one value when an odd gear drives and another when an even gear drives
+\src{Olivi 2013}{p.46}. The idle input shaft turns too, at the speed its pre-selected gear sets, so its clutch drum and
+gear cluster are reflected through a ratio that is not the driving one. A manual gearbox has one input-shaft inertia;
+a DCT has two, and the model carries the equivalent inertia as a table indexed by gear.
+
+\emph{Slipping: two degrees of freedom.} During a shift the engine speed separates from the wheel speed. With the
+input-shaft inertias lumped into the wheel side and losses left out,
+\begin{equation}
+J_e\,\dot\omega_e = T_e - T_{c1} - T_{c2}, \qquad
+J_{\mathrm{eq},w}\,\dot\omega_w = T_{c1}\, i_{t1} + T_{c2}\, i_{t2} - T_{\mathrm{res}}.
+\label{eq:dcsslip}
+\end{equation}
+The engine torque appears in \eqref{eq:dcsnoslip} and the clutch torques do not, because they are not free; in
+\eqref{eq:dcsslip} the clutch torques are the control inputs. The two ratios are different, which is why moving torque
+from K1 to K2 changes the output torque before any speed changes: the torque hole of \S\ref{sec:hydphases}.
+
+\emph{Switching between them.} Slip to no-slip happens ``when during the slip phase the engine speed $\omega_e$ and one
+of the clutch output speeds $\omega_{co1}$ and $\omega_{co2}$ become equal'' \src{Olivi 2013}{p.49}. No-slip to slip
+happens when the engine torque exceeds the torque the clutch can transmit, or when the commanded clutch pressure falls
+below the kiss-point pressure \src{Olivi 2013}{p.50}. And one transition is forbidden: a clutch can never go to the
+no-slip condition while the other is in it, because two ratios locked at once ``leads to the sudden break of the
+gearbox components and the wheel axes blocking, and can't be simulated in a plausible way'' \src{Olivi 2013}{p.49}.
+
+\begin{keyidea}{Pre-selection moves the interlock into the clutches}
+A manual gearbox cannot engage two gears, because its shift interlock lets only one rail move (\S\ref{sec:mtinternal}).
+A DCT engages two gears as a matter of course, one on each shaft; only the clutches keep them from fighting. The
+protection against a locked driveline is therefore normally open clutches, two separate clutch circuits with their dump
+valves, and software: a hydraulic fault that closed both clutches would break the gearbox \src{Olivi 2013}{p.11}, and the
+model forbids one clutch to lock while the other is locked \src{Olivi 2013}{p.49}. That is a different protection from the
+one Olivi's validation tests as ``double gear engagement'', which keeps the controller from selecting two gears on the same
+input shaft, a synchroniser conflict that the gearbox's own interlock partly prevents \src{Olivi 2013}{p.109}. Both are
+needed. The two-clutch rule began as a modelling convenience and is the most important line in the mode manager.
+\end{keyidea}
+
+The switch is implemented in one of three ways. The direct one detects $|\Delta\omega| < \varepsilon$ and swaps
+equation sets. Published thresholds are 0.01\,rad/s in a four-speed automatic model \src{Mishra 2016}{p.42} and
+1\,rad/s in a DCT propulsion model \src{Bhat and Malghan 2016}{pp.27, 29}, a factor of 100 apart \rc{V-17.11}. The
+threshold is a numerical setting, not a physical constant: too tight and the integrator chatters across the boundary,
+too loose and the model locks while a real clutch would still slip. The Karnopp construction keeps the slipping
+equations live and adds compensating torques so that sticking emerges from them without a threshold
+\src{Barr 2014}{p.44}. The compact form writes both modes at once, $\dot x = \chi_{sl}(A_{sl}x + B_{sl}u) +
+(1 - \chi_{sl})(A_{st}x + B_{st}u)$, with $\chi_{sl}$ one in slip and zero when stuck; the paper Revision~A took it from
+is not in the library. In a transmission controller $\chi_{sl}$ is a state machine with hysteresis, debounce and a
+fault path, not a Boolean.
+
+Step sizes follow from the model's purpose. Olivi's real-time model runs in hardware-in-the-loop at a fixed 0.5\,ms,
+while his full model needed $10^{-6}$\,s \src{Olivi 2013}{p.54}; a Chalmers DCT study compared steps of 10, 5 and
+1\,ms \src{Hermansson 2016}{pp.20--21}. Singular-perturbation reduction of an automatic-transmission
+driveline uses separation parameters of 0.001 and 0.005 \src{Mishra 2016}{p.60}. A model that needs a much shorter step
+than the hardware-in-the-loop one to stay stable has kept a state the controller does not need.
+
+\emph{Shuffle.} The low-frequency mode in which the engine-side inertia swings against the vehicle through the
+driveshaft is the one a badly shaped handover excites. Chapter~\ref{ch:hardware} sets out what the library holds on its
+frequency, in the conflict box ``where is the shuffle mode?'': an electric-vehicle model gives 8.55\,Hz with mount
+compliance and 12.95\,Hz for the driveshaft alone \src{Hermansson and Moparthi 2016}{p.35}, and the library has no
+engine-driven passenger car by gear. In an engine-driven DCT the engine and the driving input shaft are reflected
+through $i_t^2$, so the mode is lowest in first gear. The worked example below shows what that does to the advice
+that a slower torque phase avoids shuffle.
+
+\begin{workedexample}{how slow must a torque phase be to leave the shuffle mode alone? (illustration)}
+\textbf{Inputs, stated.} Revision~A took a driveline parameter set from a paper the library does not hold, and its
+values could not be checked. They are used here only as stated inputs for the arithmetic: upstream inertia (engine,
+clutch, gearbox) 0.18\,kg\,m$^2$ \rc{V-17.02}, wheels and vehicle 116.7\,kg\,m$^2$ \rc{V-17.03}, driveshaft stiffness
+$k_{ds} = 6000$\,N\,m/rad, and a total first-gear ratio of 14.70 \rc{V-17.01}.
+
+\textbf{The mode.} Two inertias joined by the driveshaft give
+\begin{equation}
+f = \frac{1}{2\pi}\sqrt{k_{ds}\left(\frac{1}{i_t^2 J_{\mathrm{up}}} + \frac{1}{J_{\mathrm{dn}}}\right)}.
+\label{eq:dcsfreq}
+\end{equation}
+In first gear the reflected upstream inertia is $0.18 \times 14.70^2 = 38.9$\,kg\,m$^2$ \rc{V-17.04} and
+$f = 2.28$\,Hz \rc{V-17.05}. At total ratios of 8, 5 and 3 it rises to 3.8, 5.9 and 9.8\,Hz (\rc{V-17.06} to
+\rc{V-17.08}).
+
+\textbf{The ramp.} The torque phase moves the output torque from one level to another, roughly as a ramp of duration
+$t_{tp}$. For an undamped mode the oscillation left after a ramp, as a fraction of what a step would leave, is
+\begin{equation}
+R = \left|\frac{\sin(\pi f t_{tp})}{\pi f t_{tp}}\right|.
+\label{eq:dcsresidual}
+\end{equation}
+On the first-gear mode a 200\,ms torque phase leaves $R = 0.69$ \rc{V-17.12} and a 50\,ms one 0.98 \rc{V-17.13}. On the
+9.8\,Hz mode of the highest ratio step the same two leave 0.025 \rc{V-17.14} and 0.65 \rc{V-17.15}. $R$ first reaches
+zero when $t_{tp} = 1/f$: \rc{V-17.97} 0.44\,s in first gear and \rc{V-17.98} 0.10\,s at 9.8\,Hz.
+
+\textbf{Reading.} Revision~A wrote that a torque phase completed in 200\,ms does not excite the band. That holds in the
+upper gears. In first gear a 200\,ms phase leaves more than two-thirds of a step's excitation, and making it slow
+enough to matter would take the 0.44\,s above \rc{V-17.97}, longer than any whole shift in Table~\ref{tab:dcsphases}. Low-gear shuffle is handled by
+shaping the torque, with the engine or with the ramp profile, not by lengthening the torque phase. A real mode is
+damped and \eqref{eq:dcsresidual} overstates what is left; the ranking of the gears does not change. A sheet should
+replace these inputs with held ones before any number is used for design.
+\end{workedexample}
+
+\section{The DCT powershift, step by step}
+\label{sec:dcsseq}
+
+``There are generally three phases in clutch-to-clutch shifts: the fill phase, torque phase and inertia phase''
+\src{Xu 2018}{p.197}. Chapter~\ref{ch:hydraulics} treats them (\S\ref{sec:hydphases}), with the fill in
+\S\ref{sec:hydfill}. The DCT difference is in what surrounds them. The off-going and on-coming clutches drive different
+shafts, the new gear is already engaged by its synchroniser before the shift starts (Chapter~\ref{ch:synchro}), and a
+shift is not finished until the next gear has been prepared.
+
+The clearest account in the library is a hardware-in-the-loop trace of a 3--4 upshift on the Ferrari--Getrag
+seven-speed wet DCT that Olivi models (Chapter~\ref{ch:dctarch}) \src{Olivi 2013}{pp.91--92}. In order:
+\begin{itemize}
+\item \emph{Before the shift.} Third is engaged on the odd shaft and K1 is locked. Fourth is pre-selected on the even
+shaft and K2 is open.
+\item \emph{From 160.7\,s, fill and the start of the handover together.} The K1 pressure is reduced while current is
+sent to K2. ``In this transient the clutch pressure is not proportional to the current supplied to the proportional
+valve, because the oil is filling the clutch, which is moving forward towards the kiss point'' \src{Olivi 2013}{p.91}.
+\item \emph{At 161.1\,s, the kiss point.} The current is cut back and ``the two pressure signals are crossing themselves,
+in a way that some torque is always transmitted during all the gear shift and the wheels are never left without
+torque'' \src{Olivi 2013}{p.91}. That crossing, capacities that overlap with no gap, is the powershift.
+\item \emph{Inertia phase.} The engine is pulled down to the new synchronous speed. ``During the gear shift the TCU is
+master and the engine ECU is slave; this means that the target engine speed and torque are set by the TCU''
+\src{Olivi 2013}{p.92}.
+\item \emph{End of shift.} ``The pressure in the odd clutch is discharged as fast as possible by connecting the
+relative redundant valve to the sump''; K1 is then re-pressurised to about 1.5\,bar, ready for the next shift
+\src{Olivi 2013}{p.92}.
+\item \emph{Rod handling, last.} Only with K1 discharged is third deselected and fifth pre-selected on the odd shaft
+\src{Olivi 2013}{pp.91--92}.
+\end{itemize}
+
+Two things in that sequence carry weight. The first is authority. In normal driving the engine controller owns torque;
+during the shift the transmission controller sets the engine's speed and torque targets, because the inertia phase is
+an engine-speed manoeuvre and the cheapest way to pull the engine down is to reduce its torque rather than burn the
+difference in the clutch (\S\ref{sec:hydtorquered}). The handshake has to be fast and reliable, and it is where a
+transmission tuned on a bench meets a different engine calibration in the car.
+
+The second is the held pressure. The 1.5\,bar is applied to the off-going clutch after the shift. The thesis does not
+relate it to the kiss point. Whether it sits below this clutch's kiss pressure, which \sheq{S12.3} gives from the spring
+and seal forces, decides whether the parked clutch drags the idle shaft (Chapter~\ref{ch:wetclutch}). Nor does it take
+the fill out of the next shift. If every shift ends this way, K2 was parked at about the same pressure after the
+previous 2--3 shift, and in this trace its fill still took 0.4\,s \rc{V-17.16}.
+
+\begin{workedexample}{Olivi's fill window (\sheet{S12}, \sheet{S15})}
+\textbf{Given.} The K2 fill of the trace runs from 160.7 to 161.1\,s \src{Olivi 2013}{p.91}. The passage gives no clutch
+geometry, so take the illustrative clutch of Chapter~\ref{ch:hydraulics}, 42\,cm$^3$\,\rc{V-17.100} of fill volume
+(\sheq{S12.3}, \S\ref{sec:hydsupply}). A whole DCT shift of about 200\,ms is the figure an Audi manual gives
+\src{Barr 2014}{p.140}.
+
+\textbf{Window.} $161.1 - 160.7 = 0.4$\,s \rc{V-17.16}.
+
+\textbf{Mean flow.} By \sheq{S12.3}, $Q_{\mathrm{fill}} = V_{\mathrm{fill}}/t_{\mathrm{fill}} = 42/0.4 =$
+105\,cm$^3$/s\,\rc{V-17.101}, 6.3\,L/min\,\rc{V-17.102}, against the 50\,L/min\,\rc{V-17.103} the same clutch needs to
+fill in 50\,ms (\S\ref{sec:hydsupply}).
+
+\textbf{Against the shift-time figures.} The window is twice the Audi figure \rc{V-17.104} and 2.2 to 8 times the 50 to
+180\,ms fills quoted in Chapter~\ref{ch:hydraulics} (\rc{V-17.105}, \rc{V-17.106}).
+
+\textbf{Reading.} On a clutch of this size that mean flow is small, so a window this long is set by
+something other than pump flow: the solenoid and feed passage, or the profile the controller commands while the
+off-going pressure falls. The trace does not say which. The window overlaps the start of the handover, so a shift time that starts its clock at the kiss point does not contain
+it and one that starts at the shift request does (\S\ref{sec:hydshifttime}). \sheet{S15} will compute a fill time for a
+given circuit (\sheq{S15.3}); this trace is a DCT case its fill benchmark could be rebuilt on once the clutch geometry
+is found.
+\end{workedexample}
+
+\begin{conflict}{how long does a DCT fill take?}
+Revision~A quoted a fill time from empty from a paper on DCT actuation that the library does not hold, and used it to
+argue that the parked pressure ``removes almost all of that time from the critical path''. The figure could not be
+checked and is not used. The held DCT evidence is Olivi's 0.4\,s window from a parked chamber \rc{V-17.16}. The held
+automatic evidence is the 50 to 180 and 50 to 150\,ms that an Ohio State thesis quotes from two works of Cho
+\src{Watechagit 2004}{pp.118, 206}. The windows are not the same quantity: Olivi's runs from the first current to the
+kiss point under a commanded profile, while Cho's are fill times of a different machine. \sheet{S15} adopts no number
+and computes the time from the circuit (\sheq{S15.3}, with the laminar term and the spring floor); its benchmark is not
+yet run. Quote a fill time with its machine, its starting state and where its clock stops.
+\end{conflict}
+
+\emph{Shift time.} The clock-start rule is that of \S\ref{sec:hydshifttime}. Barr quotes simulated shift times of 300 to
+450\,ms and 500 to 700\,ms from other authors' models against the ``$\sim$200\,ms'' of the Audi self-study manual, and
+reconciles them: the manufacturer's figure is an average over many shifts. He then adopts an inertia phase of 200 to
+300\,ms for his own simulation \src{Barr 2014}{p.140}. The comparative claim survives without a number: ``DCT sets a
+benchmark for the shift time'' \src{Xu 2018}{p.198}, because no other stepped transmission has the next gear engaged
+before the shift starts.
+
+Table~\ref{tab:dcsphases} collects the phase durations the library holds and says which machine each comes from. Most
+are not DCT figures.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Published phase durations, by machine. AT: planetary automatic.}
+\label{tab:dcsphases}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Phase & Duration & Machine & Source\\
+\midrule
+Fill to kiss point, 3--4 upshift & 0.4\,s \rc{V-17.16} & wet DCT, hardware in the loop & \src{Olivi 2013}{p.91}\\
+Fill (quoted from Cho) & 50--180\,ms; 50--150\,ms & AT & \src{Watechagit 2004}{pp.118, 206}\\
+Torque phase & 200\,ms, fixed & seven-speed AT & \src{Zou 2022}{p.8}\\
+Torque-to-inertia transition & 0.21\,s against 0.20\,s commanded & four-speed AT model & \src{Mishra 2016}{pp.134, 136}\\
+Inertia phase, chosen & 200--300\,ms & DCT simulation & \src{Barr 2014}{p.140}\\
+Inertia phase, adapted, 30\,\% throttle & 141 to 458\,ms & seven-speed AT & \src{Zou 2022}{p.11}\\
+Inertia phase, adapted, 80\,\% throttle & 736 to 409\,ms & seven-speed AT & \src{Zou 2022}{p.12}\\
+Clutch handover & ramp to half capacity 0.3\,s, then held to slip below 1\,rad/s & DCT propulsion model & \src{Bhat and Malghan 2016}{pp.27, 29, 35}\\
+Launch engagement & 147.5 to 286.1\,ms & DCT simulation & \src{Barr 2014}{p.112}\\
+Whole shift & $\sim$200\,ms & Audi DCT (maker's manual, quoted) & \src{Barr 2014}{p.140}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The transition error in the four-speed model is 10\,ms \rc{V-17.17}. The adapted inertia phases move in opposite directions with throttle: the scheme lengthened the phase at
+30\,\% throttle and shortened it at 80\,\% \src{Zou 2022}{pp.11--12}, so it was not minimising time.
+
+\section{Tie-up, flare and fill timing}
+\label{sec:dcsfail}
+
+Tie-up and flare, too much and too little overlap, are defined in \S\ref{sec:hydfailure}, with the observability
+argument for erring towards flare. In a DCT both trace back to one quantity. The off-going release is scheduled against
+an expected moment at which the on-coming clutch reaches its kiss point; an on-coming clutch that arrives early ties
+up, one that arrives late flares. The error is in time, so the correction is applied to the fill time, in
+milliseconds, rather than to a pressure gain.
+
+A planetary-automatic study shows that correction working, and its numbers are automatic data \src{Zou 2022}{pp.9--12}.
+Over-fill, the on-coming clutch arriving early, was corrected by shortening the fill time of the first pressure-control
+solenoid by 60\,ms, and the peak torque-phase pressure fell from 2.57 to 2.25\,bar, 12.5\,\% \rc{V-17.23}. Under-fill
+was corrected by adding 30\,ms to the second solenoid's fill time, and the pressure valley during the handover rose
+from 2.35 to 2.66\,bar, 13.2\,\% \rc{V-17.24}. The adaptation steps are a maximum and a minimum gain, chosen by whether
+the deviation area exceeds an upper or a lower threshold: three control periods and one in the torque phase, with a
+10\,ms control period, so 30 and 10\,ms \rc{V-17.25}; and 30 and 10 units of current adjustment in the inertia phase, for
+which the paper prints no unit \src{Zou 2022}{pp.8--10}. The torque phase adapts in time and the inertia phase in
+current. The first is a scheduling problem, getting the capacities to cross at the right instant; the second sets how
+hard the engine is pulled down. Learning schemes of this kind refine a calibration that is already close
+(\S\ref{sec:hydadapt}).
+
+What the driver of an automated manual feels instead is the interruption itself (\S\ref{sec:amt}). Ngo models the AMT
+interruption analytically \src{Ngo 2012}{eqs.~6.22--6.25, pp.126--127}, sweeps the interruption time from 0.3 to 1\,s
+\src{Ngo 2012}{p.129}, and finds that on the NEDC the fuel difference between an AMT and a powershift AMT vanishes at
+about 0.4\,s \src{Ngo 2012}{p.130}. That is a fuel result, and from a hybrid vehicle model run with an energy-management
+strategy. The thesis makes no claim about when an interruption becomes
+perceptible.
+
+\section{Friction drift and shift quality}
+\label{sec:dcsfriction}
+
+The metrics are those of \S\ref{sec:hydquality}: jerk, slip energy, shift time, speed-trace features and composites,
+whose weights are a statement of preference. What the DCT literature adds is a controlled experiment on how much shift
+quality is lost when the friction characteristic drifts, and why.
+
+\emph{The experiment.} Barr simulates a 1--2 upshift, a 2--1 downshift and a launch on a model of the VW 02E wet DCT, under two
+published shift-control strategies (A, after Hebbale and Kao; B, after Bai) and his own adaptive one. The baseline
+plate is a BW-6100 with measured Stribeck parameters $\mu_d = 0.1558$ and $\mu_s = 0.1192$
+\src{Barr 2014}{Table~5.3, p.119}. Five degraded cases scale $\mu_d$ down and $\mu_s$ up by a common factor. The
+direction is the one measured in ageing: Barr's aged-fluid data, from stirring at 150\,\textdegree C for 200\,h and from
+60\,000 miles of chassis-dynamometer running \src{Barr 2014}{p.119}, show the static coefficient rising and the Coulomb
+coefficient falling \src{Barr 2014}{p.134}.
+
+\emph{Degradation changes the sign.} The new plate has $\mu_d > \mu_s$, so friction rises from break-away to sliding:
+the positive slope that makes a slipping clutch damp itself (\S\ref{sec:boundary}, \S\ref{sec:lunegdamp}). Scaling
+$\mu_d$ down and $\mu_s$ up by a factor $s$ makes the two equal at $s = \sqrt{0.1558/0.1192} = 1.143$ \rc{V-17.26}. Case 1,
+at 1.1, gives $\mu_d = 0.1416$ against $\mu_s = 0.1311$; case 2, at 1.2, gives 0.1298 against 0.1430; case 5, at 1.5,
+gives 0.1039 against 0.1788 (\rc{V-17.27} to \rc{V-17.32}). Barr states the slope is positive for the ideal plate and
+case 1 and negative for cases 2 to 5 \src{Barr 2014}{p.134}. The crossover 1.143 is approximate: it compares end points
+and ignores the viscous term and the speed constants of the model. \sheq{S12.6} now takes this end-point comparison,
+$\mu_d$ against $\mu_s$, as its governing test, and the slope $\mathrm{d}\mu/\mathrm{d}v \ge 0$ over the slip window
+\calib{S12}{CAL_S12_dmu_dv_min} as the secondary screen when the measured table \calib{S12}{CAL_S12_mu_v_table} is not
+monotonic.
+
+\emph{The results.} Table~\ref{tab:dcsbarr} gives the change from the ideal plate to case 5. The text layer of the thesis
+does not show the units of its acceleration and jerk columns, so only the percentages are quoted.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Change in shift quality from the ideal plate to case 5 \srcs{\one{Barr 2014}{Tables~6.2--6.6, pp.166--171}}.
+Strategies A and B use fixed, calibrated pressure maps; the proposed strategy adapts to identified friction.}
+\label{tab:dcsbarr}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Strategy & Event & Metric & Change\\
+\midrule
+A (Hebbale and Kao) & 1--2 upshift & driveshaft acceleration, peak to peak & $+206.6$\,\% \rc{V-17.33}\\
+ & & driveshaft acceleration, RMS & $+97.6$\,\% \rc{V-17.34}\\
+ & & jerk, peak to peak & $+120.2$\,\% \rc{V-17.35}\\
+ & launch & acceleration, peak to peak & $+7.03$\,\% \rc{V-17.41}\\
+B (Bai) & 2--1 downshift & driveshaft acceleration, peak to peak & $+306.4$\,\% \rc{V-17.36}\\
+ & & jerk, peak to peak & $+133.7$\,\% \rc{V-17.37}\\
+ & launch & acceleration, peak to peak & $-9.22$\,\% \rc{V-17.42}\\
+Proposed, adaptive & launch & acceleration, peak to peak & $-21.72$\,\% \rc{V-17.38}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three readings. The size: on its worst event strategy A's peak-to-peak driveshaft acceleration grows 3.07 times
+\rc{V-17.39} and its jerk 2.20 times \rc{V-17.40}. The asymmetry: A fails worst on the upshift and B on the downshift, so a
+controller judged on upshifts alone, the easy test on a dynamometer, can be the wrong choice. The mechanism, in the
+author's words: ``Both controllers are unable to maintain the shift quality demonstrated by the ideal case because of
+their reliance on calibrated clutch pressure commands. As the slope of the [$\mu$--$v$] curve becomes more negative, and
+the calibrated portion of the pressure command remains unchanged, small variations in error input to the closed loop
+clutch slip controller cause the clutch to experience stick-slip and shudder'' \src{Barr 2014}{p.165}.
+
+\begin{keyidea}{A fixed map fails when the slope changes sign}
+A feedforward pressure map assumes a fixed relation between pressure and torque, and $\mu$ is part of it. When $\mu$
+drifts, the map delivers the wrong torque and the slip loop makes up the difference, on a plant whose damping has
+turned negative, so its corrections grow instead of dying out. The two effects compound. The cure is to identify the
+friction and adapt the map (\S\ref{sec:dcsest}), not to retune the loop.
+\end{keyidea}
+
+\begin{caution}{A launch result is not a shift result}
+The adaptive strategy's $-21.72$\,\% is a launch figure. It compares with the fixed-map launches of the same table,
+$+7.03$ and $-9.22$\,\%, not with the upshift and downshift degradations, and Barr reports that adaptation improved the
+downshift in only two of the five cases \src{Barr 2014}{p.171}. The experiment shows that identifying friction helps
+the launch; it does not show that it rescues every shift.
+\end{caution}
+
+For absolute numbers the library has little. A simulation of launches in a seven-speed DCT car with a 1.5\,L
+turbocharged engine gives vertical jerk at the end of the launch, which depends strongly on the road (\S\ref{sec:dcslaunch})
+\src{Guo 2024}{pp.11--14}. No held source gives a comfort limit for longitudinal jerk in a passenger-car shift
+(\S\ref{sec:hydjerk}). Slip energy per shift is computed, not looked up: \sheet{S12} step~4 and
+\S\ref{sec:hydslip}. Engine-torque reduction magnitudes are in \S\ref{sec:hydtorquered}.
+
+\section{The control structure}
+\label{sec:dcsstruct}
+
+The DCT controllers in the library share one skeleton: an inverted plant model generates the nominal pressure or
+current, and feedback corrects what the model got wrong. Barr's controller, the most complete, inverts a simplified
+rotational model to generate clutch pressures and closes loops on clutch slip and engine speed through three inputs,
+clutch pressure, throttle and spark advance; its feedforward path takes the measured speeds and estimated
+accelerations and adapts to the identified friction \src{Barr 2014}{p.146}. A production transmission controller does the
+same on the hydraulic side: ``the TCU controls the actuation current on the system pressure control valve according to
+the target pressure value and considering in the feed forward calculation only the flow to the clutches\ldots\ All the
+other actuations are not considered and their influences\ldots\ are corrected through a closed loop control''
+\src{Olivi 2013}{p.77}. The feedforward is deliberately incomplete, and the loop takes the rest.
+
+The reasons are those of \S\ref{sec:hydloops}. The plant has a command-to-pressure lag of tens of milliseconds, whose
+origin \S\ref{sec:hydsol} discusses; a seven-speed automatic study adds a third attribution, ``about 30\,ms''
+\src{Zou 2022}{p.4}. During the fill the measured pressure says little about torque. A feedback loop with enough gain to
+overcome that would be unstable; a feedforward map alone cannot reject temperature, wear and build variation.
+Revision~A quantified the benefit of combining the two with a table from a solenoid test bench; the library holds the
+wrong paper under that reference, the table could not be checked, and it is not reproduced.
+
+\emph{Temperature.} The feedforward map is an inverse plant model, and the plant changes with temperature through the
+oil viscosity (\S\ref{sec:hydleak}) and the friction (Chapter~\ref{ch:wetclutch}). A map identified warm is wrong cold.
+An identification campaign on the electro-hydraulic actuator of a dry DCT ran at $-20$, 20 and 60\,\textdegree C
+\src{Abdalla 2018}{p.5}.
+
+\emph{Which algorithms.} A review lists, among the families in use or in development, PID for the torque phase, sliding
+mode with adaptive feedback linearisation for on-coming slip in the inertia phase, back-stepping, a three-step
+decomposition of steady-state control, reference feedforward and PID feedback, adaptive and iterative learning
+control, and reinforcement learning for wet-clutch control \src{Xu 2018}{pp.197--198}. Revision~A's parameter sets
+for a learning controller, a genetic calibration and a piston-position predictor came from papers the library does not
+hold and are not repeated.
+
+The controller also decides when to shift, and that is worth fuel. Optimising the shift schedule by dynamic programming saved 14.2\,\%
+on the NEDC and 25.4\,\% on the FTP75 over a prescribed schedule in one thesis's model \src{Ngo 2012}{Table~2.1,
+pp.24--26}, and the schedule is a calibration of the same controller.
+
+\section{Estimating torque and friction}
+\label{sec:dcsest}
+
+The controller needs three things it cannot measure: the torque each clutch carries, the pressure in each chamber
+during the fill, and the friction coefficient in force. Pressure and torque observers for a clutch-to-clutch shift are
+in \S\ref{sec:hydobserver}. One result from that work changes how such observers should be designed, and Revision~A
+misread it.
+
+\emph{From simulation to vehicle.} The Ohio State thesis designs a torque-phase sliding-mode observer for a four-speed
+automatic with its error poles at $-100$\,rad/s \src{Watechagit 2004}{eq.~5.187, p.209}, a 10\,ms decay \rc{V-17.59}. In
+the vehicle the gain $k_2$ of the continuous-time observer had to be cut to 0.01 of its design value, which put the
+poles at $-8.2$ and $-6.1$\,rad/s \src{Watechagit 2004}{p.239}. The bandwidth fell 12 to 16 times (\rc{V-17.62},
+\rc{V-17.63}) and the time constant rose to 122 to 164\,ms (\rc{V-17.60}, \rc{V-17.61}), comparable with a whole torque
+phase. The reason the thesis gives is the implementation's sampling, 1\,kHz against the 10\,kHz of the simulation; the
+discrete-time sliding-mode observer needed no retuning \src{Watechagit 2004}{pp.239--240}. The lesson is about
+discretisation, not sensor noise: an observer designed in continuous time at a simulation step has to be checked at the
+rate the controller runs, or designed in discrete time from the start. A Luenberger design for a four-speed automatic
+stayed stable with the driveshaft stiffness 30\,\% wrong \src{Mishra 2016}{p.74}, which matters because that stiffness
+is the parameter known worst.
+
+\emph{Identifying $\mu$ online.} If a fixed map fails as $\mu$ drifts (\S\ref{sec:dcsfriction}), the friction has to be
+identified while the transmission runs. Barr does it by segmented linear least squares over three disjoint regions of
+the same shift data \src{Barr 2014}{p.131}. Near zero slip the data are averaged to give $\mu_s$; there is too little slip to
+resolve a slope. At low slip a least-squares line gives $\mu_d$ and with it the sign of the slope. At high slip, with the
+piston at 85\,\% of its maximum displacement, a full film is assumed and the remaining viscous term is fitted
+\src{Barr 2014}{p.131}; the displacement condition is how the method knows it is in the hydrodynamic regime without
+measuring the film. Offline the three parameters came out within 0.03, 0.46 and $-0.68$\,\%
+\src{Barr 2014}{Table~5.5, p.133}. Online, over eleven shifts \rc{V-17.69}, six up and five down, the worst error across
+the friction cases was 4.32\,\% \src{Barr 2014}{Table~5.7, p.134}, \rc{V-17.68}. The author's caveat: ``in reality these
+parameters vary over thousands of shifts rather than 11, [so] the data should be sampled at a lower frequency and the
+vector lengths should be orders of magnitude larger'' \src{Barr 2014}{p.135}. Friction that drifts over a fluid-change
+interval needs an estimator with a long memory, not a fast one, and in a transmission controller that is a
+non-volatile-memory problem as much as a control problem.
+
+\begin{keyidea}{Four clocks}
+Adaptation in a DCT controller runs at four rates and writes to different memory: within the shift (the torque
+observer), from shift to shift (fill time, \S\ref{sec:dcsfail}), over the life of the fluid (friction parameters and
+kiss-point trims), and at end of line and in service (rod calibration and the solenoid characteristic,
+\S\ref{sec:dcscal}). An adaptation allowed to move faster than its quantity changes will chase one cold-start transient
+and store it.
+\end{keyidea}
+
+\section{Launch}
+\label{sec:dcslaunch}
+
+A DCT has no torque converter (Chapter~\ref{ch:converter}), so at launch one clutch absorbs the whole speed difference
+between a running engine and a standing car by slipping. The converter multiplies torque and absorbs the slip in oil
+without a control loop; the DCT does it with a friction surface and software. The energy and temperature are worked in
+\S\ref{sec:clutchlaunch} for a dry clutch and in Chapter~\ref{ch:wetclutch} for a wet one. This section is the control.
+
+\emph{The production sequence} \src{Olivi 2013}{pp.92--93}. At the drive-away request the transmission controller
+becomes master, as in a shift. During the fill, engine torque is held above what the clutch is expected to transmit,
+``in order to raise the engine speed for a better feeling''. After the fill, ``the clutch torque profile follows a linear
+ramp, in order to maintain constant the acceleration derivative (called jerk)''. During engagement the engine is held
+at constant speed while the clutch closes the remaining slip. At lock-up, closing the clutch ``is going to change the
+vehicle dynamics adding the engine inertia to the vehicle inertia, causing a decrease of acceleration; to avoid this,
+the engine torque is set higher to compensate the increase of inertia''.
+
+The last step follows from \eqref{eq:dcsnoslip} and \eqref{eq:dcsslip}. In the last part of the slip the engine is
+held at constant speed, so by \eqref{eq:dcsslip} the clutch carries the engine torque and the car accelerates under
+$(T_e i_t - T_{\mathrm{res}})/J_{\mathrm{eq},w}$: the engine inertia is not in the denominator. Locked, the engine has to
+accelerate with the car, and by \eqref{eq:dcsnoslip} the same torque gives $(T_e i_t - T_{\mathrm{res}})/(J_{\mathrm{eq},w}
++ J_{\mathrm{eq},e} i_t^2)$. The acceleration steps down unless the engine torque steps up. The driver feels the car go slack as the clutch finishes. The fix is a
+feedforward torque step timed to the lock-up, and a step timed wrongly turns the sag into a lurch.
+
+\emph{A controlled comparison} on a dry DCT \src{Voria 2019}{pp.62--70}: a model-predictive slip controller against a
+benchmark PID, with control active from 0.6\,s \src{Voria 2019}{p.69}. The PID engaged in 0.88\,s and the best MPC in
+0.62\,s, 29.5\,\% faster \rc{V-17.71}, locking at 1.48 and 1.22\,s (\rc{V-17.73}, \rc{V-17.72}). The standard deviation
+of longitudinal acceleration was 1.33 for both \src{Voria 2019}{Table~5.6, p.70}, a ratio of 1.00 \rc{V-17.74}; it fell to
+1.17 only in the variant that was given the measured disturbance \src{Voria 2019}{Table~5.7}. The predictive controller
+was faster at the same acceleration spread, which is the useful result: it can approach the actuator constraints
+knowing where they are, while a PID is detuned for the worst case.
+
+\emph{Why the clutch actuator is hard to close a loop around.} The identified actuator of that car is fourth order with a
+10\,ms transport delay \src{Voria 2019}{p.20}:
+\begin{equation}
+G_a(s) = \frac{25.305\,(s + 138)\,(s^2 - 161.3\,s + 3.134 \times 10^4)}{(s^2 + 82.23\,s + 2563)\,(s^2 + 134.4\,s + 4.27 \times 10^4)}\,e^{-0.01 s}.
+\label{eq:dcsga}
+\end{equation}
+Its DC gain is 1.00 \rc{V-17.82}. Its zeros are at $80.65 \pm 157.6j$ (\rc{V-17.75}, \rc{V-17.76}), in the right half
+plane, at a distance of 177\,rad/s from the origin \rc{V-17.107}. Its poles are at 8.06\,Hz, 50.6\,rad/s, with damping 0.812,
+and at 32.9\,Hz, 206.6\,rad/s, with damping 0.325 (\rc{V-17.77} to \rc{V-17.80}, \rc{V-17.108}, \rc{V-17.109}). The
+right-half-plane zeros and the delay bound the bandwidth any controller can reach on this loop, whatever the gain. The
+step response does not start the wrong way, as Revision~A said: the zeros come as a pair, and after the dead time the response
+rises, stalls and dips slightly near 6\,\% of its final value between about 6 and 10\,ms (\rc{V-17.110}, \rc{V-17.111}),
+and then rises again.
+The engine-torque path is a first-order lag, $14.05/(s + 14.15)$, compensated to $100/(s + 100)$ \src{Voria 2019}{p.27},
+seven times faster than its own uncompensated lag \rc{V-17.81}. That is a statement about the engine path, not a
+comparison with the clutch actuator, whose poles at 50.6 and 206.6\,rad/s (\rc{V-17.108}, \rc{V-17.109}) bracket the compensated engine path's
+100\,rad/s. The case for using engine torque during launch and
+shift rests on the clutch loop's zeros and delay, not on its speed.
+
+\begin{workedexample}{the energy in a controlled launch (\sheet{S12})}
+\textbf{Inputs, read from plots.} Revision~A read from the figures of the comparison above a mean clutch torque of about
+145\,N\,m over the slip ramp, a peak torque of 160.5\,N\,m, a peak slip of 470\,rpm, $\Delta\omega_0 = 49.2$\,rad/s
+\rc{V-17.83}, and a ramp of 0.46\,s to zero slip. The values are not on the thesis's text layer and could not be checked;
+they are inputs to the arithmetic.
+
+\textbf{Energy.} The clutch is dry, so the sheet is \sheet{S11}. With the slip falling linearly at roughly constant
+torque, its closed form \sheq{S11.4} (the same as \sheet{S12} step~4 for a wet clutch, \S\ref{sec:clutchlaunch}) gives
+$E_s \approx \tfrac12 T_c\,\Delta\omega_0\, t_s = 0.5 \times 145 \times 49.2 \times 0.46 =$ 1641\,J\,\rc{V-17.85}. Revision~A
+rounded the mean slip to 25\,rad/s and got $145 \times 25 \times 0.46 = 1668$\,J, \rc{V-17.99} 1.6\,\% more, well inside what the
+plot reading allows.
+
+\textbf{Peak power.} $160.5 \times 49.2 =$ 7.9\,kW\,\rc{V-17.87}.
+
+\textbf{Reading.} This is a gentle, controlled, flat-road launch to a modest speed. Revision~A's wet-clutch launch cases,
+rebuilt in Chapter~\ref{ch:wetclutch}, dissipate 15 to 38 times as much (\rc{V-17.140}, \rc{V-17.141}). One such launch is
+not the design case for the facing; repetition is, and \sheet{S12} checks the energy and power per unit face area
+against its limits \calib{S12}{CAL_S12_e_q_limits}.
+\end{workedexample}
+
+\emph{Temperature at fixed stroke.} On a dry dual clutch, the normalised torque at full actuator stroke was 0.26, 0.70
+and 1.00 at central-disc temperatures of 20, 144 and 243\,\textdegree C \src{Pica 2016}{Table~1, p.139}: a factor of
+3.85 \rc{V-17.90}. At two-thirds of the stroke it rose from 0.11 to 0.19, a factor of 1.73 \rc{V-17.91}, and at one-third
+from nothing (\S\ref{sec:clutchmu}). The authors' conclusion: ``it is possible to have torque values that are twice the
+expected ones if the temperature is not considered'' \src{Pica 2016}{p.139}. A launch map that ignores temperature is
+wrong on a hot repeat launch in the dangerous direction: the clutch grips harder than commanded, the smooth ramp becomes
+a snatch and the engine is pulled down faster than planned. There is no thermocouple on a rotating disc in production,
+so the map needs a temperature from a thermal model driven by the slip energy, the network of \sheq{S19.1}. The
+numbers are a dry clutch's; a wet clutch's friction moves with temperature too, through the fluid
+(Chapter~\ref{ch:wetclutch}).
+
+\emph{Where the clock starts.} Barr quotes a manufacturer's self-study material: engagement takes ``approximately
+200\,ms; however for fast launch, the engagement time can be between 100 and 200\,ms. Thus, 140\,ms is a reasonable
+duration''; in his simulated launch ``the engagement of clutch \#1 begins at 147.5\,ms and ends at 286.1\,ms''
+\src{Barr 2014}{p.112}, 138.6\,ms \rc{V-17.22}. These are not the same quantity as Voria's 0.62 to 0.88\,s, which run
+from control activation to lock-up and include the slip ramp.
+
+\emph{Driver and road.} The seven-speed DCT simulation mentioned above gives vertical jerk at the end of the launch of
+4.27\,m/s$^3$ on a C-grade road against 0.89 on a flat one, 2.16 on dry asphalt against 0.21 on snow (adhesion 0.85 and
+0.2), and 5.46 on a 15\,\% grade against 1.36 on the level \src{Guo 2024}{pp.11, 12, 14}: factors of 4.8 \rc{V-17.43} and
+4.0 \rc{V-17.44} from the road and the grade. They are simulated values. A launch calibration met on a level track can be
+exceeded by the road alone, which is why adaptive launch strategies are meant to ``not only reduce the level of jerk and
+frictional energy loss but also satisfy different starting intentions of the driver'' \src{Xu 2018}{p.198}.
+
+\emph{Hill-hold and creep} are universal in production and not documented in the DCT sources held. Both are slip at low
+speed under load, and their heat is $T_c\,\Delta\omega$ for as long as they last: an illustrative 30\,N\,m at 200\,rpm is
+628\,W\,\rc{V-17.92}, continuously. The thermal side is Chapter~\ref{ch:wetclutch}'s; the calibration has to be generated
+by whoever designs it.
+
+\section{Calibration, validation and failure handling}
+\label{sec:dcscal}
+
+A DCT controller is finished when it still works after wear, after the fluid ages, after a solenoid drifts and when a
+component fails, and when that has been shown repeatably. Olivi names the drift sources: ``wear, flexion of mechanical
+parts, augmented leakage in the hydraulic circuit, and change in oil properties'' \src{Olivi 2013}{p.103}.
+
+\emph{Rod calibration.} The synchroniser actuator is driven into both of its gears and five steady-state positions are
+recorded: idle, and each gear engaged with and without pressure applied. ``The procedure is performed three times per
+gear and the mean values of the 3 trials are memorized in the TCU as the adapted positions'' \src{Olivi 2013}{p.103}; a
+later mismatch between measured and adapted position is treated as a synchroniser failure. The pair with and without
+pressure differs by the compliance of the actuation train under load, so one sequence calibrates the position sensor,
+measures the compliance and sets the diagnostic threshold, and the three-trial mean rejects a single bad engagement
+without a fault path.
+
+\emph{Solenoid characteristic.} With all rods idle the controller commands a series of steady target pressures and
+records the current each needs; the result is a correction map from the default current to the current correction.
+``A default map is not sufficient, and the characteristic must be adapted to the specific hydraulic valve and plate''
+\src{Olivi 2013}{p.104}. On the dry-DCT actuator studied by Abdalla, three dead zones have to be identified in a real
+unit: current to pressure, current to position and pressure to position \src{Abdalla 2018}{p.42}. They are set by the
+clearances of the particular valve body, which is why no factory map covers them.
+
+\emph{Hardware in the loop.} Olivi's rig carries a load plate with 17 real valves \src{Olivi 2013}{p.84}, so the
+solenoids are present with their real inductance, hysteresis and drift and are driven by the real output stages. Each
+load channel has a failure insertion unit that can short the output to battery, short it to ground or open it
+\src{Olivi 2013}{pp.83, 99}, three real harness failures whose responses are safety requirements. The purpose is
+repeatability: ``fully repeatable tests can be performed for non-regression verification'' \src{Olivi 2013}{p.1}. A road
+test is not repeatable, so the rig is where a software change is shown not to have broken anything else.
+
+\emph{Failure handling} is architectural. When a synchroniser will not engage third, the controller ``tries the
+engagement other three times'', sets an error and pre-selects fifth on the same shaft \src{Olivi 2013}{p.94}: the car
+loses one ratio instead of stopping, because fifth is on the same input shaft as third and K1 can still drive. A hydraulic recovery routine shakes a valve with an impulsive actuation and checks that the
+target pressure is reached before re-enabling the clutch, and the safety-level validation includes illegal-state tests
+for reverse, launch and double gear engagement \src{Olivi 2013}{p.109}. The last is the one-shaft case: two gears selected
+on the same input shaft. The two-clutch prohibition of \S\ref{sec:dcsswitch} is kept by the hardware, normally open
+clutches on separate circuits with dump valves \src{Olivi 2013}{p.11}, and by the mode manager.
+
+\emph{What the car's own data can see.} In the Ohio State vehicle the transmission controller logged at 128\,Hz
+\src{Watechagit 2004}{p.239}, a sample every 7.8\,ms \rc{V-17.94}. An illustrative 50\,ms torque phase gets 6.4 samples
+\rc{V-17.95}: enough to see that a phase happened and too few to see its shape. Shift-quality work needs added
+instrumentation.
+
+\emph{Micro-slip.} Holding a clutch in small, controlled slip instead of locking it keeps the interface on the rising
+part of the friction curve, where it damps; a clutch crossing in and out of stick at the edge of lock-up is where
+stick--slip starts. The converter clutch does this at 20 to 50\,rpm \calib{S13}{CAL_S13_lockup_slip}
+(\S\ref{sec:luslip}). For a DCT the library has one value: 25\,rpm, 2.6\,rad/s \rc{V-17.96}, as the slip setting of a
+lubrication simulation, which the author notes ``can vary depending on interface clutch temperature''
+\src{Pozzi 2019}{p.58}. It is a simulation input, not a published judder countermeasure. The cost is continuous
+dissipation, $T_c\,\Delta\omega$, and wear.
+
+\emph{What the sheets own of the shift (specification corrected 2026-11-02).} When this chapter was drafted the sheets
+computed the hardware of the shift and none of its control, and four specific gaps were raised; the specification owner
+ruled all four. \sheet{S12} gains a clutch-to-clutch shift-event step. The inertia phase has to change the input speed by
+$\Delta\omega_{\mathrm{in}} = \omega_{\mathrm{in}}(i_k - i_{k+1})/i_k$ and takes $t_{ip} = J_{\mathrm{in}}\Delta\omega_{\mathrm{in}}/
+(T_{c,ip} - T_{e,\mathrm{red}})$, with $T_{e,\mathrm{red}}$ the engine torque during the intervention; the sheet chooses the
+clutch torque $T_{c,ip}$ that meets a target shift time \calib{S12}{CAL_S12_t_shift}, 0.4\,s by default in a band of 0.3 to
+0.6\,s. The jerk follows from the pressure ramp, $j = (\mathrm{d}p/\mathrm{d}t) A_p n_f \mu r_m i_k i_{\mathrm{fd}}
+\eta/(m r_{\mathrm{dyn}})$, and is held below \calib{S12}{CAL_S12_jerk_max}, 8\,m/s$^3$ by default in a band of 5 to 10; and
+the slip energy per shift is $\tfrac12 T_c \Delta\omega_0 t_{ip}$, the form of \sheq{S09.5} and \sheq{S11.4}. The defaults
+are practice values with no held source; their tests are a shift-quality measurement and a seat-rail accelerometer. \sheet{S21} screens a shuffle band of 2 to
+10\,Hz separately from the 40 to 80\,Hz driveline torsional modes, the two ranges a clutch supplier gives for the surging mode
+and for the second mode with a clutch-disc damper \src{Albers 1994}{Fig.~1, p.6}, with the shuffle frequency computed from the driveline
+model, against the 2.3 to 9.8\,Hz of \S\ref{sec:dcsswitch} (\rc{V-17.05}, \rc{V-17.08}) and the 8.55\,Hz of the
+electric-vehicle model \src{Hermansson and Moparthi 2016}{p.35}. \sheq{S01.7} no longer applies the driveline efficiency to
+the engine inertia, so it now agrees with \eqref{eq:dcsnoslip}. \sheq{S12.6} takes $\mu_d$ against $\mu_s$ as its governing
+test, passing at $\mu_d/\mu_s \ge 1.0$, reporting 0.95 to 1.0 and failing below 0.95, with the slope over the slip window as
+the secondary screen (\S\ref{sec:dcsfriction}). And \sheq{S12.3} gains the
+parked-clutch check, parked pressure plus the idle shaft's centrifugal head below the kiss pressure, with Olivi's
+1.5\,bar as its case \src{Olivi 2013}{p.92}. What no sheet owns is the controller: observer bandwidths, adaptation gains,
+mode-switch thresholds and a shift-quality score stay calibration work, and no DCT pack holds a measured shift time, fill
+time, pressure trace or jerk to check them against.
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 10}
+\emph{Sources misread.} The ``SciRep 2022'' study is a seven-speed planetary automatic tested on a 6.3\,t vehicle
+\src{Zou 2022}{pp.2, 11}, not a commercial-vehicle DCT; its 200\,ms torque phase \src{Zou 2022}{p.8}, its fill
+adaptation and its 30\,ms lag are automatic data. Its $G_h$ and $G_s$ are the maximum and minimum gains selected by
+deviation-area thresholds, not hold and step gains, and the units of its inertia-phase gains are not printed
+\src{Zou 2022}{pp.8--10}. Ngo's 0.4\,s is the interruption time at which the NEDC fuel difference between an AMT and a
+powershift AMT is zero \src{Ngo 2012}{p.130}, not a threshold of perception; the argument that it explains the market
+fate of automated manuals is withdrawn, and equation (10.5) is Ngo's AMT interruption model, not a cost of overlap.
+Barr did not simulate shifts of 450 or 500 to 700\,ms: he quotes other authors' models and reconciles them with the Audi
+figure \src{Barr 2014}{p.140}, so Revision~A's conflict box ``How long does a DCT shift actually take?'', and its
+Appendix~C entry, are withdrawn. ``Adapting the map turns a 206\,\% degradation into a 21.72\,\% improvement'' set a
+launch result against shift results; the comparators are $+7.03$ and $-9.22$\,\% (Table~\ref{tab:dcsbarr}). The worst
+online friction error is 4.32\,\% \rc{V-17.68}, not 3.36\,\%, which is one parameter of case 5. Voria's best MPC has the
+same acceleration spread as the PID, 1.33 \rc{V-17.74}, so ``lower acceleration variance'' is wrong; its lock-up is at
+1.22\,s \rc{V-17.72}, not 1.26 to 1.30\,s, which belong to other MPC variants; the car has a dry DCT; and the actuator
+model is on p.20, not pp.30--33. Its ``seven times faster'' engine path compares the engine path with its own lag, and
+the actuator's step response does not begin in the wrong direction (\S\ref{sec:dcslaunch}). Watechagit's observer gain
+was cut because of the 1\,kHz implementation sampling, not sensor noise, and the bandwidth fell 12 to 16 times
+(\rc{V-17.62}, \rc{V-17.63}), not a hundred; the time constants are 122 to 164\,ms (\rc{V-17.60}, \rc{V-17.61}), not ``of order 150\,ms''. Olivi's
+1.5\,bar is the off-going clutch's pressure after the shift; ``just below the kiss point'' was Revision~A's addition,
+and the parked chamber does not take the fill out of the critical path (\S\ref{sec:dcsseq}). The 25\,rpm micro-slip is a
+simulation setting, not a published judder countermeasure. The factor 3.8 is a dry clutch's, at full stroke only.
+``No source states a driveline natural frequency'' is wrong: the electric-vehicle model does
+\src{Hermansson and Moparthi 2016}{p.35}. The mount frequencies attributed to a DCT vehicle are not on the cited page of a
+thesis that is a co-simulation \src{Guabello 2021}{}, and are dropped.
+
+\emph{Not checkable, dropped.} The solenoid-bench table and the erratum box built on it (the library file under that
+reference is a different paper), with its accuracy requirement, its polynomial-order and unit remarks and its
+viscosity statement; the driveline parameter table's unheld rows (used only as stated inputs in the shuffle
+illustration); the fill time from empty, relief pressure, oil temperature band and fluid grade of a DCT actuation paper;
+the pressure change over warm-up; the piston-position predictor, the genetic calibration and the reinforcement-learning
+parameters; the steady-state losses of a two-speed DCT; the whole-shift time of the four-speed automatic model; the
+operating envelope of the planetary-automatic vehicle. None of those sources is held.
+
+\emph{Unsourced, dropped or replaced.} The 1\,ms controller step and ``the next 100\,ms''; the ``customary'' jerk ceiling;
+``thousands of calibration labels''. ``Engine torque reduction is quantified nowhere'' is superseded by
+\S\ref{sec:hydtorquered}, and ``friction work per shift appears nowhere'' by \sheet{S12} step~4. A torque phase of 200\,ms
+does not avoid the first-gear shuffle mode: it leaves 69\,\% of a step's excitation in the illustration \rc{V-17.12}.
+
+\emph{Numbers and pages.} The peak-pressure reduction is 12.5\,\%, not 12\,\% \rc{V-17.23}; ``triples'' and ``doubles'' are
+3.07 and 2.20 \rc{V-17.39}, \rc{V-17.40}; the MPC gain is 29.5\,\%, not 30\,\% \rc{V-17.71}; ``a factor of two to three''
+in shift time was 2.25 to 3.5 \rc{V-17.20}, \rc{V-17.21}, and is withdrawn with its box; the launch energy by the closed form
+with the unrounded slip is 1641\,J\,\rc{V-17.85}; Revision~A's 1668\,J rounded the mean slip. Olivi's drift sources are on p.103 and the repeatability quotation on
+p.1; Barr's 140\,ms on p.112 and the shift times on p.140; Mishra's 0.01\,rad/s on p.42 and his gains on p.173; Voria's
+actuator on p.20.
+\end{erratum}
+
+\begin{erratum}{six slips in the shift-control literature}
+\emph{A pole and its sampling period.} The Ohio State thesis states that the discrete pole $z = 0.9$ corresponds to
+$-100$\,rad/s at a 16\,ms step \src{Watechagit 2004}{pp.218--219}. At 16\,ms it corresponds to $\ln 0.9/0.016 =
+-6.6$\,rad/s \rc{V-17.65}; $-100$\,rad/s would need a step of 1.05\,ms \rc{V-17.67}. The later pairing, $z = 0.45$ at
+64\,Hz with $-50$\,rad/s, is consistent, $-51$\,rad/s \rc{V-17.66}.
+
+\emph{$-10$ or $-100$.} The same thesis says its torque-phase observer poles are placed at $-10$\,rad/s ``in stead of
+$-100$'', while the right-hand side of its eq.~5.187 reads $-100$ \src{Watechagit 2004}{p.209}. This chapter follows the
+equation.
+
+\emph{A stiffness in damping units.} The four-speed automatic model prints its driveshaft stiffness in N-m/rad/s
+\src{Mishra 2016}{p.173}, the unit of a damping coefficient.
+
+\emph{A ratio table out of order.} The seven-speed DCT launch study lists fourth gear as 1.268 and fifth as 1.27
+\src{Guo 2024}{p.16}; ratios fall with gear number, so one entry is mistranscribed.
+
+\emph{Columns and prose.} Barr's prose names ``static and Coulomb'' in the order opposite to his table's columns, which
+are Coulomb then static \src{Barr 2014}{p.133}; p.134 settles which is which.
+
+\emph{An engine inertia.} The DCT propulsion model gives the engine 2.7\,kg\,m$^2$ \src{Bhat and Malghan 2016}{p.31}, 6.8
+to 20 times the 0.40 and 0.134\,kg\,m$^2$ of the four-speed automatic and Chalmers DCT models (\src{Mishra 2016}{p.170};
+\src{Hermansson 2016}{p.59}; \rc{V-17.112}, \rc{V-17.113}). The thesis states its inertias are taken from a reference
+\src{Bhat and Malghan 2016}{p.31}; check the value before using it for a car.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A DCT driveline is a switched system: locked, one degree of freedom with the clutch torque a constraint force;
+slipping, two with the clutch torques as inputs. The equivalent inertia depends on whether an odd or an even gear
+drives.
+\item A clutch may never lock while the other is locked. Pre-selection engages two gears as a matter of course, so that
+interlock lives in normally open clutches, separate circuits with dump valves, and the software. The validation test called
+``double gear engagement'' is a different one: two gears on the same input shaft.
+\item Lock-up thresholds published for the mode switch differ by a factor of 100; they are numerical settings.
+\item The shuffle mode is lowest in first gear. A 200\,ms torque phase leaves about 69\,\% of a step's excitation on a
+2.3\,Hz first-gear mode and almost none on a 9.8\,Hz high-gear one; low-gear shuffle is handled by shaping torque.
+\item A DCT shift ends by preparing the next: fast dump of the off-going clutch through its redundant valve, a parked
+pressure of about 1.5\,bar, then deselection and pre-selection on that shaft. The transmission controller is master
+during the shift.
+\item The parked pressure does not remove the fill: in Olivi's trace the on-coming fill still spans 0.4\,s. Fill time is
+computed (\sheq{S15.3}), not quoted, and a shift time needs its clock-start.
+\item In a DCT tie-up and flare are both fill-timing errors, corrected in milliseconds of fill time; the torque phase
+adapts in time and the inertia phase in current.
+\item Friction ageing turns a rising $\mu$--$v$ curve into a falling one. Across that change a fixed-map controller's worst
+driveshaft acceleration grows about threefold; the cure is to identify $\mu$ and adapt the map, which helped the launch
+and not every shift.
+\item $\mu$ can be identified online by segmented least squares to within 4.32\,\%, but it drifts over thousands of shifts:
+the estimator needs a long memory, not a high bandwidth.
+\item An observer designed in continuous time lost 12 to 16 times its bandwidth when implemented at 1\,kHz; design at the
+controller's rate.
+\item Launch control raises engine speed during the fill, ramps clutch torque for constant jerk and steps engine torque
+at lock-up. A predictive controller locked 29.5\,\% sooner than a PID at the same acceleration spread; the clutch
+actuator's right-half-plane zeros and delay are the argument for using engine torque.
+\item At fixed stroke a hot dry clutch carried 3.85 times its cold torque. A launch map needs a temperature, from a
+thermal model driven by the slip energy.
+\end{enumerate}

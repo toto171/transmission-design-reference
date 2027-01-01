@@ -1,0 +1,258 @@
+{
+  "code": "B10",
+  "name": "Porsche Taycan rear-axle two-speed transmission",
+  "variants": [
+    "Taycan Turbo / Turbo S",
+    "Taycan 4S/GTS (not retrieved)",
+    "Audi e-tron GT / RS e-tron GT"
+  ],
+  "type": "two-speed EV transmission, rear axle",
+  "pack_version": "0.1",
+  "built_utc": "2026-10-31T12:00:00Z",
+  "values": {
+    "ratio_rear_first_gear": {
+      "value": 15,
+      "unit": "-",
+      "source": "B10-S01",
+      "confidence": "Medium-high",
+      "note": "'Roughly 15 revolutions of the motor represent one revolution of the wheel' (approximate by Porsche). Brief's 15.5 NOT confirmed"
+    },
+    "ratio_rear_second_gear": {
+      "value": 8,
+      "unit": "-",
+      "source": "B10-S01",
+      "confidence": "Medium-high",
+      "note": "'around 8:1 like the front axle'. Brief's 8.05 NOT confirmed"
+    },
+    "ratio_step_first_to_second": {
+      "value": 1.875,
+      "unit": "-",
+      "source": "B10-S01",
+      "confidence": "Medium-high",
+      "note": "DERIVED: 15/8 using the approximate values; exact ratios not public"
+    },
+    "ratio_front_axle": {
+      "value": 8,
+      "unit": "-",
+      "source": "B10-S01",
+      "confidence": "Medium-high",
+      "note": "Coaxial single-speed planetary 'overall ratio of approx. 8:1' to spur-gear lightweight differential"
+    },
+    "rear_layout": {
+      "value": "Three shafts; two spur-gear stages give the second-gear ratio; a shiftable planetary gear set provides the additional reduction for first gear; rear module parallel to axle; controllable differential lock",
+      "unit": "-",
+      "source": "B10-S01",
+      "confidence": "High",
+      "note": "Porsche press kit text"
+    },
+    "wheel_torque_first_gear": {
+      "value": 12000,
+      "unit": "Nm",
+      "source": "B10-S01",
+      "confidence": "Medium-high",
+      "note": "'almost 12,000 Nm' wheel torque; DERIVED rear motor torque ~12000/15 = 800 Nm (ignoring efficiency), not stated by Porsche"
+    },
+    "rear_motor_torque_peak": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "per-axle motor torque not published in sources used; only vehicle total 1,050 Nm (Turbo S launch) / 850 Nm (Turbo)"
+    },
+    "vehicle_max_torque_turbo_s": {
+      "value": 1050,
+      "unit": "Nm",
+      "source": "B10-S02",
+      "confidence": "High",
+      "note": "With Launch Control, both axles combined (EU model)"
+    },
+    "vehicle_max_torque_turbo": {
+      "value": 850,
+      "unit": "Nm",
+      "source": "B10-S03",
+      "confidence": "High",
+      "note": "Taycan Turbo; both axles"
+    },
+    "system_power_turbo_s": {
+      "value": {
+        "power_kW": 460,
+        "overboost_kW": 560
+      },
+      "unit": "kW",
+      "source": "B10-S02",
+      "confidence": "High",
+      "note": "Overboost with Launch Control"
+    },
+    "system_power_turbo": {
+      "value": {
+        "power_kW": 460,
+        "overboost_kW": 500
+      },
+      "unit": "kW",
+      "source": "B10-S03",
+      "confidence": "High",
+      "note": "Overboost with Launch Control"
+    },
+    "rear_motor_dimensions": {
+      "value": {
+        "active_length_mm": 210,
+        "active_diameter_mm": 245
+      },
+      "unit": "mm",
+      "source": "B10-S01",
+      "confidence": "High",
+      "note": "Front motor 160 mm x 190 mm; hairpin stator, fill factor just under 70% vs ~45% conventional"
+    },
+    "inverter": {
+      "value": {
+        "front_turbo_s_A": 600,
+        "front_turbo_A": 300,
+        "efficiency_pct": 98
+      },
+      "unit": "mixed",
+      "source": "B10-S01",
+      "confidence": "High",
+      "note": "Rear inverter current not stated; 'almost 98 per cent' efficiency"
+    },
+    "top_speed": {
+      "value": 260,
+      "unit": "km/h",
+      "source": "B10-S05;B10-S01",
+      "confidence": "High",
+      "note": "Both Turbo and Turbo S; second gear ~8:1 enables it"
+    },
+    "vehicle_mass_turbo_s": {
+      "value": 2295,
+      "unit": "kg",
+      "source": "B10-S05",
+      "confidence": "High",
+      "note": "Vehicle, not transmission"
+    },
+    "transmission_mass": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources used"
+    },
+    "shift_elements": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "clutch/brake/dog-clutch arrangement not described in Porsche press material; brief's 'dog clutch plus multi-plate brake' is unverified"
+    },
+    "actuation": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources used"
+    },
+    "shift_strategy": {
+      "value": "Stays in first gear for a relatively long time in Sport/Sport Plus (first gear mainly used there; Launch Control available); upshift to second with a 'shift overboost' of motor power; Normal mode favours efficiency",
+      "unit": "-",
+      "source": "B10-S01",
+      "confidence": "High",
+      "note": "Porsche press kit"
+    },
+    "reason_for_two_speeds": {
+      "value": "First gear: more acceleration from standstill (high wheel torque); long second gear: high efficiency and power reserves at very high speed, and top speed 260 km/h",
+      "unit": "-",
+      "source": "B10-S01;B10-S04",
+      "confidence": "High",
+      "note": "Official stated reason"
+    },
+    "supplier_attribution": {
+      "value": "Porsche states the two-speed rear transmission is 'an innovation developed by Porsche'",
+      "unit": "-",
+      "source": "B10-S04;B10-S01",
+      "confidence": "High",
+      "note": "Brief says ZF supplies it; no open primary document retrieved confirming ZF as manufacturer. Conflict recorded"
+    },
+    "audi_etron_gt_sharing": {
+      "value": "Audi e-tron GT quattro and RS e-tron GT: electric AWD with one PSM per axle and a two-speed transmission on the rear axle; e-tron GT quattro 350 kW/630 Nm (boost 640 Nm), RS 440 kW/830 Nm",
+      "unit": "-",
+      "source": "B10-S06",
+      "confidence": "High",
+      "note": "Sharing of the unit implied by same layout; ratios not stated by Audi"
+    },
+    "fluid_specification": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources used"
+    },
+    "fluid_fill_quantity": {
+      "value": null,
+      "unit": "L",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "efficiency_map": {
+      "value": null,
+      "unit": "%",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "recuperation_power_max": {
+      "value": 265,
+      "unit": "kW",
+      "source": "B10-S01",
+      "confidence": "High",
+      "note": "Vehicle level"
+    },
+    "shift_time": {
+      "value": null,
+      "unit": "ms",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "patents": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "patents not searched (budget exhausted)"
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Porsche Taycan Turbo S (rear two-speed)",
+      "engine": "PSM front + rear",
+      "engine_torque_Nm": 1050,
+      "power_kW": 460,
+      "years": "2019-",
+      "source": "B10-S02"
+    },
+    {
+      "vehicle": "Porsche Taycan Turbo (rear two-speed)",
+      "engine": "PSM front + rear",
+      "engine_torque_Nm": 850,
+      "power_kW": 460,
+      "years": "2019-",
+      "source": "B10-S03"
+    },
+    {
+      "vehicle": "Audi e-tron GT quattro",
+      "engine": "PSM front + rear",
+      "engine_torque_Nm": 630,
+      "power_kW": 350,
+      "years": "2021-",
+      "source": "B10-S06"
+    },
+    {
+      "vehicle": "Audi RS e-tron GT",
+      "engine": "PSM front + rear",
+      "engine_torque_Nm": 830,
+      "power_kW": 440,
+      "years": "2021-",
+      "source": "B10-S06"
+    }
+  ],
+  "sources_file": "sources.csv"
+}

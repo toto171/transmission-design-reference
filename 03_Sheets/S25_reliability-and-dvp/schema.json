@@ -1,0 +1,340 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S25_reliability-and-dvp/schema.json",
+ "title": "S25 Reliability and DVP — transmission design calculation sheet",
+ "version": "0.1.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "R_t": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "reliability target at life [–] (user; CAL_S25_R_C 0.97)",
+     "x-symbol": "R_t"
+    },
+    "L_t": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "life target [km, h or cycles] (user)",
+     "x-symbol": "L_t"
+    },
+    "B10_target": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "B10 target, converted to R at L_t with β [same unit as L_t] (user)",
+     "x-symbol": "B10"
+    },
+    "C": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "statistical confidence of the demonstration [–] (user rule; CAL_S25_R_C 0.6 component, 0.9 safety); local C = global P_A",
+     "x-symbol": "P_A"
+    },
+    "beta": {
+     "type": "object",
+     "description": "Weibull shape per failure mode [–] (CAL_S25_beta)",
+     "x-symbol": "β_i"
+    },
+    "t0": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "failure-free time [unit of t] (CAL_S25_t0, default 0)",
+     "x-symbol": "t_0"
+    },
+    "L_v": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "life ratio t_test/t_target [–] (user)",
+     "x-symbol": "L_v"
+    },
+    "r": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "allowed failures [–] (user)",
+     "x-symbol": "r"
+    },
+    "R0_psi": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Beyer-Lauster prior: R0 at P_A 63.2 % [–], ψ in [0, 1] (user; L11-001 pp. 7-8)",
+     "x-symbol": "R_0, ψ"
+    },
+    "spectrum": {
+     "type": "array",
+     "description": "S02 spectrum rows (gear, torque_bin_Nm, speed_bin_rpm, time_s, cycles); drive-side bins per gear (S02 engine import)"
+    },
+    "p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Wöhler exponents from S02: local p = global k_F (bending), k_H (pitting), k_B (bearings) [–]",
+     "x-symbol": "k_F, k_H, k_B"
+    },
+    "levels": {
+     "type": "array",
+     "description": "test torque levels T_j [N m] and optional rig speeds [rpm] (user)",
+     "x-symbol": "T_j"
+    },
+    "T_max_customer": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "customer maximum torque for the AF limit [N m] (S01/S02)",
+     "x-symbol": "T_max"
+    },
+    "dvp_lines": {
+     "type": "array",
+     "description": "rig specs per test from the component sheets (registry; user fixture in v0.1)"
+    },
+    "fmea_lines": {
+     "type": "array",
+     "description": "DFMEA lines: function, failure mode, effect, S, cause, O, prevention, detection (DVP IDs), D, AP (user, template provided)"
+    },
+    "failures": {
+     "type": "object",
+     "description": "failure times and suspension times [unit of t] (field/test data)"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "n_samples": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "samples for a success-run demonstration at L_v per mode [–], exact and rounded up",
+     "x-symbol": "n",
+     "x-source": "S25.2; L11-001 p. 4",
+     "x-confidence": "High"
+    },
+    "n_allowed_failures": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "samples with r allowed failures (binomial, L_v = 1) [–]",
+     "x-symbol": "n_r",
+     "x-source": "SPEC step 2",
+     "x-confidence": "High"
+    },
+    "n_bayes": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Beyer-Lauster sample size with prior knowledge [–]",
+     "x-symbol": "n",
+     "x-source": "L11-001 pp. 7-8",
+     "x-confidence": "Medium-high"
+    },
+    "eta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Weibull scale per mode from (R_t, L_t) [unit of L_t]",
+     "x-symbol": "η",
+     "x-source": "S25.1",
+     "x-confidence": "High"
+    },
+    "B10": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "B10 life per mode [unit of L_t]",
+     "x-symbol": "B10",
+     "x-source": "S25.1",
+     "x-confidence": "High"
+    },
+    "B1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "B1 life per mode [unit of L_t]",
+     "x-symbol": "B1",
+     "x-source": "S25.1",
+     "x-confidence": "High"
+    },
+    "R_from_B10": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "R at L_t implied by the B10 target, with the β used [–]",
+     "x-symbol": "R(L_t)",
+     "x-source": "S25.1; SPEC §9",
+     "x-confidence": "High"
+    },
+    "N_test": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "block-programme cycles per level [rev]",
+     "x-symbol": "N_j",
+     "x-source": "S25.3",
+     "x-confidence": "High"
+    },
+    "t_test": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "test hours of the block programme [h]",
+     "x-symbol": "T_test",
+     "x-source": "S25.3",
+     "x-confidence": "High"
+    },
+    "AF": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "acceleration factor T_L/T_test [–] and N_life/N_test",
+     "x-symbol": "AF",
+     "x-source": "S25.3",
+     "x-confidence": "High"
+    },
+    "other_p_damage": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "damage of the test under the other exponent over the life's [–]",
+     "x-symbol": "D_other",
+     "x-source": "S25.3; SPEC §9",
+     "x-confidence": "High"
+    },
+    "AF_limits": {
+     "type": "array",
+     "description": "limit, value, bound, status (gear T_test/T_max ≤ 1.3; bearing C/P ≥ 2.5; S04 static and knee NOT_CHECKED without S04)",
+     "x-symbol": "—",
+     "x-source": "SPEC step 3; CAL_S25_AF_limits",
+     "x-confidence": "Medium"
+    },
+    "T_c": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "compressed rig time per gear and exponent [h] (S02 step 9 engine at CAL_S25_omission)",
+     "x-symbol": "T_c",
+     "x-source": "SPEC step 3; S02 step 9",
+     "x-confidence": "High"
+    },
+    "dvp_matrix": {
+     "type": "array",
+     "description": "DVP&R lines: id, test, purpose, procedure, samples, hours per sample, duration, acceptance quantity/value/unit/source, modes, FMEA ids, status, report",
+     "x-symbol": "—",
+     "x-source": "SPEC steps 4-5",
+     "x-confidence": "High"
+    },
+    "fmea_template": {
+     "type": "object",
+     "description": "DFMEA columns (AIAG-VDA structure; MIL-STD-1629A L11-026)",
+     "x-symbol": "—",
+     "x-source": "SPEC step 5",
+     "x-confidence": "High"
+    },
+    "coverage": {
+     "type": "object",
+     "description": "per FMEA line and per DVP line PASS/FAIL, gate G4",
+     "x-symbol": "—",
+     "x-source": "SPEC step 5",
+     "x-confidence": "High"
+    },
+    "weibull_fit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fitted β, η, B10 (median-rank regression x on y default, y on x, MLE with censoring)",
+     "x-symbol": "β, η",
+     "x-source": "SPEC step 6; L11-002 §8.2.1.5, §8.4.1.3; L11-003 §8.3",
+     "x-confidence": "High"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S25_beta",
+   "default": {
+    "pitting": 1.3,
+    "bending": 1.8,
+    "bearing": 1.2,
+    "shaft": 1.5,
+    "seal": 1.2,
+    "synchro_wear": 2.5,
+    "clutch_wear": 3.0
+   },
+   "unit": "-",
+   "basis": "Bertsche's ranges via the held Stuttgart theses (SPEC §3, §6); pitting 1.1-1.5, bending 1.2-2.2, bearings 1.1-1.35, wear-out 2-4; show n over the β range, not one value (SPEC §9)",
+   "fills_with": "field/test Weibull fits (step 6, weibull_fit)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S25_t0",
+   "default": 0.0,
+   "unit": "unit of t",
+   "basis": "conservative: two-parameter form (SPEC step 1, §6). Bertsche's bearing t_0/B10 0.7-0.9 is cited, not held; L11-015 Table IV p. 21 gives gears C_γ = γ/η = 0.041 (1973-2000, 950 tests) as INFO only (BACKLOG 259 open)",
+   "fills_with": "fits (step 6) with a location parameter",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S25_R_C",
+   "default": {
+    "R": 0.97,
+    "C_component": 0.6,
+    "C_safety": 0.9
+   },
+   "unit": "-",
+   "basis": "practice (SPEC §6): R = 0.97 at life, C = 0.6 for component demonstrations, 0.9 for safety-relevant",
+   "fills_with": "programme rule",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S25_AF_limits",
+   "default": {
+    "gear_T_test_over_T_max": 1.3,
+    "bearing_C_over_P_min": 2.5
+   },
+   "unit": "-",
+   "basis": "practice (SPEC §6): gears T_test <= 1.3 T_max,customer; bearings C/P >= 2.5",
+   "fills_with": "rig experience",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S25_omission",
+   "default": 0.01,
+   "unit": "-",
+   "basis": "ISO 6336-6 guidance (C11-007, cited): bins whose cumulative damage share is below 1 % are dropped (SPEC step 3, §6); passed to S02's compress_for_test (S02 step 9)",
+   "fills_with": "—",
+   "added_by_builder": false
+  }
+ ]
+}

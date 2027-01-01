@@ -1,0 +1,833 @@
+{
+ "sheet": "S21",
+ "runs": [
+  {
+   "benchmark": "B3",
+   "application": "ZF 8HP planetary mesh orders from S14's speeds (SPEC §7(c))",
+   "inputs": {
+    "S14_sets": {
+     "value": {
+      "RS1": {
+       "z_s": 30,
+       "z_r": 60,
+       "n_p": 3
+      },
+      "RS2": {
+       "z_s": 49,
+       "z_r": 79,
+       "n_p": 4
+      },
+      "RS3": {
+       "z_s": 29,
+       "z_r": 107,
+       "n_p": 4
+      },
+      "RS4": {
+       "z_s": 30,
+       "z_r": 60,
+       "n_p": 3
+      }
+     },
+     "unit": "teeth",
+     "source": "S14 B3 results row S14-7101d983 (synthesised; production counts not public)",
+     "confidence": "Medium"
+    },
+    "S14_speeds": {
+     "value": "per unit input speed",
+     "unit": "-",
+     "source": "S14 kinematics engine call S14-ac47d78a",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "gear 1 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 1 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 15.1211 per input rev"
+    },
+    {
+     "name": "gear 1 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 22.8162 per input rev"
+    },
+    {
+     "name": "gear 1 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 30 per input rev"
+    },
+    {
+     "name": "gear 2 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 2 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 2 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 34.2243 per input rev"
+    },
+    {
+     "name": "gear 2 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 30 per input rev"
+    },
+    {
+     "name": "gear 3 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 20 per input rev"
+    },
+    {
+     "name": "gear 3 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 3 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 15.2108 per input rev"
+    },
+    {
+     "name": "gear 3 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 4 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 36 per input rev"
+    },
+    {
+     "name": "gear 4 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 4 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 4 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 24 per input rev"
+    },
+    {
+     "name": "gear 5 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 43.1234 per input rev"
+    },
+    {
+     "name": "gear 5 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 17.4826 per input rev"
+    },
+    {
+     "name": "gear 5 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 6.41765 per input rev"
+    },
+    {
+     "name": "gear 5 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 34.6851 per input rev"
+    },
+    {
+     "name": "gear 6 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 6 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 6 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 6 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 7 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 37.2985 per input rev"
+    },
+    {
+     "name": "gear 7 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 15.1211 per input rev"
+    },
+    {
+     "name": "gear 7 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 5.55078 per input rev"
+    },
+    {
+     "name": "gear 7 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 30 per input rev"
+    },
+    {
+     "name": "gear 8 RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 45 per input rev"
+    },
+    {
+     "name": "gear 8 RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 8 RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear 8 RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 30 per input rev"
+    },
+    {
+     "name": "gear R RS1: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 0 per input rev"
+    },
+    {
+     "name": "gear R RS2: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 88.3526 per input rev"
+    },
+    {
+     "name": "gear R RS3: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 32.4332 per input rev"
+    },
+    {
+     "name": "gear R RS4: z_r |ω_r − ω_c| = z_s |ω_s − ω_c| (S21.1 both forms on S14's speeds)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "q = 30 per input rev"
+    },
+    {
+     "name": "a set with the carrier held reduces to z n/60 (n_c = 0)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0 rows with n_c = 0"
+    },
+    {
+     "name": "pack B3 notes no whine issue: nothing to compare beyond the order map",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "notes": "order map only; tooth counts are S14's synthesis to the 8HP70 ratios",
+   "sheet": "S21",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "L11-045",
+   "application": "Novak 2010 rattle onset, 2nd gear, 1,400 rpm, order 2, 25 °C (SPEC §7(b))",
+   "inputs": {
+    "n_base": {
+     "value": 1400.0,
+     "unit": "",
+     "source": "L11-045 pp. 74–75 (PDF pp. 94–95), Table 6.4, Fig. 6.8; set drag pp. 91–94",
+     "confidence": "Medium"
+    },
+    "k_order": {
+     "value": 2.0,
+     "unit": "",
+     "source": "L11-045 pp. 74–75 (PDF pp. 94–95), Table 6.4, Fig. 6.8; set drag pp. 91–94",
+     "confidence": "Medium"
+    },
+    "T_oil_C": {
+     "value": 25.0,
+     "unit": "",
+     "source": "L11-045 pp. 74–75 (PDF pp. 94–95), Table 6.4, Fig. 6.8; set drag pp. 91–94",
+     "confidence": "Medium"
+    },
+    "onset_LR34Sy": {
+     "value": 280.0,
+     "unit": "",
+     "source": "L11-045 pp. 74–75 (PDF pp. 94–95), Table 6.4, Fig. 6.8; set drag pp. 91–94",
+     "confidence": "Medium"
+    },
+    "onset_InlineSy": {
+     "value": 275.0,
+     "unit": "",
+     "source": "L11-045 pp. 74–75 (PDF pp. 94–95), Table 6.4, Fig. 6.8; set drag pp. 91–94",
+     "confidence": "Medium"
+    },
+    "set_drag_25C_1000rpm": {
+     "value": 0.9,
+     "unit": "",
+     "source": "L11-045 pp. 74–75 (PDF pp. 94–95), Table 6.4, Fig. 6.8; set drag pp. 91–94",
+     "confidence": "Medium"
+    }
+   },
+   "checks": [
+    {
+     "name": "L11-045 base speed 1,400 rpm lies in the coast range 1,000–2,000 rpm (step 3)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "f_e = k_order n_e/60 at 1,400 rpm, 2nd order = 46.667 Hz (hand)",
+     "ours": 46.666666666666664,
+     "public": 46.666666666666664,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "onset LR3/4Sy: θ̈ = 280 rad/s² enters as the excitation input at the gearbox input (route stated)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "route: input θ̈; RULINGS round 12 §275(c)(f)"
+    },
+    {
+     "name": "onset InlineSy: θ̈ = 275 rad/s² enters as the excitation input at the gearbox input (route stated)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "route: input θ̈; RULINGS round 12 §275(c)(f)"
+    },
+    {
+     "name": "onset LR3/4Sy: M_r = 1 reproduced at θ̈ = 280 rad/s² (needs T_drag,i/J_i of the 2nd-gear loose gears)",
+     "ours": null,
+     "public": 280.0,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN (RULINGS round 12 §275(f)): L11-045 pp. 91–94 give the 2nd-gear set drag (about 0.9 N m at 1,000 rpm and 25 °C, 0.4 at 50 °C, 0.38 at 80 °C) and no loose-gear inertia; no back-solving (J from 0.9/280 would be a constructed number, and the drag is quoted at 1,000 rpm, not 1,400 rpm)"
+    },
+    {
+     "name": "onset InlineSy: M_r = 1 reproduced at θ̈ = 275 rad/s² (needs T_drag,i/J_i of the 2nd-gear loose gears)",
+     "ours": null,
+     "public": 275.0,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN (RULINGS round 12 §275(f)): L11-045 pp. 91–94 give the 2nd-gear set drag (about 0.9 N m at 1,000 rpm and 25 °C, 0.4 at 50 °C, 0.38 at 80 °C) and no loose-gear inertia; no back-solving (J from 0.9/280 would be a constructed number, and the drag is quoted at 1,000 rpm, not 1,400 rpm)"
+    }
+   ],
+   "status": "PARTIAL",
+   "notes": "PARTIAL: the condition part passes and the onset θ̈ values enter as inputs; M_r NOT_RUN",
+   "sheet": "S21",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "acceptance",
+   "application": "SPEC §8 acceptance tests (hand values)",
+   "inputs": {
+    "source": {
+     "value": "SPEC §8; hand values",
+     "unit": "-",
+     "source": "SPEC v0.5.0 §8; RULINGS round 12 §275",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "layshaft mesh order z n/60 (23 teeth, 3,000 rpm) = 1,150 Hz",
+     "ours": 1150.0,
+     "public": 1150.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "planetary z_r |n_r − n_c|/60 reduces to z n/60 at n_c = 0 (sun 30 at 1,200 rpm = 600 Hz)",
+     "ours": 600.0,
+     "public": 600.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "planetary ring-held: z_r |n_r − n_c| = z_s |n_s − n_c| (Willis)",
+     "ours": 433.3333333333333,
+     "public": 433.33333333333337,
+     "deviation": -0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "planted crossing found at 3,000 rpm (window 2,700–3,300 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "crossing outside the used speed range is not flagged",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "coincidence list ordered by w_time, then harmonic, then crossing speed: D, C, B, A (hand)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "module order ['D', 'C', 'B', 'A']"
+    },
+    {
+     "name": "doubling T_drag doubles M_r (hand: 0.2/1e-3/100 = 2)",
+     "ours": 2.0,
+     "public": 2.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "rattle conditions: idle and coast 1,000 and 2,000 rpm inside, 2,500 outside",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "CAL_S21_engine_irreg default, four-cylinder petrol: θ̈ = 500 rad/s² (L11-045 pp. 16–17), route stated",
+     "ours": 500.0,
+     "public": 500.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "route: CAL_S21_engine_irreg (petrol)"
+    },
+    {
+     "name": "CAL_S21_engine_irreg default, four-cylinder diesel: θ̈ = 1,000 rad/s² (L11-045 pp. 16–17), route stated",
+     "ours": 1000.0,
+     "public": 1000.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "route: CAL_S21_engine_irreg (diesel)"
+    },
+    {
+     "name": "θ̂ route: θ̈ = (2π f_e)² θ̂, f_e 46 Hz, θ̂ 1e-3 rad (hand 83.54 rad/s²)",
+     "ours": 83.53633165082032,
+     "public": 83.53633165082032,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "route: θ̂: (2π f_e)² θ̂"
+    },
+    {
+     "name": "TR route: θ̈ = TR(f_e) θ̈_1, TR 0.25, θ̈_1 2,000 rad/s² (hand 500 rad/s²)",
+     "ours": 500.0,
+     "public": 500.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": "route: TR(f_e) θ̈_1 (S11.5)"
+    },
+    {
+     "name": "the sheet states which route set θ̈ (four distinct route labels)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "CAL_S21_engine_irreg (petrol); TR(f_e) θ̈_1 (S11.5); input θ̈; θ̂: (2π f_e)² θ̂"
+    },
+    {
+     "name": "order-½ (n = 2 only): planted f_mode = f_exc/2 flagged, a mode 15 % off not",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S21.4 planted: J_eq = 100 kg m², k_ds = 4π²·25·100 -> f_shuffle = 5 Hz",
+     "ours": 5.0,
+     "public": 5.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "f_shuffle reported in the 2–10 Hz band, separate from 40–80 Hz",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "J_e = J_crank + J_1 + J_2 (0.2 + 0.1 + 0.05 = 0.35 kg m²)",
+     "ours": 0.35000000000000003,
+     "public": 0.35,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "J_crank blank: J_e = J_1 + J_2 = 0.15 kg m² and the flag 'crank train not included, f_shuffle high'",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S01's J_eng or the sum, never both (J_eng with J_crank refused; J_eng alone is J_e)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "engine order ½ at 700 rpm = 700/120 = 5.833 Hz (ruling: 5.8 Hz)",
+     "ours": 5.833333333333333,
+     "public": 5.833333333333333,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "step 3's f_exc/2 for a four-cylinder at a 700 rpm idle = 11.67 Hz, above the 2–10 Hz shuffle band (ruling: 11.7 Hz)",
+     "ours": 11.666666666666666,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[10.0, None]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "planted f_shuffle = 10 Hz coincides with engine order ½ at 1,200 rpm (hand 120 × 10), flagged INFO",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "f_shuffle = 2 Hz (engine order ½ at 240 rpm, below a 700 rpm idle) not flagged",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S21.4 not evaluated while CAL_S21_k_tyre is unfilled",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ε_β rule flags 1.5 and passes 1.98",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Campbell diagram renders (SVG) with the mode lines (3 mode lines, 1 order line)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "step 6: SS square plate frequency parameter ω a² √(ρh/D) = 2π² (Navier solution)",
+     "ours": 19.73920880217872,
+     "public": 19.739208802178716,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "D = E h³/(12(1 − ν²)) hand value (70 GPa, 4 mm, 0.3) = 410.256 Nm",
+     "ours": 410.2564102564103,
+     "public": 410.2564102564103,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "e-drive: 0 % and 4.2 % separations vs CAL_S21_order_sep 3 % (flag, no flag); 8.3 % outside the 7.1 % reference",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "motor orders 6k × pole pairs (L09-026 p. 60): p = 4 -> 24, 48, 72; radial 2p = 8",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S21.2 F_dyn = TE_pp c_γ b hand value (1 µm · 20 · 20 mm = 400 N)",
+     "ours": 400.0,
+     "public": 400.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "whine rules: pair a meets ε rules and hunting; pair b fails ε_β and hunting (20/40), ranked first on F_dyn",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ε_α ≈ 2.0 within CAL_S21_eps_alpha_tol 0.1: 1.95 meets it, 1.85 does not (ε_β 1.5 off-integer in both)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "notes": "planted cases",
+   "sheet": "S21",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "collection 11 (OSU)",
+   "application": "Ohio State whine case (SPEC §7(a)), NOT_RUN in v1.0",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "whine case: orders and coincidences match a held case's identified problem order and mode",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN in v1.0 (RULINGS round 12 §275(g)): no held whine case with gear data, measured TE and an identified problem order and mode; L11-058 and L11-059 are double-helical dynamics theses; L05-072 (Houser and Oswald, NASA TM-106647) says harmonic levels are influenced by system resonances (p. 2) but identifies no mode; a held case is requested of lane C"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "not run: no held case identifies a mode",
+   "sheet": "S21",
+   "sheet_version": "0.2.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

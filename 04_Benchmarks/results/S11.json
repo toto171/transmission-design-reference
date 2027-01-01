@@ -1,0 +1,681 @@
+{
+ "sheet": "S11",
+ "runs": [
+  {
+   "benchmark": "B1",
+   "application": "Camaro SS: DMF check (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "DMF placement",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "pack holds no clutch diameter or DMF data (SPEC v0.3)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B1",
+   "application": "Camaro SS: S_T,new (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "S_T,new against 1.5-2.5 x T_e,max (L06-096 p. 98), INFO (round 10 §200(g))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "pack holds no clutch diameter (SPEC v0.3)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B1/B2",
+   "application": "hill start at GVW on 20 %, 2,000 rpm, dT_plate < 150 K (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "dT_plate",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no plate mass or facing area in the packs (RULINGS round 5 §97(a))"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B2",
+   "application": "Civic Type R: DMF check (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "DMF placement",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "single-mass flywheel; no clutch diameter (SPEC §7)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B2",
+   "application": "Civic Type R: S_T,new (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "S_T,new against 1.5-2.5 x T_e,max (L06-096 p. 98), INFO (round 10 §200(g))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "pack holds no clutch diameter (SPEC v0.3)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "L06-085",
+   "application": "Schaeffler/LuK DMF example within 5 % (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "f_res",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "prints no worked J_1, J_2, k (RULINGS round 6 §123(d))"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "acceptance",
+   "application": "SPEC §8 DMF placement case",
+   "inputs": {
+    "values": {
+     "J_1": 0.1,
+     "J_2": 0.05,
+     "k": 500.0,
+     "n_idle": 700.0,
+     "f_res": 19.5,
+     "f_exc": 23.3,
+     "f_limit": 16.5,
+     "k_max": 358.0,
+     "T_r_undamped": 2.3,
+     "T_r_damped": 2.1
+    },
+    "source": "SPEC §8",
+    "confidence": "High"
+   },
+   "checks": [
+    {
+     "name": "f_res at J 0.1/0.05, k 500",
+     "ours": 19.492420030841906,
+     "public": 19.5,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "order-2 excitation at 700 rpm",
+     "ours": 23.333333333333332,
+     "public": 23.3,
+     "deviation": 0.0014,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "placement limit f_exc/sqrt2",
+     "ours": 16.499158227686106,
+     "public": 16.5,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "stage-1 stiffness limit",
+     "ours": 358.2300856691691,
+     "public": 358.0,
+     "deviation": 0.0006,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "placement fails (SPEC §8 asserts the failure)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_r at idle, undamped (Book ch10)",
+     "ours": 2.309893764328933,
+     "public": 2.3,
+     "deviation": 0.0043,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "printed to 2 significant figures"
+    },
+    {
+     "name": "T_r at idle, zeta 0.1 (Book ch10)",
+     "ours": 2.078513731557102,
+     "public": 2.1,
+     "deviation": -0.0102,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "printed to 2 significant figures"
+    },
+    {
+     "name": "n_res = 60 f_res/order from the printed 19.5 Hz (round 10 §200(h))",
+     "ours": 584.7726009252572,
+     "public": 585.0,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "window upper edge sqrt2 n_res from the printed 19.5 Hz",
+     "ours": 826.9933431326882,
+     "public": 827.3149339882607,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "window reaches above the 700 rpm idle (placement fails in engine speed)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "closed form",
+   "application": "launch energy, closed form against integration (SPEC §7, runnable)",
+   "inputs": {
+    "values": {
+     "m": 2400.0,
+     "delta_rot": 1.1,
+     "a": 0.5,
+     "grade_pct": 20.0,
+     "n": 2000.0,
+     "r_dyn": 0.3398,
+     "i_1": 2.66,
+     "i_fd": 3.73,
+     "eta_dl": 0.95,
+     "f_r": 0.01,
+     "m_pf": 2.5,
+     "c_p": 480.0
+    },
+    "source": "Book RevB ch10 example; B1",
+    "confidence": "Medium"
+   },
+   "checks": [
+    {
+     "name": "E: 0.01 s integration against 1/2 T_c omega_e t_slip, constant T_c (S11.4)",
+     "ours": 334056.3854175237,
+     "public": 334056.3456153522,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "t_slip: integration against J_ref omega_e/(T_c - T_load)",
+     "ours": 14.345692430672226,
+     "public": 14.345692430672006,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "E with the 0.3 s ramp (§163(a)): integration against the piecewise closed form",
+     "ours": 339770.7944347347,
+     "public": 339546.78860233567,
+     "deviation": 0.0007,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "builder addition: the ramped closed form is by integration, not printed"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Book RevB ch10 hill start, cross-check of the book's pending S11 numbers (not the §7 check, which stays NOT_RUN)",
+   "inputs": {
+    "values": {
+     "m": 2400.0,
+     "delta_rot": 1.1,
+     "a": 0.5,
+     "grade_pct": 20.0,
+     "n": 2000.0,
+     "r_dyn": 0.3398,
+     "i_1": 2.66,
+     "i_fd": 3.73,
+     "eta_dl": 0.95,
+     "f_r": 0.01,
+     "m_pf": 2.5,
+     "c_p": 480.0
+    },
+    "source": "B1; Book ch10 example inputs",
+    "confidence": "Medium"
+   },
+   "checks": [
+    {
+     "name": "T_load",
+     "ours": 174.78017706385515,
+     "public": 174.8,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "acceleration torque",
+     "ours": 47.5864417640687,
+     "public": 47.6,
+     "deviation": -0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_c,launch",
+     "ours": 222.36661882792384,
+     "public": 222.4,
+     "deviation": -0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "J_veh,ref (eta_dl in the denominator)",
+     "ours": 3.259463587540676,
+     "public": 3.26,
+     "deviation": -0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "t_slip",
+     "ours": 14.345692430672226,
+     "public": 14.3,
+     "deviation": 0.0032,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "E",
+     "ours": 334056.3854175237,
+     "public": 334000.0,
+     "deviation": 0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "E against the book's integration",
+     "ours": 334056.3854175237,
+     "public": 334300.0,
+     "deviation": -0.0007,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "adiabatic plate rise",
+     "ours": 139.19016059063486,
+     "public": 139.0,
+     "deviation": 0.0014,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L06-012 p. 27 clamp load, uniform pressure (RULINGS round 7 §163(g))",
+   "inputs": {
+    "values": {
+     "T": 320.0,
+     "mu": 0.27,
+     "R_o": 140.0,
+     "R_i": 85.0,
+     "n_f": 2
+    },
+    "source": "L06-012 p. 27",
+    "confidence": "Medium"
+   },
+   "checks": [
+    {
+     "name": "uniform-pressure mean radius against 114.7407 mm",
+     "ours": 114.74074074074075,
+     "public": 114.7407,
+     "deviation": 0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "clamp load for 320 Nm at mu 0.27 against 526 kg",
+     "ours": 526.4650700297254,
+     "public": 526.0,
+     "deviation": 0.0009,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "the torque line prints R_mean 112.72 but computes with 114.74 (ERRATA 2026-11-01)"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L06-012 p. 28 Almen-Laszlo constant (RULINGS round 7 §163(e))",
+   "inputs": {
+    "D_a": {
+     "value": 263,
+     "unit": "mm",
+     "source": "L06-012 p. 28",
+     "confidence": "Medium"
+    }
+   },
+   "checks": [
+    {
+     "name": "K_AL at delta 1.2208 against 0.3133 (§163(e))",
+     "ours": 0.31335859232969815,
+     "public": 0.3133,
+     "deviation": 0.0002,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "delta_AL = D_a/D_actual against 1.2208",
+     "ours": 1.220831186434384,
+     "public": 1.2208,
+     "deviation": 0.0,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L06-051 Table 3.2 and Fig. 3.26 spring curve (SPEC §7/§8, Fable §199(b))",
+   "inputs": {
+    "values": {
+     "r_i": 50.0,
+     "r_o": 75.0,
+     "h_0": 4.0,
+     "t": 2.7,
+     "E_mod": 210000.0,
+     "G": 80000.0,
+     "preload": 6200.0,
+     "wear": 2.15,
+     "nu": 0.3125
+    },
+    "source": "L06-051 pp. 18-19",
+    "confidence": "Medium (digitised from the figure, +-20 N)"
+   },
+   "checks": [
+    {
+     "name": "S11.2 at h = 0.5 mm against Fig. 3.26",
+     "ours": 2172.779037242558,
+     "public": 2190.0,
+     "deviation": -0.0079,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 1.0 mm against Fig. 3.26",
+     "ours": 3786.797851829057,
+     "public": 3790.0,
+     "deviation": -0.0008,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 1.5 mm against Fig. 3.26",
+     "ours": 4921.879332710365,
+     "public": 4930.0,
+     "deviation": -0.0016,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 2.0 mm against Fig. 3.26",
+     "ours": 5657.846368837344,
+     "public": 5670.0,
+     "deviation": -0.0021,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 2.5 mm against Fig. 3.26",
+     "ours": 6074.521849160862,
+     "public": 6090.0,
+     "deviation": -0.0025,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 2.75 mm against Fig. 3.26",
+     "ours": 6188.069908693467,
+     "public": 6200.0,
+     "deviation": -0.0019,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 3.0 mm against Fig. 3.26",
+     "ours": 6251.728662631783,
+     "public": 6270.0,
+     "deviation": -0.0029,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 3.25 mm against Fig. 3.26",
+     "ours": 6275.475972094666,
+     "public": 6290.0,
+     "deviation": -0.0023,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 3.5 mm against Fig. 3.26",
+     "ours": 6269.289698200973,
+     "public": 6290.0,
+     "deviation": -0.0033,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 4.0 mm against Fig. 3.26",
+     "ours": 6207.0278448192985,
+     "public": 6230.0,
+     "deviation": -0.0037,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 4.5 mm against Fig. 3.26",
+     "ours": 6144.765991437624,
+     "public": 6170.0,
+     "deviation": -0.0041,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 4.9 mm against Fig. 3.26",
+     "ours": 6148.597490107266,
+     "public": 6170.0,
+     "deviation": -0.0035,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 5.0 mm against Fig. 3.26",
+     "ours": 6162.327027006814,
+     "public": 6190.0,
+     "deviation": -0.0045,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 5.5 mm against Fig. 3.26",
+     "ours": 6339.533840477736,
+     "public": 6370.0,
+     "deviation": -0.0048,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    },
+    {
+     "name": "S11.2 at h = 6.0 mm against Fig. 3.26",
+     "ours": 6756.209320801253,
+     "public": 6770.0,
+     "deviation": -0.002,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "digitised +-20 N from a 300 dpi render"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L09-073 example 1, uniform-wear capacity (RULINGS round 7 §163(g))",
+   "inputs": {
+    "values": {
+     "T": 550.0,
+     "mu": 0.25,
+     "p_a": 0.5,
+     "D_o": 250.0,
+     "n_f": 2,
+     "r_i": 87.08,
+     "F_a": 10390.28
+    },
+    "source": "L09-073",
+    "confidence": "Medium-high"
+   },
+   "checks": [
+    {
+     "name": "r_i for 550 Nm, mu 0.25, 0.5 MPa at r_o 125 mm",
+     "ours": 87.08309063316602,
+     "public": 87.08,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "axial force",
+     "ours": 10373.292813830578,
+     "public": 10390.28,
+     "deviation": -0.0016,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "the example rounds r_i to 87 mm before computing F_a"
+    },
+    {
+     "name": "T_c from the printed F_a by S11.1, uniform wear",
+     "ours": 550.8926456,
+     "public": 550.0,
+     "deviation": 0.0016,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S11",
+   "sheet_version": "0.2.1",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

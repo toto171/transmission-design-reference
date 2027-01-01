@@ -1,0 +1,33 @@
+{
+ "note": "S20 fluid candidates (SPEC §10 fluids.json). Every value carries its source; a value with no held source is a CALIBRATE mark or null. No defaults are invented: ρ_15, c_p, T_max and cleanliness stay null until a data sheet fills them.",
+ "fluids": [
+  {"name": "manual GL-4 75W-80 (typical)", "class": "API GL-4 75W-80", "nu_40": [50, 65], "nu_100": [8, 9], "VI": null, "rho_15": null,
+   "alpha_p": null, "roelands_Z": null, "roelands_S0": null, "c_p": null, "k_thermal": null, "conductivity_pSm": null, "FZG": null, "GFT": null,
+   "X_L": null, "T_max": null, "cleanliness_ISO4406": null,
+   "sources": {"nu_40": "CAL_S20_fluid_typical (SPEC §3 Typical, no source ID)", "nu_100": "CAL_S20_fluid_typical (SPEC §3 Typical, no source ID)"}},
+  {"name": "ATF (typical)", "class": "ATF Dexron VI / Mercon LV", "nu_40": 30, "nu_100": 6, "VI": null, "rho_15": null,
+   "alpha_p": null, "roelands_Z": null, "roelands_S0": null, "c_p": null, "k_thermal": null, "conductivity_pSm": null, "FZG": null, "GFT": null,
+   "X_L": null, "T_max": null, "cleanliness_ISO4406": null,
+   "sources": {"nu_40": "CAL_S20_fluid_typical (SPEC §3 Typical, no source ID)", "nu_100": "CAL_S20_fluid_typical (SPEC §3 Typical, no source ID)"}},
+  {"name": "DEXRON-VI (L05-015)", "class": "ATF Dexron VI", "nu_40": null, "nu_100": 6, "VI": null, "rho_15": null,
+   "alpha_p": null, "roelands_Z": null, "roelands_S0": null, "c_p": null, "k_thermal": null, "conductivity_pSm": null, "FZG": null, "GFT": null,
+   "X_L": null, "T_max": null, "cleanliness_ISO4406": null,
+   "sources": {"nu_100": "L05-015 p. 2 ('6 cSt for DEXRON-VI ... at 100 °C')"}},
+  {"name": "MERCON ULV (L05-015)", "class": "ATF (ultra-low viscosity)", "nu_40": null, "nu_100": 4.5, "VI": null, "rho_15": null,
+   "alpha_p": null, "roelands_Z": null, "roelands_S0": null, "c_p": null, "k_thermal": null, "conductivity_pSm": null, "FZG": null, "GFT": null,
+   "X_L": null, "T_max": null, "cleanliness_ISO4406": null,
+   "sources": {"nu_100": "L05-015 p. 2 ('4.5 cSt for MERCON ULV ... at 100 °C'); SPEC §3 'ν_100 4.5, L05-015'"}},
+  {"name": "axle gear oil AGO (L05-015)", "class": "API GL-5 axle gear oil", "nu_40": null, "nu_100": 11.4, "VI": null, "rho_15": null,
+   "alpha_p": null, "roelands_Z": null, "roelands_S0": null, "c_p": null, "k_thermal": null, "conductivity_pSm": null, "FZG": null, "GFT": null,
+   "X_L": null, "T_max": null, "cleanliness_ISO4406": null,
+   "sources": {"nu_100": "L05-015 p. 2 ('11.4 cSt for AGO ... at 100 °C')"}},
+  {"name": "e-fluid (CAL)", "class": "e-fluid", "nu_40": [20, 25], "nu_100": [4.5, 5.5], "VI": null, "rho_15": null,
+   "alpha_p": null, "roelands_Z": null, "roelands_S0": null, "c_p": null, "k_thermal": [0.109, 0.146], "conductivity_pSm": null, "FZG": null, "GFT": null,
+   "X_L": null, "T_max": null, "cleanliness_ISO4406": null,
+   "held_beside": {"nu_40_L10_054": [11.8, 12.0], "nu_40_L10_053": [32, 36], "nu_100_L05_015": 4.5},
+   "sources": {"nu_40": "CAL_S20_efluid_nu (no held source; RULINGS round 8 §183)", "nu_100": "SPEC §3 Typical 4.5–5.5 (no source ID)",
+               "k_thermal": "L10-054 Table 4, printed 'W/m·K', mW meant (RULINGS round 8 §183; the SPEC quotes the band as W/(m K))",
+               "conductivity_pSm": "CAL_S20_conductivity band 10–20 000 pS/m (L05-036 p. 2, Low)",
+               "held_beside": "L10-054 (11.8–12.0 mm²/s at 40 °C), L10-053 (32–36), L05-015 (ν_100 4.5)"}}
+ ]
+}

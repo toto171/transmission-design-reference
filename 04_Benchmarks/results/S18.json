@@ -1,0 +1,274 @@
+{
+ "sheet": "S18",
+ "runs": [
+  {
+   "benchmark": "B1/B2",
+   "application": "Manual gearbox plausibility (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "B1/B2 manual plausibility (full-load η 96-98 % direct, 94-96 % 1st; no-load drag 0.5-2 N m at 2,000 rpm hot)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no B1/B2 gear, bearing, seal or oil data in the packs for S18's sub-models"
+    },
+    {
+     "name": "illustrative two-gear stand-in: no-load torque at 2,000 rpm, 90 °C [N m] (gear 1, gear 2)",
+     "ours": 0.22161136602148682,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "0.22 and 0.39 N m; single-mesh box with illustrative bearings and seals, not B1/B2; measured, not tuned"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B7",
+   "application": "Argonne vehicle-level CVT data (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Argonne vehicle-level CVT data (SPEC §7)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "SPEC: 'if fetched'; not in the pack"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B8",
+   "application": "2010 Prius transaxle (ORNL): gearbox loss at three points within 25 % or unit efficiency within 3 points",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "2010 Prius transaxle (ORNL): gearbox loss at three points within 25 % or unit efficiency within 3 points",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "needs the transaxle's gear, bearing, seal and oil data as S18 inputs and, for the unit route, S17's motor map (S17 engine not wired into S18 v0.1.0)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B9",
+   "application": "Model 3 (ORNL) (SPEC §7)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Model 3 (ORNL) (SPEC §7)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "SPEC: 'when the ORNL report is fetched'; no Model 3 map held (round 8 §182(h))"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "FZG spin loss",
+   "application": "published FZG no-load spin-loss measurement within 30 % (SPEC §7 (a))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "published FZG no-load spin-loss measurement within 30 % (SPEC §7 (a))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held measurement with the gear, bearing, seal and oil data the sub-models need was located in this run"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Niemann worked example: H_V and μ_mz to 1 % (SPEC §7 (b))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Niemann worked example: H_V and μ_mz to 1 % (SPEC §7 (b))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "Niemann/Winter not held; L05-098 §3 recomputes ISO/TR 6336-30 examples 1, 4, 6 and FZG type C but prints the μ results only in figures (Figs. 1-6), so no printed value to reproduce to 1 %"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S18.1-S18.6 hand values and SPEC §8 acceptance checks",
+   "inputs": {
+    "pair": {
+     "value": "z1 20, u 2, β_b 0, ε_α 1.6",
+     "unit": "–",
+     "source": "SPEC §8 (spur, ε_1 = ε_2 = ε_α/2)",
+     "confidence": "High"
+    },
+    "seal": {
+     "value": "d 40 mm, n 3000 rpm",
+     "unit": "mm, rpm",
+     "source": "hand case",
+     "confidence": "—"
+    },
+    "p_clamp": {
+     "value": 67.2,
+     "unit": "bar",
+     "source": "S16 v0.2.1 example",
+     "confidence": "—"
+    }
+   },
+   "checks": [
+    {
+     "name": "S18.1 H_V, spur pair, ε_1 = ε_2 = ε_α/2 (SPEC §8), hand value π·3/40·0.68",
+     "ours": 0.16022122533307948,
+     "public": 0.16022122533307945,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "z1 20, u 2, ε_α 1.6; the Niemann/Winter textbook value is not held, so the hand evaluation of S18.1 stands in"
+    },
+    {
+     "name": "S18.2 μ_mz scaling: double the load → ×2^0.2 (SPEC §8 '×1.15')",
+     "ours": 1.148698354997035,
+     "public": 1.15,
+     "deviation": -0.0011,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "2^0.2 = 1.1487; the SPEC prints the rounded ×1.15"
+    },
+    {
+     "name": "S18.3 C_m continuous at Re_c = 4000, γ < 750 m²/s (0.812·4000^−0.21 vs 0.142, L09-105 eqs. 39/40)",
+     "ours": 1.001924708226601,
+     "public": 1.0,
+     "deviation": 0.0019,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "the printed coefficients are rounded to 3 figures: 0.2 % step"
+    },
+    {
+     "name": "S18.3 C_m continuous at Re_c = 4000, γ > 1250 m²/s (22.29·4000^−0.21 vs 3.906, eqs. 41/42)",
+     "ours": 0.9998738986833041,
+     "public": 1.0,
+     "deviation": -0.0001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S18.3 transition 750 < γ < 1250 m²/s continuous at both edges (builder rule CAL_S18_churn_transition, BACKLOG)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "L09-105 p. 60 gives no form inside the band; SPEC §8 accepts a documented rule"
+    },
+    {
+     "name": "S18.5 seal loss, d 40 mm, 3,000 rpm: 7.69e-6 d² n [W] by hand",
+     "ours": 36.912,
+     "public": 36.912,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "cycle of a constant 2 kW loss over 100 s + 200 s integrates to 600 kJ exactly (SPEC §8)",
+     "ours": 600.0,
+     "public": 600.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-10 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S18.6 P_pump,var at 67.2 bar, 2 L/min with η_pump from S15 = 0.95·0.85 (S15 §6 defaults)",
+     "ours": 0.2773993808049536,
+     "public": 0.2773993808049536,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "η_pump imported from S15's engine (Fable §216(c)); S16 v0.2.1 example clamping pressure"
+    },
+    {
+     "name": "P_loss,el = P_el (1 − η_el) at 20 kW, η_el 0.92 = 1.6 kW (round 8 §183)",
+     "ours": 1.5999999999999992,
+     "public": 1.6,
+     "deviation": -0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "CAL_S18_reaction_loss stays empty and is not summed (round 8 §183)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "SKF catalogue friction example to 1 % (SPEC §7 (c), §8)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "SKF catalogue friction example to 1 % (SPEC §7 (c), §8)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "SKF catalogue (C07-022) not held: the constants R1…, S1… and the φ_ish, φ_rs formulas are missing; S18.4 takes G_rr, G_sl as inputs (BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S18",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

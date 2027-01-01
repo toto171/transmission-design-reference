@@ -1,0 +1,1919 @@
+{
+ "sheet": "S14",
+ "runs": [
+  {
+   "benchmark": "B12",
+   "application": "Lenco CS2 section ratios from the published tooth counts (23 options)",
+   "inputs": {
+    "source": "B12-S03"
+   },
+   "outputs": {
+    "rows": [
+     {
+      "stated": 1.16,
+      "teeth": [
+       22,
+       [
+        21,
+        36
+       ],
+       79
+      ],
+      "i": 1.1624472573839664
+     },
+     {
+      "stated": 1.19,
+      "teeth": [
+       22,
+       [
+        21,
+        33
+       ],
+       76
+      ],
+      "i": 1.1842105263157894
+     },
+     {
+      "stated": 1.2,
+      "teeth": [
+       22,
+       [
+        22,
+        32
+       ],
+       76
+      ],
+      "i": 1.1990131578947367
+     },
+     {
+      "stated": 1.21,
+      "teeth": [
+       24,
+       [
+        21,
+        31
+       ],
+       76
+      ],
+      "i": 1.2139219015280136
+     },
+     {
+      "stated": 1.22,
+      "teeth": [
+       24,
+       [
+        21,
+        30
+       ],
+       75
+      ],
+      "i": 1.224
+     },
+     {
+      "stated": 1.23,
+      "teeth": [
+       25,
+       [
+        21,
+        30
+       ],
+       76
+      ],
+      "i": 1.230263157894737
+     },
+     {
+      "stated": 1.24,
+      "teeth": [
+       23,
+       [
+        26,
+        31
+       ],
+       80
+      ],
+      "i": 1.2411290322580646
+     },
+     {
+      "stated": 1.2,
+      "teeth": [
+       21,
+       [
+        40
+       ],
+       102
+      ],
+      "i": 1.2058823529411764
+     },
+     {
+      "stated": 1.22,
+      "teeth": [
+       22,
+       [
+        38
+       ],
+       98
+      ],
+      "i": 1.2244897959183674
+     },
+     {
+      "stated": 1.25,
+      "teeth": [
+       22,
+       [
+        32
+       ],
+       86
+      ],
+      "i": 1.255813953488372
+     },
+     {
+      "stated": 1.25,
+      "teeth": [
+       25,
+       [
+        36
+       ],
+       98
+      ],
+      "i": 1.2551020408163265
+     },
+     {
+      "stated": 1.28,
+      "teeth": [
+       25,
+       [
+        32
+       ],
+       89
+      ],
+      "i": 1.2808988764044944
+     },
+     {
+      "stated": 1.31,
+      "teeth": [
+       25,
+       [
+        27
+       ],
+       80
+      ],
+      "i": 1.3125
+     },
+     {
+      "stated": 1.35,
+      "teeth": [
+       28,
+       [
+        26
+       ],
+       80
+      ],
+      "i": 1.35
+     },
+     {
+      "stated": 1.38,
+      "teeth": [
+       28,
+       [
+        23
+       ],
+       74
+      ],
+      "i": 1.3783783783783785
+     },
+     {
+      "stated": 1.41,
+      "teeth": [
+       32,
+       [
+        23
+       ],
+       79
+      ],
+      "i": 1.4050632911392404
+     },
+     {
+      "stated": 1.44,
+      "teeth": [
+       35,
+       [
+        22
+       ],
+       79
+      ],
+      "i": 1.4430379746835444
+     },
+     {
+      "stated": 1.46,
+      "teeth": [
+       37,
+       [
+        22
+       ],
+       80
+      ],
+      "i": 1.4625
+     },
+     {
+      "stated": 1.48,
+      "teeth": [
+       40,
+       [
+        22
+       ],
+       83
+      ],
+      "i": 1.4819277108433735
+     },
+     {
+      "stated": 1.5,
+      "teeth": [
+       44,
+       [
+        22
+       ],
+       88
+      ],
+      "i": 1.5
+     },
+     {
+      "stated": 1.56,
+      "teeth": [
+       55,
+       [
+        22
+       ],
+       98
+      ],
+      "i": 1.5612244897959184
+     },
+     {
+      "stated": 1.68,
+      "teeth": [
+       62,
+       [
+        15
+       ],
+       91
+      ],
+      "i": 1.6813186813186813
+     },
+     {
+      "stated": 1.73,
+      "teeth": [
+       76,
+       [
+        14
+       ],
+       104
+      ],
+      "i": 1.7307692307692308
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "CS2 1.16 compound (22/[21, 36]/79) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.1624"
+    },
+    {
+     "name": "CS2 1.19 compound (22/[21, 33]/76) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.1842"
+    },
+    {
+     "name": "CS2 1.2 compound (22/[22, 32]/76) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.1990"
+    },
+    {
+     "name": "CS2 1.21 compound (24/[21, 31]/76) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2139"
+    },
+    {
+     "name": "CS2 1.22 compound (24/[21, 30]/75) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2240"
+    },
+    {
+     "name": "CS2 1.23 compound (25/[21, 30]/76) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2303"
+    },
+    {
+     "name": "CS2 1.24 compound (23/[26, 31]/80) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2411"
+    },
+    {
+     "name": "CS2 1.2 single p (21/[40]/102) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2059"
+    },
+    {
+     "name": "CS2 1.22 single p (22/[38]/98) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2245"
+    },
+    {
+     "name": "CS2 1.25 Small shaft gearset (22/[32]/86) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2558"
+    },
+    {
+     "name": "CS2 1.25 Large shaft gearset (25/[36]/98) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2551"
+    },
+    {
+     "name": "CS2 1.28 single p (25/[32]/89) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.2809"
+    },
+    {
+     "name": "CS2 1.31 single p (25/[27]/80) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.3125"
+    },
+    {
+     "name": "CS2 1.35 single p (28/[26]/80) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.3500"
+    },
+    {
+     "name": "CS2 1.38 single p (28/[23]/74) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.3784"
+    },
+    {
+     "name": "CS2 1.41 single p (32/[23]/79) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.4051"
+    },
+    {
+     "name": "CS2 1.44 single p (35/[22]/79) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.4430"
+    },
+    {
+     "name": "CS2 1.46 single p (37/[22]/80) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.4625"
+    },
+    {
+     "name": "CS2 1.48 single p (40/[22]/83) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.4819"
+    },
+    {
+     "name": "CS2 1.5 single p (44/[22]/88) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.5000"
+    },
+    {
+     "name": "CS2 1.56 single p (55/[22]/98) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.5612"
+    },
+    {
+     "name": "CS2 1.68 single p (62/[15]/91) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.6813"
+    },
+    {
+     "name": "CS2 1.73 single p (76/[14]/104) within 0.006",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.7308"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B3",
+   "application": "ZF 8HP: US 7,789,792 topology, example stationary ratios, enumeration, synthesis to the 8HP70 ratios",
+   "inputs": {
+    "topology": "US 7,789,792 description of Fig. 1 (B3-S05)",
+    "stationary_ratios": {
+     "RS1": -2.1,
+     "RS2": -1.6,
+     "RS3": -3.7,
+     "RS4": -2.0
+    },
+    "patent_example_ratios": {
+     "value": [
+      4.7,
+      3.133,
+      2.143,
+      1.7,
+      1.298,
+      1.0,
+      0.839,
+      0.667
+     ],
+     "source": "B3-S05"
+    },
+    "production_ratios": {
+     "value": [
+      4.696,
+      3.13,
+      2.104,
+      1.667,
+      1.285,
+      1.0,
+      0.839,
+      0.667
+     ],
+     "source": "B3-S01"
+    }
+   },
+   "outputs": {
+    "1": 4.700000000000005,
+    "2": 3.1333333333333355,
+    "3": 2.1426470588235267,
+    "4": 1.6999999999999986,
+    "5": 1.298387096774193,
+    "6": 0.999999999999998,
+    "7": 0.8387096774193536,
+    "8": 0.6666666666666673,
+    "R": -3.280000000000001,
+    "synthesis_best": {
+     "max_abs_error": 0.0013511131997864245,
+     "errors": {
+      "1": -0.0013511131997864245,
+      "2": -0.0011384084315684273,
+      "3": -0.00043118654698059977,
+      "4": -0.00019996000799726854,
+      "5": -0.0006312490865029163,
+      "6": -4.440892098500626e-16,
+      "7": 0.00041032454717893074,
+      "8": -0.0004997501249378589,
+      "R": -0.0002772268782128551
+     },
+     "ratios": {
+      "1": 4.6896551724138025,
+      "2": 3.1264367816091907,
+      "3": 2.103092783505153,
+      "4": 1.6666666666666685,
+      "5": 1.2841888449238437,
+      "6": 0.9999999999999996,
+      "7": 0.8393442622950831,
+      "8": 0.6666666666666665,
+      "R": -3.2990851513018975
+     },
+     "sets": {
+      "RS1": {
+       "z_s": 30,
+       "z_p": 15,
+       "z_r": 60,
+       "n_p": 3,
+       "i0": -2.0,
+       "hunting": false
+      },
+      "RS2": {
+       "z_s": 49,
+       "z_p": 15,
+       "z_r": 79,
+       "n_p": 4,
+       "i0": -1.6122448979591837,
+       "hunting": true
+      },
+      "RS3": {
+       "z_s": 29,
+       "z_p": 39,
+       "z_r": 107,
+       "n_p": 4,
+       "i0": -3.689655172413793,
+       "hunting": true
+      },
+      "RS4": {
+       "z_s": 30,
+       "z_p": 15,
+       "z_r": 60,
+       "n_p": 3,
+       "i0": -2.0,
+       "hunting": false
+      }
+     },
+     "max_ring": 107,
+     "hunting_all": false
+    }
+   },
+   "checks": [
+    {
+     "name": "gear 1 (ABC) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "4.70000 vs 4.7"
+    },
+    {
+     "name": "gear 2 (ABE) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "3.13333 vs 3.133"
+    },
+    {
+     "name": "gear 3 (BCE) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "2.14265 vs 2.143"
+    },
+    {
+     "name": "gear 4 (BDE) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "1.70000 vs 1.7"
+    },
+    {
+     "name": "gear 5 (BCD) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "1.29839 vs 1.298"
+    },
+    {
+     "name": "gear 6 (CDE) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "1.00000 vs 1.0"
+    },
+    {
+     "name": "gear 7 (ACD) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.83871 vs 0.839"
+    },
+    {
+     "name": "gear 8 (ADE) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.66667 vs 0.667"
+    },
+    {
+     "name": "gear R (ABD) from the patent's stationary ratios vs the patent example within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "-3.28000 vs -3.28"
+    },
+    {
+     "name": "5 elements choose 3 = 10 -> 8 forward + 1 reverse + 1 invalid",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "invalid: ACE (locks input)"
+    },
+    {
+     "name": "published engagement table (pack B3, Fig. 2) emerges from the enumeration",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "forward gears form a single-transition sequence",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "synthesis finds tooth counts reproducing the 8HP70 ratios and reverse within 0.5 %",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max error 0.135 %; sets RS1 30/15/60 n_p 3; RS2 49/15/79 n_p 4; RS3 29/39/107 n_p 4; RS4 30/15/60 n_p 3; fitted i_0 RS1 -2.0014, RS2 -1.6099, RS3 -3.6954, RS4 -2.0005 (production counts not public)"
+    }
+   ],
+   "status": "PASS",
+   "notes": "Topology read from the patent text (not yet in pack B3: BACKLOG). Production tooth counts not public; the synthesis shows a set exists.",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B4",
+   "application": "Ford 10R80 / GM 10L80 (SPEC §7)",
+   "inputs": {},
+   "outputs": {},
+   "checks": [
+    {
+     "name": "10R80 ratios from its 4-set, 6-element layout",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: pack B4 holds the ratios and element counts but no layout or tooth counts (BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B8",
+   "application": "Toyota THS (2010 Prius) power-split and MG2 reduction sets",
+   "inputs": {
+    "source": "B8-S01"
+   },
+   "outputs": {
+    "power_split_example": {
+     "n_MG1": 3300.0,
+     "T_MG1_on_sun": -27.77777777777778,
+     "T_ring": -72.22222222222223,
+     "ring_torque_share": 0.7222222222222223,
+     "P_el_kW": 9.599310885968812,
+     "recirculation": false,
+     "mechanical_point_ring_over_engine": 1.3846153846153846
+    },
+    "conditions": {
+     "set": "PS",
+     "kind": "single",
+     "coaxial_diff_teeth": 2,
+     "x_sum_sun_planet": 1.1268099871794015,
+     "coaxial": false,
+     "coaxial_with_profile_shift": true,
+     "assembly": true,
+     "neighbour_clearance_modules": 12.476659402887023,
+     "min_teeth": true,
+     "hunting": true,
+     "neighbour": true,
+     "neighbour_margin_ok": true,
+     "pass": false
+    }
+   },
+   "checks": [
+    {
+     "name": "ORNL power-split counts 30/23/78 close with profile shift: sun-planet x_sum ~ +1.13 (ruling round 6 §153(d))",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "z_r - z_s - 2 z_p = 2; x_sum 1.127 at alpha_n 20 deg (spur); accepted, not corrected"
+    },
+    {
+     "name": "Camry MG2 reduction 23/18/57 (pack note) closes with profile shift (INFO)",
+     "ours": -0.7677146332759863,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "z_r - z_s - 2 z_p = -2; sun-planet x_sum -0.768 with the ring pair unshifted (ruling §153(d))"
+    },
+    {
+     "name": "power split above the mechanical point recirculates (P_el < 0 flag, ruling round 6 §153(c))",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "two points: ring/engine 0.75, P_el 9.60 kW (generating, no flag); ring/engine 1.75, P_el -5.53 kW (motoring, flag); mechanical point 1.3846 between them"
+    },
+    {
+     "name": "ring torque share rho/(1 + rho)",
+     "ours": 0.7222222222222223,
+     "public": 0.7222,
+     "deviation": 0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "MG2 reduction (carrier held) 58/22",
+     "ours": 2.6363636363636362,
+     "public": 2.636,
+     "deviation": 0.0001,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "acceptance",
+   "application": "Lepelletier 6-speed enumeration (SPEC §7/§8)",
+   "inputs": {},
+   "outputs": {
+    "enumeration": [
+     {
+      "applied": "AB",
+      "elements": [
+       "A",
+       "B"
+      ],
+      "status": "ok",
+      "ratio": 1.520833333333334,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "AC",
+      "elements": [
+       "A",
+       "C"
+      ],
+      "status": "ok",
+      "ratio": 2.337577160493828,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "AD",
+      "elements": [
+       "A",
+       "D"
+      ],
+      "status": "ok",
+      "ratio": 4.167083333333337,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "AE",
+      "elements": [
+       "A",
+       "E"
+      ],
+      "status": "ok",
+      "ratio": 1.142840818192206,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "BC",
+      "elements": [
+       "B",
+       "C"
+      ],
+      "status": "locks input",
+      "ratio": null,
+      "dof": 1,
+      "mode": null,
+      "flagged": false,
+      "electric_possible": true
+     },
+     {
+      "applied": "BD",
+      "elements": [
+       "B",
+       "D"
+      ],
+      "status": "ok",
+      "ratio": -3.406666666666663,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "BE",
+      "elements": [
+       "B",
+       "E"
+      ],
+      "status": "ok",
+      "ratio": 0.8673880755357521,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "CD",
+      "elements": [
+       "C",
+       "D"
+      ],
+      "status": "locks output",
+      "ratio": null,
+      "dof": 0,
+      "mode": null,
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "CE",
+      "elements": [
+       "C",
+       "E"
+      ],
+      "status": "ok",
+      "ratio": 0.6913580246913585,
+      "dof": 0,
+      "mode": "fixed",
+      "flagged": false,
+      "electric_possible": false
+     },
+     {
+      "applied": "DE",
+      "elements": [
+       "D",
+       "E"
+      ],
+      "status": "locks input",
+      "ratio": null,
+      "dof": 1,
+      "mode": null,
+      "flagged": false,
+      "electric_possible": true
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "10 element pairs -> 7 admissible",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "inadmissible: BC (locks input), CD (locks output), DE (locks input)"
+    },
+    {
+     "name": "the 7 admissible pairs are the published gears (1-6, R)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S14.4 mesh and planet-bearing loads by set kind (hand values)",
+   "inputs": {
+    "source": "ERRATA 2026-11-07, review 2026-11-07_batch8b.md D-S14-3; B12-S03"
+   },
+   "outputs": {
+    "CS2": {
+     "F_t_sp": 2461.3220815752466,
+     "F_t_pr": 4219.409282700422,
+     "F_r_planet": 6711.306324314915
+    },
+    "double_star_tangential_only": [
+     {
+      "planet": "p1",
+      "r_c_m": 0.059000000000000004,
+      "F_mesh_tangential": 675.3931753127714,
+      "F_mesh_radial": -998.1495380321395,
+      "F_mesh_sum": 1205.1798378386693,
+      "F_centrifugal": 0.0,
+      "F_bearing": 1205.1798378386693,
+      "alpha_wt_deg": {
+       "sp": 0.0,
+       "pp": 0.0,
+       "pr": 0.0
+      },
+      "alpha_wt_fallback": {
+       "sp": false,
+       "pp": false
+      },
+      "radial_mesh_components": true,
+      "provisional": false
+     },
+     {
+      "planet": "p2",
+      "r_c_m": 0.062,
+      "F_mesh_tangential": -1579.2373140723507,
+      "F_mesh_radial": 949.8519797402618,
+      "F_mesh_sum": 1842.8807008525937,
+      "F_centrifugal": 0.0,
+      "F_bearing": 1842.8807008525937,
+      "alpha_wt_deg": {
+       "sp": 0.0,
+       "pp": 0.0,
+       "pr": 0.0
+      },
+      "alpha_wt_fallback": {
+       "pp": false,
+       "pr": false
+      },
+      "radial_mesh_components": true,
+      "provisional": false
+     }
+    ],
+    "double_star_full": {
+     "+": [
+      {
+       "planet": "p1",
+       "r_c_m": 0.059000000000000004,
+       "F_mesh_tangential": 312.0964541225119,
+       "F_mesh_radial": -461.24086367853965,
+       "F_mesh_sum": 556.9087277128725,
+       "F_centrifugal": 0.0,
+       "F_bearing": 556.9087277128725,
+       "alpha_wt_deg": {
+        "sp": 20.0,
+        "pp": 20.0,
+        "pr": 20.0
+       },
+       "alpha_wt_fallback": {
+        "sp": true,
+        "pp": true
+       },
+       "radial_mesh_components": true,
+       "provisional": false
+      },
+      {
+       "planet": "p2",
+       "r_c_m": 0.062,
+       "F_mesh_tangential": -1233.5194664880717,
+       "F_mesh_radial": 741.91566831112,
+       "F_mesh_sum": 1439.447509668398,
+       "F_centrifugal": 0.0,
+       "F_bearing": 1439.447509668398,
+       "alpha_wt_deg": {
+        "sp": 20.0,
+        "pp": 20.0,
+        "pr": 20.0
+       },
+       "alpha_wt_fallback": {
+        "pp": true,
+        "pr": true
+       },
+       "radial_mesh_components": true,
+       "provisional": false
+      }
+     ],
+     "-": [
+      {
+       "planet": "p1",
+       "r_c_m": 0.059000000000000004,
+       "F_mesh_tangential": -1038.689896503031,
+       "F_mesh_radial": 1535.0582123857394,
+       "F_mesh_sum": 1853.4509479644662,
+       "F_centrifugal": 0.0,
+       "F_bearing": 1853.4509479644662,
+       "alpha_wt_deg": {
+        "sp": 20.0,
+        "pp": 20.0,
+        "pr": 20.0
+       },
+       "alpha_wt_fallback": {
+        "sp": true,
+        "pp": true
+       },
+       "radial_mesh_components": true,
+       "provisional": false
+      },
+      {
+       "planet": "p2",
+       "r_c_m": 0.062,
+       "F_mesh_tangential": 1924.95516165663,
+       "F_mesh_radial": -1157.7882911694035,
+       "F_mesh_sum": 2246.3138920367896,
+       "F_centrifugal": 0.0,
+       "F_bearing": 2246.3138920367896,
+       "alpha_wt_deg": {
+        "sp": 20.0,
+        "pp": 20.0,
+        "pr": 20.0
+       },
+       "alpha_wt_fallback": {
+        "pp": true,
+        "pr": true
+       },
+       "radial_mesh_components": true,
+       "provisional": false
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "name": "CS2 22/[21, 36]/79 sun mesh F_t,sp vs ERRATA 2026-11-07",
+     "ours": 2461.3220815752466,
+     "public": 2461.0,
+     "deviation": 0.0001,
+     "tolerance": "±0.05 %",
+     "status": "PASS",
+     "note": "1,000 Nm on the ring, n_p 3, module 2; printed to 1 N"
+    },
+    {
+     "name": "CS2 ring mesh F_pr = F_sp z_a/z_b vs ERRATA",
+     "ours": 4219.409282700422,
+     "public": 4219.0,
+     "deviation": 0.0001,
+     "tolerance": "±0.05 %",
+     "status": "PASS",
+     "note": "z_a/z_b = 36/21 = 1.714"
+    },
+    {
+     "name": "CS2 tangential sum vs ERRATA",
+     "ours": 6680.731364275669,
+     "public": 6681.0,
+     "deviation": -0.0,
+     "tolerance": "±0.05 %",
+     "status": "PASS",
+     "note": "parallel forces; the ERRATA bearing load is this tangential-only reading"
+    },
+    {
+     "name": "CS2 planet bearing load with F_r = F_t tan 20 deg (Fable-2 §236(a))",
+     "ours": 6711.306324314915,
+     "public": 6711.6,
+     "deviation": -0.0,
+     "tolerance": "±0.02 %",
+     "status": "PASS",
+     "note": "hand hypot(6,681, (4,219 - 2,461) tan 20 deg) = 6,711.6 N; alpha_n 20 deg spur, standard centres; no centrifugal load"
+    },
+    {
+     "name": "bracket order: stated 1.16 with z_a = 36 on the sun within 0.006 (BACKLOG 225(b))",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "i = 1.1624; the other order gives 1.4774"
+    },
+    {
+     "name": "double-star 31/[28, 23]/85: p1 mesh sum vs 2 F sin(A_1/2)",
+     "ours": 1205.1798378386693,
+     "public": 1205.1798378386695,
+     "deviation": -0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "A_1 at planet 1 by the law of cosines, 100 Nm, module 2"
+    },
+    {
+     "name": "double-star: p2 mesh sum vs 2 F cos(A_2/2)",
+     "ours": 1842.8807008525937,
+     "public": 1842.8807008525941,
+     "deviation": -0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "A_2 at planet 2"
+    },
+    {
+     "name": "6HP26 P3 full vector sum, T_s +100 Nm, p1 bearing load (Fable-2 §236(a))",
+     "ours": 556.9087277128725,
+     "public": 556.9,
+     "deviation": 0.0,
+     "tolerance": "±0.02 %",
+     "status": "PASS",
+     "note": "alpha_wt 20 deg on all meshes, pp_side +1; hand along the lines of action; tangential-only 1,205.2 N"
+    },
+    {
+     "name": "6HP26 P3 full vector sum, T_s +100 Nm, p2 bearing load (Fable-2 §236(a))",
+     "ours": 1439.447509668398,
+     "public": 1439.4,
+     "deviation": 0.0,
+     "tolerance": "±0.02 %",
+     "status": "PASS",
+     "note": "alpha_wt 20 deg on all meshes, pp_side +1; hand along the lines of action; tangential-only 1,842.9 N"
+    },
+    {
+     "name": "6HP26 P3 full vector sum, T_s -100 Nm, p1 bearing load (Fable-2 §236(a))",
+     "ours": 1853.4509479644662,
+     "public": 1853.5,
+     "deviation": -0.0,
+     "tolerance": "±0.02 %",
+     "status": "PASS",
+     "note": "alpha_wt 20 deg on all meshes, pp_side +1; hand along the lines of action; tangential-only 1,205.2 N"
+    },
+    {
+     "name": "6HP26 P3 full vector sum, T_s -100 Nm, p2 bearing load (Fable-2 §236(a))",
+     "ours": 2246.3138920367896,
+     "public": 2246.3,
+     "deviation": 0.0,
+     "tolerance": "±0.02 %",
+     "status": "PASS",
+     "note": "alpha_wt 20 deg on all meshes, pp_side +1; hand along the lines of action; tangential-only 1,842.9 N"
+    },
+    {
+     "name": "double-star loads not provisional once the full vector sum is in (BACKLOG 252 flag)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "key 'provisional' per planet-load row, 'planet_loads_provisional' per mesh-load row"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S14.4 per physical planet: 6HP26 / Lepelletier long pinion (Fable-3 §266)",
+   "inputs": {
+    "source": "RULINGS_2026-11-07_fable-3.md §266; review 2026-11-07_batch10a.md D-S14-8; L01-037 6HP26",
+    "T_in": 400.0,
+    "n_in": 4500.0,
+    "gear": "2 (and 3)",
+    "module_mm": 2.0,
+    "planet_kg": 0.25,
+    "n_p": 3
+   },
+   "outputs": {
+    "2": {
+     "F_bearing": 7124.492277942347,
+     "ring_mesh_F_t": 3675.450823394609
+    },
+    "3": {
+     "F_bearing": 5895.634456159476,
+     "ring_mesh_F_t": 2391.2571622085393
+    }
+   },
+   "checks": [
+    {
+     "name": "6HP26 long pinion bearing load, gear 2, vs Fable-4 §277 value 7,124 N (supersedes Fable-3 §266 5,130 N)",
+     "ours": 7124.492277942347,
+     "public": 7124.0,
+     "deviation": 0.0001,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "one body, three physical contacts each counted once: ring contact 3,675 N with one separating force 1,338 N (SPEC v0.5.2 §8); re-derived 7,124.2 N from L01-037 Tables 5-6 (review 2026-11-08_batch12a.md)"
+    },
+    {
+     "name": "pp_side caveat: gear 2 long pinion at pp_side -1 (BACKLOG 308, not a change)",
+     "ours": 7577.748619953591,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "pp_side +1 is the default and the ruled test value; -1 gives a different load (7,577 N expected, +6.4 %) because L01-037/L01-035 do not give the side"
+    },
+    {
+     "name": "6HP26 long pinion-ring contact F_t, gear 2, vs review D-S14-8 (one contact)",
+     "ours": 3675.450823394609,
+     "public": 3675.0,
+     "deviation": 0.0001,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "6HP26 long pinion-ring contact F_t, gear 3, vs review D-S14-8 (one contact)",
+     "ours": 2391.2571622085393,
+     "public": 2391.0,
+     "deviation": 0.0001,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "one row per physical planet (no partial long-pinion rows)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Steps 4, 9, 10: DHT modes and mode-change swing (L04-050 Table 3, L10-071 p. 17)",
+   "inputs": {
+    "source": "L04-050 Fig. 6, Table 3; L10-071 p. 17; B8-S01"
+   },
+   "outputs": {
+    "mode_change": {
+     "MOT": {
+      "before_rpm": 6537.631578947365,
+      "after_rpm": 6537.631578947378,
+      "swing_rpm": 1.3642420526593924e-11
+     },
+     "GEN": {
+      "before_rpm": -3882.3529411764707,
+      "after_rpm": -4160.88412932041,
+      "swing_rpm": -278.53118814393883
+     },
+     "ENG": {
+      "before_rpm": 2000.0000000000007,
+      "after_rpm": 2143.4857635893004,
+      "swing_rpm": 143.48576358929972
+     }
+    },
+    "to_S12": {
+     "K": {
+      "dw_0_rad_s": 15.02579402622886,
+      "T_c_Nm": 200.00000000000009,
+      "handover_end": "t_ip: oncoming element at full torque, zero slip (end of the inertia phase; S12.8)"
+     }
+    }
+   },
+   "checks": [
+    {
+     "name": "L04-050 Table 3 rows from the enumeration: eCVT 1st B, parallel B+C, eCVT 2nd C, electric 1st OWC+B",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "basic ratios illustrative; the labels do not depend on them"
+    },
+    {
+     "name": "L04-050 Table 3 electric 2nd: element state B also drives with the engine off",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "same element state as eCVT 1st"
+    },
+    {
+     "name": "THS: OWC gives electric, no element gives eCVT, both kept and flagged",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "status 'neutral' and 'locks input' no longer drop them"
+    },
+    {
+     "name": "series-parallel DHT: motor to axle vs L10-071 p. 17",
+     "ours": 8.381578947368432,
+     "public": 8.38,
+     "deviation": 0.0002,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "(49/20)(65/19)"
+    },
+    {
+     "name": "series-parallel DHT: engine to axle, clutch closed vs L10-071 p. 17",
+     "ours": 2.7480586712683337,
+     "public": 2.75,
+     "deviation": -0.0007,
+     "tolerance": "±0.2 %",
+     "status": "PASS",
+     "note": "printed 'about 2.75'; (49/61)(65/19) = 2.748"
+    },
+    {
+     "name": "series-parallel DHT: generator speed-up vs L10-071 p. 17",
+     "ours": 1.941176470588237,
+     "public": 1.94,
+     "deviation": 0.0006,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "66/34"
+    },
+    {
+     "name": "step 10: engine swing at 60 mph, 2,000 rpm before, clutch closing",
+     "ours": 143.48576358929972,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "generator swing -279 rpm, motor 0 rpm; dw_0 15.0 rad/s and T_c to S12.8; 2,000 rpm is illustrative"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "ZF 6HP26 (Lepelletier) L01-037 Tables 4-7: kinematics, statics, efficiency",
+   "inputs": {
+    "source": "L01-037 pp. 10-15",
+    "tooth_counts": "37/71/17; 38/85/23; 31/85/23 long/28 short",
+    "T_in": 400,
+    "n_in": 4500,
+    "alpha_used_by_paper": [
+     1.92,
+     2.24,
+     2.74
+    ],
+    "eta_w": 0.97,
+    "eta_n": 0.99
+   },
+   "outputs": {
+    "1": {
+     "applied": "AD",
+     "ratio": 4.167083333333337,
+     "eta": 0.9188265504452041,
+     "eta_rp": 0.9178951095890411,
+     "w": {
+      "P1": -1,
+      "P2": -1,
+      "P3": 1
+     },
+     "max_speed_dev_rpm": 0.10798920108095444,
+     "max_torque_dev_Nm": 0.03333333333364408
+    },
+    "2": {
+     "applied": "AC",
+     "ratio": 2.337577160493828,
+     "eta": 0.940679203329694,
+     "eta_rp": 0.9391205172939348,
+     "w": {
+      "P1": -1,
+      "P2": -1,
+      "P3": 1
+     },
+     "max_speed_dev_rpm": 0.0958904109611467,
+     "max_torque_dev_Nm": 0.033333333333757764
+    },
+    "3": {
+     "applied": "AB",
+     "ratio": 1.520833333333334,
+     "eta": 0.9864041095890422,
+     "eta_rp": 0.986404109589041,
+     "w": {
+      "P1": -1,
+      "P2": 0,
+      "P3": 0
+     },
+     "max_speed_dev_rpm": 0.0958904109602372,
+     "max_torque_dev_Nm": 0.0542168674696768
+    },
+    "4": {
+     "applied": "AE",
+     "ratio": 1.142840818192206,
+     "eta": 0.9868677162839121,
+     "eta_rp": 0.9864853860145925,
+     "w": {
+      "P1": -1,
+      "P2": 1,
+      "P3": -1
+     },
+     "max_speed_dev_rpm": 0.4437556244361076,
+     "max_torque_dev_Nm": 0.0036727231175746056
+    },
+    "5": {
+     "applied": "BE",
+     "ratio": 0.8673880755357521,
+     "eta": 0.9908997811777158,
+     "eta_rp": 0.9912735903897409,
+     "w": {
+      "P1": 1,
+      "P2": 1,
+      "P3": -1
+     },
+     "max_speed_dev_rpm": 0.09589041096160145,
+     "max_torque_dev_Nm": 0.004769785699238582
+    },
+    "6": {
+     "applied": "CE",
+     "ratio": 0.6913580246913585,
+     "eta": 0.9874011130180458,
+     "eta_rp": 0.9877469135802469,
+     "w": {
+      "P1": 1,
+      "P2": 1,
+      "P3": 1
+     },
+     "max_speed_dev_rpm": 0.46428571427713905,
+     "max_torque_dev_Nm": 0.0032098765433374865
+    },
+    "R": {
+     "applied": "BD",
+     "ratio": -3.406666666666663,
+     "eta": 0.9472438664383588,
+     "eta_rp": 0.9467041095890409,
+     "w": {
+      "P1": -1,
+      "P2": 1,
+      "P3": 1
+     },
+     "max_speed_dev_rpm": 0.37377690802350116,
+     "max_torque_dev_Nm": 0.033333333335122006
+    }
+   },
+   "checks": [
+    {
+     "name": "gear 1 (AD) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "4.16708 vs 4.167"
+    },
+    {
+     "name": "gear 1 speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.11 rpm"
+    },
+    {
+     "name": "gear 1 member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.033 N m"
+    },
+    {
+     "name": "gear 1 efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.91883 vs 0.9188"
+    },
+    {
+     "name": "gear 1 rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.91790 vs 0.91883"
+    },
+    {
+     "name": "gear 2 (AC) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "2.33758 vs 2.338"
+    },
+    {
+     "name": "gear 2 speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.10 rpm"
+    },
+    {
+     "name": "gear 2 member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.033 N m"
+    },
+    {
+     "name": "gear 2 efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.94068 vs 0.9407"
+    },
+    {
+     "name": "gear 2 rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.93912 vs 0.94068"
+    },
+    {
+     "name": "gear 3 (AB) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "1.52083 vs 1.521"
+    },
+    {
+     "name": "gear 3 speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.10 rpm"
+    },
+    {
+     "name": "gear 3 member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.054 N m"
+    },
+    {
+     "name": "gear 3 efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.98640 vs 0.9864"
+    },
+    {
+     "name": "gear 3 rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.98640 vs 0.98640"
+    },
+    {
+     "name": "gear 4 (AE) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "1.14284 vs 1.143"
+    },
+    {
+     "name": "gear 4 speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.44 rpm"
+    },
+    {
+     "name": "gear 4 member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.004 N m"
+    },
+    {
+     "name": "gear 4 efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.98687 vs 0.9869"
+    },
+    {
+     "name": "gear 4 rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.98649 vs 0.98687"
+    },
+    {
+     "name": "gear 5 (BE) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.86739 vs 0.867"
+    },
+    {
+     "name": "gear 5 speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.10 rpm"
+    },
+    {
+     "name": "gear 5 member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.005 N m"
+    },
+    {
+     "name": "gear 5 efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.99090 vs 0.9909"
+    },
+    {
+     "name": "gear 5 rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.99127 vs 0.99090"
+    },
+    {
+     "name": "gear 6 (CE) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.69136 vs 0.691"
+    },
+    {
+     "name": "gear 6 speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.46 rpm"
+    },
+    {
+     "name": "gear 6 member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.003 N m"
+    },
+    {
+     "name": "gear 6 efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.98740 vs 0.9874"
+    },
+    {
+     "name": "gear 6 rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.98775 vs 0.98740"
+    },
+    {
+     "name": "gear R (BD) ratio vs Table 4 within 0.0005 (printed to 3 decimals)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "-3.40667 vs -3.407"
+    },
+    {
+     "name": "gear R speeds vs Table 5 within 1 rpm (printed to 1 rpm)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.37 rpm"
+    },
+    {
+     "name": "gear R member torques vs Table 6 within 0.1 N m",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "max deviation 0.033 N m"
+    },
+    {
+     "name": "gear R efficiency (standing-ratio, eta_w 0.97, eta_n 0.99) vs Table 7 within 0.0001",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.94724 vs 0.9472"
+    },
+    {
+     "name": "gear R rolling-power cross-check within 0.002",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.94670 vs 0.94724"
+    },
+    {
+     "name": "gear 1 ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": 4.170831440254431,
+     "public": 4.167,
+     "deviation": 0.0009,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    },
+    {
+     "name": "gear 2 ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": 2.3397347103866286,
+     "public": 2.338,
+     "deviation": 0.0007,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    },
+    {
+     "name": "gear 3 ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": 1.5211267605633794,
+     "public": 1.521,
+     "deviation": 0.0001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    },
+    {
+     "name": "gear 4 ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": 1.1427860077181633,
+     "public": 1.143,
+     "deviation": -0.0002,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    },
+    {
+     "name": "gear 5 ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": 0.8671830719818646,
+     "public": 0.867,
+     "deviation": 0.0002,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    },
+    {
+     "name": "gear 6 ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": 0.6910569105691049,
+     "public": 0.691,
+     "deviation": 0.0001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    },
+    {
+     "name": "gear R ratio from the exact tooth counts vs Table 4 within 0.5 %",
+     "ours": -3.4025203854707224,
+     "public": -3.407,
+     "deviation": -0.0013,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": "Table 4 is computed with alpha rounded to 2 decimals (1.92, 2.24, 2.74); exact counts give 71/37, 85/38, 85/31"
+    }
+   ],
+   "status": "PASS",
+   "notes": "Engagement inferred from Table 3's formulas (Table 2's dots are lost in the text layer); efficiency by the standing-ratio method (ruling §100) with the paper's mesh efficiencies, which is the paper's 'transmission ratio method' (eqs. 9-12); a double-star set has eta_0 = eta_w^2 eta_n.",
+   "sheet": "S14",
+   "sheet_version": "0.5.2",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

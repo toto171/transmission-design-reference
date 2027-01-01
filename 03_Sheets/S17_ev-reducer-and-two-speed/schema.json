@@ -1,0 +1,544 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S17_ev-reducer-and-two-speed/schema.json",
+ "title": "S17 EV reducer and two-speed - transmission design calculation sheet",
+ "version": "0.1.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "r_dyn": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "dynamic rolling radius [m] (S01)",
+     "x-symbol": "r_dyn"
+    },
+    "m": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "vehicle mass, GVW (S01's basis) [kg]",
+     "x-symbol": "m"
+    },
+    "grade": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "programme grade theta_t as tan(theta), default 0.30 for the park lock",
+     "x-symbol": "theta_t"
+    },
+    "f0": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "rolling-resistance coefficient (S01)",
+     "x-symbol": "f_0"
+    },
+    "T_pk": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "motor peak torque on the motor shaft [Nm]; axle values derived by i",
+     "x-symbol": "T_m,pk"
+    },
+    "P_pk": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "motor peak power [kW]",
+     "x-symbol": "P_m,pk"
+    },
+    "n_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "motor maximum speed [rpm]",
+     "x-symbol": "n_m,max"
+    },
+    "v_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "top speed [km/h]",
+     "x-symbol": "v_max"
+    },
+    "eta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "drive-line efficiency (CAL_S01_eta_dl)",
+     "x-symbol": "eta"
+    },
+    "mu": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "tyre friction (CAL_S01_mu_max)",
+     "x-symbol": "mu"
+    },
+    "Fz_drive": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "dynamic drive-axle load F_z,drive from S01.5a [N]",
+     "x-symbol": "F_z,drive"
+    },
+    "loss_map": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "motor + inverter loss vs (T, n) in kW, one per machine (CAL_S17_motor_loss_map); empty until a map is held",
+     "x-symbol": "loss map"
+    },
+    "teeth": {
+     "type": "array",
+     "description": "z1, z2, z3, z4 of a two-stage reducer, or the Taycan teeth",
+     "x-symbol": "z"
+    },
+    "k1_k2_kf": {
+     "type": "array",
+     "description": "DHT planetary ratios k_1, k_2 (S14) and final drive k_f",
+     "x-symbol": "k_1 k_2 k_f"
+    },
+    "T_ICE_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "engine peak torque [Nm]",
+     "x-symbol": "T_ICE,max"
+    },
+    "T_WHL_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "wheel peak torque [Nm]",
+     "x-symbol": "T_WHL,max"
+    },
+    "P_WHL_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "wheel peak power [kW]",
+     "x-symbol": "P_WHL,max"
+    },
+    "ratchet_speed": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CAL_S17_ratchet_speed [km/h]; no default, empty",
+     "x-symbol": "ratchet speed"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "i_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "single-speed lower bound (grade, GVW) S17.1",
+     "x-symbol": "i_min",
+     "x-source": "S17.1",
+     "x-confidence": "High"
+    },
+    "i_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "single-speed upper bound (top speed) S17.1",
+     "x-symbol": "i_max",
+     "x-source": "S17.1",
+     "x-confidence": "High"
+    },
+    "window_empty": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "window empty flag; the conflict message names the two bounds",
+     "x-symbol": "window",
+     "x-source": "S17.1",
+     "x-confidence": "High"
+    },
+    "i_min_accel": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "acceleration bound (0-100 km/h via S01.7): NOT_RUN, S01 engine not imported",
+     "x-symbol": "i_min,accel",
+     "x-source": "S17.1",
+     "x-confidence": "Medium"
+    },
+    "F_wheel_vmax": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "S17.1b wheel force at v_max [N] against the road load",
+     "x-symbol": "F_wheel",
+     "x-source": "S17.1b",
+     "x-confidence": "High"
+    },
+    "i_trac": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "traction flag band start r mu F_z,drive/(T eta); a flag, not a cap",
+     "x-symbol": "i_trac",
+     "x-source": "S01.5a",
+     "x-confidence": "Medium"
+    },
+    "stage_split": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "ranked integer splits (z1..z4), i_a, i_b, error, first-stage v_t",
+     "x-symbol": "i_a, i_b",
+     "x-source": "step 2",
+     "x-confidence": "High"
+    },
+    "v_t": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pitch-line velocity pi d n/60000 [m/s]",
+     "x-symbol": "v_t",
+     "x-source": "S17.2",
+     "x-confidence": "High"
+    },
+    "n_dm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "bearing n d_m [mm rpm]",
+     "x-symbol": "n d_m",
+     "x-source": "S17.2",
+     "x-confidence": "Medium-high"
+    },
+    "n_rel": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "planetary relative speed |n_k - n_c| [rpm]",
+     "x-symbol": "n_rel",
+     "x-source": "S17.2; S14.1",
+     "x-confidence": "High"
+    },
+    "n_m_b": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "base speed 60 P_m,pk/(2 pi T_m,pk) [rpm]",
+     "x-symbol": "n_m,b",
+     "x-source": "step 5",
+     "x-confidence": "High"
+    },
+    "phi": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "ratio step i_1/i_2 (local use of phi)",
+     "x-symbol": "phi",
+     "x-source": "step 5; S14.1",
+     "x-confidence": "High"
+    },
+    "i_1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "two-speed low gear ratio",
+     "x-symbol": "i_1",
+     "x-source": "step 5",
+     "x-confidence": "High"
+    },
+    "i_2": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "two-speed high gear ratio",
+     "x-symbol": "i_2",
+     "x-source": "step 5",
+     "x-confidence": "High"
+    },
+    "n_upshift": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "upshift motor speed phi n_m,b in the lower gear [rpm]",
+     "x-symbol": "n_upshift",
+     "x-source": "step 5; Fable 193",
+     "x-confidence": "High"
+    },
+    "shift_schedule": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "gear sequence and shift count over the cycle; hysteresis CAL_S17_shift_hyst; no downshift under braking",
+     "x-symbol": "shift line",
+     "x-source": "step 5",
+     "x-confidence": "High"
+    },
+    "eta_el": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "motor + inverter efficiency, DC-link basis",
+     "x-symbol": "eta_el",
+     "x-source": "S17.6; S18 s161(c)",
+     "x-confidence": "High"
+    },
+    "P_loss_motinv": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "P_DC - P_shaft [kW]",
+     "x-symbol": "P_loss,mot+inv",
+     "x-source": "S17.6; S19",
+     "x-confidence": "High"
+    },
+    "eta_unit": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "P_out/(P_out + P_loss,mot+inv + P_loss,gear)",
+     "x-symbol": "eta_unit",
+     "x-source": "S17.6",
+     "x-confidence": "High"
+    },
+    "Wh_per_km": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cycle energy at the battery terminals, drive unit only [Wh/km]; NOT_RUN for B9",
+     "x-symbol": "Wh/km",
+     "x-source": "step 6",
+     "x-confidence": "Medium"
+    },
+    "T_rating": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "gear rating torque T_pk x CAL_S17_overload [Nm]; handed to S05",
+     "x-symbol": "T_rating",
+     "x-source": "step 7",
+     "x-confidence": "High"
+    },
+    "spectrum": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "description": "(T_motor, n_motor, cycles) bins in motor coordinates, negative torques kept",
+     "x-symbol": "spectrum",
+     "x-source": "step 7",
+     "x-confidence": "Medium-high"
+    },
+    "T_park_wheel": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "wheel torque held on the programme grade [Nm]",
+     "x-symbol": "T_park",
+     "x-source": "step 8",
+     "x-confidence": "High"
+    },
+    "T_park_pawl": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "torque at the pawl shaft [Nm]",
+     "x-symbol": "T_pawl",
+     "x-source": "step 8",
+     "x-confidence": "High"
+    },
+    "ratchet_speed_out": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CAL_S17_ratchet_speed as held: null, no default",
+     "x-symbol": "ratchet speed",
+     "x-source": "step 8; L10-080 p.11",
+     "x-confidence": "Medium"
+    },
+    "eta_m": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "motor-drive efficiency, default 0.9 (CAL_S17_eta_m), exported to S10 step 9",
+     "x-symbol": "eta_m",
+     "x-source": "Fable-2 s220",
+     "x-confidence": "Medium"
+    },
+    "T_MG2_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "DHT planetary MG2 peak torque [Nm]",
+     "x-symbol": "T_MG2,max",
+     "x-source": "S17.9; L10-018 eq. 39-42",
+     "x-confidence": "Medium"
+    },
+    "P_MG2_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "MG2 peak power [kW]",
+     "x-symbol": "P_MG2,max",
+     "x-source": "S17.9",
+     "x-confidence": "Medium"
+    },
+    "T_MG1_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "MG1 peak torque [Nm]",
+     "x-symbol": "T_MG1,max",
+     "x-source": "S17.9",
+     "x-confidence": "Medium"
+    },
+    "P_MG1_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "MG1 peak power [kW]",
+     "x-symbol": "P_MG1,max",
+     "x-source": "S17.9",
+     "x-confidence": "Medium"
+    },
+    "k_G2": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fixed engine ratio with MG2 stopped k_1 k_f/(k_2 + 1)",
+     "x-symbol": "k_G2",
+     "x-source": "S17.9",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S17_motor_loss_map",
+   "default": null,
+   "unit": "kW",
+   "basis": "one per machine (a DHT carries motor and generator); ORNL/ANL published map (2010 Prius MG2) scaled by rating; no map is held as numbers, so empty; the Model 3 map is not held (B9 cycle energy NOT_RUN)",
+   "fills_with": "supplier motor map",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_overload",
+   "default": 1.2,
+   "unit": "-",
+   "basis": "practice (torque overshoot and road impacts, band 1.1-1.3)",
+   "fills_with": "torque measurement",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_eta_m",
+   "default": 0.9,
+   "unit": "-",
+   "basis": "motor-drive efficiency exported to S10 step 9 (RULINGS fable-2 s220); practice",
+   "fills_with": "motor-plus-inverter efficiency map at the synchronising operating point",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_vt_limit",
+   "default": {
+    "splash": 35.0,
+    "jet": 50.0
+   },
+   "unit": "m/s",
+   "basis": "e-drive papers (collection 10)",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_ndm_limit",
+   "default": {
+    "conventional": 1800000.0,
+    "EV_steel_ball": 2100000.0,
+    "hybrid": null
+   },
+   "unit": "mm rpm",
+   "basis": "refers to S07: 1.8e6 conventional, 2.1e6 EV steel-ball (L10-084, L10-074); hybrid CAL_S07_ndm_hybrid, no held figure",
+   "fills_with": "-",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_shift_hyst",
+   "default": {
+    "band_kmh": 21.0,
+    "up_kmh": 75.0,
+    "down_kmh": 54.0
+   },
+   "unit": "km/h",
+   "basis": "L04-058 p.10 (Taycan, measured); beside S01's 6 km/h for an automatic",
+   "fills_with": "shift test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_stage_split",
+   "default": null,
+   "unit": "-",
+   "basis": "default None: the motor-side stage takes the smaller ratio (i_a <= i_b); a number is the user's override of i_a; held designs Tesla 2.613, Marano 2.304 (ch22), RULINGS fable-3 s256",
+   "fills_with": "gear-set design review",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S17_ratchet_speed",
+   "default": null,
+   "unit": "km/h",
+   "basis": "no default: L10-080 p.11 defines the upper and lower engagement limits and prints no value; 3-5 km/h has no source",
+   "fills_with": "park-pawl test",
+   "added_by_builder": false
+  }
+ ]
+}

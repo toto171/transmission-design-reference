@@ -1,0 +1,176 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,inputs
+II-6.01,6.1,"k_bore, E 70 GPa t 5 b_w 20 d 80 C_bore 4 [N/um]",,21.875,,S22,SPEC S22 example
+II-6.02,6.1,bore displacement under 5 kN [um],,228.571,,S22,
+II-6.03,6.1,t*b_w/d needed for 50 N/um at C_bore 4 [mm],,2.85714,,S22,
+II-6.04-70,6.1,"housing share of F_bx, input gear, 70 Nm",,0.157354,,S22,L05-025 Table 4; shaft term -0.067 um
+II-6.04-105,6.1,"housing share of F_bx, input gear, 105 Nm",,0.194563,,S22,L05-025 Table 4; shaft term -0.067 um
+II-6.04-140,6.1,"housing share of F_bx, input gear, 140 Nm",,0.258589,,S22,L05-025 Table 4; shaft term -0.067 um
+II-6.06-70,6.1 conflict,"Kim housing term scaled from b 13 mm to 25 mm, 70 Nm [um]",,4.21346,,rc,"L05-025 Table 4, b 13 mm"
+II-6.06-140,6.1 conflict,"Kim housing term scaled from b 13 mm to 25 mm, 140 Nm [um]",,5.44231,,rc,"L05-025 Table 4, b 13 mm"
+II-6.05,6.1,Mg vs Al deflection at equal geometry (70/45-1),,0.555556,,S22,deflection ~ 1/E
+II-6.10,WE 6.3,Phi_K,0.115,0.115385,+0.0033,S22,L07-081 PDF p.13
+II-6.11,WE 6.3,Phi_n = 0.3 Phi_K,0.035,0.0346154,-0.0110,S22,
+II-6.12,WE 6.3,F_Z [N],1480.0,1479.29,-0.0005,S22,
+II-6.13,WE 6.3,"F_M,max [N]",42400.0,42427.8,+0.0007,S22,S22.2
+II-6.14,WE 6.3,"F_M,min = F_M,max/alpha_A [N] (not printed)",,26517.4,,S22,
+II-6.15,WE 6.3,F_SA = Phi_n F_A [N],872,861.923,-0.0116,S22,printed uses Phi_n 0.035
+II-6.16,WE 6.3,0.1 Rp0.2 A_S [N],7924,7924.2,+0.0000,S22,
+II-6.17,WE 6.3,"head pressure (F_M/0.9)/A_P, F_M 56 kN, A_P 90 mm2 [MPa]",691,691.358,+0.0005,S22,
+II-6.18,WE 6.3,"M_A by S22.3 at F_M 56 kN, D_Km=(d_W+d_h)/2 [Nm]",104,108.098,+0.0394,S22,D_Km not printed in source
+II-6.19,WE 6.3,D_Km that gives 104 Nm [mm],,13.9013,,S22,
+II-6.20,conflict 6.3,"0.85(150/d+45), d=12 [MPa]",,48.875,,S22,SPEC S22 form
+II-6.21,conflict 6.3,"0.85(150/d+45), d=d3=9.853 [MPa]",51,51.1902,+0.0037,S22,L07-081 prints +-51
+II-6.22,conflict 6.3,"0.75(180/d+52), d=12, 1e7 cycles [MPa]",,50.25,,S22,L07-068 eq.1
+II-6.24,conflict 6.3,0.75(180/12+52) rescaled to 2e6 with m=4 [MPa],,75.1413,,S22,vs VDI 2230:2015 form 48.9 MPa: +0.537
+II-6.24b,conflict 6.3,"thesis form over VDI 2230:2015 form, minus 1 [-]",,0.537417,,S22,II-6.24 / II-6.20
+II-6.23,conflict 6.3,M14 at 2e6 from 1e7 with m=4 [MPa],72.7,72.738,+0.0005,S22,L07-068 p.28
+II-6.30100,6.4,"Al-on-steel diametral growth, d 80, dT 100 K [um]",88.0,88,+0.0000,S22,alpha 23 / 12 e-6
+II-6.30-50,6.4,"Al-on-steel diametral growth, d 80, dT -50 K [um]",,-44,,S22,alpha 23 / 12 e-6
+II-6.30-60,6.4,"Al-on-steel diametral growth, d 80, dT -60 K [um]",,-52.8,,S22,alpha 23 / 12 e-6
+II-6.31,6.4,same with NSK coefficients 23.7/12.5 [um],,89.6,,S22,"L07-053 pp.35, 49"
+II-6.32,6.4,"backlash growth 2*da*tan(20deg), a 80 mm, 100 K [um]",,64.0588,,S23,S23.3 first term
+II-6.33,6.4,"axial growth, 150 mm span, 80 K [um]",,132,,S07,SPEC S07 says 20-60 um
+II-6.40-18,6.5,IT5/IT6/IT7 at 18-30 mm [um],,0,,S23,9.2/13.1/20.9 (i=1.307)
+II-6.40-30,6.5,IT5/IT6/IT7 at 30-50 mm [um],,0,,S23,10.9/15.6/25.0 (i=1.561)
+II-6.40-30-IT5,6.5,"IT5 at 30-50 mm, S23.1 k i [um]",,10.9287,,S23,i=1.561; ISO 286-1 Table 1 prints 11/16/25
+II-6.40-30-IT6,6.5,"IT6 at 30-50 mm, S23.1 k i [um]",,15.6124,,S23,i=1.561; ISO 286-1 Table 1 prints 11/16/25
+II-6.40-30-IT7,6.5,"IT7 at 30-50 mm, S23.1 k i [um]",,24.9799,,S23,i=1.561; ISO 286-1 Table 1 prints 11/16/25
+II-6.40-80,6.5,IT5/IT6/IT7 at 80-120 mm [um],,0,,S23,15.2/21.7/34.8 (i=2.173)
+II-6.40-250,6.5,IT5/IT6/IT7 at 250-315 mm [um],,0,,S23,22.6/32.3/51.6 (i=3.227)
+II-6.41,6.6,worst-case half-range [um],,17.125,,S23,"k5 +13/+2, bore 0/-12, clearance 6-23, lambda 0.75"
+II-6.42,6.6,3 sigma RSS half-range [um],,10.465,,S23,
+II-6.43,6.6,WC / RSS,,1.63641,,S23,
+II-6.50,erratum 6.7,B = 115.85 - 75.475 [mm],40.375,40.375,+0.0000,S23,L09-030 printed p.63
+II-6.51,erratum 6.7,55.95 - (40.375 + 12.88) [mm],2.695,2.695,+0.0000,S23,
+II-6.52,erratum 6.7,55.95 - (40.75 + 12.88) as printed [mm],,2.32,,S23,
+II-5.01,5.2,torsional capacity lost by a d_i/d_o = 0.5 bore,,0.0625,,S06,S06.1
+II-5.02,5.2,mass lost by the same bore,,0.25,,S06,
+II-5.03,5.3,"Cowper shear coefficient, solid, nu 0.3",,0.886364,,S06,L07-076 p.11 formula
+II-5.10,5.7,a_1 at 95 %,0.62,0.637912,+0.0289,S07,L07-066 eq.2.53; prose prints 0.62
+II-5.11,5.7,a_1 at 99 %,0.21,0.248332,+0.1825,S07,prose prints 0.21; Table 11 of L07-051 gives 0.25
+II-5.16,5 key idea,a_1 at 97.5 %,,0.417189,,S07,L07-066 eq.2.53
+II-5.16b,5 key idea,1/a_1 at 97.5 %: L_10 over the life at 97.5 % reliability,,2.397,,S07,L07-066 eq.2.53
+II-5.12,5.7,"C/C90 for rollers, 90^(3/10)",,3.85721,,S07,L07-051 p.47 bases
+II-5.13,5.8,"nu_1 at n 1440 rpm, d_m 175 mm [mm2/s]",,8.96421,,S07,L05-048 eq.21
+II-5.14,5.8,"a_ISO ball at kappa 1, e_C C_u/P 0.1",1.0,2.43052,+1.4305,S07,SPEC S07 §8 expects 1
+II-5.15,5.8,"a_ISO roller at kappa 1, e_C C_u/P 0.1",1.0,0.398649,-0.6014,S07,L07-057 eq.5.13
+II-5.20-22322E,WE 5.7,22322E P [N],56007.6,56007.6,+0.0000,S07,L07-066 Table 4.6
+II-5.21-22322E,WE 5.7,22322E L10 [Mrev],14338.3,14338.3,+0.0000,S07,
+II-5.22-22322E,WE 5.7,22322E L10h [h],165952.58,165953,+0.0000,S07,
+II-5.23-22322E,WE 5.7,22322E Lnm [Mrev],1068.2,1068.2,-0.0000,S07,
+II-5.24-22322E,WE 5.7,22322E Lnmh [h],12363.38,12363.4,+0.0000,S07,
+II-5.20-23122,WE 5.7,23122 P [N],12253.1,12253.1,+0.0000,S07,L07-066 Table 4.6
+II-5.21-23122,WE 5.7,23122 L10 [Mrev],164647.49,164647,+0.0000,S07,
+II-5.22-23122,WE 5.7,23122 L10h [h],1905642.27,1.90564e+06,-0.0000,S07,
+II-5.23-23122,WE 5.7,23122 Lnm [Mrev],408871.86,408872,+0.0000,S07,
+II-5.24-23122,WE 5.7,23122 Lnmh [h],4732312.22,4.73231e+06,+0.0000,S07,
+II-5.25,WE 5.7,"Inventor / hand Lnm ratio, 899/1068.2",,0.841603,,S07,equals a_1(old) 0.21 / 0.2483
+II-5.26,WE 5.7,0.21 / 0.2483,,0.845643,,S07,
+II-5.27b,WE 5.7,"a_ISO roller, S07 v0.3 form, kappa 2.5, e_C C_u/P 0.893 (capped 50)",,50,,S07,S07 v0.3 reads L07-057 eq. 5.13 as a misprint
+II-5.27c,5.8,"a_ISO roller, S07 v0.3 form, kappa 1, e_C C_u/P 0.1",,2.84148,,S07,withdrawn round-2 form (ruling 116); record only
+II-5.90,WE 5.7,"a_ISO roller as printed (L07-057 eq.5.13), kappa 2.5, e_C C_u/P 0.893",12.8,12.8451,,S07,ruling 116: printed form is the sheet's
+II-5.91,WE 5.7,"understatement of the thesis's 0.3, 12.8/0.3",43,42.8171,,S07,
+II-5.92,WE 5.7,"a_ISO roller as printed at kappa 1, e_C C_u/P 0.1 (S07 acceptance 0.399; NTN Fig.3.4 0.406)",0.40,0.398649,,S07,ruling 116
+II-5.93,WE 5.7,"a_ISO ball (L05-048) at kappa 1, e_C C_u/P 0.1",2.43,2.43052,,S07,
+II-5.94,WE 5.7,"ball / roller a_ISO at kappa 1, 0.1",6,6.09689,,rc,
+II-5.27,WE 5.7,"a_ISO roller, kappa 2.5, e_C C_u/P = 0.5*100000/56007.6",,12.8451,,S07,thesis uses a_SKF 0.3
+II-5.27a,WE 5.7,e_C C_u/P = 0.5 x 100000/56007.6,,0.892736,,S07,"e_C 0.5, C_u 100 kN"
+II-5.30,5.7,NTN Ex.4 K_t [N],9550,9549.3,-0.0001,S07,"150 kW, 2000 rpm, D_p 150"
+II-5.31,5.7,NTN Ex.4 K_r [N],10160,10162.1,+0.0002,S07,
+II-5.32,5.7,NTN Ex.4 F_rI = 100/170 K_r [N],5980,5977.73,-0.0004,S07,
+II-5.33,5.7,NTN Ex.4 F_rII = 70/170 K_r [N],4180,4184.41,+0.0011,S07,printed '4.18N'
+II-5.34,5.7,"NTN Ex.4 system life from 1900 h and 7550 h, e=9/8 [h]",1600,1601.75,+0.0011,S07,
+II-5.40,5.9,tapered-bore clearance loss 0.85*1000/12 [um per mm],71,70.8333,-0.0023,S07,L07-051 p.83
+II-5.41,5.9,"6310 thermal clearance loss, 5 K [um]",6,6.125,+0.0208,S07,L07-053 4.5
+II-7.01,WE 7.2,pitch-line Hertz stress [MPa],1710,1711.31,+0.0008,S04,L07-022 p.4: 1.71 GPa
+II-7.02,WE 7.2,contact half-width b_H [mm],,0.228968,,S24,
+II-7.03,WE 7.2,depth of max shear 0.78 b_H [um],178,178.595,+0.0033,S24,L07-022 p.7: 178 um (7 mil)
+II-7.1-0.15,WE 7.2,CHD rule 0.15 m_n [mm],,0.47625,,S24,printed CHD 0.97 mm
+II-7.1-0.3,WE 7.2,CHD rule 0.3 m_n [mm],,0.9525,,S24,printed CHD 0.97 mm
+II-7.1-0.4,WE 7.2,CHD rule 0.4 m_n [mm],,1.27,,S24,printed CHD 0.97 mm
+II-7.1-1.2,WE 7.2,CHD rule 1.2 y_tmax (SPEC) [mm],,0.214314,,S24,"printed CHD 0.97 mm; S24 v0.1 rule, dropped in v0.2"
+II-7.1-2.1,WE 7.2,CHD rule 2.1 y_tmax (ISO MQ/ME) [mm],,0.375049,,S24,printed CHD 0.97 mm
+II-7.1-3.2,WE 7.2,CHD rule 3.2 y_tmax (ISO ML) [mm],,0.571503,,S24,printed CHD 0.97 mm
+II-7.1-MAAG,WE 7.2,CHD rule MAAG min (m/2+1.1)^0.5-1 [mm],,0.63936,,S24,printed CHD 0.97 mm
+II-7.1-MAAGb,WE 7.2,CHD rule MAAG curve B 0.4730 m^0.6198 [mm],,0.967925,,S24,printed CHD 0.97 mm
+II-7.1-Tobie,WE 7.2,"CHD rule Tobie (rho_C+10)/25, rho_C=R_red [mm]",,0.704056,,S24,printed CHD 0.97 mm
+II-7.20,WE 7.2,10 % life ratio 30.1/18.8,1.6,1.60106,+0.0007,S24,L07-022 p.5
+II-7.21,WE 7.2,mean life ratio 67.5/46.1,1.5,1.46421,-0.0239,S24,
+II-7.22,erratum 7.5,printed theory (0.872/0.835)^9,1.5,1.4773,-0.0151,S24,
+II-7.23,erratum 7.5,Hertz tau_max = 0.30025 p_H [GPa],0.965,0.513428,-0.4680,S24,printed first term 0.965
+II-7.23b,erratum 7.5,printed first term / Hertz-consistent,,1.87953,,rc,2 cos 20 deg = 1.879
+II-7.23c,erratum 7.5,Hertz p_H with R_eq 7.62 mm and the normal load [MPa],1710,1709.22,-0.0005,S24,evidence that 7.62 mm is the reduced radius
+II-7.24,erratum 7.5,corrected ((tmax-0.093)/(tmax-0.130))^9,1.5,2.29124,+0.5275,S24,"residual 0.186 and 0.26 GPa, half taken as printed"
+II-7.25,erratum 7.5,run-in Hertz 1.71 sqrt(700/3305) [GPa],0.756,0.786972,+0.0410,S24,printed 0.756 GPa (111 000 psi)
+II-7.26,erratum 7.5,111 000 psi in GPa,0.756,0.765318,+0.0123,S24,
+II-7.27,7.4,k_eff = 0.97/sqrt(8 h) [mm/sqrt h],,0.342947,,S24,"9310 at 899 C, 8 h"
+II-7.29,7.4,f_eff = 0.97/(0.54 sqrt 8),,0.635087,,S24,S24 v0.3 CAL_S24_f_eff basis 0.63
+II-7.29e,7.4,shortfall of CHD_550 at f_eff 0.6 against the measured 0.97 mm [-],,0.055247,,S24,1 - II-7.29b/0.97
+II-7.29b,7.4,CHD_550 = 0.6 x 0.54 x sqrt 8 [mm],,0.91641,,S24,default f_eff 0.6; vs 0.97 measured
+II-7.29c,7.2,Harris coefficient at 1700 F (927 C) [mm/sqrt h],0.635,0.634154,-0.0013,S24,Harris: CD[in] = 31.6 sqrt(t)/10^(6700/T[R]); CAL_S24_k_carb
+II-7.29d,7.2,Harris coefficient at 899 C (1650 F) [mm/sqrt h],,0.535759,,S24,"NASA cycle temperature, L07-022 Table III"
+II-7.28,7.4,"total depth at SPEC k 0.54, 8 h [mm]",,1.52735,,S24,
+II-7.3-EhtA,7.2,EhtA rho_C [mm],19.5,19.482,-0.0009,S24,L07-026 Table 3
+II-7.3-EhtAE,7.2,EhtA Tobie optimum Eht [mm],,1.17928,,S24,
+II-7.3-EhtB1,7.2,EhtB1 rho_C [mm],14.3,14.2538,-0.0032,S24,L07-026 Table 3
+II-7.3-EhtB1E,7.2,EhtB1 Tobie optimum Eht [mm],,0.970153,,S24,
+II-7.3-EhtB2,7.2,EhtB2 rho_C [mm],15.4,15.3896,-0.0007,S24,L07-026 Table 3
+II-7.3-EhtB2E,7.2,EhtB2 Tobie optimum Eht [mm],,1.01558,,S24,
+II-7.3-EhtC1,7.2,EhtC1 rho_C [mm],9.5,9.5373,+0.0039,S24,L07-026 Table 3
+II-7.3-EhtC1E,7.2,EhtC1 Tobie optimum Eht [mm],,0.781492,,S24,
+II-7.3-EhtC2,7.2,EhtC2 rho_C [mm],10.0,10.028,+0.0028,S24,L07-026 Table 3
+II-7.3-EhtC2E,7.2,EhtC2 Tobie optimum Eht [mm],,0.801121,,S24,
+II-7.40,erratum 7.2,centre distance (51.02+148.98)/2 [mm],98,100,+0.0204,S03,L07-027 Table 3
+II-7.5-duplex-peened 50%,7.5,"20MnCr5 root strength gain, duplex-peened 50%",,0.262767,,S24,L12-048 Table 5
+II-7.5-ground 50%,7.5,"20MnCr5 root strength gain, ground 50%",,0.182916,,S24,L12-048 Table 5
+II-7.5-ground+duplex 50%,7.5,"20MnCr5 root strength gain, ground+duplex 50%",,0.384401,,S24,L12-048 Table 5
+II-7.5-duplex-peened 1%,7.5,"20MnCr5 root strength gain, duplex-peened 1%",0.31,0.312581,+0.0083,S24,L12-048 Table 5
+II-7.5-ground 1%,7.5,"20MnCr5 root strength gain, ground 1%",0.38,0.378729,-0.0033,S24,L12-048 Table 5
+II-7.5-ground+duplex 1%,7.5,"20MnCr5 root strength gain, ground+duplex 1%",0.64,0.639429,-0.0009,S24,L12-048 Table 5
+II-7.60,7.5,superfinish 10 % life ratio 46/12,3.8,3.83333,+0.0088,S24,L05-084 Table 5
+II-7.61,7.5,superfinish 50 % life ratio 205/51,4.0,4.01961,+0.0049,S24,
+II-4.01-0.9,4.1,"S01.5a input-torque ceiling, RWD, mu 0.9 [Nm]",,367.576,,S01,"B1 pack: 1761 kg + 75 kg, L 2811, l_f/L 0.46, 2111 mm, 3.73 x 2.29; eta 0.95, h 0.5 m; 0.42 of 881 Nm"
+II-4.01-1.0,4.1,"S01.5a input-torque ceiling, RWD, mu 1.0 [Nm]",,417.254,,S01,"B1 pack: 1761 kg + 75 kg, L 2811, l_f/L 0.46, 2111 mm, 3.73 x 2.29; eta 0.95, h 0.5 m; 0.47 of 881 Nm"
+II-4.01-1.2,4.1,"S01.5a input-torque ceiling, RWD, mu 1.2 [Nm]",,523.351,,S01,"B1 pack: 1761 kg + 75 kg, L 2811, l_f/L 0.46, 2111 mm, 3.73 x 2.29; eta 0.95, h 0.5 m; 0.59 of 881 Nm"
+II-4.02,4.1,ceiling / T_e at mu 1.0,,0.473614,,S01,T_e 881 Nm
+II-4.02a,4.1,ceiling / T_e at mu 0.9,,0.417226,,S01,T_e 881 Nm
+II-4.02b,4.1,ceiling / T_e at mu 1.2,,0.594042,,S01,T_e 881 Nm
+II-4.03,4.1,S01.5b: 1st-gear speed at 6600 rpm [km/h],,97.8676,,S01,
+II-4.04,4.1,S01.5b: i_1 for the muscle/GT target 95 km/h at 6600 rpm,,2.35913,,S01,overall 8.80; vs production 2.29: +0.030; CAL_S01_v1_target
+II-4.04b,4.1,S01.5b: overall first-gear ratio for 95 km/h at 6600 rpm,,8.79954,,S01,final drive 3.73
+II-4.04c,4.1,"S01.5b i_1 over the production 2.29, minus 1 [-]",,0.0301857,,S01,
+II-4.30-0.9,4.2,"S03.1 presizing centre distance at u 0.9, 880 Nm [mm]",,75.5767,,S03,"K 1.6 CAL_S03_K_prelim, psi_d 0.8 CAL_S03_psi_d, sigma_HP 1400 (S03 input band), Z_E 189.8, Z_H 2.4, Z_eps 0.8 (example); vs 85 mm -0.111"
+II-4.30-1.2,4.2,"S03.1 presizing centre distance at u 1.2, 880 Nm [mm]",,83.4898,,S03,"K 1.6 CAL_S03_K_prelim, psi_d 0.8 CAL_S03_psi_d, sigma_HP 1400 (S03 input band), Z_E 189.8, Z_H 2.4, Z_eps 0.8 (example); vs 85 mm -0.018"
+II-4.30-1.5,4.2,"S03.1 presizing centre distance at u 1.5, 880 Nm [mm]",,91.908,,S03,"K 1.6 CAL_S03_K_prelim, psi_d 0.8 CAL_S03_psi_d, sigma_HP 1400 (S03 input band), Z_E 189.8, Z_H 2.4, Z_eps 0.8 (example); vs 85 mm +0.081"
+II-4.10,4.4,"N_F, ISO form (b/h)^2/(1+b/h+(b/h)^2)",0.9222,0.922249,+0.0001,S04,L07-009 ISO p.4
+II-4.11,4.4,"K_Fb = 1.0962^N_F, ISO form",1.0884,1.0884,-0.0000,S04,
+II-4.12,4.4,K_Fb with the S04 v0.1 N_F,1.0884,1.00052,-0.0807,S04,SPEC step 4 as written
+II-4.13,4.4,"K_Hb full width 1 + x/2, x 0.19236",1.0962,1.09618,-0.0000,S04,
+II-4.14-2,4.4,partial branch at x=2: sqrt(2x) vs SPEC 2 sqrt(x),,2,,S04,SPEC gives 2.828; 1+x/2 = 2.000
+II-4.14-3,4.4,partial branch at x=3: sqrt(2x) vs SPEC 2 sqrt(x),,2.44949,,S04,SPEC gives 3.464; 1+x/2 = 2.500
+II-4.14-6,4.4,partial branch at x=6: sqrt(2x) vs SPEC 2 sqrt(x),,3.4641,,S04,SPEC gives 4.899; 1+x/2 = 4.000
+II-4.14b,4.4,contact-stress overstatement sqrt(3.464/2.449) at x=3,,1.18921,,S04,
+II-4.14-3s,4.4,partial branch at x=3 by the SPEC v0.1 form 2 sqrt(x),,3.4641,,S04,the form ch04 shows does not meet 1 + x/2 at x = 2
+II-4.14c,4.4,c_gb / c' (15.9345/12.6634),,1.25831,,S04,
+II-4.15,4.3,"c_ga = c'(0.75 eps_a + 0.25), c' 12.6634, eps_a 1.6405",18.7465,18.7466,+0.0000,S04,
+II-4.16,4.3,c_gb = 0.85 c_ga,15.9345,15.9346,+0.0000,S04,
+II-4.17,4.3,Z_beta = 1/sqrt(cos 18 deg),1.0254,1.02541,+0.0000,S04,
+II-4.18,4.3,Y_beta = 1 - 1*18/120,0.85,0.85,+0.0000,S04,
+II-4.19,erratum 4.3,15.9345 lb/(in uin) read literally [N/(mm um)],,109.865,,S04,page label
+II-4.20,erratum 4.3,6.1755e-4 in read literally [um],,15.6858,,S04,
+II-4.21,erratum 4.3,x if the labels were true,,3.36874,,S04,
+II-4.22,erratum 4.3,K_Hb = sqrt(2x) if the labels were true,1.0962,2.59567,+1.3679,S04,
+II-4.23,4.6,S_H pinion if Z_NT = 1.0 instead of the implied 0.803,1.2,1.4944,+0.2453,S04,decision 2026-10-31
+II-4.24,4.8,ISO / AGMA allowable power 9978.7/8475.1,,1.17741,,S04,L07-009
+II-4.25,4.6,torque exponent from Z_NT slope 13.22/2,,6.61,,S02,S02 CAL_S02_exponents 6.610
+II-4.40,4.2,"Z_NT at CAL_S03_peak_cycles 1e6 (power law (5e7/N)^(1/13.2), ruling 106)",1.344,1.34428,,S03,S03 v0.3 header
+II-4.41,4.2,"d_1 rise from Z_beta at beta 25 deg, (1/sqrt cos)^(2/3) - 1 [%]",3.3,3.33357,,S03,S03.1
+II-4.42,4.2,smallest peak-basis centre distance over the six B1 applications [mm],79.7,79.7464,,S03,ATS-V 583 N m
+II-4.43,4.2,largest peak-basis centre distance over the six B1 applications [mm],87.1,87.0767,,S03,CTS-V 759 N m
+II-4.44,4.2,smallest deviation from 85 mm [%],-6.2,-6.18075,,S03,
+II-4.45,4.2,largest deviation from 85 mm [%],2.4,2.44317,,S03,
+II-4.46,4.2,smallest endurance-basis centre distance [mm],97,97.1341,,S03,v0.1.0 basis
+II-4.47,4.2,largest endurance-basis centre distance [mm],106,106.063,,S03,
+II-4.48,4.2,"constant-mesh ratio chosen by the sheet, lowest",1.88,1.88,,S03,
+II-4.49,4.2,"constant-mesh ratio chosen by the sheet, highest",2.09,2.09,,S03,
+II-4.50,7.2,Harris k(T) = 0.635 exp(-9000 (1/T - 1/1198)) at 899 C [mm/sqrt h],0.54,0.538048,,S24,S24 v0.4 CAL_S24_k_carb

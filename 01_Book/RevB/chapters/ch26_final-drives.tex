@@ -1,0 +1,374 @@
+% Chapter 26 -- Final drives
+% New in Revision B (Part VIII has no Revision A text). Lane B, 2026-11-07.
+% Evidence: 05_Evidence/PartVIII/ch26_notes.md; every \pend and \rc value is a row in
+% tools/partVIII_checks/ch26_bookrows.py (rows VIII-26.01 upward). S08 numbers are evaluated from the
+% spec formulas on printed values, not read from the module (S08 is being updated in parallel). BACKLOG 196 ruled
+% 2026-11-07 (RULINGS_2026-11-07_round9.md s196): the conflict boxes report the closed points against SPEC v0.1.3.
+\chapter{Final drives}
+\label{ch:finaldrive}
+
+A hypoid pair loses at least \rc{VIII-26.50} seven times what a spur mesh does, and it is still the usual answer for a
+longitudinal driveline. Spur gears run at 99--99.8\,\%; a passenger hypoid pair, in the figures ZF publishes, reaches
+90--93\,\% \srcs{\one{Joachim 2012}{p.59 for the spur figure; p.65 for the hypoid}}. Designers accept that because the offset between the pinion and ring-gear axes lowers the propeller shaft, enlarges the pinion and raises
+the contact ratio \src{Stadtfeld 2016}{p.56}. One decision therefore governs this chapter: how much offset, and what it
+then costs in sliding, oil, bearing thrust and rating method.
+
+The chapter follows sheet \sheet{S08} (final drive and differential, v0.1.3) through steps 1 to 5, 8 and 9: tooth counts,
+ring-gear size, pitch cones, mesh forces, rating and the assembly settings. The differential behind the ring gear and its
+limited-slip devices, steps 6 and 7, are Chapter~\ref{ch:differential}'s. The worked examples use one gear set throughout:
+the FZG G31.75 hypoid of Ayrancilar and Aghayev, which is the geometry check that \sheet{S08} runs
+\src{Ayrancilar 2023}{Table~4.2.1, p.54}. \sheet{S08} is being updated
+this round, so its numbers here carry a pending mark. They are the specification's formulas evaluated on the printed
+values, and the sheet replaces them.
+
+\emph{Notation in this chapter.} Subscript 1 is the pinion and 2 the ring gear. $E$ is the hypoid offset (\sheet{S08}'s
+letter; NOTATION's global symbol is $a_{\mathrm{hyp}}$; Stadtfeld writes $a$). $\delta$ is a pitch-cone angle, $\beta_m$ a
+mean spiral angle, $\alpha_n$ a normal pressure angle, $R_m$ and $R_e$ mean and outer cone distances, $d_m$ a mean pitch
+diameter, $d_{e2}$ the ring-gear outer diameter, $b$ a face width and $\psi = b_2/d_{e2}$. $d_v$ and $u_v$ are the diameter
+and ratio of the virtual cylindrical pair. $T_1$ and $T_2$ are pinion and ring-gear torque, and $T_{v1}$ the torque on the
+virtual pinion.
+
+\section{What the stage has to do}
+\label{sec:fdjob}
+
+The final drive sets $i_{\mathrm{fd}}$, the ratio \sheet{S01} assumed, and in a longitudinal driveline it also turns the
+drive through a right angle. Those are two different jobs, and a transverse gearbox needs only the first. Its final drive
+is a helical pair on parallel shafts, which \sheet{S03} and \sheet{S04} design as they design any other pair; \sheet{S08}
+step~9 then handles only the differential and the settings. Everything below about cones, spirals and offset applies to
+longitudinal axles, to the bevel stage of a power take-off unit, and to the rear drive units of Chapter~\ref{ch:couplings}.
+
+Three bevel forms exist. A straight bevel has no spiral; \sheet{S08} uses it inside the differential. A spiral bevel has
+curved teeth with intersecting axes ($E = 0$). A hypoid has curved teeth and offset axes. The offset adds a screw motion
+to the rolling of the pitch surfaces \src{Stadtfeld 2011}{p.66}, so the flanks slide along the tooth length as well as up
+the profile. That lengthwise sliding drives most of what differs from a cylindrical pair: it never falls to zero at the
+pitch line, which helps the oil film, and it dissipates power, which does not \src{Stadtfeld 2011}{p.71}.
+
+\section{The offset decision}
+\label{sec:fdoffset}
+
+Stadtfeld gives the design office usable numbers for the offset, as fractions of the ring-gear diameter
+\src{Stadtfeld 2016}{p.56}:
+
+\begin{table}[h]
+\centering\small
+\caption{Hypoid offset as a fraction of ring-gear diameter, after Stadtfeld.}
+\label{tab:fdoffset}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.7\textwidth}@{}}
+\toprule
+$E/d_{e2}$ & Consequence \\
+\midrule
+Any small value & Avoids the row of pits along the pitch line that spiral bevels show \\
+Above 5\,\% & Hypoid oil with additives required; scoring risk during break-in \\
+10--15\,\% & The optimum: better than a spiral bevel in strength, noise and efficiency \\
+Above 20\,\% & Low efficiency and raised operating temperature \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The FZG set sits high on that scale. Its 31.75\,mm offset on a gear of $d_{e2} =$ \pend{S08}{168.4\,mm} is
+\pend{S08}{18.9\,\%} of the diameter, and \sheet{S08} step 3 reports $E/d_{e2}$ beside the optimum and the 20\,\% line as INFO. It is one of four offsets the FZG pitting tests used, 0, 15, 31.75 and 44\,mm \src{Ayrancilar 2023}{p.26}, so
+it is a test case and not a recommendation.
+
+Against the optimum, the packaging case usually pulls the other way: more offset lowers the propeller shaft further and
+gives the pinion more diameter, and the root bending stress falls as the pinion grows \src{Stadtfeld 2011}{p.71}. The
+pinion's spiral angle rises with the offset too, which raises the face contact ratio. Above the optimum those gains are
+bought with heat.
+
+\begin{keyidea}{Offset is the first decision, and its currency is sliding}
+Choosing $E$ fixes how much lengthwise sliding the pair runs with. Sliding brings a larger, stronger pinion, a higher
+contact ratio, film-forming conditions at the pitch line and some mesh damping. It also brings loss, heat and the need
+for a hypoid oil. Stadtfeld's optimum of 10--15\,\% of ring-gear diameter is where the first list still outweighs the
+second.
+\end{keyidea}
+
+\section{From axle torque to ring-gear size}
+\label{sec:fdsize}
+
+\subsection{Tooth counts}
+
+\sheet{S08} step 1 starts from $i_{\mathrm{fd}}$. It takes $z_1 \ge 7$, sets $z_2 = \mathrm{round}(i_{\mathrm{fd}} z_1)$,
+requires $\gcd(z_1, z_2) = 1$ so that each pinion tooth meets every ring-gear tooth, and accepts a ratio error up to
+1\,\%. The floor of 7 applies to a hypoid, whose pinion the offset has enlarged. The FZG set is 9/34, $i =$
+\pend{S08}{3.778}, and 9 and 34 share no factor.
+
+\subsection{Sizing by contact stress}
+
+The sheet sizes the ring gear from the pitting stress on the virtual cylindrical pair, in the same way \sheq{S03.1} sizes a
+cylindrical pair from \sheq{S04.2}. The forward stress is
+\begin{equation}
+\sigma_H = Z_E Z_H Z_\varepsilon Z_\beta \sqrt{\frac{F_{t,v}\,(u_v + 1)}{d_{v1}\, b_v\, u_v}}\;
+\sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \sheq{S08.1}
+\end{equation}
+Inverting it on the virtual pinion gives
+\begin{equation}
+d_{v1,\min} = \left[\frac{2\, T_{v1}\, K\, (u_v + 1)\, (Z_E Z_H Z_\varepsilon Z_\beta)^2}
+{\psi_d\, u_v\, \sigma_{HP}^2}\right]^{1/3},\qquad T_{v1} = \frac{T_1}{\cos\delta_1},\quad \psi_d = \frac{b}{d_{v1}}
+\sheq{S08.1a}
+\end{equation}
+with $K \approx 1.6$ as in \sheq{S03.1} and torque in N\,mm. The designer wants $d_{e2}$, not $d_{v1}$. Going back through
+$d_{m2} = d_{e2}(1 - \psi\sin\delta_2)$, $d_{v2} = d_{m2}/\cos\delta_2$ and $d_{v1} = d_{v2}/u_v$ gives the form the sheet's
+presize uses:
+\begin{equation}
+d_{e2,\min} = \left[\frac{2\, T_2\, K\, (u_v + 1)\, (Z_E Z_H Z_\varepsilon Z_\beta)^2 \cos\delta_2\,
+(\cos\beta_{m1}/\cos\beta_{m2})}{\psi\,(1 - \psi\sin\delta_2)^2\, \sigma_{HP}^2}\right]^{1/3} \sheq{S08.1b}
+\end{equation}
+The factors take their preliminary values, \calib{S08}{CAL_S08_presize_factors}. Diameter goes as the cube root of torque,
+so doubling the axle torque costs \rc{VIII-26.35} 26\,\% in ring-gear diameter.
+
+With zero offset, $\tan\delta_2 = u$, $u_v = u^2$ and $\beta_{m2} = \beta_{m1}$, and the bracket collapses to a closed form
+with the classic bevel term in it, which is the hand check. With offset it does not. $u_v$, $\delta_1$ and $\beta_{m2}$ are
+outputs of the geometry, so \sheet{S08} starts from the zero-offset values, solves the geometry, updates them and repeats
+until $d_{e2}$ moves by less than 0.1\,mm. The loop matters. On the FZG set $u_v$ is \pend{S08}{5.76} against
+$u^2 =$ \rc{VIII-26.20} 14.27, so a hand estimate that keeps $u^2$ for a hypoid sizes the wrong pair.
+
+The packaging limit $d_{e2,\max}$ then either accepts the result or sends the designer back to the material, to $\psi$ or
+to the ratio. It is a programme input: no held source gives a ring-gear size for a torque class, so the sheet prints no typical
+value (RULINGS round 9, \S196(d)). The AGMA route, \sheq{S08.1-AGMA} with $Z_I$ from a chart fit, stays in the specification as an alternative,
+but no chart is held, so it reports NOT\_RUN.
+
+\section{Pitch cones}
+\label{sec:fdcones}
+
+In a spiral bevel the two pitch cones share an apex and $\delta_1 + \delta_2 = 90^\circ$. In a hypoid the cones have
+separate apexes and are tangent at the mean point only, and the angles no longer sum to the shaft angle: the FZG set's add
+up to \rc{VIII-26.02} 87.98$^\circ$. Nor does $\tan\delta_2 = u$ hold. It would give the FZG gear \pend{S08}{75.17}$^\circ$
+where the table prints 63.155$^\circ$ \src{Ayrancilar 2023}{Table~4.2.1, p.54}.
+
+The classical method closes the problem with a fourth condition on the cutter radius. That condition sits in ISO 23509
+method 1, which the library cites but does not hold, so \sheet{S08} treats $\delta_2$ as a design input and solves the two
+cones for tangency at the mean point. The outputs are $\delta_1$, $\beta_{m2}$, $R_{m1}$ and $R_{m2}$, and the check is
+Table~4.2.1. The pinion is larger than the ratio alone suggests:
+\begin{equation}
+d_{m1} = d_{m2}\,\frac{z_1}{z_2}\,\frac{\cos\beta_{m2}}{\cos\beta_{m1}}
+\end{equation}
+Because $\beta_{m1} > \beta_{m2}$, the fraction is above one. Stadtfeld states the same enlargement through the spiral
+angles of the two members \src{Stadtfeld 2011}{p.72}.
+
+\begin{workedexample}{rebuilding the FZG G31.75 set from its table}
+\emph{Printed data} \src{Ayrancilar 2023}{Table~4.2.1, p.54}: $z = 9/34$, $E = 31.75$\,mm, $\beta_m = 44.932^\circ /
+20.975^\circ$, $\delta = 24.822^\circ / 63.155^\circ$, $R_m = 60.387 / 81.381$\,mm, $b = 31.132 / 26$\,mm, $m_{mn} =
+3.988$\,mm.
+
+\emph{Mean diameters.} $d_{m2} = 2 R_{m2}\sin\delta_2 =$ \pend{S08}{145.22\,mm} and $d_{m1} = 2R_{m1}\sin\delta_1 =$
+\pend{S08}{50.70\,mm}.
+
+\emph{Does the table close?} The spiral-angle relation from $d_{m2}$ gives $d_{m1} =$ \pend{S08}{50.70\,mm}, within
+\rc{VIII-26.07} 0.001\,\%. The normal module from each member, $d_m\cos\beta_m/z$, is \rc{VIII-26.08} 3.988\,mm and
+\rc{VIII-26.09} 3.988\,mm. The table is consistent.
+
+\emph{Outer size.} $R_{e2} = R_{m2} + b_2/2 =$ \pend{S08}{94.38\,mm}, so $d_{e2} = 2R_{e2}\sin\delta_2 =$
+\pend{S08}{168.4\,mm}, close to the 170\,mm outer diameter the thesis quotes for the test gears
+\src{Ayrancilar 2023}{p.26}, and $\psi =$ \pend{S08}{0.154}.
+
+\emph{Virtual pair.} $d_v = d_m/\cos\delta$ \src{Ayrancilar 2023}{p.9} gives $d_{v1} =$ \pend{S08}{55.86\,mm}, $d_{v2} =$
+\pend{S08}{321.6\,mm} and $u_v =$ \pend{S08}{5.76}. The zero-offset formula would have given $u_v = u^2 =$ 14.27.
+\end{workedexample}
+
+\begin{erratum}{the virtual-gear definition in Ayrancilar and Aghayev}
+The thesis says the equivalent pitch diameter is given in its Table~1.2.3 ``along with its related dimensions''
+\src{Ayrancilar 2023}{p.9}. Table~1.2.3 has no $d_v$ row, and p.10 holds designation tables only. The definition
+$d_v = d_m/\cos\delta$ is on p.9 itself. \sheet{S08} v0.1.1 carried the wrong page; v0.1.2 cites p.9 (ERRATA 2026-11-07).
+\end{erratum}
+
+\section{Mesh forces}
+\label{sec:fdforces}
+
+A hypoid's forces matter beyond the gears, because they set which bearing takes the thrust and whether the pair opens or
+closes its own backlash. With $F_{t1} = 2000\,T_1/d_{m1}$,
+\begin{equation}
+F_{a1} = \frac{F_{t1}}{\cos\beta_{m1}}\left(\tan\alpha_n\sin\delta_1 \mp \sin\beta_{m1}\cos\delta_1\right),\quad
+F_{r1} = \frac{F_{t1}}{\cos\beta_{m1}}\left(\tan\alpha_n\cos\delta_1 \pm \sin\beta_{m1}\sin\delta_1\right) \sheq{S08.2}
+\end{equation}
+The upper or lower signs depend on hand of spiral and direction of rotation, and drive and coast flip them. These are
+Stadtfeld's bearing-force components rearranged: his $F_y$ and $F_z$, divided by his $F_x$, give \sheq{S08.2} exactly
+\srcs{\one{Stadtfeld 2011}{p.71}; \rc{VIII-26.30}, \rc{VIII-26.31}}.
+
+The sign rule is not a convention to be chosen freely. Stadtfeld calls drive-side operation ``a binding rule'': in drive
+the forces bend the pinion sideways and axially away from the ring gear, which opens the backlash, whereas coast-side
+operation closes it, in extreme cases to zero, which breaks the film and can end in tooth fracture
+\src{Stadtfeld 2011}{p.72}. \sheet{S08} therefore picks the pinion hand so that drive thrust pushes the pinion out of mesh,
+towards its locating bearing, and checks it. A wrong sign puts the thrust on the wrong bearing, which \sheet{S08} lists
+among its pitfalls.
+
+\begin{workedexample}{forces on the G31.75 pinion}
+Take a unit load, $T_1 = 100$\,N\,m, so that $F_{t1} = 2000 \times 100/50.70 =$ \pend{S08}{3945\,N}. The two flanks have
+different pressure angles, 17.393$^\circ$ and 22.318$^\circ$, printed as ``traction'' and ``thrust''
+\src{Ayrancilar 2023}{Table~4.2.1, p.54}. We read those as drive and coast (see the conflict box below).
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Flank & $F_{a1}/F_{t1}$ & $F_{a1}$ (N) & $F_{r1}/F_{t1}$ & $F_{r1}$ (N) \\
+\midrule
+Drive, $\alpha_n = 17.393^\circ$ & \pend{S08}{$+1.091$} & \pend{S08}{$+4305$} & \pend{S08}{$-0.017$} & \pend{S08}{$-68$} \\
+Coast, $\alpha_n = 22.318^\circ$ & \pend{S08}{$-0.662$} & \pend{S08}{$-2612$} & \pend{S08}{$+0.945$} & \pend{S08}{$+3728$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Positive $F_{a1}$ is out of mesh. In drive the pinion sees more thrust than tangential force, and almost no radial force:
+the 45$^\circ$ spiral has turned the load along the shaft. In coast the thrust reverses and pulls the pinion into mesh, and
+the radial force appears. A bearing arrangement sized on drive alone therefore misses a reversal of about two-thirds of
+$F_{t1}$, and the preload of the pinion bearings has to hold through it.
+\end{workedexample}
+
+The ring gear's forces follow by equilibrium with the offset, not by swapping subscripts, since its spiral and cone angles
+differ. \sheet{S08} passes both sets to \sheet{S07} for the pinion and carrier bearings (Chapter~\ref{ch:shafts}) and to
+\sheet{S22} for the carrier.
+
+\section{Rating}
+\label{sec:fdrating}
+
+Both standards rate bevel gears on virtual cylindrical gears, with a few bevel-specific factors changed
+\src{Ayrancilar 2023}{p.29}. \sheet{S08} step 5 does the same: it builds the virtual pair and calls the \sheet{S04} engine,
+with the results imported as plain values on the workbook's \texttt{Imports} tab (RULINGS round 8). AGMA 2003 and ISO 10300
+are cited, not held (C09-001, C09-002), and that gap shows in the marks. Each of the following is a value nobody can yet
+trace to a printed page.
+
+\begin{table}[h]
+\centering\small
+\caption{What the hypoid rating in \sheet{S08} rests on.}
+\label{tab:fdcal}
+\begin{tabular}{@{}p{0.3\textwidth}p{0.17\textwidth}p{0.43\textwidth}@{}}
+\toprule
+Item & Value & Status \\
+\midrule
+Virtual helix angle $\beta_v$ & $(\beta_{m1} + \beta_{m2})/2$ & \calib{S08}{CAL_S08_beta_v}: recollection of ISO 10300-1, unverified \\
+Hypoid derate on $\sigma_{H,\lim}$ & 0.88 & \calib{S08}{CAL_S08_hypoid_derate}; also carries the unheld sliding factor $Z_{\mathrm{Hyp}}$ \\
+Face load factor, overhung pinion & 1.25 & \calib{S08}{CAL_S08_KHbe}: value unverified, confidence low \\
+Virtual face width & $b_v = b_2$ & The sheet's reading, flagged with $\beta_v$ \\
+AGMA factors $I$, $J$ & none & \calib{S08}{CAL_S08_ZI_fit}, \calib{S08}{CAL_S08_J_fit}: no held chart, NOT\_RUN \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the output of step 5 with that table in view. The geometry and forces are checked against a printed set; the safety
+factors are screening values until a held rating example exists. No held document prints one with its inputs, so the
+acceptance test ``published ISO 10300 or AGMA example within 2\,\%'' stands as NOT\_RUN (RULINGS round 8, \S187(i)).
+
+The point method itself has a known limit. ISO 10300-2 evaluates contact at one representative point on the path of
+contact; Drechsel and co-workers' extension evaluates the whole path on the virtual gear, and the thesis shows the two
+against a loaded tooth-contact analysis for this same G31.75 set \src{Ayrancilar 2023}{Fig.~1.4.2, p.26}. Pitting is also
+not the only failure. Flank breakage starts below the surface, near the case-core transition, at about mid-height of the active
+flank and runs to the root of the unloaded side, often with no scuffing or pitting to warn of it, and poor core strength or
+a wrong case depth raises the risk \src{Wirth 2013}{pdf p.1}. Newer editions of ISO 10300 add flank fracture and micropitting \src{Ayrancilar 2023}{p.31}.
+\sheet{S08} rates neither for a hypoid.
+
+\begin{conflict}{three first-estimate rules, checked on the G31.75 set}
+These rules disagree with each other or with the table. Each is a start value, not a substitute for the solved geometry.
+Two of the three were \sheet{S08} lines without a held source, which RULINGS round 9 \S196 has replaced.
+
+\emph{Spiral-angle difference.} Stadtfeld gives $\beta_{\mathrm{pinion}} = \beta_{\mathrm{gear}} + \arctan(a/A_m)$
+\src{Stadtfeld 2011}{p.71}. The table's difference is \rc{VIII-26.32} 23.96$^\circ$. The formula gives \rc{VIII-26.33}
+21.31$^\circ$ with the ring gear's cone distance and \rc{VIII-26.34} 27.73$^\circ$ with the pinion's, and he does not say
+which he means. \sheet{S08} solves tangency instead.
+
+\emph{Face width.} Stadtfeld's optimum is 33\,\% of the \emph{mean} cone distance \src{Stadtfeld 2016}{p.55}. \sheet{S08} v0.1.2
+wrote about 0.3 of the \emph{outer} cone distance as a maximum, with no held source. The sheet now carries Stadtfeld's rule on the
+ring gear's $b_2$, as an optimum: $b \approx 0.33 R_m$, which is \rc{VIII-26.52} $0.283 R_e$ with $R_e = R_m + b/2$. The FZG gear has
+\rc{VIII-26.14} 0.32 of $R_{m2}$ and \rc{VIII-26.15} 0.28 of $R_{e2}$, so the held set agrees with the printed rule.
+
+\emph{Pressure angles.} \sheet{S08} v0.1.2's drive/coast pairs such as 21.25$^\circ$/18.75$^\circ$ had no held source and have gone.
+\S3 now carries 20$^\circ$/20$^\circ$, which Stadtfeld calls suitable standard pressure angles, with an included angle of
+36--40$^\circ$ \src{Stadtfeld 2016}{p.56}. The FZG table has 17.393$^\circ$ for ``traction'' and 22.318$^\circ$ for ``thrust'',
+\rc{VIII-26.53} 39.711$^\circ$ together, inside that band. Read as the German \emph{Zug} and \emph{Schub}, drive and coast, the
+smaller angle is on the drive flank. The thesis defines drive and coast flanks and never the two printed words; the defining
+text would be ISO 23509, cited and not held. So the reading in the worked example above stays ours, and it is labelled as a
+reading. \sheet{S08} prints the two words as the source does and states no general rule on which flank has the larger angle.
+Nothing waits on it: the two angles are inputs and no acceptance test uses them (RULINGS round 9, \S196(b)).
+\end{conflict}
+
+\section{Assembly settings}
+\label{sec:fdsettings}
+
+Each bevel gear has its own mounting distance, which the maker usually marks on the part, because the distance is found by
+running the set and recording the position that gives the right contact. Marsh sets out the variables the fitter controls:
+mounting distance, backlash and contact pattern \src{Marsh 2013}{pp.60--62}.
+
+\emph{Mounting distance} runs from a locating surface on the back of the gear to the centreline of its mate. Make it too
+short and the teeth bind; too long, and they sit off their common pitch line with too much backlash. The designer starts
+from the pitch-apex-to-crown dimensions and lays out bearings and spacers so that shims can set it. Marsh's rule is that the
+shim range should stay between 1 and 5\,mm: below 1\,mm a shim is a sliver that is hard to make and handle, and a shim over
+5\,mm says the tolerances should be tightened \src{Marsh 2013}{p.62}. The American Axle bulletin shows production practice
+running thinner: maximum 0.050\,in, minimum 0.020\,in on an 8.6 axle, \rc{VIII-26.39} 0.51 to \rc{VIII-26.40} 1.27\,mm
+\src{AAM 2012}{item~1, p.1}. The mounting distances themselves, $t_{B1}$ and $t_{B2}$, have a name in the thesis
+but no formula \src{Ayrancilar 2023}{Table~1.2.3, p.10}. \sheet{S08} therefore treats them as optional inputs, reports the
+apex positions it computes as the reference, and shows NOT\_RUN when they are not entered.
+
+\emph{Backlash} on a new set is \pend{S08}{0.076} to \pend{S08}{0.127\,mm} with a default of \pend{S08}{0.10\,mm}, from the
+same bulletin's 0.003 to 0.005 and its 0.004 setting \srcs{\one{AAM 2012}{items 3 and 7, p.1}; \calib{S08}{CAL_S08_backlash}}.
+The bulletin gives no unit, and inches are read from its shim values. Its scope is AAM truck and SUV axles, and that is the
+only held datum.
+
+\emph{Contact pattern} is the check on both. The bulletin's rule is short: use backlash to move the pattern heel to toe and
+the pinion shim to move it flank to root; less backlash moves the drive pattern towards the toe and the coast pattern
+towards the heel \src{AAM 2012}{items 8--9, p.1}. Marsh's warning matters more for design. The pattern that counts is the
+one under load, in a housing that has moved: ``Regardless of how it looked at assembly, it is how it runs that matters
+most'' \src{Marsh 2013}{p.62}. Under load the contact moves towards the heel and spreads along the tooth, and an ideal
+unloaded pattern sits towards the toe so that it ends up filling the face without edge contact
+\src{Stadtfeld 2016}{p.58}.
+
+\emph{Bearing preload} on the same axles is 15--30\,in\,lb of rolling torque on new pinion bearings, \rc{VIII-26.41}
+1.7--\rc{VIII-26.42} 3.4\,N\,m, and the side bearings add a further 5--10\,in\,lb, \rc{VIII-26.43} 0.6--\rc{VIII-26.44}
+1.1\,N\,m, to the torque to turn \src{AAM 2012}{items 10--11, pp.1--2}. \sheet{S07} sets the targets for a new design, and
+\sheet{S23} carries the shim and backlash stacks (Chapter~\ref{ch:housings}).
+
+\section{Efficiency and oil}
+\label{sec:fdoil}
+
+Sliding under load needs an oil that can survive it. ``The correct high-pressure hypoid oil is mandatory for hypoid
+gears'' \src{Stadtfeld 2011}{p.71}, even at low speed; a sump is recommended, with the oil covering the face width of the
+lowest teeth, because excess oil foams and wastes energy \src{Stadtfeld 2011}{p.72}. The same source gives the usual
+material state, carburised to 60\,HRC on the surface with a 36\,HRC core, and advises a pinion harder than its gear, for
+example 62 against 59\,HRC, for the pinion's higher cycle count and to lower the risk of scoring
+\src{Stadtfeld 2011}{p.71}. \sheet{S20} carries the class selection: GL-5 for hypoid axles, with a limited-slip additive when
+a clutch LSD shares the sump. The additive package is one more reason an axle's oil cannot simply be shared with a
+synchronised gearbox: \sheet{S20} flags GL-5 on brass synchronisers.
+
+Lowering axle loss is a matter of the whole unit. ZF lists the variables as seals, bearings, lubricant and gear meshing, and
+reports a passenger rear axle moved from tapered rollers and part cast-iron housing to low-friction angular ball bearings,
+aluminium housing, optimised oil and level, and welded crown wheels: 7\,kg lighter and 1--1.5\,\% lower fuel consumption
+\src{Joachim 2012}{p.65}.
+
+\begin{conflict}{how efficient is a hypoid axle, and when does it need hypoid oil?}
+\emph{Efficiency.} ZF's authors put hypoid axles at 90--93\,\%, depending on offset \src{Joachim 2012}{p.65}. Stadtfeld, in
+a whole-driveline budget, uses 97.5\,\% for a rear axle and 96\,\% for the axles of a four-wheel-drive layout
+\src{Stadtfeld 2020a}{pdf p.6}, and a figure showing a hypoid unit's efficiency peak at medium to high speed and torque
+\src{Stadtfeld 2020a}{Fig.~1}. Through a 100\,kW axle the difference is \rc{VIII-26.45} 10 or \rc{VIII-26.46} 7\,kW against
+\rc{VIII-26.47} 2.5\,kW of heat. The figures may describe different operating points, since efficiency varies strongly
+over the map, and neither source states one. Do not put a single number in a thermal budget: \sheet{S19} needs the map.
+
+\emph{Offset and efficiency.} Stadtfeld also claims better efficiency than a spiral bevel at the optimum offset
+\srcs{\one{Stadtfeld 2016}{p.56}; \one{Stadtfeld 2011}{p.71}}, where ZF attributes the hypoid's lower efficiency to its
+relative sliding \src{Joachim 2012}{p.59}. Neither prints a test that isolates offset.
+
+\emph{Oil threshold.} \sheet{S08} v0.1.2 required GL-5 for offsets above 20\,mm, with no source, and that line has gone. Step 5 now
+flags $E > 0.05\, d_{e2}$, Stadtfeld's threshold of 5\,\% of ring-gear diameter \src{Stadtfeld 2016}{p.56}, \rc{VIII-26.49} 10\,mm on a
+200\,mm gear, as ``hypoid oil with additives required'', and the oil class comes from \sheet{S20} step 5. Between zero and that
+offset the flag reads INFO, because his 2011 paper has no threshold: ``The correct high-pressure hypoid oil is mandatory for hypoid
+gears'' \src{Stadtfeld 2011}{p.71}. The two do not conflict, since the 2016 paper does not say a smaller offset can do without it
+(RULINGS round 9, \S196(c)).
+\end{conflict}
+
+\section{What the sheet does not yet cover}
+\label{sec:fdopen}
+
+Three gaps remain, and each will cost a design office calibration effort. The rating has no held standard behind it, so the
+marks in Table~\ref{tab:fdcal} hold until a rig or a licensed copy fills them. The benchmark checks on the B1 rear axle, its
+ring size, tooth counts and LSD, are NOT\_RUN because pack B1 holds none of them; the checks that run are G31.75 and the LSD
+torque-bias pair of Chapter~\ref{ch:differential}. And the axle's whine belongs to \sheet{S21} through the hypoid mesh orders
+\sheet{S08} passes on, with little axle-specific open literature to check it against; the measured work is at gear level
+\srcs{\one{Masseth and Kolivand 2008}{}; \one{Gosselin 2020}{}}. Before signing off a final drive, confirm which of these
+marks your programme has replaced.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Offset is the first decision. Stadtfeld's optimum is 10--15\,\% of ring-gear diameter; above 5\,\% the pair needs hypoid oil, and above 20\,\% it loses efficiency and runs hot.
+\item \sheq{S08.1b} sizes the ring gear on the virtual pair, and diameter goes as the cube root of torque. With offset $u_v$ is not $u^2$ (5.76 against 14.27 on the G31.75 set), so the sizing has to iterate with the geometry.
+\item $\delta_2$ is a design input because the cutter-radius condition of ISO 23509 is not held. The G31.75 table closes to 0.001\,\% and is the sheet's geometry check.
+\item In drive the pinion thrust must push out of mesh, and on the G31.75 set it exceeds the tangential force; in coast it reverses. \sheq{S08.2} is Stadtfeld's bearing-force set rearranged.
+\item The hypoid rating rests on values with no held source (Table~\ref{tab:fdcal}). Treat its safety factors as screening until those marks are replaced.
+\item Set mounting distance by shim and backlash at 0.076--0.127\,mm on the held AAM data, and judge the contact pattern under load.
+\end{enumerate}

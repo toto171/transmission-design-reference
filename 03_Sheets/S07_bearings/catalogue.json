@@ -1,0 +1,12 @@
+{
+ "6208": {"name": "6208", "kind": "ball", "d": 40, "D": 80, "C": 32500, "C0": 17800, "Cu": 1240, "f0": 14.0, "n_lim": 10000,
+          "source": "L07-054 NTN CAT. 2203/E p. B-26 (deep-groove ball bearings, open type; n_lim oil)"},
+ "32907XU": {"name": "32907XU", "kind": "taper", "d": 35, "D": 55, "C": 30500, "C0": 37500, "Cu": 4600, "e": 0.29, "Y": 2.06, "Y0": 1.13, "n_lim": 9000,
+             "source": "L07-054 NTN CAT. 2203/E tapered roller table (Cr 30.5, C0r 37.5, Cu 4.60 kN, e 0.29, Y2 2.06, Y0 1.13; n_lim oil)"},
+ "32908XU": {"name": "32908XU", "kind": "taper", "d": 40, "D": 62, "C": 36000, "C0": 48000, "Cu": 5850, "e": 0.29, "Y": 2.07, "Y0": 1.14, "n_lim": 7800,
+             "source": "L07-054 NTN CAT. 2203/E tapered roller table (Cr 36.0, C0r 48.0, Cu 5.85 kN, e 0.29, Y2 2.07, Y0 1.14; n_lim oil)"},
+ "NUP312": {"name": "NUP312", "kind": "roller", "d": 60, "D": 130, "C": 137000, "C0": 0, "Cu": 0,
+            "source": "L07-054 NTN ex. 6 (Cr 137 kN; C0, Cu not used in the example)"},
+ "23932EMD1": {"name": "23932EMD1", "kind": "roller", "d": 160, "D": 220, "C": 455000, "C0": 0, "Cu": 0,
+               "source": "L07-054 NTN ex. 5 (Cr 455 kN; spherical roller, X 0.67, Y2 5.81 for Fa/Fr > 0.17)"}
+}

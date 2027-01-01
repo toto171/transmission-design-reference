@@ -1,0 +1,276 @@
+{
+ "sheet": "S24",
+ "runs": [
+  {
+   "benchmark": "B1/B2",
+   "application": "SPEC §7(c) B1/B2-class gear card (m_n 2–2.5, 20MnCr5 class), plausibility",
+   "inputs": {
+    "m_n": {
+     "value": [
+      2.0,
+      2.5
+     ],
+     "unit": "mm",
+     "source": "SPEC §7(c)",
+     "confidence": "—"
+    }
+   },
+   "checks": [
+    {
+     "name": "card CHD band at m_n 2: 0.300–0.600 mm vs §7(c) 0.4–0.7 mm",
+     "ours": 0.3,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "CHD_max 0.600 mm; the spec's 0.4–0.7 mm is not what S24.1 gives at either end (BACKLOG)"
+    },
+    {
+     "name": "card CHD band at m_n 2.5: 0.375–0.750 mm vs §7(c) 0.4–0.7 mm",
+     "ours": 0.375,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "CHD_max 0.750 mm; the spec's 0.4–0.7 mm is not what S24.1 gives at either end (BACKLOG)"
+    },
+    {
+     "name": "consistency with public teardown/metallurgy literature (B1/B2)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: B1/B2 packs carry no material data and no teardown metallurgy is held"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "plausibility only (SPEC §7(c))",
+   "sheet": "S24",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "hand check",
+   "application": "SPEC §3/§6 Harris k(T) printed points (CAL_S24_k_carb)",
+   "inputs": {
+    "T_C": {
+     "value": [
+      925.0,
+      899.0,
+      870.0
+     ],
+     "unit": "°C",
+     "source": "SPEC §3, §6",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "k(T) at 925 °C",
+     "ours": 0.6355975080075692,
+     "public": 0.635,
+     "deviation": 0.0009,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "k(T) = 0.635 exp[−9,000 (1/T − 1/1198)], T = T_C + 273.15 K"
+    },
+    {
+     "name": "k(T) at 899 °C",
+     "ours": 0.5380479508584393,
+     "public": 0.54,
+     "deviation": -0.0036,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "k(T) = 0.635 exp[−9,000 (1/T − 1/1198)], T = T_C + 273.15 K"
+    },
+    {
+     "name": "k(T) at 870 °C",
+     "ours": 0.4428199786788289,
+     "public": 0.443,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "k(T) = 0.635 exp[−9,000 (1/T − 1/1198)], T = T_C + 273.15 K"
+    }
+   ],
+   "status": "PASS",
+   "notes": "T in K = T_C + 273.15; the reference 1198 K is the spec's.",
+   "sheet": "S24",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "material table",
+   "application": "SPEC §7(a) ISO 6336-5 Eh class values (KISSsoft table; the standard)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Eh ML/MQ/ME σ_H,lim, σ_FE vs the KISSsoft manual's held material table (within 1 %)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: L07-014 (KISSsoft 2026 manual v2602, held) prints no ML/MQ/ME stress values — only the ISO 6336-5 hardness conversion σ = A x + B without the A, B table (§ material database) and the Y_T table 15.21; BACKLOG"
+    },
+    {
+     "name": "class table vs the standard's own table (C07-001)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN until C07-001 is held (SPEC §7(a))"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "no held source carries the class values (book ch07 says the same)",
+   "sheet": "S24",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "SPEC §7(b) NASA AISI 9310 test gear (L07-022) against the CHD rule S24.1",
+   "inputs": {
+    "m_n": {
+     "value": 3.175,
+     "unit": "mm",
+     "source": "L07-022 Table IV (8 DP)",
+     "confidence": "Medium-high"
+    },
+    "CHD_held": {
+     "value": 0.97,
+     "unit": "mm",
+     "source": "L07-022 p. 2",
+     "confidence": "Medium-high"
+    },
+    "T_carb": {
+     "value": 1172.0,
+     "unit": "K",
+     "source": "L07-022 Table III",
+     "confidence": "Medium-high"
+    },
+    "t_carb": {
+     "value": 8.0,
+     "unit": "h",
+     "source": "L07-022 Table III",
+     "confidence": "Medium-high"
+    },
+    "S_max": {
+     "value": 1710.0,
+     "unit": "MPa",
+     "source": "L07-022 p. 4",
+     "confidence": "Medium-high"
+    },
+    "R": {
+     "value": 7.62,
+     "unit": "mm",
+     "source": "L07-022 appendix",
+     "confidence": "Medium-high"
+    },
+    "E": {
+     "value": 207000.0,
+     "unit": "MPa",
+     "source": "L07-022 appendix",
+     "confidence": "Medium-high"
+    },
+    "nu": {
+     "value": 0.3,
+     "unit": "–",
+     "source": "L07-022 appendix",
+     "confidence": "Medium-high"
+    },
+    "CHD_min/max (SPEC)": {
+     "value": [
+      0.76,
+      1.0
+     ],
+     "unit": "mm",
+     "source": "SPEC §7(b)",
+     "confidence": "Medium-high"
+    }
+   },
+   "checks": [
+    {
+     "name": "NASA m_n 3.175: 0.15 m_n vs §7(b) 0.48",
+     "ours": 0.47624999999999995,
+     "public": 0.48,
+     "deviation": -0.0078,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "SPEC §7(b) printed band (rounded)"
+    },
+    {
+     "name": "NASA m_n 3.175: 0.3 m_n vs §7(b) 0.95",
+     "ours": 0.9524999999999999,
+     "public": 0.95,
+     "deviation": 0.0026,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "SPEC §7(b) printed band (rounded)"
+    },
+    {
+     "name": "§7(b) specification minimum 0.76 mm inside the rule band",
+     "ours": 0.76,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.47624999999999995, 0.9524999999999999]",
+     "status": "PASS",
+     "note": "SPEC §7(b): 'CHD 0.76–1.0 mm' — not found in the held collection-07 reports (L07-022 prints 0.97 mm, L07-019 1 mm effective; 0.762 cm is Table IV's whole depth); BACKLOG"
+    },
+    {
+     "name": "§7(b) specification maximum 1.0 mm vs 0.3 m_n",
+     "ours": 1.0,
+     "public": 0.9524999999999999,
+     "deviation": 0.0499,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "SPEC §7(b): exceeds 0.3 m_n by 5 %: INFO, a drawing tolerance, not a design target"
+    },
+    {
+     "name": "held CHD 0.97 mm (L07-022 p. 2) vs 0.3 m_n",
+     "ours": 0.97,
+     "public": 0.9524999999999999,
+     "deviation": 0.0184,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "2 % over the band (ERRATA 2026-11-01); the report does not say 550 HV or 50 HRC"
+    },
+    {
+     "name": "y_τmax = 0.78 b_H vs printed 178 µm (L07-022 p. 7)",
+     "ours": 0.17872146782608697,
+     "public": 0.178,
+     "deviation": 0.0041,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "b_H = 0.2291 mm from the printed S_max 1.71 GPa, R 7.62 mm, E 207 GPa, ν 0.30 (appendix); no tolerance in §7"
+    },
+    {
+     "name": "Hertz minimum 2.1 y_τmax (MQ/ME)",
+     "ours": 0.3753150824347827,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "0.375 mm < 0.15 m_n 0.476 mm: the 0.15 m_n bound governs"
+    },
+    {
+     "name": "f_eff implied by the held cycle: 0.97/(k(1172 K) √8)",
+     "ours": 0.638017428267539,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.5, 0.7]",
+     "status": "INFO",
+     "note": "CAL_S24_f_eff basis ≈ 0.63, band 0.5–0.7 (SPEC §6); default 0.6 not changed"
+    }
+   ],
+   "status": "PASS",
+   "notes": "PASS on the spec's rows; the 0.76–1.0 mm specification range is the spec's and its held source is unresolved (BACKLOG).",
+   "sheet": "S24",
+   "sheet_version": "0.1.0",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

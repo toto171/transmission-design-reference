@@ -1,0 +1,1240 @@
+% Chapter 2 -- Friction, film and traction
+% Rebuilt from Revision A Part I chapter 2. Changes: CHANGES_PartI.md.
+\chapter{Friction, film and traction}
+\label{ch:friction}
+
+Chapter~\ref{ch:purpose} treated the transmission as a ratio changer and asked what ratios it should have.
+That is the easy half. The hard half is that every one of those ratios has to be made out of surfaces that
+touch, and touching surfaces are where transmissions actually fail, waste energy and make noise.
+
+This chapter is about a single question asked eight different ways: when two loaded steel surfaces slide
+or roll past each other with oil between them, what is the force that resists the motion, and what sets
+it? The answer is not one number. It depends on the film that separates the surfaces, on whether that film
+exists at all, on how the oil behaves when you squeeze it to two gigapascals, and on how fast the surfaces
+are shearing past one another. Get the film right and a gear mesh loses under half a per cent of the power
+it carries (the first mesh of the loss budget in \S\ref{sec:losses} loses 0.44\,\%). Get it wrong and the
+same mesh micropits.
+
+The material here is the most mathematically dense in the book, and it is also the most reusable. The
+torque converter's lock-up clutch, the DCT's wet plates, the CVT's belt--pulley contact, the toroidal
+drive's traction patch and the AWD coupling's plate pack are all the same physics evaluated at different
+points on the same map. If you understand this chapter, the architectures of Parts~IV to IX stop being
+separate subjects. The lubrication sheet \sheet{S20} implements the film and viscosity results; the loss
+sheet \sheet{S18} uses the friction results.
+
+\emph{Notation in this chapter.} $\alpha$ is the pressure--viscosity coefficient, its meaning throughout
+tribology; the notation table writes it $\alpha_p$, because elsewhere in the book $\alpha$ is also a cone
+angle and a pressure angle. The EHL groups $U$, $G$ and $W$ keep their bare letters here as they do inside
+\sheet{S20}; $G$ is the shear modulus elsewhere. $\gamma$ is the limiting-shear-stress pressure
+coefficient.
+
+\section{A transmission is a box of contacts}
+
+Open any transmission and count the places where power crosses from one piece of metal to another.
+Table~\ref{tab:contacts} lists them for a generic modern automatic. What is striking is not the variety of
+hardware but the variety of intent. In some of these contacts the designer wants friction to be as small as
+physically possible; in others the contact exists precisely because it makes friction, and the design
+problem is to make more of it, repeatably, for the life of the part.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The load-carrying contacts in a modern automatic transmission, the order of their contact
+pressure, the regime each runs in and the friction the designer wants. Friction values are the
+calibration defaults of the sheets that size each element, or measurements cited in this chapter.}
+\label{tab:contacts}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Contact & Conformity, pressure & Regime & Friction wanted\\
+\midrule
+Gear tooth flank & counterformal, GPa (2.3\,GPa in \S\ref{sec:hertz}) & EHL to mixed & as low as possible; 0.014--0.022 on twin discs (Table~\ref{tab:superfinish})\\
+Rolling-element bearing & counterformal, GPa & EHL & as low as possible\\
+Journal bearing / bush & conformal, MPa & hydrodynamic & as low as possible\\
+Slipping wet clutch & conformal, MPa & boundary & high and stable: paper 0.10--0.14, carbon 0.09--0.12 \calib{S12}{CAL_S12_mu_d}\\
+Synchroniser cone & conformal, MPa & boundary & high and self-releasing: $\mu_c$ 0.08--0.13 by lining (\sheet{S09} input table; defaults \calib{S09}{CAL_S09_mu_c})\\
+Push-belt / chain variator & counterformal, GPa & mixed & high: $\mu_{\mathrm{eff}}$ 0.08--0.11 \calib{S16}{CAL_S16_mu_eff}, set by the additives at the metal contact\\
+Toroidal traction disc & counterformal, GPa & full-film EHL & high, capped near $\gamma$ (\S\ref{sec:traction}); no metal contact\\
+Torque converter & fluid only & -- & no solid contact at all\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:contactmap} plots the same information as a map. The horizontal axis is contact pressure
+over four decades; the vertical axis is the traction coefficient the designer wants. The map splits cleanly
+into a lower band, power-transmitting elements where friction is pure loss, and an upper band,
+torque-transmitting elements where friction is the mechanism.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-1_p024.pdf}{0.85}
+\caption{The contacts of a transmission, mapped by pressure and by the traction coefficient the designer
+wants. The same sump has to serve both bands. Positions are Revision A's and are schematic; the point is
+the large gap in required friction at the same order of contact pressure between a gear mesh and a
+variator. Figure carried from Revision A; to be redrawn from the values in Table~\ref{tab:contacts}.}
+\label{fig:contactmap}
+\end{figure}
+
+Look at the right-hand edge of that map. A gear tooth and a push-belt element are both counterformal
+hardened-steel contacts at gigapascal pressure, flooded with oil. The gear designer wants friction of about
+0.014 to 0.022 and the belt designer wants 0.08 to 0.11. They get there by different physics. The gear runs
+on a film that keeps the surfaces mostly apart (\S\ref{sec:ehl}); the belt element runs in the mixed regime,
+where steel touches steel and the friction comes from the additive film on the metal
+(\S\ref{sec:boundary}). The toroidal traction drive is a third case: a full film, and friction set by the
+shear strength of the film itself (\S\ref{sec:traction}). Which regime a contact runs in is the first
+question to ask of it, and most of this chapter is about answering it.
+
+\begin{keyidea}{Why there are several transmission fluids}
+Automatic transmission fluid, dual-clutch fluid and CVT fluid are different products because they are
+being asked opposite questions. ATF and DCTF must make a wet clutch grip and let gears and bearings run
+free. Belt and chain CVT fluid must make steel elements grip steel pulleys in the mixed regime, which is
+exactly what a gear oil is formulated to prevent; its additive package does that at the metal surface
+\std. A toroidal traction fluid has the other job, transmitting force through a full film, so it is
+engineered for a high pressure--viscosity coefficient ($\alpha \approx 3.12 \times 10^{-8}\unit{m^2/N}$ at
+38\,\textdegree C) where a low-traction gear oil wants a low one ($\alpha \approx 1.28 \times
+10^{-8}\unit{m^2/N}$ for an advanced ester) \src{Hamrock RP-1255}{Table~4-10}. Putting the wrong fluid in a
+CVT is not a warranty technicality: the clamping force is calibrated to the fluid's friction
+\calib{S16}{CAL_S16_mu_eff}, and a fluid with less of it lets the belt slip.
+\end{keyidea}
+
+\section{The lubricant under pressure}
+
+Everything downstream depends on one fact that is easy to state and hard to believe the first time you see
+the numbers: mineral oil at 1\,GPa is not a liquid. Its viscosity has risen by six orders of magnitude and it
+behaves, on the timescale of a passage through a gear contact, like a glassy solid. The film survives the
+contact not because it is thick but because it does not have time to be squeezed out, and because it turns
+to glass while being squeezed.
+
+\subsection{Barus: the exponential law}
+
+The oldest and simplest description is the Barus relation \src{Hamrock RP-1255}{eq.~(4-8)}:
+\begin{equation}
+\eta = \eta_0\, e^{\alpha p} \quad\Longleftrightarrow\quad \ln\frac{\eta}{\eta_0} = \alpha p
+\label{eq:barus}
+\end{equation}
+where $\eta_0$ is the viscosity at atmospheric pressure and the working temperature, $p$ is the gauge
+pressure in the contact and $\alpha$ is the pressure--viscosity coefficient, with units of m$^2$/N (that is,
+reciprocal pressure). For the mineral oil of Hamrock's gear example, $\alpha = 2.2 \times 10^{-8}\unit{m^2/N}$
+\src{Hamrock RP-1255}{\S25.1}, so $\alpha p = 22$ at 1\,GPa and
+$\eta/\eta_0 = e^{22} = 3.6 \times 10^9\,\rc{I-2.02}$.
+
+Barus is beautifully convenient. It is the only law for which the Reynolds equation can be integrated in
+closed form, which is why it is embedded in every classical film-thickness formula. It is also badly wrong
+at high pressure: it over-predicts.
+
+\subsection{Roelands: what actually happens}
+
+The Roelands relation fits real high-pressure viscometry much better \src{Hamrock RP-1255}{eqs.~(4-9) to
+(4-12)}:
+\begin{equation}
+\eta = \eta_0 \left(\frac{\eta_\infty}{\eta_0}\right)^{1-(1+p/c_p)^{Z_1}}
+\label{eq:roelands}
+\end{equation}
+where the two constants are universal for mineral oils,
+\begin{equation}
+\eta_\infty = 6.31 \times 10^{-5}\unit{Pa\,s}, \qquad c_p = 1.96 \times 10^{8}\unit{Pa},
+\end{equation}
+and the dimensionless Roelands pressure--viscosity index $Z_1$ is tied back to the Barus $\alpha$ so that
+the two laws agree at low pressure:
+\begin{equation}
+Z_1 = \frac{\alpha}{5.1 \times 10^{-9}\,(\ln \eta_0 + 9.67)}
+\label{eq:z1}
+\end{equation}
+with $\eta_0$ in Pa\,s. For real lubricants $Z_1$ falls between about 0.42 and 1.27; a value outside that
+band means either $\alpha$ or $\eta_0$ has been entered in the wrong units, and it is worth checking every
+time.
+
+Temperature enters through a companion form \src{Hamrock RP-1255}{eq.~(4-13)}, in which viscosity falls
+with temperature by a power law in $(T - 138)$. Sheet \sheet{S20} uses the Walther relation instead,
+$\log_{10}\log_{10}(\nu + 0.7) = A - B \log_{10} T_K$ \sheq{S20.1}, because lubricant data sheets give the
+two kinematic viscosities it needs. How far a temperature rise thins the oil depends on the oil and on
+where you start. Take the ISO VG\,68 gear oil M-068-EP of the NREL study, 68.2\,mm$^2$/s at
+40\,\textdegree C and 8.5\,mm$^2$/s at 100\,\textdegree C \src{NREL 2020 micropitting study}{slide 23}.
+Walther gives a viscosity fall by a factor of 4.7 from 40\,\textdegree C to 80\,\textdegree C and 2.6 from
+80\,\textdegree C to 120\,\textdegree C \rc{I-2.06b}. Through the speed--viscosity exponent of
+\S\ref{sec:exponents} alone, those cut the EHL film by 65\,\% and 48\,\% \rc{I-2.06c}, and by more once
+$\alpha$'s own fall with temperature is counted. A heavier oil falls further over the same rise.
+
+\subsection{How much do they differ?}
+
+Table~\ref{tab:barus} evaluates both laws for the same oil, $\eta_0 = 0.075\unit{Pa\,s}$,
+$\alpha = 2.2 \times 10^{-8}\unit{m^2/N}$, hence $Z_1 = 0.6093\,\rc{I-2.03}$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Barus versus Roelands for the same mineral oil ($\eta_0 = 0.075\unit{Pa\,s}$,
+$\alpha = 2.2 \times 10^{-8}\unit{m^2/N}$, $Z_1 = 0.6093$). The two agree to within a factor of two only
+below about 0.2\,GPa, which is to say nowhere inside a gear contact. Values recomputed for Revision~B by the \sheet{S20} viscosity forms, rows I-T2.2-0.2 to I-T2.2-2x.}
+\label{tab:barus}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Pressure & Barus $\eta/\eta_0$ & Roelands $\eta/\eta_0$ & ratio\\
+\midrule
+0.2\,GPa & 81.45 & 44.17 & 1.8\\
+0.5\,GPa & $5.987 \times 10^{4}$ & $3.806 \times 10^{3}$ & 15.7\\
+1.0\,GPa & $3.585 \times 10^{9}$ & $1.519 \times 10^{6}$ & 2361\\
+2.0\,GPa & $1.285 \times 10^{19}$ & $2.134 \times 10^{10}$ & $6.0 \times 10^{8}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In absolute terms, at 1\,GPa Barus gives $\eta = 2.689 \times 10^{8}\unit{Pa\,s}\,\rc{I-2.04}$ and Roelands
+gives $\eta = 1.139 \times 10^{5}\unit{Pa\,s}\,\rc{I-2.05}$. The two laws disagree by more than three
+orders of magnitude, and both say the oil in the contact is closer to a solid than to the liquid in the
+sump. Figure~\ref{fig:barusroelands} shows the divergence.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-2_p026.pdf}{0.8}
+\caption{Viscosity rise with pressure for the same oil under the two laws. The vertical scale is
+logarithmic: at the 2.3\,GPa Hertzian pressure of the worked gear example in \S\ref{sec:ehl}, Barus
+over-predicts the viscosity by more than ten orders of magnitude ($10^{10.6}$\,\rc{I-2.05b}). Classical
+film-thickness formulas nevertheless use Barus, because the film is set at the inlet, where the pressure
+is low and the two laws still agree. Figure carried from Revision A.}
+\label{fig:barusroelands}
+\end{figure}
+
+That last sentence in the caption is the resolution of an apparent contradiction that trips up most people
+meeting EHL for the first time. If Barus is so wrong, why does every film-thickness formula in the
+literature use it? Because the film thickness is determined in the inlet to the contact, at pressures of
+tens of megapascals, where Barus and Roelands agree to a few per cent. What happens inside the Hertzian
+zone at 2\,GPa determines the traction (\S\ref{sec:traction}), and there you must not use Barus.
+
+\begin{keyidea}{Two different questions, two different pressure ranges}
+Film thickness is an inlet problem: solve it with Barus and low pressures. Traction is a contact-zone
+problem: solve it with Roelands, or better a limiting-shear model, at gigapascal pressures. Using the wrong
+law in the wrong place is the single most common error in first-pass EHL calculations.
+\end{keyidea}
+
+\subsection{Pressure--viscosity coefficients you will actually meet}
+
+Table~\ref{tab:alpha} gives $\alpha$ for representative fluid chemistries at three temperatures. Two
+entries matter for this book. The synthetic hydrocarbon traction fluid has the highest $\alpha$ of any
+non-exotic fluid at 38\,\textdegree C. That is not an accident: it is the entire product specification, and
+it is why a toroidal CVT is possible at all (\partref{VI}). The advanced ester has the lowest, which is what
+you want when the only job is to keep gears apart.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pressure--viscosity coefficient $\alpha$ ($10^{-8}\unit{m^2/N}$) for four fluid families
+\src{Hamrock RP-1255}{Table~4-10}.}
+\label{tab:alpha}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fluid & 38\,\textdegree C & 99\,\textdegree C & 149\,\textdegree C\\
+\midrule
+Superrefined naphthenic mineral oil & 2.51 & 1.54 & 1.27\\
+Synthetic hydrocarbon traction fluid & 3.12 & 1.71 & 0.939\\
+Advanced ester & 1.28 & 0.987 & 0.851\\
+Fluorinated polyether & 4.17 & 3.24 & 3.02\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note how strongly $\alpha$ falls with temperature for the traction fluid, from 3.12 to 0.939, a factor of
+3.3 \rc{I-2.07}, and how weakly it falls for the fluorinated polyether. A toroidal drive therefore loses a
+large fraction of its torque capacity when hot, and its control system has to know the fluid temperature.
+This is a recurring theme: the fluid property that makes an architecture work is usually also the property
+that makes it temperature-sensitive.
+
+Beyond Barus and Roelands there are free-volume and WLF-type models that capture the glass transition
+explicitly and are what a modern lubricant supplier will actually use \std. They matter for traction
+prediction and not for film thickness, and this book does not need them.
+
+\section{The Reynolds equation, and what each of its terms means}
+
+Everything about lubricated contact reduces to one partial differential equation, obtained by taking the
+Navier--Stokes equations and throwing away everything that a thin film makes negligible. The assumptions
+are worth listing, because when a calculation misbehaves it is nearly always because one of them has
+quietly failed:
+\begin{enumerate}
+\item body forces are negligible (no external field acting on the fluid);
+\item pressure does not vary across the film thickness, $\partial p/\partial z = 0$;
+\item no slip at the bounding surfaces;
+\item the flow is laminar;
+\item inertia and surface-tension forces are negligible compared with viscous forces;
+\item the fluid is Newtonian;
+\item shear-rate gradients across the film dominate all other velocity gradients.
+\end{enumerate}
+Assumption~6 is the one that fails inside a gear contact, and \S\ref{sec:traction} is entirely about
+repairing it. Assumption~2 is what makes the whole thing tractable: it collapses a three-dimensional problem
+to two dimensions plus an algebraic profile across the gap.
+
+The general form is \src{Hamrock RP-1255}{eq.~(7-47)}
+\begin{equation}
+\frac{\partial}{\partial x}\left(\frac{\rho h^3}{\eta}\frac{\partial p}{\partial x}\right)
++ \frac{\partial}{\partial y}\left(\frac{\rho h^3}{\eta}\frac{\partial p}{\partial y}\right)
+= 12\, \frac{\partial}{\partial x}\left(\frac{\rho h\,(u_a + u_b)}{2}\right) + 12\, \frac{\partial (\rho h)}{\partial t}
+\label{eq:reynolds}
+\end{equation}
+and when the density and viscosity are constant it simplifies to the form most people recognise
+\src{Hamrock RP-1255}{eq.~(7-48)}:
+\begin{equation}
+\frac{\partial}{\partial x}\left(h^3 \frac{\partial p}{\partial x}\right)
++ \frac{\partial}{\partial y}\left(h^3 \frac{\partial p}{\partial y}\right)
+= 12\,\eta \left(\bar u\, \frac{\partial h}{\partial x} + \frac{\partial h}{\partial t}\right).
+\end{equation}
+
+\subsection{The six ways a film can generate pressure}
+
+The right-hand side of \eqref{eq:reynolds} contains, when fully expanded, six physically distinct
+mechanisms (Table~\ref{tab:mechanisms}). Knowing which one is doing the work in a given contact tells you
+immediately what design change will help.
+
+\begin{keyidea}{Physical wedge and normal squeeze are the two that matter}
+In a transmission, essentially all steady load capacity comes from the physical wedge (convergence times
+entrainment speed) and essentially all transient load capacity comes from normal squeeze. Any design change
+that reduces convergence or entrainment speed (lower ratio, slower shaft, flatter tooth) removes film
+directly. The squeeze term is why a bearing survives momentary zero-speed reversal, and why a wet clutch
+does not weld itself shut at the instant of apply.
+\end{keyidea}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The six pressure-generating mechanisms in the Reynolds equation, and where each dominates in a
+transmission.}
+\label{tab:mechanisms}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}X@{}}
+\toprule
+Mechanism & Term & Where it dominates\\
+\midrule
+Density wedge & $\bar u h\, \partial\rho/\partial x$ & Rarely significant in oil-lubricated steel; matters in gas bearings.\\
+Stretch & $\rho h\, \partial\bar u/\partial x$ & Requires a surface that stretches; negligible in metal machinery.\\
+Physical wedge & $\rho \bar u\, \partial h/\partial x$ & The dominant term in journal bearings, gear inlets, and every EHL
+contact. Converging geometry plus entrainment equals pressure.\\
+Normal squeeze & $\rho\, \partial h/\partial t$ & Dominant during clutch engagement, impact loading, and the approach phase
+of a synchroniser. Provides the load capacity that keeps films alive under reversal, where the physical
+wedge vanishes.\\
+Translation squeeze & $\rho\, \partial h/\partial t$ from surface translation & Matters when a whole surface translates
+relative to the pressure field.\\
+Local expansion & $h\, \partial\rho/\partial t$ & Thermal transients; relevant in a clutch that has just absorbed a large
+energy pulse.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The contact itself: Hertz}
+\label{sec:hertz}
+
+Before you can ask how thick the oil film is, you have to know how big the contact is and how hard it is
+being squeezed. For counterformal contacts (gear teeth, rolling elements, belt elements, traction discs)
+that is a Hertzian elasticity problem.
+
+Two geometric and one material quantity do all the work. The effective radius in the rolling direction
+combines the two bodies in series,
+\begin{equation}
+\frac{1}{R_x} = \frac{1}{r_{ax}} + \frac{1}{r_{bx}},
+\label{eq:rx}
+\end{equation}
+the effective modulus combines the two elasticities,
+\begin{equation}
+E' = \frac{2}{\dfrac{1-\nu_a^2}{E_a} + \dfrac{1-\nu_b^2}{E_b}},
+\label{eq:eprime}
+\end{equation}
+and the ellipticity parameter $k = a/b$ describes whether the contact patch is a circle ($k = 1$), a long
+ellipse, or effectively a line ($k \to \infty$). For steel on steel with $E = 207$\,GPa and $\nu = 0.3$,
+\eqref{eq:eprime} gives $E' = 2.2747 \times 10^{11}\unit{Pa}\,\rc{I-2.08}$, a number worth memorising, because
+it appears in every EHL calculation you will ever do on a transmission.
+
+For a line contact of length $\ell$ carrying total load $w_z$, define the load per unit length
+$w' = w_z/\ell$. Then the half-width of the contact strip and the maximum (Hertzian) pressure are
+\src{Hamrock RP-1255}{eq.~(19-37) and \S19.5}
+\begin{equation}
+b = \sqrt{\frac{8\, w' R_x}{\pi E'}}, \qquad p_H = \frac{2 w'}{\pi b}.
+\label{eq:hertzline}
+\end{equation}
+The half-width is written $b$ here, not $a$ as in Revision~A, because it lies in the rolling direction and
+the film-thickness literature reserves $b$ for that semi-axis; \S\ref{sec:starvation} depends on the
+distinction.
+
+\begin{workedexample}{Hertzian contact of a spur gear pair at the pitch point (\sheet{S20})}
+Take the involute spur pair used throughout this chapter \src{Hamrock RP-1255}{\S25.1}: pitch radii 50\,mm
+and 75\,mm, pressure angle $20^\circ$, face width $\ell = 15$\,mm, normal load $w_z = 22\,500$\,N, steel on
+steel.
+
+At the pitch point the radii of the equivalent cylinders are the radii of curvature of the involutes,
+$r = R \sin 20^\circ$:
+$r_{ax} = 0.050 \sin 20^\circ = 0.017\,10\unit{m}\,\rc{I-2.09}$,
+$r_{bx} = 0.075 \sin 20^\circ = 0.025\,65\unit{m}\,\rc{I-2.10}$.
+From \eqref{eq:rx}, $R_x = 0.010\,261\unit{m}\,\rc{I-2.11}$. The load per unit length is
+$w' = 22\,500/0.015 = 1.5 \times 10^{6}\unit{N/m}$. Then
+\[
+b = \sqrt{\frac{8 \times 1.5 \times 10^{6} \times 0.010\,261}{\pi \times 2.2747 \times 10^{11}}}
+= 0.4151\unit{mm}\,\rc{I-2.12},
+\]
+\[
+p_H = \frac{2 \times 1.5 \times 10^{6}}{\pi \times 4.151 \times 10^{-4}} = 2.301\unit{GPa}\,\rc{I-2.13}.
+\]
+Keep those two numbers. The contact strip is 0.83\,mm wide and the film in it, as we are about to compute,
+is 0.93\,\textmu m thick: the strip is some 900 times wider than the film is thick \rc{I-2.13b}, which is
+why the thin-film assumptions behind the Reynolds equation survive even at two and a third gigapascals.
+\end{workedexample}
+
+The 2.3\,GPa is also worth pausing on. It is above the stress at which the same hardened steel would yield in
+simple tension \std. It does not cause gross yielding because the material under a Hertzian contact is in triaxial
+compression, and the deviatoric stress, the part that actually drives yield, peaks well below the surface at
+a value the material can survive. That subsurface maximum is where classical rolling-contact fatigue
+initiates, and it is the reason bearing and gear life models are built around subsurface shear stress
+rather than surface pressure (\partref{II}).
+
+\section{Elastohydrodynamic film thickness}
+\label{sec:ehl}
+
+Now the central result. Two counterformal surfaces, elastically deforming, with a lubricant whose viscosity
+rises exponentially with pressure, running past each other at some entrainment speed: how thick is the
+film?
+
+The answer, obtained by Hamrock and Dowson from several hundred numerical solutions of the coupled
+Reynolds and elasticity equations and then curve-fitted, is expressed in four dimensionless groups
+\src{Hamrock RP-1255}{eqs.~(22-10) to (22-15), (19-29)}:
+\begin{align}
+\text{film:}\quad H &= \frac{h}{R_x} \\
+\text{speed:}\quad U &= \frac{\eta_0\, \bar u}{E' R_x} \\
+\text{load:}\quad W &= \frac{w_z}{E' R_x^2}\ \text{(elliptical)}, \qquad W' = \frac{w'_z}{E' R_x}\ \text{(rectangular)} \\
+\text{materials:}\quad G &= \alpha E'
+\end{align}
+with $\bar u = (u_a + u_b)/2$ the mean surface (entrainment) velocity. Note that $G$ contains the two
+properties you can change by specification, the lubricant's $\alpha$ and the material's stiffness, while
+$U$ contains the one you can change by gearing.
+
+The three fits used in this book are
+\begin{align}
+\text{elliptical, minimum:}\quad H_{e,\min} &= 3.63\, U^{0.68} G^{0.49} W^{-0.073} \bigl(1 - e^{-0.68k}\bigr) \sheq{S20.2} \label{eq:hemin}\\
+\text{elliptical, central:}\quad H_{e,c} &= 2.69\, U^{0.67} G^{0.53} W^{-0.067} \bigl(1 - 0.61\, e^{-0.73k}\bigr) \label{eq:hec}\\
+\text{rectangular, minimum:}\quad H_{\min} &= 1.714\, (W')^{-0.128} U^{0.694} G^{0.568} \label{eq:hrect}
+\end{align}
+where $k$ is the ellipticity parameter; for a long, essentially line contact $k \gg 1$ and the exponential
+corrections in \eqref{eq:hemin}--\eqref{eq:hec} go to their limits.
+
+\subsection{Read the exponents before you read anything else}
+\label{sec:exponents}
+
+The exponents in \eqref{eq:hemin} are the most useful three numbers in tribology, because they tell you
+what to change when the film is too thin.
+
+\begin{keyidea}{Film thickness is an inlet phenomenon}
+Double the entrainment speed and the film grows by 60\,\% ($2^{0.68} = 1.602$).
+Double the load and the film shrinks by 4.9\,\% ($2^{-0.073} = 0.951$).
+Double the pressure--viscosity coefficient and the film grows by 40\,\% ($2^{0.49} = 1.404$).
+
+Load barely matters. This is counter-intuitive and it is the single most important qualitative fact in EHL:
+increasing the load enlarges the contact almost as fast as it increases the pressure, so the inlet geometry,
+which is what sets the film, hardly changes. If a gear set is film-starved, the fixes in order of leverage
+are: run it faster, change the oil, and only then reduce the load.
+\end{keyidea}
+
+The rectangular formula \eqref{eq:hrect} carries the same message with slightly stronger exponents:
+$2^{0.694} = 1.618$ for speed and $2^{-0.128} = 0.915$ for load.
+
+\subsection{A gear mesh, end to end}
+
+\begin{workedexample}{Minimum film thickness in the spur pair of \S\ref{sec:hertz} (\sheet{S20})}
+Same geometry: $R_x = 0.010\,261$\,m, $E' = 2.2747 \times 10^{11}$\,Pa, $w_z = 22\,500$\,N over
+$\ell = 15$\,mm, $\eta_0 = 0.075\unit{Pa\,s}$, $\alpha = 2.2 \times 10^{-8}\unit{m^2/N}$. The larger wheel
+turns at $\omega_b = 210$\,rad/s (2005\,rpm), so the pinion turns at
+$\omega_a = 210 \times (75/50) = 315$\,rad/s (3008\,rpm).
+
+\textbf{Surface speeds.} At the pitch point,
+$u_a = \omega_a r_{ax} = 315 \times 0.017\,101 = 5.3868\unit{m/s}\,\rc{I-2.14}$ and
+$u_b = \omega_b r_{bx} = 210 \times 0.025\,652 = 5.3868$\,m/s. They are equal. The pitch point is the one
+place on the tooth flank where the contact is in pure rolling; everywhere else there is sliding, and the
+sliding fraction grows towards the tips and roots. Here $\bar u = 5.3868$\,m/s and the slide--roll ratio
+is zero.
+
+\textbf{Dimensionless groups.}
+$U = 1.7310 \times 10^{-10}\,\rc{I-2.15}$, $G = 5004.3\,\rc{I-2.16}$, $W = 9.3953 \times 10^{-4}\,\rc{I-2.17}$,
+$W' = 6.4268 \times 10^{-4}\,\rc{I-2.18}$.
+
+\textbf{Films.} Substituting into \eqref{eq:hemin}, \eqref{eq:hec} and \eqref{eq:hrect} with $k \gg 1$:
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Formula & & $H$ & $h$\\
+\midrule
+elliptical, minimum & \eqref{eq:hemin} & $9.0283 \times 10^{-5}$ & 0.9264\unit{\mu m}\,\rc{I-2.20a}\\
+elliptical, central & \eqref{eq:hec} & $1.1295 \times 10^{-4}$ & 1.1589\unit{\mu m}\,\rc{I-2.20b}\\
+rectangular, minimum & \eqref{eq:hrect} & $9.3152 \times 10^{-5}$ & 0.9558\unit{\mu m}\,\rc{I-2.20c}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Film parameter.} With a ground finish of $R_q = 0.3$\,\textmu m on both flanks, the composite
+roughness is $\sqrt{0.3^2 + 0.3^2} = 0.4243$\,\textmu m, so $\Lambda = 0.9264/0.4243 = 2.18\,\rc{I-2.22}$
+(elliptical) and $0.9558/0.4243 = 2.25\,\rc{I-2.23}$ (rectangular).
+
+Both put this mesh in the partial or mixed regime: the asperities are touching. Section~\ref{sec:filmlife}
+explains why $\Lambda \approx 2$ is a much better place to be than $\Lambda \approx 1$, and why the difference
+between those two is worth an order of magnitude in life.
+\end{workedexample}
+
+\begin{erratum}{NASA RP-1255 eq.~(21-59): the constant is 1.714, not 1.174}
+This is a transposition, and it survives into two worked examples in the same document, so it is worth
+stating in full.
+
+Equation~(21-59) is printed as $H_{\min} = 1.714\,(W')^{-0.128} U^{0.694} G^{0.568}$ at four separate places
+in RP-1255. In the gear example of \S25.1 it is substituted as 1.174, giving $h_{\min} = 0.655$\,\textmu m
+and $\Lambda = 1.54$. With the correct 1.714 the answers are $h_{\min} = 0.956$\,\textmu m and $\Lambda = 2.25$,
+a 46\,\% error in film and in $\Lambda$ \rc{I-2.26}.
+
+Two conclusions in the source text depend on the wrong number:
+\begin{itemize}
+\item The narrative claim that ``the rectangular conjunction formulation is less than that for elliptical
+conjunctions'' reverses: correctly computed, 0.956\,\textmu m is greater than the elliptical 0.926\,\textmu m.
+\item The closing recommendation that ``considerable improvement in gear life could be anticipated if
+$\Lambda$ could be increased to about 3'' is weakened, because at $\Lambda = 2.25$ the pair already sits above
+the $\lambda \approx 2$ threshold at which the experimental life data of \S\ref{sec:filmlife} shows its 8 to
+10 times step.
+\end{itemize}
+
+The same transposition appears in the cylindrical-roller-bearing example earlier in the same document,
+where $(1.174)(2.056 \times 10^{-4})^{-0.128} (6.895 \times 10^{-11})^{0.694} (5016)^{0.568} = 39.03 \times 10^{-6}$
+is quoted for the inner race and $31.02 \times 10^{-6}$ for the outer. With 1.714 these become
+$56.98 \times 10^{-6}$ \rc{I-2.28} and $45.28 \times 10^{-6}$ \rc{I-2.29}. The printed text concludes that
+the outer-race result is ``approximately a 23-percent decrease from the elliptical conjunction results''
+($40.7 \times 10^{-6}$); corrected, it is about an 11\,\% increase \rc{I-2.30}. The recommendation that follows,
+that the rectangular formula be preferred for roller bearings because it ``agrees better with the
+experimental work of Kunz and Winer'', therefore rests on the transposed constant.
+
+To be fair to the source: the physical argument for using a line-contact formula in a line contact is still
+sound, and this book uses \eqref{eq:hrect} for rollers. It is the specific ``23\,\% lower'' figure and the
+claimed agreement with Kunz and Winer that do not survive \src{Hamrock RP-1255}{\S\S21, 25.1 and the
+roller-bearing example}.
+\end{erratum}
+
+\begin{conflict}{which line-contact formula the lubrication sheet uses}
+Sheet \sheet{S20} takes the line-contact minimum film as $H_{\min,\mathrm{line}} = 2.65\, U^{0.7} G^{0.54}
+(W')^{-0.13}$ \sheq{S20.2}, the Dowson--Higginson form, where this chapter and Revision~A use Hamrock's
+rectangular fit \eqref{eq:hrect}. They are different equations, not different coefficients. For the gear
+example the \sheet{S20} form gives $h_{\min} = 1.03\unit{\mu m}\,\rc{I-2.53}$ and $\Lambda = 2.43\,\rc{I-2.54}$,
+8\,\%\,\rc{I-2.55} above \eqref{eq:hrect}. Both put the mesh just above $\lambda = 2$, so no conclusion in
+this chapter moves.
+
+The sheet's choice has a reason that matters more than the 8\,\%. The film--life evidence this chapter
+leans on was computed with the Dowson--Higginson form: Krantz's consolidation, the source of the
+$\lambda \approx 2$ step and of the 0.47--5.23 range, uses $2.65\,U^{0.70} G^{0.54} W^{-0.13}$
+\src{Krantz 2015}{p.11, eq.~3}, and ISO/TS 6336-22's local film $h_Y$ is ``a modified Dowson/Higginson
+formula'' \src{NREL 2020 micropitting study}{slide 7}. A $\Lambda$ from Hamrock's fit judged against those
+thresholds mixes two definitions. So \sheet{S20} makes Dowson--Higginson primary and reports
+Hamrock--Jacobson beside it; this chapter keeps Hamrock's fit in its worked example because the source
+example uses it, and a number taken from \sheet{S20} is the Dowson--Higginson value.
+\end{conflict}
+
+\section{The shape of the film: spike and constriction}
+
+If you solve the EHL problem properly rather than using a curve fit, two features appear that no simple
+hydrodynamic picture predicts, and both have practical consequences.
+
+\subsection{The flat film}
+
+Across the whole Hertzian zone the film is nearly constant. This is not a coincidence; it is a consequence
+of \eqref{eq:reynolds}. At gigapascal pressure the viscosity has risen so far that the term
+$h^3 (\partial p/\partial x)/\eta$ is negligible: there is essentially no pressure-driven flow. The fluid is
+simply carried through as a rigid slab, and mass conservation then requires $h$ to be constant. That is why
+the central film $h_c$ and the minimum film $h_{\min}$ differ by only about 20\,\%: in the worked example,
+1.159\,\textmu m against 0.926\,\textmu m, a ratio of 0.80 \rc{I-2.36}.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-3_p032.pdf}{0.85}
+\caption{The elastohydrodynamic contact. Oil flows left to right. The pressure (red, left axis) follows
+the dry Hertzian distribution (grey dashed) across most of the contact but adds an inlet sweep ahead of it
+and a sharp spike just before the exit. The film (blue, right axis) is essentially flat through the
+high-pressure zone, where the surfaces deform to parallel, and then necks down at the exit constriction,
+which is where the minimum film thickness occurs. Curves are schematic, including the spike location and
+the depth of the constriction. Figure carried from Revision A.}
+\label{fig:ehlcontact}
+\end{figure}
+
+\subsection{The pressure spike}
+
+Right at the exit, where the film must neck down, continuity forces a local pressure excursion above the
+Hertzian maximum. Hamrock's fit for its magnitude is \src{Hamrock RP-1255}{eq.~(21-57)}
+\begin{equation}
+P_{e,s} = 0.648\, (W')^{0.185}\, U^{0.275}\, G^{0.391}, \qquad p_{sk} = P_{e,s}\, E'.
+\label{eq:spike}
+\end{equation}
+For the gear example, $P_{e,s} = 9.617 \times 10^{-3}\,\rc{I-2.37}$ and $p_{sk} = 2.188\unit{GPa}\,\rc{I-2.38}$,
+which is 95\,\%\,\rc{I-2.39} of the Hertzian $p_H = 2.301$\,GPa. In more heavily loaded or faster contacts
+the spike exceeds $p_H$ outright.
+
+The spike matters because it puts a stress concentration at a fixed distance inside the trailing edge of the
+contact, on every pass, and it is a candidate mechanism for the surface-initiated cracking seen in
+micropitting.
+
+\subsection{The horseshoe}
+
+In an elliptical contact the constriction is not a straight line across the exit but a horseshoe wrapping
+around the sides, and the side lobes are the thinnest part of the whole film \std. Debris and surface damage
+concentrate there. In a line contact the constriction is a straight ridge
+and the exit film is about 20\,\% below the central value, as computed above.
+
+\section{The film parameter and the Stribeck curve}
+
+Absolute film thickness is not by itself informative. A 0.9\,\textmu m film is generous on a superfinished
+flank and useless on a rough-ground one. What matters is the film relative to the roughness. That ratio is
+the film parameter \src{Hamrock RP-1255}{eq.~(3-20)}
+\begin{equation}
+\Lambda = \frac{h_{\min}}{\bigl(R_{q,a}^2 + R_{q,b}^2\bigr)^{1/2}} \sheq{S20.2}
+\label{eq:lambda}
+\end{equation}
+where $R_q$ is the root-mean-square roughness of each surface. The denominator is the composite roughness:
+two surfaces each at 0.3\,\textmu m give 0.424\,\textmu m, not 0.6\,\textmu m.
+
+Friction is then reported as the traction coefficient \src{Hamrock RP-1255}{eq.~(3-21)}
+\begin{equation}
+\mu = \frac{f}{w_z}
+\end{equation}
+with $f$ the friction force and $w_z$ the normal load, and the whole of lubrication engineering can be drawn
+as $\mu$ against $\Lambda$ (Figure~\ref{fig:stribeck}).
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-4_p033.pdf}{0.8}
+\caption{The Stribeck curve drawn against film parameter rather than the usual Hersey number. Below
+$\Lambda \approx 1$ the load is carried by asperities and by boundary films; above $\Lambda \approx 5$ it is
+carried entirely by the fluid and friction slowly rises again as viscous shear grows. The minimum around
+$\Lambda \approx 3$--5 is where a well-designed gear mesh wants to live. The gear pair of \S\ref{sec:ehl} sits
+at $\Lambda = 2.2$, on the steep part. Figure carried from Revision A.}
+\label{fig:stribeck}
+\end{figure}
+
+Hamrock's own regime boundaries are, deliberately, overlapping: hydrodynamic $5 \le \Lambda < 100$;
+elastohydrodynamic $3 \le \Lambda < 10$; partial $1 \le \Lambda < 5$; boundary $\Lambda < 1$. He calls them ``rough estimates'', and the overlaps are honest: there is no sharp
+transition, and the same $\Lambda$ can mean different things depending on how the roughness is distributed.
+
+\begin{conflict}{what goes in the denominator of \texorpdfstring{$\Lambda$}{Lambda}}
+Three widely used standards define the film parameter differently, and their numerical thresholds are not
+interchangeable.
+\begin{itemize}
+\item Hamrock and classical EHL use the composite rms roughness, \eqref{eq:lambda}, with $h_{\min}$ in the
+numerator.
+\item ISO/TS 6336-22 (micropitting) defines the local lubricant film parameter as $\lambda_{GF} = h_Y/R_a$,
+with $R_a$ ``the effective arithmetic mean roughness'' \src{NREL 2020 micropitting study}{slide 6} and $h_Y$
+the local film at a point on the flank rather than the minimum over the mesh.
+\item AGMA 925-A03 publishes its own regime bands. The standard is not held and no open source reproduces
+its breakpoints, so they are not given here.
+\end{itemize}
+For a Gaussian surface $R_q = 1.2533\,R_a$ \rc{I-2.52}, so an arithmetic-mean denominator raises $\Lambda$
+by about 25\,\% against an rms one, and a composite against a single-surface roughness changes it again. A
+``$\lambda$ of 1.5'' can therefore mean anything from a severely mixed contact to a comfortable one.
+
+Rule: never quote a film parameter without stating the numerator (minimum or local film), the denominator
+($R_a$ or $R_q$, one surface or composite) and the threshold set you are judging it against. In this book,
+$\Lambda$ always means \eqref{eq:lambda} and $\lambda_{GF}$ always means the ISO/TS 6336-22 definition. The
+standards are cited, not held; the definitions here follow their open reproductions
+\src{NREL 2020 micropitting study}{}.
+\end{conflict}
+
+\section{Film and life: what the test data actually shows}
+\label{sec:filmlife}
+
+The reason to compute $\Lambda$ at all is that it predicts life. The best open data on this point is a
+consolidation of 258 gear fatigue tests in 14 groups, spanning minimum film thicknesses from 0.28\,\textmu m
+to 0.75\,\textmu m and film parameters from $\lambda = 0.47$ to $\lambda = 5.23$ \src{Krantz 2015}{}. The
+headline result is not a smooth trend. It is a step:
+
+\begin{keyidea}{The step between \texorpdfstring{$\lambda \approx 1$}{lambda 1} and \texorpdfstring{$\lambda \approx 2$}{lambda 2}}
+Gear sets running at $\lambda \approx 0.8$ and gear sets running at $\lambda \approx 2$ differ in fatigue life
+by a factor of 8 to 10. Above $\lambda \approx 2$ the curve flattens; below $\lambda \approx 1$ it collapses.
+There is essentially no engineering value in pushing $\lambda$ from 3 to 5, and enormous value in getting it
+from 1 to 2. If you remember one number from this chapter, remember $\lambda = 2$.
+\end{keyidea}
+
+That is a strong claim, so it is worth noting what it does not say. It does not say that thin films are
+always fatal: high-speed aerospace spur gears are documented running at $h_{\min} = 0.099$\,\textmu m and
+$\lambda = 0.24$, deep in boundary lubrication, and surviving, because they are superfinished, run on a
+synthetic ester and are inspected \nosrc. It does not say that $\lambda$ is constant across a mesh either: a
+racing spur gear has been measured with central films ranging from 0.19\,\textmu m to 1.28\,\textmu m along a
+single tooth-flank sweep, the 0.85\,\textmu m value occurring at the pitch point where the sliding vanishes
+and the film is best \nosrc. Every tooth passes through all of that in a few milliseconds.
+
+\subsection{Superfinishing: thinner film, higher \texorpdfstring{$\lambda$}{lambda}, less friction}
+
+The cleanest demonstration that $\lambda$ and not $h$ is the governing quantity comes from Cihak-Bayr and
+colleagues' runs of ground and superfinished discs on a high-velocity twin-disc rig, loaded to a gear load stage
+\src{Cihak-Bayr 2023}{pp.3, 10} (Table~\ref{tab:superfinish}). The friction coefficients and the roughness are
+measured; the film is their simulation at the centre point (120\,\textdegree C, 30\,m/s entrainment, 3\,m/s
+sliding); the film parameters are computed here with both discs at the listed roughness \rc{I-2.40b}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ground versus superfinished twin-disc specimens under otherwise identical conditions
+\src{Cihak-Bayr 2023}{p.3, Table~2; p.10}. Film simulated by the source; $\lambda$ computed.}
+\label{tab:superfinish}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Finish & $R_q$ (\textmu m) & film (\textmu m) & $\lambda$ & coefficient of friction\\
+\midrule
+Ground (transverse) & 0.317 & 0.85 & 1.90 & 0.0222\\
+Superfinished & 0.136 & 0.65 & 3.38 & 0.0137\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The superfinished pair runs a thinner film, yet its film parameter is 78\,\% higher \rc{I-2.40} and its friction is 38\,\% lower \rc{I-2.41}, because the
+roughness fell faster than the film did. This is the whole commercial argument for superfinishing gear
+flanks.
+
+\subsection{Micropitting: the failure mode that ignores safety factors}
+
+Rolling-contact fatigue is a subsurface phenomenon and is handled by classical life models. Micropitting is
+not: it is a surface phenomenon, driven by asperity-scale contact, and it is the characteristic failure of a
+modern case-hardened gear running at high torque density. Small cracks form at the flank surface, propagate
+at a shallow angle, and spall out craters a few tens of micrometres across. The flank goes grey and matte.
+The immediate consequence is a loss of profile accuracy, which shows up as noise; the eventual consequence is
+macropitting or bending failure at the altered profile.
+
+ISO/TS 6336-22 quantifies the risk by a safety factor against micropitting
+\begin{equation}
+S_\lambda = \frac{\lambda_{GF,\min}}{\lambda_{GFP}}
+\label{eq:slambda}
+\end{equation}
+where $\lambda_{GF,\min}$ is the minimum local film parameter over the whole path of contact and
+$\lambda_{GFP}$ is the permissible value determined from testing \src{NREL 2020 micropitting study}{}. The
+gear-rating sheet \sheet{S04} carries this check. Note that the standard does not recommend a minimum value
+for $S_\lambda$. That is not an oversight; it reflects how poorly the permissible value transfers between
+geometries and lubricants.
+
+\begin{conflict}{does a high film parameter actually prevent micropitting?}
+Field and laboratory evidence pull in different directions, and a design review will produce all three
+arguments.
+\begin{itemize}
+\item \emph{The clean case.} Analyses of well-lubricated stages routinely conclude that ``no asperity contact
+occurs'' when $\lambda \gg 1$, and those stages do not micropit.
+\item \emph{The awkward case.} A 1.5\,MW wind-turbine gearbox sun pinion micropitted at the start of active
+profile after 14\,170\,h of operation, about $216 \times 10^6$ tooth-contact cycles, despite computed values
+of $\lambda_{GF,\min} = 1.589$ and $S_\lambda = 6.635$ at a 50\,\textdegree C oil temperature. At 70\,\textdegree C
+the same analysis gives $\lambda_{GF,\min} = 0.865$ and $S_\lambda = 3.614$ \src{NREL 2020 micropitting study}{}.
+The safety factor was comfortably above unity on both readings and the gear micropitted anyway. The study
+itself flags the catch: the sun pinion's pitch-line velocity, 3.0\,m/s, is below the 8\,m/s to 60\,m/s range
+of ISO/TS 6336-22 \src{NREL 2020 micropitting study}{slide 16}, and its Case 1, at 88\,m/s, is above it. Part of
+this case is a method applied outside its range.
+\item \emph{The pessimistic case.} Analyses using an ISO VG\,320 gear oil find asperity interaction
+persisting until $\lambda \ge 3$ \src{VG320}{}, well above the values that the first argument treats as safe.
+\end{itemize}
+The reconciliation is that $\lambda_{GF}$ is a point quantity computed at a nominal operating condition, and
+micropitting is driven by the worst few per cent of the duty cycle (cold starts, transient torque peaks,
+misalignment under yaw load), which a single-point calculation never sees. For comparison, dedicated AGMA
+micropitting test gears run at $\lambda_{GF}$ between 0.123 and 0.331 \src{NREL 2020 micropitting study}{}:
+they are designed to fail, and they do. Treat $S_\lambda$ as a ranking tool between designs, never as an
+absolute pass/fail criterion; the duty-cycle sheet \sheet{S02} exists so that the worst few per cent can be
+rated rather than guessed.
+\end{conflict}
+
+\begin{erratum}{transcription errors in a published micropitting case study}
+Three errors in one widely circulated micropitting analysis, all of the kind that survive peer review because
+they are in tables rather than in equations \src{NREL 2020 micropitting study}{}:
+\begin{itemize}
+\item Case 1 safety factors are printed as $S_\lambda = 13.016$ and 12.394; recomputing from the tabulated
+$\lambda_{GF,\min}$ and $\lambda_{GFP}$ in the same table gives 13.484 and 10.70. The second is a 16\,\%
+discrepancy.
+\item Surface roughness values are given in mm. They are \textmu m; as printed the surfaces would be rougher
+than the gear teeth are tall.
+\item In the Case 3 lubricant table the second viscosity row is headed ``at 40\,\textdegree C''. It is the
+100\,\textdegree C row; the 40\,\textdegree C heading is duplicated from the first.
+\end{itemize}
+Separately, in the 258-test gear-life consolidation, group 14 is listed with $\lambda = 4.20$; recomputing
+from the film and roughness given in the same row gives 4.42 \src{Krantz 2015}{}.
+\end{erratum}
+
+\section{The corrections that bite}
+
+Equations \eqref{eq:hemin}--\eqref{eq:hrect} assume an isothermal, fully flooded, perfectly smooth contact.
+Real contacts are none of those. Three corrections matter, in this order.
+
+\subsection{Inlet shear heating}
+
+The film is set in the inlet, and the inlet is being sheared. The oil entering the contact is therefore
+hotter, and thinner, than the sump. The correction factor is \src{Hamrock RP-1255}{eq.~(23-21), after Gupta
+et al.}
+\begin{equation}
+C_t = \frac{h_{\mathrm{thermal}}}{h_{\mathrm{isothermal}}}
+= \frac{1 - 13.2\, (p_H/E')\, (L^*)^{0.42}}{1 + 0.213\, \bigl(1 + 2.23\, \Lambda_c^{0.83}\bigr) (L^*)^{0.64}}
+\label{eq:thermal}
+\end{equation}
+where $L^*$ is a dimensionless thermal loading parameter built from the inlet viscosity, the mean surface
+velocity and the lubricant's thermal conductivity, $L^* = \eta_0\, \bar\beta\, \bar u^2/K_f$
+\src{Hamrock RP-1255}{eq.~(23-22)}, with $\bar\beta$ the temperature--viscosity coefficient, and
+$\Lambda_c$ is the slide--roll ratio
+\begin{equation}
+\Lambda_c = \frac{2\,(u_b - u_a)}{u_a + u_b}.
+\end{equation}
+The result is multiplied onto $h_{\min}$, and it applies to all four film regimes.
+
+Table~\ref{tab:thermal} evaluates \eqref{eq:thermal} for the gear example's $p_H/E' = 0.0101$. Two things
+stand out. First, sliding hurts much more than speed does: at $L^* = 1$, going from pure rolling to a
+slide--roll ratio of 2 takes the film from 71\,\% of its isothermal value to 42\,\%. Second, the worked example
+of \S\ref{sec:ehl} was evaluated at the pitch point, where $\Lambda_c = 0$, and so it enjoys the mildest
+possible thermal correction. Everywhere else on the flank, the film is worse than the number we computed.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Thermal correction factor $C_t$ from \eqref{eq:thermal} at $p_H/E' = 0.0101$, the gear example's
+ratio. The example does not give the oil's thermal properties, so its $L^*$ is not computed here. Values
+recomputed for Revision~B by \eqref{eq:thermal}, the \sheet{S20} form, rows I-T2.6-0.1-0 to I-T2.6-10-2.0.}
+\label{tab:thermal}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{slide--roll ratio $\Lambda_c$}\\
+\cmidrule(l){2-4}
+$L^*$ & 0 (pure rolling) & 0.5 & 2.0\\
+\midrule
+0.1 & 0.905 & 0.855 & 0.764\\
+0.7 & 0.757 & 0.640 & 0.481\\
+1.0 & 0.714 & 0.585 & 0.421\\
+10 & 0.336 & 0.210 & 0.116\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A useful sanity check from a different source: Townsend's gear thermal analysis works two cases with a
+thermal-loading parameter $Q_T$ of 0.003 and 0.006, the first described as ``this low speed case'', both with
+the thermal reduction factor $\varphi_T = 1$, and finds the film ``considerably reduced for speed factors
+above 0.1'' \src{Townsend, NASA gear thermal analysis}{}. In other words, for a gear mesh at moderate speed,
+inlet heating is a second-order effect; for a variator running at high spin, or a clutch at high slip, it is
+not.
+
+\subsection{Starvation}
+\label{sec:starvation}
+
+The fully flooded assumption requires an oil meniscus extending far enough upstream to fill the inlet. If it
+does not (because the mesh is oil-jet-lubricated on the wrong side, because the sump level dropped, or
+because the previous tooth took the oil with it) the film falls. Hamrock measures the meniscus position as
+the inlet distance $m$, from the contact centre in units of the Hertzian semi-width in the rolling
+direction. The film is fully flooded when $m$ reaches $m^*$; the fully-flooded inlet distance is
+\src{Hamrock RP-1255}{eq.~(22-27), p.488}
+\begin{equation}
+m^* = 1 + 3.34 \left[\left(\frac{R_x}{b}\right)^{2} H_{e,\min}\right]^{0.56}
+= 1 + 3.34 \left(\frac{R_x\, h_{\min}}{b^2}\right)^{0.56}
+\label{eq:mstar}
+\end{equation}
+with $b$ the semi-width in the rolling direction, \eqref{eq:hertzline}. For the gear example
+$R_x h_{\min}/b^2 = 0.055\,\rc{I-2.44}$, so $m^* \approx 1.66\,\rc{I-2.45}$: the meniscus needs to reach about
+two-thirds of a semi-width ahead of the contact edge, some 0.27\unit{mm}\,\rc{I-2.46}. The fit was made on
+elliptical contacts with $k = 6$, so for a gear line contact it is an extrapolation, but a mild one.
+
+Below $m^*$ the central and minimum films fall as \src{Hamrock RP-1255}{eqs.~(22-29), (22-30), p.490,
+fitted to Table~22-6, p.489}, which \sheet{S20} (step 2a) carries
+\begin{equation}
+H_{e,c,s} = H_{e,c} \left(\frac{m - 1}{m^* - 1}\right)^{0.29}, \qquad
+H_{e,\min,s} = H_{e,\min} \left(\frac{m - 1}{m^* - 1}\right)^{0.25}.
+\label{eq:starved}
+\end{equation}
+Halve the meniscus distance ahead of the contact edge, $(m - 1)/(m^* - 1) = 0.5$, and the minimum film keeps
+0.84 of its flooded value \rc{I-2.43}: a 16\,\% loss. The film tolerates partial starvation and collapses
+only as the meniscus closes on the contact edge, $m \to 1$. That is reassuring, and it is why splash
+lubrication works at all; it is also why starvation, when it does occur, is nearly always a symptom of
+something else being wrong. Oil quantity and level are set in the lubrication sheet \sheet{S20}.
+
+\subsection{Roughness, and which way it runs}
+
+Real surfaces are rough, and the roughness has direction. A ground gear flank has lay predominantly across
+the tooth (transverse to rolling); a honed or superfinished flank has much weaker lay. Patir and Cheng's
+average-flow model handles this by introducing flow factors that modify the Reynolds equation, and the
+orientation is captured by the Peklenik surface pattern parameter $\gamma_c$, the ratio of correlation
+lengths along and across the sliding direction \std.
+
+The practical ranking is: transverse roughness supports more film than isotropic roughness, which supports
+more than longitudinal roughness. Ridges running across the flow act like a series of small bearings and
+impede side leakage; grooves running along the flow are leakage paths. This is why a ground flank, despite
+being rougher, is not as bad as its $R_a$ suggests, and why a flank with axial scoring from a manufacturing
+defect is much worse than its $R_a$ suggests.
+
+Once $\Lambda \gtrsim 2$ the distinction stops mattering: the rough-surface film converges on the
+smooth-surface film, which is the third reason $\lambda = 2$ is the number to remember.
+
+For asperity contact itself, the Greenwood--Williamson model treats the surface as a population of spherical
+caps with a Gaussian height distribution and gives the real area of contact as very nearly proportional to
+load, which is the microscopic justification for Amontons' law \std. The composite roughness that goes into
+\eqref{eq:lambda} is \src{Hamrock RP-1255}{eq.~(23-23)}
+\begin{equation}
+R_q = \bigl(R_{q,a}^2 + R_{q,b}^2\bigr)^{1/2},
+\end{equation}
+and for a Gaussian surface $R_q \approx 1.25\,R_a$ \rc{I-2.52}.
+
+\begin{erratum}{NASA RP-1255 eq.~(3-14): the second moment is \texorpdfstring{$R_q^2$}{Rq squared}}
+The text defines the second moment of the surface height distribution as $M_2 = \sigma^2 = R_q$. The last
+equality is a typographical slip: $\sigma$ is $R_q$, so the second moment is $R_q^2$. As printed the equation is
+dimensionally inconsistent, a squared length equated to a length. Nothing downstream in the source depends on
+it, but it will trip up anyone building a roughness model from that page \src{Hamrock RP-1255}{eq.~(3-14)}.
+\end{erratum}
+
+\section{The four-regime map}
+
+Everything so far has assumed a hard, piezoviscous contact: steel on steel with a lubricant whose viscosity
+explodes under pressure. That is one of four possibilities, and a transmission contains all four. Whether the
+solids deform appreciably, and whether the lubricant's viscosity rises appreciably, are independent
+questions, and the answers give a two-by-two classification.
+
+Following Johnson, the classification is made by two dimensionless groups built from the ones we already
+have \src{Hamrock RP-1255}{eqs.~(23-2), (23-3)}:
+\begin{equation}
+g_V = \frac{G W^3}{U^2}\ \text{(viscosity parameter)}, \qquad g_E = \frac{W^{8/3}}{U^2}\ \text{(elasticity parameter)}.
+\end{equation}
+Large $g_V$ means the pressure--viscosity effect dominates; large $g_E$ means elastic deformation dominates.
+The four film-thickness expressions, written in these reduced groups with $\alpha_r = R_y/R_x$ the radius
+ratio (an exception to this chapter's use of $\alpha$), are:
+\begin{align}
+\text{isoviscous--rigid (IR):}\quad (\hat H_{\min})_{IR} &= 128\, \alpha_r\, \phi_{IR}^2 \left[0.131 \tan^{-1}\!\frac{\alpha_r}{2} + 1.683\right]^2 \\
+\text{piezoviscous--rigid (VR):}\quad (\hat H_{\min})_{VR} &= 141\, g_V^{0.375} \bigl(1 - e^{-0.0387\alpha_r}\bigr) \\
+\text{isoviscous--elastic (IE, soft EHL):}\quad (\hat H_{\min})_{IE} &= 8.70\, g_E^{0.67} \bigl(1 - 0.85\, e^{-0.31k}\bigr) \\
+\text{piezoviscous--elastic (VE, hard EHL):}\quad (\hat H_{\min})_{VE} &= 3.42\, g_V^{0.49} g_E^{0.17} \bigl(1 - e^{-0.68k}\bigr) \label{eq:ve}
+\end{align}
+where $\hat H$ is the film parameter in the reduced form and $\phi_{IR} = \bigl(1 + 2/(3\alpha_r)\bigr)^{-1}$
+\src{Hamrock RP-1255}{eqs.~(18-64), (23-15), p.503}.
+Equation~\eqref{eq:ve} is a separate fit, to 34 cases, not \eqref{eq:hemin} rewritten: converted to primitive
+groups it gives $3.42\, U^{0.68} G^{0.49} W^{-0.077}$, a coefficient 5.8\,\% below 3.63 and a film 3.3\,\%
+below \eqref{eq:hemin} at the gear example's load \rc{I-2.56}. The piezoviscous--rigid result in primitive
+groups is
+$H_{\min,e} = 178\, G^{0.386} U^{1.266} W^{-0.580} \bigl(1 - e^{-0.0387\alpha_r}\bigr)$, and the soft-EHL
+result in primitive groups is
+\begin{equation}
+H_{e,\min} = 7.43\, U^{0.65} W^{-0.21} \bigl(1 - 0.85\, e^{-0.31k}\bigr).
+\label{eq:softehl}
+\end{equation}
+
+\begin{keyidea}{Soft EHL has no materials term at all}
+Compare \eqref{eq:softehl} with \eqref{eq:hemin}: the soft-EHL formula contains no $G$ term, which means the
+pressure--viscosity coefficient does not appear. In a compliant contact the pressures never get high enough
+for piezoviscosity to matter; the surfaces simply deform out of the way. This has a direct practical
+consequence: changing the lubricant's $\alpha$ will do nothing for an elastomer seal or a compliant friction
+interface, and everything for a gear mesh. It also explains why soft-EHL films depend far more strongly on
+load ($W^{-0.21}$ against $W^{-0.073}$): with no viscosity rise to help, load genuinely does squeeze the film
+out.
+\end{keyidea}
+
+Figure~\ref{fig:regimes} places the transmission's contacts on this map.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-5_p038.pdf}{0.85}
+\caption{The four lubrication regimes, with the transmission's contacts placed on them. Gear meshes, rolling
+bearings and variator contacts sit together in the top-right corner (hard EHL), which is why one chapter
+covers all three. Seals and compliant friction facings sit in soft EHL, where the lubricant's
+pressure--viscosity coefficient is irrelevant. Bushes and thrust washers sit in the isoviscous--rigid corner,
+which is classical hydrodynamics. Region boundaries are schematic; the true boundaries curve and depend on the
+ellipticity $k$. Figure carried from Revision A.}
+\label{fig:regimes}
+\end{figure}
+
+\section{Traction: how much force the film can carry}
+\label{sec:traction}
+
+Film thickness answers ``will the surfaces touch?''. Traction answers ``how much tangential force does the oil
+transmit?'', and that is the question that decides whether a CVT works, how much a gear mesh loses, and what a
+lock-up clutch does when it is slipping.
+
+The Newtonian starting point is \src{Hamrock RP-1255}{eq.~(4-28)}
+\begin{equation}
+\tau = \eta\, \dot\gamma = \eta\, \frac{\Delta u}{h}
+\end{equation}
+with $\Delta u$ the sliding speed across a film of thickness $h$. Put numbers in it for the gear example:
+take $\eta$ at its Roelands value for 1\,GPa, $1.1 \times 10^{5}$\,Pa\,s (at the full 2.3\,GPa it is
+$2 \times 10^{10}$\,Pa\,s\,\rc{I-2.47b}, so this is the generous case), $h$ is 1\,\textmu m, and a 10\,\% slide--roll ratio gives $\Delta u \approx 0.54$\,m/s. Then
+\[
+\tau = \frac{1.1 \times 10^{5} \times 0.54}{1 \times 10^{-6}} = 5.9 \times 10^{10}\unit{Pa}\,\rc{I-2.47} = 59\unit{GPa}.
+\]
+That is twenty-five times the contact pressure. It is absurd, and the absurdity is the point: a lubricant in
+a concentrated contact cannot possibly behave as a Newtonian fluid. It shears non-linearly, and above a
+certain stress it stops resisting further shear altogether.
+
+\subsection{The ladder of models}
+
+Three refinements are used, in increasing order of physical content.
+
+Eyring treats shear as a thermally activated hopping process \src{Hamrock RP-1255}{eq.~(4-35)}:
+\begin{equation}
+\dot\gamma = \frac{\tau_E}{\eta} \sinh\!\left(\frac{\tau}{\tau_E}\right)
+\quad\Longleftrightarrow\quad
+\tau = \tau_E \sinh^{-1}\!\left(\frac{\eta\, \dot\gamma}{\tau_E}\right)
+\end{equation}
+where $\tau_E$ is the Eyring stress. This is Newtonian at low stress and logarithmic at high stress: the shear
+stress keeps growing, but only as the logarithm of shear rate.
+
+Bair and Winer instead impose a hard ceiling: there is a limiting shear stress $\tau_L$ that the fluid simply
+cannot exceed \src{Hamrock RP-1255}{eqs.~(4-29), (4-30)}. Two forms are in use,
+\begin{equation}
+\frac{\tau}{\tau_L} = 1 - \exp\!\left(-\frac{\eta\,\dot\gamma}{\tau_L}\right)
+\qquad\text{and}\qquad
+\frac{\tau}{\tau_L} = \tanh\!\left(\frac{\eta\,\dot\gamma}{\tau_L}\right),
+\end{equation}
+and the crucial part is how $\tau_L$ depends on pressure:
+\begin{equation}
+\tau_L = \tau_0 + \gamma\, p
+\label{eq:taul}
+\end{equation}
+with $\tau_0$ a small offset and $\gamma$ the limiting-shear-stress pressure coefficient, a dimensionless
+number measured for each fluid on a traction rig \calib{S20}{CAL_S20_gamma_lim}. The synthetic oil of
+\src{LLTCA 2020}{} has $\gamma = 0.029$.
+
+Hamrock relates the two model families by $\tau_E = \tau_L/3$ \src{Hamrock RP-1255}{eq.~(4-36)}. Writing
+$\Omega = \tau/\tau_L$ and $\Phi = \eta\dot\gamma/\tau_L$ collapses all of them onto one plot
+(Figure~\ref{fig:shear}):
+\begin{equation}
+\text{Newtonian: } \Omega = \Phi; \quad \Omega = 1 - e^{-\Phi}; \quad \Omega = \tanh\Phi; \quad 3\Omega = \sinh^{-1}(3\Phi).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-6_p039.pdf}{0.8}
+\caption{Four shear-stress models on common axes. The Newtonian line (grey) runs off the top of the plot
+immediately. Both Bair--Winer forms saturate at the limiting shear stress; the tanh form gets there faster.
+Eyring never saturates: at $\Phi = 5$ it has already reached $\Omega = 1.134\,\rc{I-2.48}$, above the notional
+ceiling, which is why Eyring is preferred for low-slip work and Bair--Winer for high-slip work. None of the four
+captures the thermal droop seen in real traction curves at high slide--roll ratio, where the measured traction
+falls back after its peak because the contact is heating. Figure carried from Revision A.}
+\label{fig:shear}
+\end{figure}
+
+\subsection{The number that matters is \texorpdfstring{$\gamma$}{gamma}}
+
+Combine \eqref{eq:taul} with the definition of the traction coefficient. If the fluid is fully saturated at
+its limiting shear stress across the whole contact, then the traction force is $\tau_L$ times the contact area
+and the normal force is $p$ times the same area, so
+\begin{equation}
+\mu_{\max} = \frac{\tau_L}{p} = \frac{\tau_0}{p} + \gamma \approx \gamma
+\label{eq:mumax}
+\end{equation}
+because $\tau_0$ is a few megapascals and $p$ is a few gigapascals.
+
+\begin{keyidea}{\texorpdfstring{$\gamma$}{gamma} is the entire design space of a traction drive}
+The maximum traction coefficient a fluid can deliver in a saturated, full-film concentrated contact is, to
+within a couple of per cent, its limiting-shear-stress pressure coefficient $\gamma$. That single number
+decides the normal force a toroidal drive needs, the size of its discs and bearings, and therefore whether it
+is competitive at all. No mechanism gets around it. Belt and chain variators are a different case: they run
+in the mixed regime, and their effective friction, 0.08 to 0.11 \calib{S16}{CAL_S16_mu_eff}, is set by the
+additive film on the metal, not by $\gamma$; it sits above the $\gamma$ of the oil in the erratum below.
+\end{keyidea}
+
+Measurements on three gear-oil families show how far apart fluids sit (Table~\ref{tab:traction}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Friction at the strain rate where friction starts to drop, smooth surfaces, 40\,\textdegree C,
+1\,GPa maximum Hertz pressure, ISO VG\,320 gear oils \src{VG320}{Table~2, p.174; p.166}. The source tabulates
+the mean shear stress and obtains friction by dividing it by the mean pressure (p.174), two-thirds of the
+maximum in this point contact; the right-hand column does that division. These are onset-of-drop values at
+one temperature, not general traction coefficients. The twin-disc gear values of Table~\ref{tab:superfinish}
+are added for comparison.}
+\label{tab:traction}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Fluid / contact & mean shear stress (MPa) & friction\\
+\midrule
+Mineral oil \src{VG320}{} & 43 & 0.064\\
+PAO synthetic \src{VG320}{} & 32--36 & 0.048--0.054\\
+Polyglycol \src{VG320}{} & 22--24 & 0.033--0.036\\
+Ground disc, twin-disc rig \src{Cihak-Bayr 2023}{p.10} & -- & 0.0222\\
+Superfinished disc, twin-disc rig \src{Cihak-Bayr 2023}{p.10} & -- & 0.0137\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Friction column: \rc{I-T2.7}.}
+\end{table}
+
+Read that table twice, because it contains the central tension of transmission fluid design. The mineral oil
+carries almost twice the shear stress of the polyglycol. For a traction drive that is the difference between
+a small normal force and a large one. For a gear mesh it is a doubling of churning-independent mesh loss.
+The same property is a feature in one contact and a defect in the other, and both contacts can sit in the
+same box, running on the same fluid.
+
+\begin{erratum}{``\texorpdfstring{$\tau_L$}{tauL} = 2\,MPa'' is \texorpdfstring{$\tau_0$}{tau0}, not \texorpdfstring{$\tau_L$}{tauL}}
+A widely cited loaded-tooth-contact analysis states a limiting shear stress of 2\,MPa for its lubricant. Taken
+at face value with \eqref{eq:mumax} this would give $\mu_{\max} = 2 \times 10^{6}/1 \times 10^{9} = 0.002$ at a
+gigapascal, an order of magnitude below every measurement in Table~\ref{tab:traction}, and low enough that no
+gear could transmit its own losses.
+
+The 2\,MPa is the offset $\tau_0$ in \eqref{eq:taul}. With the companion value $\gamma = 0.029$ given in the
+same paper, the actual limiting shear stress at 1\,GPa is $\tau_L = 2 + 0.029 \times 1000 = 31\unit{MPa}$
+\rc{I-2.49}, giving $\mu_{\max} = 0.031$. That is the order of the measured values in
+Table~\ref{tab:traction}, which 0.002 is not; the two sources test different oils at different conditions,
+so the comparison checks the order and no more. Never quote a bare limiting shear stress without the
+pressure it was evaluated at \src{LLTCA 2020}{}.
+\end{erratum}
+
+\section{Boundary lubrication and the friction modifier}
+\label{sec:boundary}
+
+At $\Lambda < 1$ the film no longer separates the surfaces and the load is carried by asperities. What stands
+between the asperities and cold welding is a boundary film: a chemically formed layer, tens of nanometres
+thick, grown from additives in the oil by the local pressure and flash temperature at the asperity contacts.
+
+The classic anti-wear additive is ZDDP (zinc dialkyldithiophosphate), which forms pads of amorphous zinc/iron
+phosphate glass on the steel \std. Measured ATF tribofilms reach 41.5\,nm and 33.5\,nm on the two mating
+specimens after loading at 1112\,N and 110\,\textdegree C \nosrc. Those pads are sacrificial: they are
+continuously worn away and regrown, and the oil's anti-wear performance is really a statement about how fast
+it can regrow them.
+
+How deep into boundary lubrication a contact goes depends entirely on the operating point. In the same
+experimental series, a contact at 0.95\,GPa and 50\,mm/s runs at $\lambda < 0.1$, essentially pure boundary,
+while a contact at 3.0\,GPa and 750\,mm/s runs at $\lambda = 5$ to 10, fully separated \nosrc. The
+higher-pressure contact has the better film, because speed beats load: exactly the exponent lesson of
+\S\ref{sec:exponents}, now visible in a measurement.
+
+\subsection{The sign of \texorpdfstring{$\mathrm{d}\mu/\mathrm{d}v$}{dmu/dv} decides whether a clutch judders}
+
+For a slipping wet clutch (a torque-converter lock-up clutch, a DCT clutch during launch, an AWD coupling
+pack) boundary friction is not a failure mode, it is the operating mode. And the property that matters is not
+the magnitude of $\mu$ but its slope against sliding velocity.
+
+\begin{keyidea}{Positive \texorpdfstring{$\mathrm{d}\mu/\mathrm{d}v$}{dmu/dv} or the clutch shakes}
+If friction falls as sliding speed rises, a slipping clutch has negative damping: a small increase in slip
+reduces the torque, which lets the slip increase further. The result is a self-excited torsional oscillation:
+shudder, or judder. If friction rises with sliding speed, the same disturbance is damped out. This single sign
+condition is the reason friction modifiers exist, and the reason ATF and DCTF are specified by a
+friction-versus-velocity curve rather than by a friction coefficient.
+\end{keyidea}
+
+Figure~\ref{fig:dmudv} shows the two cases. The wet-clutch sheet \sheet{S12} screens a friction pair in its fluid at
+operating temperature by comparing its dynamic and static coefficients (\sheq{S12.6}), with the sign of
+$\mathrm{d}\mu/\mathrm{d}v$ over the slip window, checked against the measured $\mu(v)$ table, as the secondary screen
+\calib{S12}{CAL_S12_dmu_dv_min}. Revision A used a critical gradient of $-0.005$\,s/m, the slope below which a driveline with
+realistic damping goes unstable, and gave no source; the one held figure of that kind is a dry-clutch supplier's
+simulation, near equilibrium at that slope \src{Albers and Herbst 1998}{p.33}. The wet-clutch chapter of \partref{V} takes up the
+threshold.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig2-7_p041.pdf}{0.75}
+\caption{Friction--velocity characteristics of two automatic transmission fluids in a slipping wet clutch.
+Only the sign of the slope matters for stability; the two fluids have almost the same friction coefficient at
+0.5\,m/s. Curves are drawn to the measured gradients quoted in the text. Figure carried from Revision A.}
+\label{fig:dmudv}
+\end{figure}
+
+The measured gradients tell an uncomfortable story about ageing (Table~\ref{tab:dmudv}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Measured $\mathrm{d}\mu/\mathrm{d}v$ (s/m) for two ATFs, fresh and after oxidation. A positive value is
+stable \nosrc.}
+\label{tab:dmudv}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Fluid & Temperature & fresh & oxidised\\
+\midrule
+ATF 1 & 26\,\textdegree C & $-0.046$ & $+0.025$\\
+ATF 2 & 26\,\textdegree C & $-0.045$ & $-0.092$\\
+ATF 1 & 100\,\textdegree C & $-0.032$ & $-0.040$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conflict}{does oxidation help or hurt the judder gradient?}
+The source paper's abstract states that oxidation decreased the friction--velocity gradient ``in most cases''.
+Its own tabulated data does not support that as a general statement: of the three conditions above, one
+reverses sign from strongly negative to positive (an improvement), and two become more negative (a
+deterioration). Two out of three is a thin basis for ``most cases'', and the one that improved did so
+dramatically.
+
+The defensible reading is that oxidation changes the gradient unpredictably in both magnitude and sign,
+because it simultaneously degrades the friction modifier and generates polar oxidation products that
+themselves act as boundary additives. Which effect wins depends on the base oil and the additive package.
+
+The engineering consequence is the same either way and is not softened by the ambiguity: a fluid that meets
+its judder specification when fresh cannot be assumed to meet it at end of life, and shudder complaints
+therefore cluster at high mileage. This is why fluid change intervals on slipping-clutch transmissions are
+shorter than the wear life of any component in them.
+\end{conflict}
+
+\section{One box, several fluids}
+
+Everything in this chapter converges on a specification problem. The fluid has to lubricate gears and
+bearings (wants low traction, high $\Lambda$), carry a friction interface (wants high and velocity-rising
+$\mu$), work hydraulically (wants defined viscosity, low compressibility, no foam), cool (wants heat capacity
+and flow), and survive the transmission's life at its peak sump temperature. Those requirements conflict, and the conflicts are
+resolved differently for each architecture (Table~\ref{tab:fluids}). Lubricant class selection is the last
+step of the lubrication sheet \sheet{S20}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{What each transmission asks of its fluid. The differences are not marketing; they follow directly
+from which contacts dominate.}
+\label{tab:fluids}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}X@{}}
+\toprule
+Fluid & Dominant friction duty & Traction wanted & Consequence\\
+\midrule
+ATF & Slipping wet clutches and bands; torque-converter lock-up & Moderate, strongly velocity-rising & Heavy
+friction-modifier package; judder specification; short change interval where the converter slips
+continuously.\\
+DCTF & Two wet clutches carrying full engine torque, plus a manual-type gear train & High and stable,
+velocity-rising & Higher clutch friction than ATF, plus gear anti-wear additives; must not foam under the
+pump's aeration.\\
+CVTF & Steel-on-steel push-belt or chain contact at gigapascal pressure, mixed regime & High and stable,
+$\mu_{\mathrm{eff}}$ 0.08--0.11 & Formulated against the gear-oil instinct: the additive package deliberately
+raises metal-to-metal friction \std; the friction is a calibration input \calib{S16}{CAL_S16_mu_eff}.\\
+Traction fluid & Toroidal disc--roller contact, full-film EHL & As high as possible, capped near $\gamma$ &
+Synthetic hydrocarbon with a high $\alpha$ (Table~\ref{tab:alpha}); the friction is the film's own shear
+strength.\\
+MTF & Gear meshes and synchroniser cones only & Low at the gears, high at the cone & No hydraulic or wet-clutch
+duty, so viscosity can be chosen almost purely for the mesh; cone friction is set by the friction material,
+not the fluid.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The CVT row is the one that surprises people. A gear oil is engineered to stop steel sliding on steel; a
+belt or chain CVT fluid is engineered to help it grip while still preventing wear, and it does so with
+surface chemistry in the mixed regime. The traction fluid is the toroidal drive's answer to the same need,
+reached by the other route: its $\alpha$ of $3.12 \times 10^{-8}\unit{m^2/N}$ is 2.4 times the advanced
+ester's $1.28 \times 10^{-8}$ \rc{I-2.51} (Table~\ref{tab:alpha}), achieved by molecular architecture,
+because a toroidal drive transmits force through the film.
+
+This is also why cross-filling is destructive rather than merely sub-optimal. Put ATF in a chain CVT and the
+clamping force the control system commands, which was calibrated for the CVTF's friction, is no longer enough
+to prevent macroslip, and the belt scores the pulleys. The CVT control chapter of \partref{VI} shows the
+control loop that this breaks.
+
+\begin{erratum}[Revision A]{four numbers in this chapter}
+Revision A placed the Barus over-prediction at the 2.3\,GPa example pressure at ``nine orders of magnitude''
+(Figure~\ref{fig:barusroelands}); recomputed with the chapter's own constants it is 10.6 orders. It stated that
+a 40\,\textdegree C sump rise ``cuts the EHL film by about 30\,\%'', on the premise that the rise halves the
+viscosity; for a named VG\,68 gear oil the rise from 40\,\textdegree C to 80\,\textdegree C cuts the viscosity
+4.7-fold and the film by 65\,\%, and from 80\,\textdegree C to 120\,\textdegree C by 48\,\%. Its starvation law,
+$h_s/h = 1 - \zeta^{1.08}$, gave about half the film at 50\,\% starvation; Hamrock's eqs.~(22-29) and (22-30)
+give a 16\,\% loss for a halved meniscus distance. And it defined $b$ in the starvation boundary \eqref{eq:mstar} as the semi-width
+transverse to rolling, which gave $m^* \approx 1.3$; RP-1255 uses the semi-width in the rolling direction, and
+with it $m^* \approx 1.66$. The conclusion of that paragraph (splash lubrication fills the inlet easily) is
+unchanged. Finally, its Newtonian-shear example called $1.1 \times 10^{5}$\,Pa\,s the viscosity ``at 2.3\,GPa''; that
+is the 1\,GPa value, and the 2.3\,GPa value is five orders higher, which only strengthens the point. Its
+traction table divided the shear stresses of \src{VG320}{Table~2} by the maximum rather than the mean
+pressure, which understated each friction coefficient by a third. Rows I-2.05b, I-2.06 to I-2.06c, I-2.43 to
+I-2.46, I-2.47b and I-T2.7 in \texttt{tools/PartI\_recompute.csv}.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A transmission is a collection of lubricated contacts spanning four decades of pressure, in which the
+designer wants friction to be as small as possible in some and as large as possible in others. The same fluid
+serves both.
+\item Under pressure, oil is not a liquid. Barus, $\eta = \eta_0 e^{\alpha p}$, over-predicts by three orders of
+magnitude at 1\,GPa; Roelands is the usable law. Use Barus for film thickness (an inlet problem, low pressure)
+and never for traction (a contact-zone problem, gigapascal pressure).
+\item Film thickness follows from Reynolds plus elasticity plus piezoviscosity. In the Hamrock--Dowson fit,
+$h \propto U^{0.68} G^{0.49} W^{-0.073}$: speed and lubricant matter, load almost does not. The lubrication
+sheet's line-contact form \sheq{S20.2}, Dowson--Higginson, gives about 8\,\% more film than Hamrock's
+rectangular fit, and the sheet makes it primary because the $\lambda$ evidence was computed with it.
+\item Absolute film thickness means nothing on its own. The film parameter
+$\Lambda = h_{\min}/(R_{q,a}^2 + R_{q,b}^2)^{1/2}$ is what predicts life, and the experimental step is between
+$\lambda \approx 1$ and $\lambda \approx 2$, a factor of 8 to 10 in gear fatigue life across 258 tests. Getting
+from 1 to 2 is worth almost everything; getting from 3 to 5 is worth almost nothing.
+\item Superfinishing works by cutting the denominator faster than it cuts the numerator: a thinner film at a
+higher $\Lambda$ with 38\,\% less friction.
+\item Micropitting is a surface fatigue mode that single-point safety factors predict badly. A wind-turbine sun
+pinion micropitted at $S_\lambda = 6.6$. Use $S_\lambda$ to rank designs, not to certify them.
+\item Three corrections bite in practice: inlet shear heating (which depends far more on slide--roll ratio
+than on speed), starvation (Hamrock's eqs.~(22-29) and (22-30): a halved meniscus distance costs 16\,\% of
+the minimum film), and roughness orientation (transverse beats isotropic beats longitudinal, and all three
+converge above $\Lambda \approx 2$).
+\item Four regimes, set by whether the solids deform and whether the viscosity rises: gear meshes, bearings and
+variator contacts are all hard EHL and can be treated together; seals and compliant facings are soft EHL, where
+the pressure--viscosity coefficient has no effect at all.
+\item Traction saturates. The limiting shear stress $\tau_L = \tau_0 + \gamma p$ caps the traction coefficient of
+a full-film contact at approximately $\gamma$, a measured fluid property. That number is the design space of a
+toroidal traction drive. Belt and chain variators run in the mixed regime, at a higher friction set by the
+additive package.
+\item In boundary lubrication the sign of $\mathrm{d}\mu/\mathrm{d}v$ decides whether a slipping clutch runs
+smoothly or judders. The sign is a property of the additive package, it changes unpredictably with oxidation,
+and it is why fluid life, not component life, sets the service interval on a slipping-clutch transmission.
+\end{enumerate}

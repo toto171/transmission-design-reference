@@ -1,0 +1,1119 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S16_cvt-variator/schema.json",
+ "title": "S16 CVT variator - transmission design calculation sheet",
+ "version": "0.1.2",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pulley centre distance [mm]",
+     "x-symbol": "a"
+    },
+    "L_b": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "belt/chain length [mm]",
+     "x-symbol": "L_b"
+    },
+    "beta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "sheave half-angle [deg]",
+     "x-symbol": "beta_v",
+     "x-local-symbol": "beta"
+    },
+    "r_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "minimum running radius [mm]",
+     "x-symbol": "r_min"
+    },
+    "r_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "maximum running radius [mm]",
+     "x-symbol": "r_max"
+    },
+    "r_p_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CAL_S16_r_p,min, primary running radius at Low [mm]",
+     "x-symbol": "r_p,min"
+    },
+    "T_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "primary-pulley torque [Nm] (S01/S02)",
+     "x-symbol": "T_pul,p",
+     "x-local-symbol": "T_p"
+    },
+    "T_hat_p_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "unit T_in,max for the absolute safety form [Nm]",
+     "x-symbol": "T_hat_p,max"
+    },
+    "omega_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "primary pulley speed [rad/s]",
+     "x-symbol": "omega_pul,p",
+     "x-local-symbol": "omega_p"
+    },
+    "mu_eff": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "effective traction coefficient of the belt-fluid pair (CAL_S16_mu_eff)",
+     "x-symbol": "mu_eff"
+    },
+    "S_clamp": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "relative clamping safety factor (CAL_S16_S_clamp)",
+     "x-symbol": "S_clamp"
+    },
+    "alpha_abs": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "absolute safety parameter alpha_abs (CAL_S16_alpha_abs), L03-109 eq. 6.13",
+     "x-symbol": "alpha_abs"
+    },
+    "safety": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "clamping-safety strategy switch: relative | absolute (S16.2d)",
+     "x-symbol": "safety"
+    },
+    "A_pri": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "primary cylinder area [mm2]",
+     "x-symbol": "A_pri"
+    },
+    "A_sec": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "secondary cylinder area [mm2]",
+     "x-symbol": "A_sec"
+    },
+    "c_cf": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "centrifugal-compensation coefficients c_p, c_s [N s2/rad2] (CAL_S16_c_cf)",
+     "x-symbol": "c_cf,k",
+     "x-local-symbol": "c_k"
+    },
+    "F_sp": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "spring preloads and secondary spring rate (CAL_S16_F_spring) [N, N/mm]",
+     "x-symbol": "F_sp,k"
+    },
+    "p_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "variator pressure floor [bar] (CAL_S16_p_min)",
+     "x-symbol": "p_min,var"
+    },
+    "p_range": {
+     "type": "array",
+     "description": "allowed pressure range [bar] (CAL_S16_p_range)",
+     "x-symbol": "p_range"
+    },
+    "belt_data": {
+     "type": "object",
+     "description": "ring/element/chain data: rho_b, v_b, mu_1, phi_p, A_b, n_links,par, p_chain, b_e",
+     "x-symbol": "belt data"
+    },
+    "N": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pulley speed [rpm]",
+     "x-symbol": "n_pul",
+     "x-local-symbol": "N"
+    },
+    "i_fd": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "final drive (S01)",
+     "x-symbol": "i_fd"
+    },
+    "launch_gear": {
+     "type": "object",
+     "description": "i_lg, range of use [km/h] (S03)",
+     "x-symbol": "i_lg"
+    },
+    "toroidal": {
+     "type": "object",
+     "description": "r_0, k_0, theta_0, phi range, r_r, X_c, X_r, R_cam, theta_cam (step 9)",
+     "x-symbol": "r_0,tor k_0 theta_0"
+    },
+    "spectrum": {
+     "type": "array",
+     "description": "load spectrum bins (S02)",
+     "x-symbol": "spectrum"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "r_g": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "geometric ratio r_p/r_s",
+     "x-symbol": "r_g",
+     "x-source": "S16.1a",
+     "x-confidence": "High"
+    },
+    "i_var": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "variator ratio r_s/r_p = 1/r_g",
+     "x-symbol": "i_var",
+     "x-source": "S16.1a",
+     "x-confidence": "High"
+    },
+    "r_omega": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "speed ratio omega_s/omega_p",
+     "x-symbol": "r_omega",
+     "x-source": "S16.1a",
+     "x-confidence": "High"
+    },
+    "nu": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "slip 1 - r_omega/r_g [%]",
+     "x-symbol": "nu_sl",
+     "x-source": "S16.1a",
+     "x-confidence": "High",
+     "x-local-symbol": "nu"
+    },
+    "L_b_exact": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "belt length, exact [mm]",
+     "x-symbol": "L_b",
+     "x-source": "S16.1",
+     "x-confidence": "High"
+    },
+    "phi_wr": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "wrap-angle term sin(phi_wr) = (r_p - r_s)/a [rad]",
+     "x-symbol": "phi_wr",
+     "x-source": "S16.1",
+     "x-confidence": "High"
+    },
+    "coverage": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "i_max/i_min of the variator",
+     "x-symbol": "coverage",
+     "x-source": "step 1",
+     "x-confidence": "High"
+    },
+    "delta_r_g": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "ratio shift by sheave/shaft deflection",
+     "x-symbol": "delta_r_g",
+     "x-source": "S16.1b",
+     "x-confidence": "Medium"
+    },
+    "F_s_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "secondary clamping force for slip-free transmission [N]",
+     "x-symbol": "F_cl,s,req",
+     "x-source": "S16.2",
+     "x-confidence": "High",
+     "x-local-symbol": "F_s,req"
+    },
+    "F_p_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "primary clamping force for slip-free transmission [N]",
+     "x-symbol": "F_cl,p,req",
+     "x-source": "S16.2",
+     "x-confidence": "High",
+     "x-local-symbol": "F_p,req"
+    },
+    "F_clamp": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clamping force with the safety applied [N]",
+     "x-symbol": "F_cl,s",
+     "x-source": "S16.2, S16.2d",
+     "x-confidence": "High",
+     "x-local-symbol": "F_s"
+    },
+    "m_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clamping margin of the primary pulley",
+     "x-symbol": "m_cl,p",
+     "x-source": "S16.2a",
+     "x-confidence": "High",
+     "x-local-symbol": "m_p"
+    },
+    "m_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clamping margin of the secondary pulley",
+     "x-symbol": "m_cl,s",
+     "x-source": "S16.2a",
+     "x-confidence": "High",
+     "x-local-symbol": "m_s"
+    },
+    "critical_pulley": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "pulley with the lower margin",
+     "x-symbol": "critical pulley",
+     "x-source": "S16.2a",
+     "x-confidence": "High"
+    },
+    "p_sec": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "secondary cylinder pressure [bar]",
+     "x-symbol": "p_sec",
+     "x-source": "S16.2b",
+     "x-confidence": "Medium"
+    },
+    "p_pri": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "primary cylinder pressure [bar]",
+     "x-symbol": "p_pri",
+     "x-source": "S16.2b",
+     "x-confidence": "Medium"
+    },
+    "p_clamp": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "clamping pressure the hydraulics must supply [bar] (S18 step 5)",
+     "x-symbol": "p_clamp",
+     "x-source": "S16.6; RULINGS 153(b)",
+     "x-confidence": "Medium"
+    },
+    "p_min_var": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "variator pressure floor, the variator entry for p_min per consumer (S15) [bar]",
+     "x-symbol": "p_min,var",
+     "x-source": "S16.2c",
+     "x-confidence": "Medium"
+    },
+    "Q_shift": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "flow for a ratio change [L/min]",
+     "x-symbol": "Q_shift",
+     "x-source": "S16.3",
+     "x-confidence": "Medium"
+    },
+    "kappa": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "thrust ratio F_p/F_s; numeric map NOT_RUN until BACKLOG 176(b)",
+     "x-symbol": "kappa_F",
+     "x-source": "S16.3",
+     "x-confidence": "Medium",
+     "x-local-symbol": "kappa"
+    },
+    "dr_omega_dt": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "ratio rate from the Ide model [1/s]",
+     "x-symbol": "dr_omega/dt",
+     "x-source": "S16.3a",
+     "x-confidence": "Medium"
+    },
+    "sigma_ide": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Ide gain sigma_Ide(r_omega), interpolated between band centres",
+     "x-symbol": "sigma_Ide",
+     "x-source": "S16.3a; L03-096 Table 2.1",
+     "x-confidence": "Medium"
+    },
+    "F_push": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pushbelt element push force [N]",
+     "x-symbol": "F_push",
+     "x-source": "S16.4",
+     "x-confidence": "Medium"
+    },
+    "S_ring_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "maximum ring tension; NOT_RUN without Algorithm 2.3.1 [N]",
+     "x-symbol": "S_ring,max",
+     "x-source": "S16.4c",
+     "x-confidence": "Medium"
+    },
+    "S_ring_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "minimum ring tension from Algorithm 2.3.1 (not built)",
+     "x-symbol": "S_ring,min",
+     "x-source": "S16.4c; L03-109 pp.59-60",
+     "x-confidence": "Medium"
+    },
+    "T_link": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "chain link tension [N]",
+     "x-symbol": "T_link",
+     "x-source": "S16.4b",
+     "x-confidence": "Medium"
+    },
+    "W_ch": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "chain wedge force [N]",
+     "x-symbol": "W_ch",
+     "x-source": "S16.4b; L03-096 eq. 4.10",
+     "x-confidence": "Medium"
+    },
+    "F_tight": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "tight-side belt/chain tension [N]",
+     "x-symbol": "F_tight",
+     "x-source": "S16.4b",
+     "x-confidence": "Medium",
+     "x-local-symbol": "T_1"
+    },
+    "F_slack": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "slack-side tension [N]",
+     "x-symbol": "F_slack",
+     "x-source": "S16.4b",
+     "x-confidence": "Medium",
+     "x-local-symbol": "T_2"
+    },
+    "theta_wr": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "wrap angle in the chain wedge-force form [rad]",
+     "x-symbol": "theta_wr",
+     "x-source": "S16.4b",
+     "x-confidence": "Medium"
+    },
+    "f_1st": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "chain pitch-passing frequency [Hz]",
+     "x-symbol": "f_1st",
+     "x-source": "S16.4a; L03-011 eq. 1",
+     "x-confidence": "High"
+    },
+    "polygon": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "polygon effect delta v [%], criterion 0.07 %, pushbelt only",
+     "x-symbol": "delta_v",
+     "x-source": "S16.4d; L03-007 eq. 3",
+     "x-confidence": "Medium"
+    },
+    "nu_peak": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "slip at the traction peak [%]",
+     "x-symbol": "nu_sl,peak",
+     "x-source": "S16.5",
+     "x-confidence": "Medium",
+     "x-local-symbol": "nu_peak"
+    },
+    "mu_peak": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "peak traction coefficient",
+     "x-symbol": "mu_peak",
+     "x-source": "S16.5",
+     "x-confidence": "Medium"
+    },
+    "fv_status": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "adhesive-wear F/v failure-line status",
+     "x-symbol": "F/v status",
+     "x-source": "S16.5; L03-118",
+     "x-confidence": "Medium"
+    },
+    "eta_var": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "variator efficiency; NOT_RUN until T_loss is digitised (BACKLOG 191)",
+     "x-symbol": "eta_var",
+     "x-source": "S16.6",
+     "x-confidence": "Medium"
+    },
+    "launch_envelope": {
+     "type": "object",
+     "description": "overall ratio envelope with the launch gear",
+     "x-symbol": "ratio coverage",
+     "x-source": "step 7",
+     "x-confidence": "Medium"
+    },
+    "bearing_loads": {
+     "type": [
+      "null",
+      "string"
+     ],
+     "description": "NOT_RUN: step 8 deleted (spec owner 173(d))",
+     "x-symbol": "bearing loads",
+     "x-source": "step 8",
+     "x-confidence": "Medium"
+    },
+    "r_1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "input contact radius r_0 (1 + k_0 - cos phi) [mm]",
+     "x-symbol": "r_1",
+     "x-source": "S16.9a",
+     "x-confidence": "High"
+    },
+    "r_3": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "output contact radius [mm]",
+     "x-symbol": "r_3",
+     "x-source": "S16.9a",
+     "x-confidence": "High"
+    },
+    "i_v": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "toroidal ratio r_3/r_1",
+     "x-symbol": "i_v",
+     "x-source": "S16.9a",
+     "x-confidence": "High"
+    },
+    "spin": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cavity spin omega_sp/omega_1",
+     "x-symbol": "omega_sp",
+     "x-source": "S16.9b",
+     "x-confidence": "Medium"
+    },
+    "Q_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "required contact load T/(n mu_app r_1) [N]",
+     "x-symbol": "Q_req",
+     "x-source": "S16.9c",
+     "x-confidence": "Medium"
+    },
+    "Q_act": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "applied contact load [N]",
+     "x-symbol": "Q_act",
+     "x-source": "S16.9c",
+     "x-confidence": "Medium"
+    },
+    "psi": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "overload ratio Q_act/Q_req",
+     "x-symbol": "psi",
+     "x-source": "S16.9c",
+     "x-confidence": "Medium"
+    },
+    "alpha_star": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "roller angle at the minimum of psi [deg]",
+     "x-symbol": "alpha*",
+     "x-source": "S16.9c",
+     "x-confidence": "Medium"
+    },
+    "F_cam": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "loading-cam force [N]",
+     "x-symbol": "F_cam",
+     "x-source": "S16.9d",
+     "x-confidence": "Medium"
+    },
+    "mu_app": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "apparent traction coefficient",
+     "x-symbol": "mu_app",
+     "x-source": "S16.9d",
+     "x-confidence": "Medium"
+    },
+    "mu_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CAL_S16_mu_max eq. 52",
+     "x-symbol": "mu_max",
+     "x-source": "S16.9d; RP-1154 eq. 52",
+     "x-confidence": "Medium"
+    },
+    "p_H": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Hertz pressure [GPa]; NOT_RUN without a*, b*",
+     "x-symbol": "p_H",
+     "x-source": "S16.9e",
+     "x-confidence": "Medium"
+    },
+    "L_10": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Lundberg-Palmgren life [millions of stress cycles]",
+     "x-symbol": "L_10,i",
+     "x-source": "S16.9f",
+     "x-confidence": "Medium"
+    },
+    "L_sys": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "system life [h]",
+     "x-symbol": "L_sys",
+     "x-source": "S16.9f",
+     "x-confidence": "Medium"
+    },
+    "K_2": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "stress-state factor",
+     "x-symbol": "K_2,tor",
+     "x-source": "S16.9f",
+     "x-confidence": "Medium",
+     "x-local-symbol": "K_2"
+    },
+    "K_4": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "life constant CAL_S16_K4",
+     "x-symbol": "K_4,tor",
+     "x-source": "S16.9f",
+     "x-confidence": "Medium",
+     "x-local-symbol": "K_4"
+    },
+    "F_tor": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "curvature difference (1/R_x - 1/R_y)/rho",
+     "x-symbol": "F_tor",
+     "x-source": "S16.9f",
+     "x-confidence": "Medium"
+    },
+    "U": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "average rolling velocity [m/s]",
+     "x-symbol": "U_tor",
+     "x-source": "S16.9b",
+     "x-confidence": "Medium",
+     "x-local-symbol": "U"
+    },
+    "delta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "angle with cos(delta) = sin(phi)",
+     "x-symbol": "delta_tor",
+     "x-source": "S16.9d",
+     "x-confidence": "Medium",
+     "x-local-symbol": "delta"
+    },
+    "phi": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "roller angle [deg]",
+     "x-symbol": "phi_tor",
+     "x-source": "S16.9a",
+     "x-confidence": "Medium",
+     "x-local-symbol": "phi"
+    },
+    "r_0": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cavity radius [mm]",
+     "x-symbol": "r_0,tor",
+     "x-source": "S16.9a",
+     "x-confidence": "Medium",
+     "x-local-symbol": "r_0"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S16_mu_eff",
+   "default": {
+    "pushbelt": 0.09,
+    "chain": 0.085
+   },
+   "unit": "–",
+   "basis": "pushbelt in CVT fluid at the Low peak (plateau 0.090-0.092, L03-097 Fig. 3.1), chain 0.085; band 0.08-0.11; belt-level TCF (L03-006 p.27)",
+   "fills_with": "variator test rig traction curve",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_kappa_map",
+   "default": null,
+   "unit": "–",
+   "basis": "L03-109 Figs 6.3-6.4 (pdf pp.190-191) against (r_omega, tau_s); numeric map empty until BACKLOG 176(b); kappa 0.57-1.75",
+   "fills_with": "rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_k_ratio",
+   "default": [
+    [
+     0.67,
+     7.8,
+     -3.7
+    ],
+    [
+     0.88,
+     3.5,
+     -0.83
+    ],
+    [
+     1.02,
+     19.0,
+     -14.0
+    ],
+    [
+     1.39,
+     5.5,
+     -0.76
+    ],
+    [
+     null,
+     19.0,
+     -20.0
+    ]
+   ],
+   "unit": "x 1e-7",
+   "basis": "PIV chain, L03-096 Table 2.1 (eq. 2.16, p.33), confidence Low: chain values stand in for the pushbelt (C03-001 wanted); sigma_Ide = c_m r_omega + c_n by band; linear interpolation between band centres, constant beyond the outermost centres (Fable 192(a))",
+   "fills_with": "ratio-step rig test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_eta_map",
+   "default": null,
+   "unit": "–",
+   "basis": "map from L03-097 Fig. 4.1 (peaks 0.93-0.94) and T_loss from Fig. 4.4: empty until digitised, BACKLOG 191",
+   "fills_with": "rig / vehicle",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_belt_SN",
+   "default": null,
+   "unit": "–",
+   "basis": "Bosch does not publish; placeholder (empty)",
+   "fills_with": "supplier data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_S_clamp",
+   "default": {
+    "conventional": 1.3,
+    "slip_control_OD": 1.1,
+    "slip_control_band": [
+     1.05,
+     1.15
+    ]
+   },
+   "unit": "–",
+   "basis": "1.3 conventional (L03-109 p.142); slip control 1.10 at OD, at LOW 1.3 stands (L03-118 p.12, Fig. 5.2 p.13); confidence Low",
+   "fills_with": "slip-control test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_traction_peak",
+   "default": [
+    [
+     0.45,
+     3.0,
+     0.091
+    ],
+    [
+     1.0,
+     2.0,
+     0.096
+    ],
+    [
+     2.25,
+     1.5,
+     0.105
+    ]
+   ],
+   "unit": "r_g, %, –",
+   "basis": "L03-097 Fig. 3.1 p.52 (plot-read, one rig, +-0.5 % slip, +-0.002); linear in r_g",
+   "fills_with": "traction rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_Fv_line",
+   "default": {
+    "points": {
+     "LOW": [
+      [
+       1.2,
+       610.0
+      ],
+      [
+       2.0,
+       330.0
+      ],
+      [
+       4.1,
+       170.0
+      ]
+     ],
+     "OD": [
+      [
+       6.3,
+       165.0
+      ],
+      [
+       10.2,
+       55.0
+      ]
+     ]
+    },
+    "c": {
+     "LOW": 0.0174,
+     "TOP": 0.0134,
+     "OD": 0.0176
+    }
+   },
+   "unit": "m/s, N",
+   "basis": "L03-118 eqs 3, 5, Tables 3.1-3.2, Figs 4.2-4.3: F_N-v table at n_p 1500 rpm, log-log, outside the points NOT_RUN; c(i_0) linear in i between LOW, TOP, OD, constant outside (Fable 192(b))",
+   "fills_with": "belt wear test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_dr_dF",
+   "default": {
+    "low": -7e-07,
+    "high": -7e-06,
+    "valid_above_N": {
+     "low": 15000.0,
+     "high": 4000.0
+    }
+   },
+   "unit": "1/N",
+   "basis": "L03-109 eq. 2.84a/b, Fig. 2.20 p.68, linear in r_g",
+   "fills_with": "rig ratio vs clamping",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_c_cf",
+   "default": {
+    "c_p": 0.03148,
+    "c_s": 0.004169
+   },
+   "unit": "N s2/rad2",
+   "basis": "P811 only: 345.2e-6 and 45.72e-6 N/rpm2 (L03-109 Table A.1 p.224, eqs 6.11a-c); 6.3 and 1.7 bar at 6000 rpm",
+   "fills_with": "spin test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_F_spring",
+   "default": {
+    "F_sp_p": 0.0,
+    "F_sp_s_at_xmax": 536.0,
+    "k_sp_N_per_mm": 10.4
+   },
+   "unit": "N, N/mm",
+   "basis": "P811 only: F_sp,s(x_s,max) 536 N, 10.4 kN/m (L03-109 Table A.1)",
+   "fills_with": "spin test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_p_min",
+   "default": 2.0,
+   "unit": "bar",
+   "basis": "L03-007 Fig. 5 p.2; band 1-6.6 bar (L03-109 p.183; L03-105 p.85; L03-097 pp.106-109)",
+   "fills_with": "hydraulic test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_p_range",
+   "default": [
+    1.0,
+    50.0
+   ],
+   "unit": "bar",
+   "basis": "Bonsen rig (L03-109 Table A.2 p.225, p.19; L03-097 p.91); reference 20/38 bar P811 relief limits",
+   "fills_with": "pump/vehicle data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_r_p,min",
+   "default": 30.3,
+   "unit": "mm",
+   "basis": "ch18 worked-example assumption; K120 and CVT8 radii not public",
+   "fills_with": "geometry of the unit",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_mu_max",
+   "default": {
+    "Santotrac-50": [
+     0.0726,
+     0.0477,
+     -0.0102,
+     -0.000692,
+     2.47e-06,
+     -0.000213,
+     -0.000341,
+     -1.22
+    ],
+    "TDF-88": [
+     0.0733,
+     0.0443,
+     -0.0116,
+     -0.000736,
+     2.38e-06,
+     -9.08e-05,
+     -0.00188,
+     -0.443
+    ]
+   },
+   "unit": "–",
+   "basis": "RP-1154 eq. 52 Table III p.35: mu = C1 + C2 s0 + C3 s0^2 + C4 U + C5 U^2 + C6 T + C7 k + C8 w_sp sqrt(ab)/U; usable s0 1.0-2.5 GPa, U 1-100 m/s, T 30-100 C, k 0.5-8, spin 0-0.04; the eq. prints the spin as omega_s, written omega_sp here",
+   "fills_with": "traction rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_applied_fraction",
+   "default": 0.75,
+   "unit": "–",
+   "basis": "RP-1154 p.16, p.32; band 0.70-0.80",
+   "fills_with": "toroidal rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_psi_min",
+   "default": 1.2,
+   "unit": "–",
+   "basis": "L03-059 p.11",
+   "fills_with": "toroidal rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_K4",
+   "default": 2.32e+19,
+   "unit": "N, m",
+   "basis": "AISI 52100, Rc 62, 90 %, E 207 GPa, xi 0.3; RP-1154 p.14",
+   "fills_with": "toroidal rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_alpha_abs",
+   "default": 0.3,
+   "unit": "–",
+   "basis": "absolute safety parameter of L03-109 eq. 6.13 p.184 (SPEC section 3, CALIBRATE)",
+   "fills_with": "slip-control test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_ratio_points",
+   "default": {
+    "LOW": 0.405,
+    "TOP": 1.667,
+    "OD": 2.245
+   },
+   "unit": "r_g",
+   "basis": "L03-118 Table 2.1 p.4, P811 LOW, TOP, OD rows: i = n_p/n_s = 2.47, 0.6, 0.445, r_g = 1/i (SPEC v0.2.4 269(a); the r_g = 1/i conversion awaits confirmation, BACKLOG 273)",
+   "fills_with": "P811 ratio map",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_ratio_ends",
+   "default": {
+    "UD": 0.5,
+    "OD": 2.0
+   },
+   "unit": "r_omega",
+   "basis": "band CENTRES of the outermost sigma_Ide bands (not edges), the ends of the source's fit, L03-096 Fig. 2.12 p.32 (SPEC v0.2.4 269(b); basis 'PIV chain, L03-096 Table 2.1', confidence Low: chain values stand in for the pushbelt; the centres are lane D's fit range, BACKLOG 273)",
+   "fills_with": "unit ratio range",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S16_T_s_max",
+   "default": "T_hat_p,max / r_g",
+   "unit": "Nm",
+   "basis": "SPEC 192(c) gives T_s = T_p/r_g for the secondary's absolute form but not the T_hat_s,max of the alpha_abs term; confirmed by L03-109 p.184, F_j,torque = F_torque with losses neglected (SPEC v0.2.4 269(g))",
+   "fills_with": "slip-control test",
+   "added_by_builder": false
+  }
+ ]
+}

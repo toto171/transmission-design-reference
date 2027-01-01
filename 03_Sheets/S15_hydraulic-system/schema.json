@@ -1,0 +1,488 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S15_hydraulic-system/schema.json",
+ "title": "S15 Hydraulic system — transmission design calculation sheet",
+ "version": "0.1.3",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "V_d": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pump displacement per revolution [cm³/rev] (chosen; sized by S15.2)",
+     "x-symbol": "V_d"
+    },
+    "pump_type": {
+     "type": "string",
+     "description": "gear, vane fixed/variable, off-axis, electric auxiliary"
+    },
+    "i_pump": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pump drive ratio to engine [–]",
+     "x-symbol": "i_pump"
+    },
+    "n_idle": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "hot idle in Drive [rpm] (S01)",
+     "x-symbol": "n_idle"
+    },
+    "n_max": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "max engine speed [rpm] (S01)",
+     "x-symbol": "n_max"
+    },
+    "Q_lube": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "lubrication flow [L/min] (S18/S19)",
+     "x-symbol": "Q_lube"
+    },
+    "Q_cool": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cooling flow [L/min] (S12/S19)",
+     "x-symbol": "Q_cool"
+    },
+    "Q_TC": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "converter through-flow [L/min] (S13)",
+     "x-symbol": "Q_TC"
+    },
+    "Q_CVT": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CVT clamping flow [L/min] (S16)",
+     "x-symbol": "Q_CVT"
+    },
+    "elements": {
+     "type": "array",
+     "description": "per element: A_p [m²], s_kiss [m], V_dead [m³], k [N/m], F0, F_seal, F_cf [N], k_is [N/m], s_free [m], n_leak, n_f, mu, r_m_mm, A_p_mm2 (S12/S14)"
+    },
+    "feed": {
+     "type": "object",
+     "description": "p_supply [bar], d_or [mm] solenoid/orifice, passage d_p, L_p [mm] (K₁), d_ex [mm] exhaust"
+    },
+    "gears": {
+     "type": "object",
+     "description": "gear → applied elements with k_T (element torque per Nm input, S14), S_T (S12)"
+    },
+    "fluid": {
+     "type": "object",
+     "description": "ν_40, ν_100 [mm²/s], ρ [kg/m³], c_p [J/(kg K)], β_oil [bar] (S20 fluid record)"
+    },
+    "x_air": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "entrained air fraction at 1 bar [–] (CAL_S15_x_air)",
+     "x-symbol": "x_air"
+    },
+    "n_poly": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "polytropic exponent of the entrained air [–]",
+     "x-symbol": "n_poly"
+    },
+    "K1_lam": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "laminar flow coefficient of a fill passage [L/min per bar], the series term Δp = Q/K₁ (S15.3), from geometry and ν(T)",
+     "x-symbol": "K₁"
+    },
+    "C_struct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "structural compliance of the pressure chamber [m3/Pa] (x 1e11 = cm³/bar), in parallel with V/β_eff (S15.3); default thin cylinder π d³ l/(4 E t) from cyl (CAL_S15_C_struct)",
+     "x-symbol": "C_struct"
+    },
+    "cyl": {
+     "type": "object",
+     "description": "cylinder for CAL_S15_C_struct: d_mm bore, t_mm wall, l_mm stroke length, E_MPa (S12 / S16 / user); a missing value leaves only this term structural (§161(b))"
+    },
+    "p_min": {
+     "type": [
+      "number",
+      "object",
+      "null"
+     ],
+     "description": "line-pressure floor per consumer [bar] {consumer: floor}; the variator's from S16 (CAL_S15_p_min)",
+     "x-symbol": "p_floor"
+    },
+    "Q_cool_pack": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cooling flow per pack [L/min] (CAL_S15_dT_pack default 3.5)",
+     "x-symbol": "Q_cool"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "Q_demand": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "flow budget at an operating point [L/min]",
+     "x-symbol": "Q_demand",
+     "x-source": "S15.1",
+     "x-confidence": "High"
+    },
+    "V_d_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "required pump displacement at hot idle with a shift in progress [cm³/rev]",
+     "x-symbol": "V_d,req",
+     "x-source": "S15.2",
+     "x-confidence": "High"
+    },
+    "P_pump": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pump shaft power = p_line Q_pump/(600 η_vol η_mech) [kW], Q_pump the delivered flow (S18)",
+     "x-symbol": "P_pump",
+     "x-source": "S15.2 (Fable 216(c))",
+     "x-confidence": "High"
+    },
+    "eta_pump": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "overall pump efficiency η_vol η_mech [–] per operating point; S18 reads it",
+     "x-symbol": "η_pump",
+     "x-source": "S15.2 (round 7 §161(c), Fable 216(c))",
+     "x-confidence": "High"
+    },
+    "pump_map": {
+     "type": "array",
+     "description": "P_pump(n, p) grid rows n_e, p_line, n_pump, eta_vol, Q_pump, eta_pump, P_kW (S18)",
+     "x-source": "S15.2, pump_power_map()",
+     "x-confidence": "High"
+    },
+    "margin_pct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pump delivery over demand at hot idle, minus 1 [%]",
+     "x-symbol": "V_d,req margin",
+     "x-source": "S15.2",
+     "x-confidence": "High"
+    },
+    "E_cycle_fixed_kJ": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pump energy over the duty cycle, fixed displacement [kJ] (S18)",
+     "x-symbol": "E_pump",
+     "x-source": "S15.2",
+     "x-confidence": "High"
+    },
+    "E_cycle_var_kJ": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pump energy, variable displacement [kJ]; saving vs fixed [%] (S18, S26)",
+     "x-symbol": "E_pump,var",
+     "x-source": "S15.2",
+     "x-confidence": "High"
+    },
+    "p_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "required element pressure (S_T on torque only) [bar]",
+     "x-symbol": "p_req",
+     "x-source": "S15.4",
+     "x-confidence": "High"
+    },
+    "p_line": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "line-pressure schedule vs input torque [bar]",
+     "x-symbol": "p_line",
+     "x-source": "S15 step 4",
+     "x-confidence": "High"
+    },
+    "beta_eff": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "effective bulk modulus β_eff(p, x_air,0) with the air volume at pressure [bar], p absolute",
+     "x-symbol": "β_eff",
+     "x-source": "S15 §6 (RULINGS round 6 §133/148); L02-057 p. 57 eq. 4.4",
+     "x-confidence": "Medium-high"
+    },
+    "dT_pack": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "oil temperature rise through a pack ΔT = P_fric/(ρ c_p Q_cool) [K] (to S19/S12)",
+     "x-symbol": "ΔT_pack",
+     "x-source": "RULINGS round 6 §126(b)",
+     "x-confidence": "High"
+    },
+    "t_fill": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fill time t_kiss + t_solenoid, hot and cold [s] (S12, calibration)",
+     "x-symbol": "t_fill",
+     "x-source": "S15.3",
+     "x-confidence": "Medium"
+    },
+    "t_release": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "release time through the exhaust orifice [s]",
+     "x-symbol": "t_release",
+     "x-source": "S15.3",
+     "x-confidence": "Medium"
+    },
+    "dp_passages": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "passage pressure drops at temperature [bar] (S22)",
+     "x-symbol": "Δp",
+     "x-source": "S15 step 5",
+     "x-confidence": "High"
+    },
+    "lube_check": {
+     "type": "object",
+     "description": "far-bearing pressure at hot idle against CAL_S15_dp_lube_min [bar]",
+     "x-source": "S15 step 5",
+     "x-confidence": "High"
+    },
+    "regulator": {
+     "type": "object",
+     "description": "p_line vs T_in per gear; regulator ideal by default, p_line = p_set; optional droop p_line = p_set - CAL_S15_reg_droop × Q_reg (bar per L/min, default 0), Q_reg the flow the regulator passes (the spec's reading, BACKLOG 253 open); spool forces NOT_RUN",
+     "x-source": "S15 step 4",
+     "x-confidence": "High"
+    },
+    "lube_split": {
+     "type": "array",
+     "description": "per consumer Q, Q_min = P_heat/(ρ c_p ΔT_allow) [L/min] (S19)",
+     "x-source": "S15 step 7",
+     "x-confidence": "High"
+    },
+    "accumulator": {
+     "type": "object",
+     "description": "pressure-time profile and torque ramp (S12)",
+     "x-source": "S15 step 6",
+     "x-confidence": "High"
+    },
+    "epump": {
+     "type": "object",
+     "description": "e-pump flow, power, energy per stop-start event",
+     "x-source": "S15 step 8",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S15_leak_clutch",
+   "default": {
+    "Q_ref_Lpm": 0.5,
+    "p_ref_bar": 10.0,
+    "T_ref_C": 100.0,
+    "factor_20C": 0.2
+   },
+   "unit": "L/min per rotating clutch",
+   "basis": "typical seal leakage (SPEC §6)",
+   "fills_with": "leakage test on the valve body and rotating seals",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_leak_valve",
+   "default": {
+    "Q_ref_Lpm": 0.1,
+    "p_ref_bar": 10.0,
+    "T_ref_C": 100.0,
+    "factor_20C": 0.2
+   },
+   "unit": "L/min per spool",
+   "basis": "typical (SPEC §6); same temperature scaling as the clutch seals (builder)",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_eta_vol",
+   "default": {
+    "hot_idle": 0.9,
+    "n_2000": 0.95
+   },
+   "unit": "–",
+   "basis": "pump supplier curves (SPEC §6)",
+   "fills_with": "pump test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_eta_mech",
+   "default": 0.85,
+   "unit": "–",
+   "basis": "SPEC §6",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_Cd",
+   "default": 0.65,
+   "unit": "–",
+   "basis": "orifice literature (SPEC §6)",
+   "fills_with": "flow bench",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_beta_eff",
+   "default": {
+    "beta_oil_bar": 16760.0,
+    "n_poly": 1.0
+   },
+   "unit": "bar, –",
+   "basis": "1/β_eff = 1/β_oil + x_air,0 (p_0/p)^(1/n)/(p n), p absolute, air volume at pressure (RULINGS round 6 §133/148); β_oil = 16,760 bar (L02-057 p. 57, ruling §112(a)); n_poly 1.0–1.4",
+   "fills_with": "x_air = 0.6 % gives 165 bar by L02-057 eq. 4.4 (Olivi's fitted 167.6 bar, factor 100, ruling §112(b))",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_C_struct",
+   "default": {
+    "form": "pi d^3 l/(4 E t)",
+    "E_MPa": 210000.0
+   },
+   "unit": "m3/Pa (SPEC §3 writes cm3/bar)",
+   "basis": "thin cylinder, bore d, wall t, stroke length l (RULINGS round 7 §161(e)); S12 / S16 / user supply d, t, l; E = steel 210,000 MPa as S06 E_STEEL; the variator cylinder at 30 bar is about 15 x the oil's (L03-109 eq. 3.31 p. 92, Table A.2)",
+   "fills_with": "cylinder compliance test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_p_min",
+   "default": 4.5,
+   "unit": "bar",
+   "basis": "practice (SPEC §6); per consumer, the variator's from S16",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_reg_droop",
+   "default": 0.0,
+   "unit": "bar per L/min",
+   "basis": "practice (SPEC v0.3.5 §6; Fable-2 §232): 0 = ideal regulator, p_line = p_set; a mechanical regulator's droop, p_line = p_set - droop x Q_reg, Q_reg the flow the regulator passes (the spec's reading; BACKLOG 253 open)",
+   "fills_with": "regulator flow-pressure test on the valve body",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_dT_pack",
+   "default": {
+    "Q_cool_Lpm": 3.5
+   },
+   "unit": "L/min per pack",
+   "basis": "RULINGS round 6 §126(b): ΔT_pack = P_fric/(ρ c_p Q_cool) is computed; the mark holds the default cooling flow per pack, 2–5 L/min, mid value; basis energy balance; feeds S19 and S12",
+   "fills_with": "pack outlet thermocouple",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S15_x_air",
+   "default": 0.006,
+   "unit": "–",
+   "basis": "entrained air fraction at 1 bar; L02-057 p. 57 pairs Olivi's fitted β (factor 100) with 0.6 %",
+   "fills_with": "air-content measurement of the circuit oil (e.g. pressure-ramp fit)",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S15_fluid",
+   "default": {
+    "nu_40": 30.0,
+    "nu_100": 6.0,
+    "rho": 850.0,
+    "c_p": 2000.0
+   },
+   "unit": "mm²/s, mm²/s, kg/m³, J/(kg K)",
+   "basis": "stand-in until the S20 fluid record exists: ATF 30/6 mm²/s (S20 §3 typical), ρ 850 kg/m³ hot ATF (S12 step 2); c_p has no held value",
+   "fills_with": "S20 fluid.json for the programme fluid",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S15_dp_control",
+   "default": 1.5,
+   "unit": "bar",
+   "basis": "step 4: control margin 1–2 bar (mid value)",
+   "fills_with": "valve-body calibration",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S15_t_solenoid",
+   "default": 0.015,
+   "unit": "s",
+   "basis": "§3 solenoid response 10–20 ms (mid value)",
+   "fills_with": "solenoid step-response test",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S15_dp_lube_min",
+   "default": 0.5,
+   "unit": "bar",
+   "basis": "step 5: lube pressure at the far bearings ≥ 0.5–1 bar (lower end)",
+   "fills_with": "lube-circuit pressure survey",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S15_eta_epump",
+   "default": 0.5,
+   "unit": "–",
+   "basis": "no held value: electric motor × pump efficiency stand-in (step 8, Confidence Medium)",
+   "fills_with": "e-pump bench test",
+   "added_by_builder": true
+  }
+ ]
+}

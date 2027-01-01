@@ -1,0 +1,800 @@
+% Chapter 3 -- Gears, bearings, synchronisers and noise
+% Rebuilt from Revision A Part I chapter 3. Changes: CHANGES_PartI.md.
+\chapter{Gears, bearings, synchronisers and noise}
+\label{ch:hardware}
+
+Chapter~\ref{ch:friction} treated a lubricated contact in the abstract. This chapter turns those contacts into
+the four kinds of hardware that every transmission in this book is built from: gear teeth, rolling bearings,
+cone clutches, and the seals and sumps that hold the whole thing together. It also asks the two questions a
+programme manager will actually ask, where does the power go? and why is it noisy?, and it turns out that the
+honest answers to both are less settled than the textbooks suggest.
+
+This chapter is the overview. The rating calculations it introduces are done properly in \partref{II}
+(Chapters~\ref{ch:gearrating} and~\ref{ch:shafts}), with
+the sheets that implement them: macro-geometry \sheet{S03}, rating \sheet{S04}, bearings \sheet{S07}, losses
+\sheet{S18}, synchronisers \sheet{S09} and NVH screening \sheet{S21}. \emph{Notation in this chapter} follows
+those sheets: $\varepsilon_\alpha$, $\varepsilon_\beta$, $\varepsilon_\gamma$ for the transverse, overlap and total
+contact ratios; $\beta$ for the helix angle of a gear; $\alpha$ for the cone half-angle and $\beta_{ch}$ for
+the full included chamfer (roof) angle of a synchroniser, which \sheet{S09} writes $\beta$ locally; $\mu_c$
+and $\mu_z$ for cone and chamfer friction; $E_s$ for the slip energy of a synchronisation.
+
+\section{Why every automotive gear is an involute}
+
+A pair of gears must deliver a constant speed ratio. If it does not, the output shaft accelerates and
+decelerates within every tooth pass, which means a torque ripple at mesh frequency, which means noise, and,
+because the driveline has inertia, dynamic tooth loads well above the nominal.
+
+\subsection{The meshing condition}
+
+Litvin's theory of gearing states the requirement compactly \src{NASA RP-1212, Litvin}{}: at the
+instantaneous point of contact between two tooth surfaces,
+\begin{equation}
+\mathbf n \cdot \mathbf v^{(12)} = 0
+\end{equation}
+where $\mathbf n$ is the common surface normal and $\mathbf v^{(12)}$ the relative (sliding) velocity of the two
+surfaces. In words: the surfaces may slide, but only tangentially. If they had a relative velocity component
+along the common normal, they would either separate or interpenetrate.
+
+From that condition plus the requirement of constant ratio follows the law of gearing: the common normal at the
+contact point must pass through a fixed point on the line of centres, the pitch point. Any tooth profile
+satisfying that law will transmit uniform motion; the involute is the one that does so most usefully.
+
+\subsection{The involute and its one great virtue}
+
+An involute is the curve traced by the end of a string unwrapped from a base circle of radius $r_b$. Its
+defining relation is the involute function
+\begin{equation}
+\operatorname{inv}\theta = \tan\theta - \theta
+\end{equation}
+(with $\theta$ in radians), and the base circle relates to the pitch circle through the pressure angle
+$\alpha_n$:
+\begin{equation}
+r_b = r \cos\alpha_n .
+\end{equation}
+For an involute pair, the line of action, the locus of contact points, is the straight common tangent to the
+two base circles, inclined at the pressure angle to the common tangent of the pitch circles. Contact travels
+along that straight line.
+
+\begin{keyidea}{The involute tolerates centre-distance error}
+Because the line of action is fixed by the two base circles and the base circles are cut into the part,
+moving the shafts apart changes the pitch radii and the pressure angle but not the ratio: the pair still
+transmits constant motion, just with a different operating pressure angle and more backlash. No other profile
+does this. It is why a cycloidal tooth needs precise centres and an involute tooth does not, and therefore why
+every automotive gear is an involute and why $20^\circ$ became the near-universal default pressure angle.
+The operating pressure angle at a non-standard centre distance is step~3 of the macro-geometry sheet
+\sheq{S03.3}.
+\end{keyidea}
+
+The price is undercutting. Litvin's singularity condition, the appearance of a cusp in the envelope of the
+generating rack, is the formal statement of the familiar result that a standard rack-generated pinion loses
+material at the root below a minimum tooth count (\sheet{S03}, step 7, with zero profile shift)
+\begin{equation}
+z_{\min} = \frac{2\, h_a^*}{\sin^2 \alpha_n}.
+\end{equation}
+For a standard full-depth tooth ($h_a^* = 1$) at $20^\circ$ this gives $z_{\min} = 17.1\,\rc{I-3.01}$, hence the
+familiar 17- or 18-tooth rule. Profile shift (the $x$ coefficient) is the standard escape: shifting the cutter
+outward avoids the undercut, strengthens the root and lets a designer hit a non-standard centre distance, at
+the cost of a thinner tip and a changed contact ratio. Sheet \sheet{S03} checks both.
+
+\section{The geometry that decides how it behaves}
+
+Four numbers determine most of a gear pair's behaviour.
+
+\emph{Module.} $m$, the pitch diameter per tooth ($d = mz$), sets the size of everything. Bending strength
+scales roughly with $m$ at fixed face width, and mesh frequency scales with $z$, so the module choice is a
+direct trade between root strength and noise: more, smaller teeth are quieter and weaker.
+
+\emph{Pressure angle.} $\alpha_n$ trades root thickness (a higher angle is stronger) against contact ratio and
+radial bearing load (a higher angle is worse for both).
+
+\emph{Face width.} $b$ buys capacity linearly until misalignment stops it, at which point the load simply
+concentrates at one end. This is the whole reason for lead crowning, which the micro-geometry sheet
+\sheet{S05} sizes from the misalignment budget.
+
+\emph{Helix angle.} $\beta$ is the most consequential choice. It generates an overlap (axial) contact ratio
+\begin{equation}
+\varepsilon_\beta = \frac{b \sin\beta}{\pi\, m_n}
+\sheq{S03.4}
+\label{eq:epsbeta}
+\end{equation}
+which adds to the transverse contact ratio $\varepsilon_\alpha$ to give the total
+$\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta$. A spur pair has $\varepsilon_\beta = 0$ and an
+$\varepsilon_\alpha$ between one and two, so the number of tooth pairs in contact alternates between one and
+two. A helical pair with $\varepsilon_\beta \ge 1$ always has at least two pairs engaged, and the
+load transfer between them is gradual. That is the entire NVH argument for helical gears.
+
+\begin{erratum}{a missing exponent, and a helix angle to check}
+A NASA gear design monograph prints a pressure--viscosity coefficient as ``2.2\,m$^2$/N'', omitting the
+$\times 10^{-8}$: as written, the oil would solidify under its own weight \src{NASA RP-1152}{\S5.4}.
+
+The same section computes the axial contact ratio (its $m_F$, our $\varepsilon_\beta$) as $b \tan\psi$ divided
+by an axial pitch built from the base pitch, 9.38\,mm, and obtains 2.71. Whether that is an error depends on
+which helix angle $\psi$ is, and the page does not say. If $\psi$ is the base helix angle, the base pitch is the
+consistent divisor and 2.71 stands. If it is the reference helix angle, \eqref{eq:epsbeta} needs the transverse
+pitch and gives 2.55, 6\,\% lower. Check which angle the source means before reusing either number.
+\end{erratum}
+
+The price of the helix is an axial force \sheq{S03.5}
+\begin{equation}
+F_a = F_t \tan\beta
+\end{equation}
+which the bearings must react. At $\beta = 30^\circ$ that is 58\,\% \rc{I-3.02} of the tangential load pushed
+along the shaft, which is why constant-mesh layshaft transmissions use tapered-roller or angular-contact bearings
+and why reverse idlers, which need no NVH refinement and would need a thrust path in both directions, are
+usually left as spurs \std.
+
+\subsection{Contact ratio and the noise spectrum}
+
+Contact ratio matters for noise because it sets how many tooth pairs share the load and therefore the harmonic
+content of the transmission error. The consequence is visible in the field as discrete gear orders. In a
+two-speed electric-vehicle transmission, measured cabin noise shows the 6.16th order at 540\,Hz to 610\,Hz in
+first gear during coasting (5260\,rpm to 6000\,rpm) and the 10.38th order at 540\,Hz to 590\,Hz in second
+(3110\,rpm to 3450\,rpm), with the level of an individual order fluctuating by about 15\,dB relative to the total
+sound pressure level as the speed sweeps \src{Copernicus Mech. Sci., two-speed EV AT, 2023}{}.
+
+Two things follow. First, a gear order is a narrow, tonal, highly identifiable feature. An EV has no engine noise
+to mask it, which is why gear whine became a first-order problem the moment the combustion engine was removed
+(\partref{VII}). Second, the 15\,dB fluctuation of a single order means that any single-speed measurement of gear
+noise is nearly meaningless; whine must be assessed as an order track across the speed range.
+
+\section{Strength: what breaks, and which standard covers it}
+
+A gear tooth has four independent failure modes and they are covered by four different calculations
+(Table~\ref{tab:failuremodes}). Designing against one does not protect against the others; in fact the classic
+mistakes come from optimising for one and walking into another. The gear-rating sheet \sheet{S04} carries all
+four, plus flank fracture, at the load spectrum from \sheet{S02}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The four gear failure modes, their driver, and the standard. The standards are cited, not held;
+\sheet{S04} implements them from their open reproductions.}
+\label{tab:failuremodes}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.25\textwidth}l X@{}}
+\toprule
+Mode & Driven by & Standard & Where it appears\\
+\midrule
+Root bending fatigue & Root fillet tensile stress; cycles & ISO 6336-3 & Cracks at the fillet, usually the loaded
+flank root.\\
+Pitting (macro) & Subsurface shear under Hertzian pressure & ISO 6336-2 & Craters near the pitch line, first
+below it.\\
+Scuffing & Flash temperature; instantaneous film collapse & ISO/TS 6336-20, -21 & Radial scoring at tip and root
+where sliding is highest. Happens in seconds, not cycles.\\
+Micropitting & Asperity-scale surface fatigue; film parameter & ISO/TS 6336-22 & Grey matte flank; see
+\S\ref{sec:filmlife}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Note where each mode occurs on the flank. Pitting is worst near the pitch line, where the contact pressure is
+highest and the rolling is nearly pure. Scuffing and micropitting are worst at tip and root, where the sliding
+velocity is highest and the film is thinnest. The pitch point is the best-lubricated place on the tooth and the
+most heavily stressed, and that tension is the reason profile modification exists.
+
+\subsection{Bending}
+
+The Lewis form treats the tooth as a cantilever, $\sigma = F_t P_d/(F Y)$, with $P_d$ the diametral pitch, $F$
+the face width and $Y$ the Lewis form factor \std. AGMA's $J$-factor and the ISO chain are refinements of the
+same idea. In the ISO form that \sheet{S04} implements, and that Chapter~\ref{ch:gearrating} works through
+factor by factor,
+\begin{equation}
+\sigma_F = \frac{F_t}{b\, m_n}\, Y_F Y_S Y_\beta Y_B Y_{DT} \cdot K_A K_v K_{F\beta} K_{F\alpha}
+\sheq{S04.1}
+\end{equation}
+and the pitting stress is built the same way \sheq{S04.2}: a nominal stress from the geometry, multiplied by a
+chain of factors (application $K_A$, dynamic $K_v$, face load distribution $K_{H\beta}$ or $K_{F\beta}$,
+transverse load distribution $K_{H\alpha}$ or $K_{F\alpha}$) before comparison with an allowable derived from
+material grade and cycle count.
+
+\begin{keyidea}{The K-factors are the design, not the decoration}
+The product $K_A K_v K_{H\beta} K_{H\alpha}$ multiplies the nominal stress directly, so each factor moves the
+answer as much as the load does. Of these, $K_{H\beta}$, the face load distribution factor, which is
+essentially a statement about shaft deflection,
+housing stiffness and bearing clearance, is usually the largest and the least well known. A gear analysis that
+reports three significant figures of root stress from a one-significant-figure $K_{H\beta}$ is reporting its own
+assumptions. The set computes $K_{H\beta}$ from the misalignment budget in \sheet{S05}
+\sheq{S05.5} rather than choosing it, and sets $K_A = 1$ whenever a load spectrum is attached, so that the
+spectrum and the application factor do not count the same overloads twice.
+\end{keyidea}
+
+The one directly usable S--N datum in the open literature examined for Revision~A is the life-factor table of
+the NASA gearing monograph: relative to 1.0 at $10^7$ cycles, case-carburised spur and helical gears may carry
+2.7 times the allowable stress up to 1000 cycles, and case-carburised bevel gears 4.6 times; for 100 million
+cycles and over the table gives 1.0 to 0.8 \src{NASA RP-1152}{Table~12, p.32}. Sheet \sheet{S04} uses the
+ISO life factors instead and holds the pitting life factor at 1.0 beyond $5 \times 10^7$ cycles rather than
+taking the standard's optional long-life decline (\sheet{S04} specification, step 2).
+
+\subsection{Case hardening and surface finish}
+
+Automotive gears are case-carburised: a hard, compressively stressed case over a tough core. Case depth is
+conventionally proportional to module, with the materials sheet's rule placing the effective case depth at
+550\,HV between $0.15\,m_n$ and $0.3\,m_n$ \sheq{S24.1}, because the depth of the maximum subsurface shear scales
+with the contact size, which scales with the tooth size. Too shallow and the case spalls off at the case--core
+boundary; too deep and the core loses toughness and the tooth breaks.
+
+Surface finish enters the calculation twice: through the film parameter of \S\ref{sec:filmlife}, and through the
+surface-condition factor in the pitting calculation. Measured flank roughness by process is in
+Table~\ref{tab:roughness}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Flank roughness by finishing process \srcs{\one{Cihak-Bayr 2023}{p.3, Table~2}; \one{Krantz 2015}{}}.}
+\label{tab:roughness}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Process & $R_q$ (\textmu m)\\
+\midrule
+Ground & 0.317\\
+Superfinished & 0.136\\
+Test-rig population, various & 0.07--0.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{erratum}{a missing decade in a gear stress}
+A NASA contractor report prints the maximum calculated Hertz stress of its test as
+$165 \times 10^{8}\unit{N/m^2}$, \ie{} 16.5\,GPa \src{NASA CR-174958}{p.14}. No steel contact carries 16.5\,GPa;
+the intended value is $165 \times 10^{7}$, 1.65\,GPa, a plausible contact stress for case-hardened gears.
+\end{erratum}
+
+Scuffing is handled by Blok's flash-temperature criterion (\sheet{S04}, step 8) or by the integral-temperature method,
+which adds a weighted mean flash temperature to the bulk temperature \std. Both are calibrated against test
+rigs rather than derived: the
+FZG-C, FVA 54/7 and FVA A/8.3/90 procedures are what a lubricant is actually qualified on, and a scuffing
+calculation without a rig result behind its allowable is an exercise in relative ranking.
+
+\section{Where the power goes}
+\label{sec:losses}
+
+A gearbox that is 98\,\% efficient at 100\,kW is dissipating 2\,kW, roughly a domestic kettle, into a box of oil
+weighing a few kilograms. That number sets the sump temperature, the oil life, the seal life and, in an electric
+vehicle, several kilometres of range. It is worth being able to build it from first principles rather than
+quoting a round figure. The loss sheet \sheet{S18} does exactly that, term by term, and the thermal sheet
+\sheet{S19} turns the result into an oil temperature.
+
+Losses divide cleanly into load-dependent terms, which scale with transmitted torque and vanish at zero load, and
+no-load (spin, drag, churning) terms, which are there the moment the shafts turn. The distinction matters because
+a modern drive cycle spends most of its time at low load, where the no-load terms dominate the efficiency map
+even though they are small in absolute terms.
+
+\subsection{Load-dependent mesh loss}
+
+Sliding at the tooth flanks is the largest single load-dependent term. The standard decomposition separates the
+geometry of the sliding from the friction in the contact:
+\begin{equation}
+P_{VZP} = P_{\mathrm{in}}\, H_V\, \mu_{mz}
+\sheq{S18.1}
+\label{eq:meshloss}
+\end{equation}
+where $H_V$ is Ohlendorf's dimensionless gear loss factor, the sliding-path integral over the line of action, a
+pure function of tooth numbers, contact ratios and helix angle, and $\mu_{mz}$ is the mean coefficient of friction
+in the mesh. For a standard external pair,
+\begin{equation}
+H_V = \frac{\pi\,(u+1)}{z_1\, u\, \cos\beta_b} \bigl(1 - \varepsilon_\alpha + \varepsilon_1^2 + \varepsilon_2^2\bigr)
+\sheq{S18.1}
+\label{eq:hv}
+\end{equation}
+with $u = z_2/z_1$, $\beta_b$ the base helix angle, and $\varepsilon_1$, $\varepsilon_2$ the approach and recess
+portions of the transverse contact ratio $\varepsilon_\alpha$. The two stages of the worked example below give
+0.126 and 0.132; more teeth, higher helix angle and a contact ratio nearer 2 all push $H_V$ down.
+
+The friction coefficient is the uncertain half. Twin-disc testing at gear-representative conditions gives
+$\mu = 0.0137$ to 0.0222 \src{Cihak-Bayr 2023}{p.10}. Three families of ISO VG\,320 gear oil, at the onset of
+their friction drop at 40\,\textdegree C, give 0.033 to 0.036 for polyglycols, 0.048 to 0.054 for PAOs and 0.064 for the
+mineral oil (Table~\ref{tab:traction}, after \src{VG320}{Table~2, p.174}). The two sets were measured under
+different conditions and together span 0.014 to 0.064. Sheet \sheet{S18} computes $\mu_{mz}$ from load,
+speed, viscosity and roughness \sheq{S18.2}, which is the better answer once those are known; the worked
+example takes 0.035, inside the span. Note how small this is compared with the 0.09 to 0.14 of a wet clutch
+(Table~\ref{tab:contacts}): a gear mesh is a low-traction contact running mostly on a film, which is exactly
+why Chapter~\ref{ch:friction} mattered.
+
+Equation~\eqref{eq:meshloss} factorises the mesh loss into something the gear designer controls ($H_V$, through
+tooth numbers and contact ratio) and something the lubricant supplier controls ($\mu_{mz}$). Neither party can fix
+a bad number belonging to the other.
+
+\subsection{Churning and windage: the term nobody agrees on}
+
+Below the oil level a rotating gear drags oil; above it, it drags air and oil mist. Both are no-load losses and
+both are strong functions of speed, but the exponent is not settled.
+
+\begin{conflict}{the speed exponent for churning}
+Revision A set a churning-torque exponent below one, measured on instrumented rigs, against the cubic power law
+it attributed to the ISO and AGMA loss correlations, and listed windage exponents near three. It cited none of
+them, and its numbers are left out. One measured exponent is now held: on splash-lubricated spiral bevel gears at
+half-radius immersion the churning loss rose as $N^{1.7}$, against the $N^3$ of ISO/TR~14179-1, which overestimated it,
+and above a certain speed the torque fell again as the gear threw its oil clear \src{Laruelle 2017}{pp.3--4, Figs.~5--6}.
+That is one bevel-gear geometry, not a gearbox law.
+
+The disagreement is real but partly definitional. A partly submerged gear displaces its oil, so its effective
+immersion falls as speed rises and the measured exponent comes out low; a fully wetted gear, or windage above
+the oil line, behaves more like a fan. A single exponent cannot cover both. In practice, treat any churning
+correlation as valid only near the immersion depth and viscosity at which it was fitted, and switch windage on
+only above the oil line and above the speed at which \sheet{S18} turns it on, 30\,m/s by default
+\calib{S18}{CAL_S18_windage}. Sheet \sheet{S18} takes the Changenet form \sheq{S18.3}, whose coefficient
+depends on Reynolds and Froude numbers and immersion, and calibrates it per housing
+\calib{S18}{CAL_S18_churn_geometry}.
+\end{conflict}
+
+The design lever is oil level, and the Revision~A library quantifies it in exactly one place. Raising the sump
+charge of an EV reduction gearbox from 500\,g to 820\,g, a 64\,\% increase, cost 1.2\,\% efficiency on average
+across the map and 3.4\,\% in the worst case, at essentially unchanged sump temperature
+\src{MATEC BulTrans 2018}{p.4}. That is a large penalty for a change most people would make without thinking, and
+the unchanged sump temperature is the important detail: the extra oil did not buy any cooling, it only bought
+drag.
+
+\subsection{Rolling bearings}
+
+Modern bearing catalogues (the SKF structure is the usual reference) build the friction torque from four terms,
+rolling, sliding, seal and lubricant drag, each with its own fitted coefficients; that is the form \sheet{S18}
+uses \sheq{S18.4}. Chapter~\ref{ch:shafts} rates the same bearings for life. For a first-pass loss budget the
+older Palmgren form is enough:
+\begin{equation}
+M = \tfrac12\, f\, P\, d
+\label{eq:palmgren}
+\end{equation}
+with $P$ the equivalent dynamic load, $d$ the bore, and $f$ a type-dependent coefficient referenced to the load
+that gives a rating life of $10^9$ revolutions \src{Hamrock RP-1255}{\S24.7.2, p.562} (Table~\ref{tab:palmgren}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Palmgren friction coefficients, referenced to bore \src{Hamrock RP-1255}{\S24.7}.}
+\label{tab:palmgren}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Bearing type & $f$\\
+\midrule
+Self-aligning ball & 0.0010\\
+Flange-guided short cylindrical roller & 0.0011\\
+Thrust ball & 0.0013\\
+Single-row deep-groove ball & 0.0015\\
+Tapered and spherical roller & 0.0018\\
+Needle roller & 0.0045\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three warnings come with that table, and they should be read as part of it. First, in Hamrock's own words,
+``there are no quick and easy formulas'' for bearing friction, and $f$ can vary by a factor of 5 depending on
+lubrication. Second, ``a flood-lubricated bearing may consume 5 times the power of one wetted by an
+oil--air mist'': lubrication method is a bigger lever than bearing type. Third, two hard steel surfaces in
+rolling contact lose about 1\,\% of the elastic energy of compression to hysteresis, a small term in bearing
+friction \src{Hamrock RP-1255}{\S24.7.2, p.562}.
+
+Notice what the table says about the needle roller: at $f = 0.0045$ it is three times the deep-groove ball.
+Needle bearings appear in transmissions because they are radially compact, under an idler gear or inside a
+planet pinion, not because they are efficient, and every one of them is a deliberate trade of efficiency for
+package.
+
+\subsection{Seals}
+
+Radial lip seals are small but not negligible, and they are the one place in the loss budget where a published
+constant is outright wrong.
+
+\begin{erratum}{a seal-drag constant off by twelve orders of magnitude}
+The lip-seal loss estimator, as reproduced in one source in the Revision~A library, prints the leading constant
+as $7.69 \times 10^{6}$. The same constant appears correctly as $7.69 \times 10^{-6}$ in
+\src{MDPI Energies, gear-ratio MOGA, 2024}{Eq.~10}, which takes the estimator from an FZG power-loss study.
+That study is by Martins and colleagues, and \sheet{S18} attributes the estimator to ISO/TR 14179-2 through this
+reproduction; Revision~A's part~2 was right. With shaft diameter in mm and speed in rpm,
+\begin{equation}
+P_s = 7.69 \times 10^{-6}\, d^2\, n \quad [\mathrm W]
+\sheq{S18.5}
+\end{equation}
+gives 75\,W\,\rc{I-3.18} for a 35\,mm shaft at 8000\,rpm, which is right for a lip seal. The printed
+$7.69 \times 10^{6}$ gives $7.5 \times 10^{13}$\,W \rc{I-3.22}, several times humanity's entire primary energy
+consumption, from one oil seal. Dimensional sanity-checking a copied constant takes ten seconds and this is why
+you do it.
+\end{erratum}
+
+\begin{workedexample}{A loss budget for a two-stage EV reduction gearbox (\sheet{S18})}
+Take a single-speed reducer: motor 100\,kW at 8000\,rpm, so $T_{\mathrm{in}} = 119.4\unit{N\,m}\,\rc{I-3.03}$ at
+$\omega = 837.8\unit{rad/s}\,\rc{I-3.04}$. Two helical stages, $z = 23/61$ at $\beta = 25^\circ$, $m_n = 2$\,mm and
+$z = 21/59$ at $\beta = 28^\circ$, $m_n = 3$\,mm; overall ratio 7.451\,\rc{I-3.05}.
+
+\textbf{Mesh.} Equation~\eqref{eq:hv} gives $H_{V1} = 0.1257\,\rc{I-3.05a}$ ($\varepsilon_\alpha = 1.471$) and
+$H_{V2} = 0.1324\,\rc{I-3.05b}$ ($\varepsilon_\alpha = 1.408$). With $\mu_{mz} = 0.035$:
+$P_{VZP,1} = 100\unit{kW} \times 0.1257 \times 0.035 = 440\unit{W}\,\rc{I-3.06}$ and
+$P_{VZP,2} = 99.56\unit{kW} \times 0.1324 \times 0.035 = 461\unit{W}\,\rc{I-3.07}$. Total mesh loss 901\,W, or
+0.90\,\%.
+
+\textbf{Bearings.} Shaft speeds 8000/3016/1074\,rpm. Mesh 1 carries $F_t = 4704\unit{N}\,\rc{I-3.09}$,
+$F_r = 1889\unit{N}\,\rc{I-3.10}$, $F_a = 2193\unit{N}\,\rc{I-3.11}$, resultant radial 5069\,N\,\rc{I-3.12}; mesh 2, at
+$T = 316.6$\,N\,m, carries $F_t = 8874\unit{N}\,\rc{I-3.14}$, $F_a = 4718\unit{N}\,\rc{I-3.15}$, resultant radial
+9598\,N\,\rc{I-3.16}. Splitting each equally between two bearings and applying \eqref{eq:palmgren}: input 35\,mm
+deep-groove balls 112\,W\,\rc{I-3.17}, countershaft 45\,mm tapers 188\,W\,\rc{I-3.17b}, output 60\,mm tapers
+58\,W\,\rc{I-3.17c}. Total 357\,W, or 0.36\,\%. Each $P$ here is the radial resultant only. The axial loads are
+left out, 2.19\,kN on the input deep-groove balls among them, so the input-bearing figure is low; a bearing
+calculation in \sheet{S07} would carry them in the equivalent load.
+
+\textbf{Seals.} Input 75\,W, output 30\,W: 105\,W, or 0.11\,\%.
+
+\textbf{Churning and windage.} With the exponent unsettled, carry 500\,W as a placeholder for the calibrated
+churning term \calib{S18}{CAL_S18_churn_geometry}. This is the least defensible line in the budget and the one
+to measure first.
+
+\textbf{Total.} 1.86\,kW\,\rc{I-3.20}, $\eta = 98.1\,\%\,\rc{I-3.21}$. Not all of it falls away when the motor
+stops pulling. The input seal's 75\,W is there whether the motor is delivering 100\,kW or nothing, and so is the
+no-load part of the bearing friction that the four-term model of \sheq{S18.4} carries and Palmgren's form does
+not. The 112\,W of the input bearings in this budget scales with bearing load and goes with it.
+\end{workedexample}
+
+\subsection{What efficiency actually is}
+
+The worked example lands at 98.1\,\%, which is where careful measurements land. But the published range is wider
+than it should be, and the gap is not measurement scatter.
+
+\begin{conflict}{99\,\% or 83\,\%?}
+Direct measurements: 99.59\,\% per mesh and 99.34\,\% for the complete rig \src{NASA TP-1622}{}; an EV gearbox
+``$>$ 98\,\% in some areas'' \src{MATEC BulTrans 2018}{}; a 7.05:1 single-speed layshaft that ``approaches 99\,\% at
+elevated torques and low speeds, dropping to around 97\,\% at maximum speed'' \src{MDPI Vehicles, EM+TRM 2023}{p.14};
+a heavy-duty four-speed measured at 95/96/96/99\,\% by gear, 97\,\% overall \src{Eaton/DOE final report}{p.15}.
+
+Against that, one modelling study asserts transmission efficiency is ``not higher than 95\,\%'', and puts
+single-, two- and three-speed boxes at 93, 86 and 83\,\% \src{MDPI Energies, losses in efficiency maps, 2021}{}.
+
+The 86\,\% and 83\,\% figures cannot be reconciled with any direct measurement: 83\,\% on a 100\,kW input means
+17\,kW of heat into a few litres of oil, which no automotive gearbox survives. They are cycle-averaged modelled
+envelope numbers that fold in low-load operating points where the fixed drag terms dominate a small transmitted
+power, and possibly the electric machine as well. Read them as such, and never quote a single efficiency number
+without the operating point attached to it.
+\end{conflict}
+
+The lesson is structural rather than numerical. Peak efficiency is easy and nearly meaningless; a gearbox is a
+two-dimensional efficiency map, high across most of the torque range and collapsing towards the origin because
+the no-load losses do not know that the driver has lifted off. That collapse is why disconnect clutches and
+decoupling dog clutches keep appearing on multi-motor electric drives (\partref{VII}), and it is the same
+argument that decides the fate of the torque converter (\partref{IV}).
+
+\section{Synchronisers}
+\label{sec:synchro}
+
+A constant-mesh gearbox has every gear permanently in mesh and running free on its shaft. Selecting a ratio means
+locking one of those free gears to its shaft with a dog clutch, and a dog clutch will not engage unless the two
+sets of teeth are already turning at the same speed. The synchroniser is the device that makes them so, and then
+physically prevents engagement until they are. This section is the foundation; \partref{III} treats the
+synchroniser in full, with the synchroniser study guide merged into it, and \sheet{S09} is the sheet.
+
+This matters well beyond manual gearboxes. The dual-clutch transmission of \partref{V} is two constant-mesh
+gearboxes sharing an output, so every one of its ratios is engaged by a synchroniser; the clutches only hand
+torque between the two halves. A planetary automatic, by contrast, changes ratio by grounding or coupling members
+with wet clutches and brakes that slip continuously through the whole speed change, so it needs no separate
+speed-matching device at all \std. That single structural difference explains most of what separates a DCT's
+behaviour from an automatic's.
+
+\subsection{The cone as a torque amplifier}
+
+The synchronising element is a cone clutch, and the reason it is a cone rather than a flat plate is pure
+geometry. For a sleeve force $F_s$ applied to $n_c$ cones of half-angle $\alpha$ and mean diameters $d_{c,i}$
+\src{Stockinger 2020}{eq.~1},
+\begin{equation}
+T_c = \sum_{i=1}^{n_c} \frac{\mu_c\, F_s\, d_{c,i}}{2 \sin\alpha}
+\sheq{S09.3}
+\label{eq:conetorque}
+\end{equation}
+where $\mu_c$ is the cone friction coefficient. The $1/\sin\alpha$ term is a mechanical advantage: at
+$\alpha = 7^\circ$ it is 8.21 \rc{I-3.23}, so the cone delivers eight times the torque a flat clutch of the same
+mean radius would give for the same sleeve force. That is what lets a driver's hand synchronise a gear.
+
+The price is that the same wedging action can refuse to let go. The cone releases only if $\tan\alpha$ exceeds
+its static friction coefficient \src{Stockinger 2020}{p.246}. Below that angle the cone self-locks: the axial
+component of the friction force exceeds the release force, and the ring stays stuck to the cone after the sleeve
+withdraws, which the driver feels as drag on the free gear and a notchy reselection. Sheet \sheet{S09} takes
+cone half-angles of 6.5\textdegree{} to 7.5\textdegree{} as typical inputs, brass 6\textdegree{} to
+7\textdegree{} and carbon or molybdenum 6.5\textdegree{} to 8\textdegree{} (\sheet{S09} input table). Over
+6\textdegree{} to 8\textdegree{}, $\tan\alpha$ runs from 0.105 to 0.141 \rc{I-3.24, I-3.25b}, against cone
+friction of 0.08 to 0.13 (\sheet{S09} input table; defaults \calib{S09}{CAL_S09_mu_c}): very little margin.
+
+\begin{erratum}{a published synchroniser parameter set on the wrong side of the release condition}
+One source in the Revision~A library specifies a generic parameter set with $\alpha = 7^\circ$ and a cone
+friction coefficient of 0.17 \src{Irfan 2018}{Table~2, p.6}. But $\tan 7^\circ = 0.1228$ \rc{I-3.26}, below 0.17,
+so the set violates the release condition written with its own coefficient. That coefficient is the dynamic
+one of a simulation, and self-locking strictly concerns the static coefficient, which the paper does not give;
+the set is not proven to seize, but it cannot be copied into a design without that check. The lesson is that
+the angle and the friction coefficient are not independent and cannot be taken from different sources.
+\end{erratum}
+
+Multi-cone synchronisers (double and triple) stack cone surfaces to raise capacity. Stockinger's single, double
+and triple cones of the same outer size \src{Stockinger 2020}{Table~1, p.248} show two counter-intuitive points.
+First, torque does not scale with cone count: their summed mean cone diameters stand at 1.00 : 1.94 : 2.79
+\rc{I-3.26b}, because the added cones sit at smaller diameters, and at equal friction and angle capacity scales
+with $\sum d_{c,i}$, as \eqref{eq:conetorque} says, not with $n_c$. Second, multi-cone designs have more
+blocking margin, not less, as the next subsection shows.
+
+\subsection{Blocking: the part that is actually clever}
+
+The cone alone cannot prevent engagement; it only slows the speed difference. Blocking is done by a separate
+feature, the index or blocker chamfers on the ring and sleeve. While a speed difference exists, cone torque holds
+the blocker ring rotated against the sleeve so that their chamfers meet face to face, and the chamfer reaction
+pushes the sleeve back. Once the speeds match, cone torque vanishes, the chamfer reaction indexes the ring out of
+the way, and the sleeve passes through.
+
+The chamfer reaction produces an indexing torque on the ring
+\begin{equation}
+T_z = F_s\, \frac{d_z}{2}\, \frac{\cos(\beta_{ch}/2) - \mu_z \sin(\beta_{ch}/2)}{\sin(\beta_{ch}/2) + \mu_z \cos(\beta_{ch}/2)},
+\qquad S_b = \frac{T_c}{T_z}
+\sheq{S09.4}
+\label{eq:blocking}
+\end{equation}
+with $d_z$ the chamfer pitch diameter, $\beta_{ch}$ the full included chamfer (roof) angle and $\mu_z$ the chamfer
+friction coefficient. Blocking holds while the blocking safety $S_b > 1$. Dividing \eqref{eq:conetorque} by
+\eqref{eq:blocking} for $n_c$ cones of equal diameter $d_c$ gives the form Revision~A used: blocking holds while
+$\mu_c$ exceeds
+\begin{equation}
+\mu_{\mathrm{lock}} = \frac{d_z}{n_c\, d_c}\, \sin\alpha\, \frac{1 - \mu_z \tan(\beta_{ch}/2)}{\mu_z + \tan(\beta_{ch}/2)}.
+\label{eq:mulock}
+\end{equation}
+
+\begin{conflict}{half angle or full angle?}
+Two conventions for \eqref{eq:mulock} are in live use and they differ by a factor of two in the chamfer angle. The
+FZG form above, which \sheet{S09} follows, takes the full included angle $\beta_{ch}$ and uses
+$\tan(\beta_{ch}/2)$; another widely used statement writes the same inequality with the tangent of an angle that
+is already the half angle. Both are correct in their own notation and give the same answer for the same
+physical chamfer.
+
+Mixing them is not a rounding error. For $d_z = 55$\,mm, $d_c = 60$\,mm, $n_c = 1$, $\alpha = 7^\circ$,
+$\mu_z = 0.10$ and a 90\textdegree{} included chamfer, the correct result is
+$\mu_{\mathrm{lock}} = 0.091$ \rc{I-3.27}. Feed the 45\textdegree{} half angle into the FZG form, halving an
+already-halved angle, and you get 0.208 \rc{I-3.28}. A cone running at $\mu_c = 0.10$ blocks comfortably on the
+first number and appears to fail completely on the second. Always check which angle a synchroniser paper means
+before using its formula.
+\end{conflict}
+
+For Stockinger's three designs, $\mu_{\mathrm{lock}}$ estimated from the same equation at constant chamfer
+friction is 0.083 for the single cone, 0.069 for the double and 0.049 for the triple
+\src{Stockinger 2020}{p.249, eq.~3}; these are estimates, not measurements. Since the available cone $\mu_c$ is
+roughly the same in all three, the triple has by far the largest blocking margin, the opposite of the intuition
+that more cones means a more marginal design. The mechanism is visible in \eqref{eq:mulock}: $n_c$ sits in the
+denominator.
+
+\subsection{How long a shift takes}
+
+If the cone torque and the drag torque are the only torques acting on the free gear and the inertia reflected to
+it is $J_{\mathrm{red}}$, the synchronisation time and the energy the cone dissipates follow directly:
+\begin{equation}
+t_s = \frac{J_{\mathrm{red}}\, \Delta\omega}{T_c \pm T_{\mathrm{drag}}},
+\qquad E_s = \tfrac12 J_{\mathrm{red}}\, \Delta\omega^2\, \frac{T_c}{T_c \pm T_{\mathrm{drag}}}
+\approx \tfrac12 J_{\mathrm{red}}\, \Delta\omega^2 \left(1 \mp \frac{T_{\mathrm{drag}}}{T_c}\right),
+\sheq{S09.5}
+\label{eq:synctime}
+\end{equation}
+upper sign for an upshift. The signs matter and are a common sheet error. On an upshift the input side must slow
+down, drag helps, and the denominator is $T_c + T_{\mathrm{drag}}$; on a downshift the input side must be
+accelerated against drag, the denominator is $T_c - T_{\mathrm{drag}}$, and if cold oil makes
+$T_{\mathrm{drag}} \ge T_c$ the shift cannot complete (\sheet{S09} specification, steps 2 and 5). Downshifts in
+cold oil are where real cars fail. The energy carries the opposite sign to the time in the approximate form,
+because the cone dissipates its own torque times the slip angle: on an upshift drag takes part of the kinetic
+energy and the cone dissipates less, on a downshift the cone also does the work against drag and dissipates more,
+so $E_{s,\mathrm{up}} < \tfrac12 J_{\mathrm{red}} \Delta\omega^2 < E_{s,\mathrm{down}}$.
+
+With drag neglected, halving the speed step or doubling the sleeve force halves the time. The energy dissipated in
+the cone is then $\tfrac12 J_{\mathrm{red}} \Delta\omega^2$, independent of how hard you push: pushing harder makes
+the shift faster, not cooler, and the cone's life is governed by the specific friction work $e = E_s/A$ in
+J/mm$^2$ per shift \std.
+
+\begin{workedexample}{Synchronisation time and cone energy (\sheet{S09})}
+Single cone, $d_c = 60$\,mm, $\alpha = 7^\circ$, $\mu_c = 0.10$, sleeve force $F_s = 1000$\,N, drag neglected.
+\[
+T_c = \frac{0.10 \times 1000 \times 0.060}{2 \sin 7^\circ} = \frac{3.0\unit{N\,m}}{0.121\,87} = 24.6\unit{N\,m}\,\rc{I-3.29}.
+\]
+Reflected inertia $J_{\mathrm{red}} = 0.012\unit{kg\,m^2}$, speed step 1500\,rpm $= 157.1$\,rad/s:
+\[
+t_s = \frac{0.012 \times 157.1}{24.6} = 77\unit{ms}\,\rc{I-3.31}, \qquad
+E_s = \tfrac12 \times 0.012 \times 157.1^2 = 148\unit{J}\,\rc{I-3.32}.
+\]
+Over a cone band 8\,mm wide ($A = 1508\unit{mm^2}\,\rc{I-3.33}$) that is $e = 0.098\unit{J/mm^2}\,\rc{I-3.34}$,
+comfortable for a single shift.
+
+Now compare with reality. Bench measurements on a dual-motor bus AMT give a longest shift of 1.4\,s (2--3), an
+average of about 0.8\,s and a minimum of 0.6\,s \src{MDPI Energies, dual-motor bus AMT, 2018}{p.5}. (The 0.43\,s
+of a two-speed planetary EV transmission \src{MDPI Machines, two-speed, 2023}{} is not a cone-synchronised shift
+and is left out of the comparison.) The cone did its work in about 77\,ms. Everything else in the shift, the
+remaining 87\,\% to 95\,\% of the time \rc{I-3.34b}, is torque interruption, actuator
+travel, pre-synchronisation, indexing, dog-tooth engagement and torque re-application. If you want a faster
+shift, the cone is almost never where to look, which is precisely the observation that produced the dual-clutch
+transmission.
+\end{workedexample}
+
+\subsection{Reading a shift-force trace}
+
+The force--travel signature of a good shift has four features in order: a rising pre-synchronisation force as the
+sleeve takes up clearance and loads the cone; a plateau while the cone does its work at roughly constant force; a
+sharp drop as the blocker indexes out of the way; and a second small rise as the sleeve engages the dog teeth.
+Anything else is a symptom.
+
+The most common defect is double bump, a second force peak after the blocker has released \std. It happens when
+the sleeve chamfers arrive at the dog chamfers out of phase and have to rotate the free gear through part of a
+tooth pitch against residual drag torque before they can slide home. The driver feels it as a notch or a second
+click at the end of the lever travel. It is a geometry and drag-torque problem, not a synchroniser-capacity
+problem, and increasing sleeve force makes it worse rather than better. Sheet \sheet{S09} flags it from the
+residual speed difference that drag produces during the sleeve's free travel.
+
+\section{Noise, vibration and harshness}
+
+Transmission NVH complaints sort into five families with different physical causes, frequency signatures and
+fixes (Table~\ref{tab:nvh}). Confusing them wastes months, because the cure for one makes another worse. The
+NVH screening sheet \sheet{S21} is organised the same way.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The transmission NVH families. The signatures are indicative; the frequency bands \sheet{S21} screens
+against are calibration inputs of that sheet \calib{S21}{CAL_S21_nvh_bands}.}
+\label{tab:nvh}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}X@{}}
+\toprule
+Name & Cause & Signature & Lever\\
+\midrule
+Whine & Transmission error at the mesh & Mesh order and harmonics; an EV input mesh reaches several kilohertz (\S\ref{sec:nvhorders}) & Micro-geometry: tip relief,
+crowning\\
+Rattle & Backlash traversal under engine torsional excitation & Broadband, idle and low load & Drag torque, lash,
+DMF\\
+Clunk & Backlash traversal on tip-in / tip-out & Single transient & Lash, torque-rate shaping\\
+Shuffle & First driveline torsional mode excited by a torque step & Low single to low double figures in hertz;
+depends on powertrain and gear & Damper rate, torque-rate shaping\\
+Boom & Engine order coupling into a cabin acoustic mode & Narrow band, speed-dependent & Mounts, cavity tuning\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Whine and transmission error}
+
+Transmission error (TE) is the departure of the output shaft's angular position from what a perfect ratio would
+give, expressed as a displacement at the pitch line. It arises from tooth deflection under load, manufacturing
+deviation and, most of all, from the fact that the number of tooth pairs in contact changes as the mesh cycles. It
+is periodic at mesh frequency, $f_{\mathrm{mesh}} = z n/60$ \sheq{S21.1}, so it radiates at mesh order and its
+harmonics \std. The micro-geometry sheet estimates it \sheq{S05.4}. Mesh frequency climbs with motor speed: the
+23-tooth input pinion of the loss budget in \S\ref{sec:losses} meshes at 3.07\,kHz at 8000\,rpm and would mesh
+at 6.1\,kHz at 16\,000\,rpm \rc{I-3.35b}.
+\label{sec:nvhorders}
+
+The corrective levers are all micro-geometry, applied in tens of micrometres: tip relief to ease the tooth pair
+into and out of contact, profile crowning to keep contact away from the flank edges, and lead crowning to
+accommodate shaft and housing misalignment. A gear designed for minimum TE is designed for one torque, and the
+modifications that null TE at full load can make it worse at light load. That is why electric-drive gearboxes,
+which have no engine noise to hide behind and spend their lives at part load, are so much harder to quieten than
+an engine gearbox at the same TE.
+
+Order analysis is the diagnostic tool, and non-integer orders are the most useful clue in it.
+
+\begin{workedexample}{Reading a gear order (\sheet{S21})}
+A two-speed electric-vehicle transmission shows a strong component at the 6.16th order of motor speed, sweeping
+540\,Hz to 610\,Hz as the motor coasts down through 6000\,rpm to 5260\,rpm in first gear, and a 10.38th order at
+540\,Hz to 590\,Hz over 3450\,rpm to 3110\,rpm in second \src{Copernicus Mech. Sci. 2023}{p.3}. Check the
+arithmetic: $6.16 \times 5260/60 = 540.0$\,Hz and $10.38 \times 3110/60 = 538.0$\,Hz \rc{I-3.35, I-3.36}.
+
+The orders are not integers, and that is the whole point. An integer order of motor speed would mean a mesh, an
+imbalance or a pole count on the motor shaft. A non-integer order means a periodic event on a shaft turning at
+some other speed: a mesh downstream of a reduction, whose tooth count divided by the intervening ratio need not
+be a whole number. Order 6.16 therefore points immediately at a specific mesh, not at the machine. Note also that
+the two orders land in the same 540\,Hz to 610\,Hz band: the offending resonance is in the housing or the mounts,
+and both meshes are simply exciting it. The order-versus-total sound pressure level fluctuates by about 15\,dB
+across the sweep, so an overall dB figure would have hidden all of this.
+\end{workedexample}
+
+\begin{conflict}{does halving transmission error give you 6\,dB?}
+Standard practice assumes noise follows TE by the $20\log_{10}$ law, so a factor-of-two reduction in TE buys
+6.02\,dB \rc{I-3.38}. The one careful measurement in the Revision~A library does not support it. Measured slopes
+are 0.56, 0.37 and 0.55 decibels of noise per decibel of TE at 3000, 4000 and 5000\,rpm respectively, and the
+authors state plainly that ``the data does not seem to show a universal constant'' \src{Houser \& Oswald 1994}{}.
+
+At those slopes a doubling of TE gives 3.4\,dB, 2.2\,dB and 3.3\,dB \rc{I-3.39}, roughly
+2\,dB to 3.5\,dB, not 6. The reason is structural: the path from tooth force to radiated sound runs through shaft,
+bearing, housing and mount transfer functions, each with its own resonances, and the mesh frequency sweeps across
+them as speed changes. TE is the source term, not the answer.
+
+The practical consequence is uncomfortable. A micro-geometry programme that halves TE, expensive and usually at the
+cost of load capacity or tolerance, should be budgeted to deliver about 3\,dB, which is at the edge of what a
+customer notices. Fixing the transfer path is often the cheaper decibel; \sheet{S21} screens mesh orders against
+housing modes for that reason.
+\end{conflict}
+
+\subsection{Rattle, clunk and shuffle}
+
+Rattle, clunk and shuffle are all backlash and compliance phenomena, and they differ mainly in timescale. Rattle is
+repeated backlash traversal in unloaded gear pairs driven by the engine's torsional irregularity at idle and low
+load: the free gears on a layshaft are excited by their own drag torque and bounce across the lash. It is broadband
+and metallic, and the levers are the drag torque on the free gears, the lash itself, and the torsional damper ahead
+of the gearbox. Absolute lash values and rattle thresholds are textbook material rather than library material
+\std; the Revision~B collections now hold rattle studies, and \S\ref{sec:rattle} uses them.
+
+Clunk is a single traversal event on tip-in or tip-out, and is shaped by how fast torque crosses zero. Shuffle (or
+shunt) is the low-frequency fore-and-aft oscillation of the vehicle after a torque step: the first torsional mode
+of the whole driveline, with the vehicle mass on one end and the engine or motor inertia on the other, connected by
+driveshaft and mount compliance.
+
+\begin{conflict}{where is the shuffle mode?}
+Shuffle is often quoted as a 2\,Hz to 8\,Hz phenomenon. The library's driveline models put it higher, but they
+model electric vehicles, and the frequency depends on the powertrain and the gear. A Chalmers model of one
+electric car gives 12.95\,Hz for the driveshaft compliance alone and 8.55\,Hz once powertrain mount compliance
+is included \src{Chalmers MSc, shunt and shuffle, 2016}{p.35}. The thesis itself says that ``for electric
+powertrains the first eigen frequency typically shows up below 10\,Hz'' (p.1), which its 8.55\,Hz bears out. The
+9.63\,Hz of a second paper is an eigenvalue of a construction vehicle's driveline in fourth gear
+\src{MDPI Machines}{p.15}, not a shuffle study, and says nothing about a passenger car.
+
+The mode frequency falls as the inertia reflected through the gearbox rises. In an engine-driven car the engine
+inertia is reflected through the gear ratio, so the low gears sit well below a single-ratio EV's value \std.
+Read the library's 8.5\,Hz to 13\,Hz as an EV result. For engine-driven cars a clutch supplier gives the first,
+surging mode as 2 to 10\,Hz, and the second, the gearbox swinging against engine and vehicle, as 40 to 80\,Hz with a
+clutch-disc damper and 7.5 to 15\,Hz with a dual-mass flywheel \src{Albers 1994}{Fig.~1, p.6}. No held source gives the
+mode gear by gear, and a damper or a torque-shaping controller has to be tuned to the mode computed for the gear in
+question. \sheet{S21}'s shuffle band of 2 to 10\,Hz and its 40 to 80\,Hz driveline torsional band
+\calib{S21}{CAL_S21_nvh_bands} are those two ranges.
+
+Recomputing the thesis's mount-compliance case from its printed stiffness and inertia values gives 8.616\,Hz
+rather than the printed 8.55\,Hz, a small slip, but the printed number is not reproducible from the printed
+inputs.
+\end{conflict}
+
+\subsection{The dual-mass flywheel}
+
+The engine's torsional excitation is what drives rattle, and the standard answer is to split the flywheel. A
+dual-mass flywheel puts a primary inertia on the engine side and a secondary inertia on the transmission side,
+connected by long-travel arc springs. The point is not to add damping but to move the resonance: the first
+powertrain torsional mode drops below idle speed, so the engine passes through it only during cranking and
+run-down, and above idle the springs isolate \std. Sheet \sheet{S11} sizes the rates and checks the resonance.
+
+The library confirms the function, ``a well matched combination of DMF and clutch can provide very good vibration
+isolation at low engine speeds in heavy-duty truck powertrains and thereby enable down-speeding''
+\src{Wramner PhD}{p.30}, and a clutch supplier gives the resonance: 7.5 to 15\,Hz with a dual-mass flywheel against 40
+to 80\,Hz with a clutch-disc damper \src{Albers 1994}{p.6}. No held document gives a worked inertia split or spring rate in
+N\,m/rad. What it does supply is the triple-mass alternative, tuned against the
+third engine order of a four-stroke six-cylinder over a 600\,rpm to 2000\,rpm range, that is
+30\,Hz to 100\,Hz of excitation \rc{I-3.40}, with the design resonance case evaluated at 1200\,rpm (60\,Hz) and
+300\,N\,m mean torque. An optimised power-split triple-mass flywheel achieved the same isolation with 28\,\% less
+total mass inertia than an optimised DMF \src{MDPI Machines, triple-mass flywheel, 2020}{pp.4, 9, 11}.
+
+That inertia matters for reasons beyond mass. Every kilogram-metre-squared on the engine side has to be accelerated
+during a shift, and in \partref{V} it turns out to be one of the terms that sets how fast a dual-clutch transmission
+can hand torque over.
+
+The regulatory driver behind all of this is worth stating once. The EU's 2014 vehicle noise regulation targets a
+25\,\% reduction in traffic noise, with heavy-duty limits falling 1\,dBA by 2021 and 2\,dBA by 2025
+\src{Wramner PhD}{p.14}. Because 3\,dB is a halving of acoustic power, a 2\,dBA regulatory step is a substantial
+engineering programme and, per the conflict box above, it is roughly the entire budget available from halving
+transmission error.
+
+\begin{erratum}[Revision A]{a life factor and a shift time}
+Revision A quoted ``a life factor $K_l = 4.6$ at $10^8$ cycles'' from the NASA gearing monograph, describing it as
+the allowable at the low-cycle end. The monograph's Table~12 gives 4.6 for case-carburised \emph{bevel} gears up to
+1000 cycles; the spur and helical case-carburised value at that cycle count is 2.7, and both are relative to 1.0 at
+$10^7$ cycles \src{NASA RP-1152}{Table~12, p.32}. The text above now says so. Revision A also gave the worked cone
+synchronisation time as 76\,ms; for the stated inputs it is 76.6\,ms, which rounds to 77 (row I-3.31 in
+\texttt{tools/PartI\_recompute.csv}).
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item The law of gearing, common normal through a fixed pitch point, is what constant ratio requires; the involute
+satisfies it while also tolerating centre-distance error, which is why every automotive gear is one.
+\item Contact ratio, not tooth count, is the NVH variable. Helical gears buy total contact ratio
+$\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta$ and pay for it in axial force $F_a = F_t \tan\beta$,
+which the bearings must carry.
+\item The four failure modes have four different locations on the flank and four different standards. Pitting lives
+near the pitch line; scuffing and micropitting live at tip and root where sliding is highest.
+\item The application, dynamic and distribution factors multiply the nominal stress directly. They are the design,
+not the decoration, and $K_{H\beta}$ is both the largest and the least reliably known; the set computes it from
+the misalignment budget.
+\item Mesh loss factorises as $P_{VZP} = P_{\mathrm{in}} H_V \mu_{mz}$ \sheq{S18.1}, with $H_V$ owned by the gear
+designer and $\mu_{mz}$, measured at 0.014 to 0.064 in the library's data, owned by the lubricant.
+\item Churning has no agreed speed exponent; one held measurement on bevel gears gives $N^{1.7}$ against the standard's
+$N^3$ \src{Laruelle 2017}{p.4}. \sheet{S18} calibrates the
+Changenet correlation per housing. Overfilling a sump by 64\,\% cost 1.2\,\% average and 3.4\,\% worst-case
+efficiency with no cooling benefit.
+\item A loss budget for a 100\,kW two-stage reducer is roughly 0.9\,\% mesh, 0.36\,\% bearings and 0.11\,\%
+seals, plus a churning term that has to be measured, $\eta \approx 98$\,\%. Peak efficiency is nearly
+meaningless; the map is the answer.
+\item The cone clutch's $1/\sin\alpha$ amplification is 8.2 at 7\textdegree, and the same wedge self-locks unless
+$\tan\alpha$ exceeds the static cone friction. At least one published parameter set violates the condition
+written with its dynamic coefficient.
+\item Blocking holds while the blocking safety $T_c/T_z$ exceeds one \sheq{S09.4}, and the estimated
+$\mu_{\mathrm{lock}}$ falls with cone count (0.083/0.069/0.049), so multi-cone units have more margin, not less.
+Check which chamfer-angle convention a source uses before borrowing its formula: the two in circulation differ by a
+factor of two in the angle and a factor of two in the answer.
+\item The cone synchronises in under 0.1\,s; the measured AMT shifts take 0.6\,s to 1.4\,s. The synchroniser is not
+the bottleneck; the torque interruption around it is, and removing that interruption is the entire motivation for
+the automatics of Parts~IV and V. Drag shortens an upshift and lowers the cone's energy; it lengthens a downshift
+and raises it, and cold downshifts are where synchronisers fail.
+\item Halving transmission error buys about 3\,dB, not 6\,dB. Non-integer orders identify which shaft a noise comes
+from, and two different orders landing in the same frequency band mean the problem is the transfer path, not the
+gear.
+\end{enumerate}

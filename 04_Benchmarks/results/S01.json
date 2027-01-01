@@ -1,0 +1,963 @@
+{
+ "sheet": "S01",
+ "runs": [
+  {
+   "benchmark": "B1",
+   "application": "Camaro SS 2016-18 (LT1, 6MT)",
+   "inputs": {
+    "ratios": {
+     "value": [
+      2.66,
+      1.78,
+      1.3,
+      1.0,
+      0.74,
+      0.5
+     ],
+     "unit": "-",
+     "source": "B1-S01, B1-S07",
+     "confidence": "High",
+     "note": ""
+    },
+    "i_fd": {
+     "value": 3.73,
+     "unit": "-",
+     "source": "B1-S07",
+     "confidence": "High",
+     "note": ""
+    },
+    "T_max": {
+     "value": 617,
+     "unit": "Nm",
+     "source": "B1-S07",
+     "confidence": "High",
+     "note": "peak only (EU rating); one-point engine"
+    },
+    "n_max": {
+     "value": null,
+     "unit": "rpm",
+     "source": "",
+     "confidence": "",
+     "note": "LT1 redline not public (BACKLOG 21)"
+    },
+    "m_kerb": {
+     "value": 1659,
+     "unit": "kg",
+     "source": "B1-S07",
+     "confidence": "High",
+     "note": ""
+    },
+    "m_gvw": {
+     "value": 1844,
+     "unit": "kg",
+     "source": "B1-S07",
+     "confidence": "High",
+     "note": "EU max laden mass"
+    },
+    "tyre": {
+     "value": "275/35R20 rear, C_roll 2135 mm",
+     "unit": "-",
+     "source": "B1-S19 (size, Medium), B1-S22 (circumference)",
+     "confidence": "Medium",
+     "note": ""
+    },
+    "wheelbase": {
+     "value": 2812,
+     "unit": "mm",
+     "source": "B1-S07",
+     "confidence": "High",
+     "note": ""
+    },
+    "lf_L": {
+     "value": 0.46,
+     "unit": "-",
+     "source": "B1-S07",
+     "confidence": "High",
+     "note": "54/46 weight distribution"
+    },
+    "ABC": {
+     "value": [
+      164.05,
+      5.523,
+      0.4064
+     ],
+     "unit": "N, N s/m, N s2/m2",
+     "source": "B1-S15..S18 (EPA 621GFE2116)",
+     "confidence": "High",
+     "note": "coast-down: includes driveline drag"
+    },
+    "v_max": {
+     "value": 290,
+     "unit": "km/h",
+     "source": "B1-S07",
+     "confidence": "Medium",
+     "note": "EU top speed"
+    }
+   },
+   "outputs": {
+    "r_dyn_mm": 339.79580350119653,
+    "overall": [
+     9.921800000000001,
+     6.6394,
+     4.849,
+     3.73,
+     2.7601999999999998,
+     1.865
+    ],
+    "n_at_120_rpm": 1747.0725995316163,
+    "steps": [
+     1.4943820224719102,
+     1.3692307692307693,
+     1.3,
+     1.3513513513513515,
+     1.48
+    ],
+    "synthesis": {
+     "i_n_i_fd": 1.8650000000000002,
+     "phi1": null,
+     "ratios": null,
+     "spread": null
+    },
+    "first_gear": {
+     "T_launch_Nm": 617,
+     "grade": 3.1137777474644617,
+     "startability": null,
+     "traction": 4.341497016399928,
+     "traction_dynamic": 4.860300331886784,
+     "traction_mass_kg": 1734.0,
+     "F_z_drive_N": 9315.611219644372,
+     "ceiling": 4.860300331886784,
+     "ceiling_kind": "dynamic (S01.5a)",
+     "first_gear_speed": null,
+     "v1_target_kmh": 95.0,
+     "class": "performance",
+     "subclass": "muscle/GT",
+     "ceiling_role": "reported flag",
+     "governs": "first-gear speed (S01.5b)",
+     "chosen": null,
+     "traction_limited": false
+    }
+   },
+   "checks": [
+    {
+     "name": "1st-gear gradeability >= 30 % at GVW",
+     "ours": 44.286383428819896,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[30, None]",
+     "status": "INFO",
+     "note": "performance class: reported, does not size 1st (SPEC v0.2 step 5); traction-limited value (achievable grade); engine-limited 611 % with peak torque"
+    },
+    {
+     "name": "overdrive engine speed at 120 km/h in 1,600-2,600 rpm",
+     "ours": 1747.0725995316163,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1600, 2600]",
+     "status": "PASS",
+     "note": "r_dyn 339.8 mm from maker rolling circumference"
+    },
+    {
+     "name": "steps within 1.1-1.7",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps [1.494, 1.369, 1.3, 1.351, 1.48]; kinds ['progression', 'progression', 'progression', 'overdrive', 'overdrive']"
+    },
+    {
+     "name": "progression steps non-increasing",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps tested [1, 2, 3]; violations after step(s) []; 1st-2nd exception (performance)"
+    },
+    {
+     "name": "overdrive steps <= 1.6",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps [1.494, 1.369, 1.3, 1.351, 1.48]; kinds ['progression', 'progression', 'progression', 'overdrive', 'overdrive']"
+    },
+    {
+     "name": "synthesis: i_n within 5 %",
+     "ours": 0.5000000000000001,
+     "public": 0.5,
+     "deviation": 0.0,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "INFO (closure, cannot fail): n_cruise target taken from the production set; becomes a check when a pack publishes an n_cruise target (review S1-01)"
+    },
+    {
+     "name": "synthesis: i_1 within 10 % (performance 25 %)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: S01.5b needs n_max (not public)"
+    },
+    {
+     "name": "synthesis: spread within 10 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: S01.5b needs n_max (not public)"
+    },
+    {
+     "name": "top speed reached inside the engine speed range",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: n_max not public"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S01",
+   "sheet_version": "0.4.0",
+   "run_date": "2026-11-01"
+  },
+  {
+   "benchmark": "B1",
+   "application": "Camaro ZL1 2017-19 (LT4, 6MT)",
+   "inputs": {
+    "ratios": {
+     "value": [
+      2.29,
+      1.63,
+      1.21,
+      1.0,
+      0.82,
+      0.54
+     ],
+     "unit": "-",
+     "source": "B1-S01",
+     "confidence": "Medium",
+     "note": "Tremec column, years unstated"
+    },
+    "i_fd": {
+     "value": 3.73,
+     "unit": "-",
+     "source": "B1-S13",
+     "confidence": "Medium",
+     "note": ""
+    },
+    "T_max": {
+     "value": 881,
+     "unit": "Nm",
+     "source": "B1-S20",
+     "confidence": "High",
+     "note": "650 lb-ft; ERRATA 2026-10-31 adopts 881 over 868; one-point engine"
+    },
+    "n_max": {
+     "value": 6600,
+     "unit": "rpm",
+     "source": "B1-S20",
+     "confidence": "Medium-high",
+     "note": "engine-level maximum speed"
+    },
+    "m_kerb": {
+     "value": 1761,
+     "unit": "kg",
+     "source": "B1-S13",
+     "confidence": "Medium",
+     "note": ""
+    },
+    "m_gvw": {
+     "value": null,
+     "unit": "kg",
+     "source": "",
+     "confidence": "",
+     "note": "US GVWR not public"
+    },
+    "tyre": {
+     "value": "305/30R20 rear, C_roll 2111 mm",
+     "unit": "-",
+     "source": "B1-S13 (size), B1-S22 (circumference)",
+     "confidence": "Medium",
+     "note": ""
+    },
+    "wheelbase": {
+     "value": 2811,
+     "unit": "mm",
+     "source": "B1-S13",
+     "confidence": "High",
+     "note": ""
+    },
+    "lf_L": {
+     "value": 0.46,
+     "unit": "-",
+     "source": "B1-S07",
+     "confidence": "Medium",
+     "note": "SS 54/46 split, same body; ZL1 split not published"
+    },
+    "ABC": {
+     "value": [
+      248.97,
+      3.829,
+      0.4799
+     ],
+     "unit": "N, N s/m, N s2/m2",
+     "source": "B1-S16, B1-S18 (EPA 621HFV2805, ETW 4250)",
+     "confidence": "High",
+     "note": ""
+    },
+    "v1_target": {
+     "value": 95,
+     "unit": "km/h",
+     "source": "CAL_S01_v1_target (muscle/GT)",
+     "confidence": "",
+     "note": "no published v_1; the pack's 97.9 km/h is derived from the production ratio itself (circular), not used"
+    }
+   },
+   "outputs": {
+    "r_dyn_mm": 335.9760848669911,
+    "overall": [
+     8.5417,
+     6.079899999999999,
+     4.5133,
+     3.73,
+     3.0585999999999998,
+     2.0142
+    ],
+    "n_at_120_rpm": 1908.289909995263,
+    "steps": [
+     1.404907975460123,
+     1.3471074380165289,
+     1.21,
+     1.2195121951219514,
+     1.5185185185185182
+    ],
+    "synthesis": {
+     "i_n_i_fd": 2.0142000000000007,
+     "phi1": 1.3429858734824132,
+     "ratios": [
+      2.3591251587413584,
+      1.756626935042926,
+      1.3080010517816736,
+      0.9739499704415933,
+      0.7252123716805033,
+      0.5400000000000001
+     ],
+     "spread": 4.368750293965477
+    },
+    "first_gear": {
+     "T_launch_Nm": 881,
+     "grade": 2.0591389775386824,
+     "startability": null,
+     "traction": 2.871028844180221,
+     "traction_dynamic": 3.5638197899038304,
+     "traction_mass_kg": 1836.0,
+     "F_z_drive_N": 9864.25690368488,
+     "ceiling": 3.5638197899038304,
+     "ceiling_kind": "dynamic (S01.5a)",
+     "first_gear_speed": 8.799536842105265,
+     "v1_target_kmh": 95.0,
+     "class": "performance",
+     "subclass": "muscle/GT",
+     "ceiling_role": "reported flag",
+     "governs": "first-gear speed (S01.5b)",
+     "chosen": 8.799536842105265,
+     "traction_limited": true
+    },
+    "v_max_kmh": 354.5,
+    "gear_vmax": 6,
+    "n_vmax_rpm": 5637.406442444339
+   },
+   "checks": [
+    {
+     "name": "1st-gear gradeability >= 30 % at GVW",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: GVW not public; at kerb mass the traction-limited 1st-gear grade is 44 % (INFO)"
+    },
+    {
+     "name": "overdrive engine speed at 120 km/h in 1,600-2,600 rpm",
+     "ours": 1908.289909995263,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1600, 2600]",
+     "status": "PASS",
+     "note": "r_dyn 336.0 mm from maker rolling circumference"
+    },
+    {
+     "name": "steps within 1.1-1.7",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps [1.405, 1.347, 1.21, 1.22, 1.519]; kinds ['progression', 'progression', 'progression', 'overdrive', 'overdrive']"
+    },
+    {
+     "name": "progression steps non-increasing",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps tested [1, 2, 3]; violations after step(s) []; 1st-2nd exception (performance)"
+    },
+    {
+     "name": "overdrive steps <= 1.6",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps [1.405, 1.347, 1.21, 1.22, 1.519]; kinds ['progression', 'progression', 'progression', 'overdrive', 'overdrive']"
+    },
+    {
+     "name": "synthesis: i_n within 5 %",
+     "ours": 0.5400000000000001,
+     "public": 0.54,
+     "deviation": 0.0,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "INFO (closure, cannot fail): n_cruise target taken from the production set; becomes a check when a pack publishes an n_cruise target (review S1-01)"
+    },
+    {
+     "name": "synthesis: i_1 within 10 % (performance 25 %)",
+     "ours": 2.3591251587413584,
+     "public": 2.29,
+     "deviation": 0.0302,
+     "tolerance": "±25 %",
+     "status": "INFO",
+     "note": "first-gear speed (S01.5b), sub-class muscle/GT, v_1 95.0 km/h (CAL_S01_v1_target); tolerance 25 %, INFO: no published v_1 in the pack (SPEC v0.3); governing candidate 8.80 overall vs dynamic (S01.5a) traction ceiling 3.56 at 1836 kg (production 8.54); exceeds the ceiling (reported flag)"
+    },
+    {
+     "name": "synthesis: spread within 10 %",
+     "ours": 4.368750293965477,
+     "public": 4.2407407407407405,
+     "deviation": 0.0302,
+     "tolerance": "±10 %",
+     "status": "INFO",
+     "note": "i_n is a closure, so the spread carries the i_1 deviation and takes the i_1 check's status (review S1-01)"
+    },
+    {
+     "name": "top speed reached inside the engine speed range",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "v_max 354.5 km/h in gear 6 at 5637 rpm; EPA coast-down road load; peak-torque engine overstates power above the torque peak"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S01",
+   "sheet_version": "0.4.0",
+   "run_date": "2026-11-01"
+  },
+  {
+   "benchmark": "B3",
+   "application": "Dodge Charger SXT 3.6 RWD (845RE = 8HP45)",
+   "inputs": {
+    "ratios": {
+     "value": [
+      4.71,
+      3.14,
+      2.1,
+      1.67,
+      1.29,
+      1.0,
+      0.84,
+      0.67
+     ],
+     "unit": "-",
+     "source": "B3-S02, B3-S15",
+     "confidence": "High",
+     "note": ""
+    },
+    "i_fd": {
+     "value": 2.65,
+     "unit": "-",
+     "source": "B3-S02, B3-S08",
+     "confidence": "High",
+     "note": "ERRATA 2026-10-31: 2.65 over the sheet's 2.62"
+    },
+    "T_max": {
+     "value": 353,
+     "unit": "Nm",
+     "source": "B3-S15",
+     "confidence": "High",
+     "note": "peak at 4800 rpm; one-point engine"
+    },
+    "n_max": {
+     "value": 6400,
+     "unit": "rpm",
+     "source": "B3-S15",
+     "confidence": "High",
+     "note": ""
+    },
+    "m_kerb": {
+     "value": 1823,
+     "unit": "kg",
+     "source": "B3-S15",
+     "confidence": "High",
+     "note": "2018 SXT RWD"
+    },
+    "m_gvw": {
+     "value": null,
+     "unit": "kg",
+     "source": "",
+     "confidence": "",
+     "note": "GVWR not public"
+    },
+    "tyre": {
+     "value": "P215/65R17, 465 rev/km",
+     "unit": "-",
+     "source": "B3-S15",
+     "confidence": "High",
+     "note": ""
+    },
+    "wheelbase": {
+     "value": 3052,
+     "unit": "mm",
+     "source": "B3-S15",
+     "confidence": "High",
+     "note": ""
+    },
+    "lf_L": {
+     "value": 0.48,
+     "unit": "-",
+     "source": "B3-S15",
+     "confidence": "High",
+     "note": "52/48"
+    },
+    "ABC": {
+     "value": [
+      201.1,
+      -0.309,
+      0.4472
+     ],
+     "unit": "N, N s/m, N s2/m2",
+     "source": "B3-S08 (EPA L2LDD7713)",
+     "confidence": "High",
+     "note": ""
+    },
+    "N_V_epa": {
+     "value": 22.0,
+     "unit": "rpm/mph",
+     "source": "B3-S08",
+     "confidence": "High",
+     "note": ""
+    }
+   },
+   "outputs": {
+    "r_dyn_mm": 342.26869482128035,
+    "overall": [
+     12.481499999999999,
+     8.321,
+     5.565,
+     4.4254999999999995,
+     3.4185,
+     2.65,
+     2.226,
+     1.7755
+    ],
+    "n_at_120_rpm": 1651.215,
+    "steps": [
+     1.5,
+     1.495238095238095,
+     1.25748502994012,
+     1.2945736434108526,
+     1.29,
+     1.1904761904761905,
+     1.253731343283582
+    ],
+    "synthesis": {
+     "i_n_i_fd": 1.7755000000000003,
+     "phi1": 1.1819265457195995,
+     "ratios": [
+      2.158779130078786,
+      1.8264917882561333,
+      1.545351354422875,
+      1.3074851055841286,
+      1.106232117655065,
+      0.9359567408493654,
+      0.7918907856321319,
+      0.6700000000000002
+     ],
+     "spread": 3.222058403102665
+    },
+    "first_gear": {
+     "T_launch_Nm": 353,
+     "grade": 5.720764694708786,
+     "startability": null,
+     "traction": 8.323181913337148,
+     "traction_dynamic": 10.164269304775567,
+     "traction_mass_kg": 1898.0,
+     "F_z_drive_N": 10482.954237048425,
+     "ceiling": 10.164269304775567,
+     "ceiling_kind": "dynamic (S01.5a)",
+     "first_gear_speed": null,
+     "v1_target_kmh": null,
+     "class": "passenger",
+     "subclass": null,
+     "ceiling_role": "cap",
+     "governs": "gradeability/startability (S01.5)",
+     "chosen": 5.720764694708786,
+     "traction_limited": false
+    },
+    "v_max_kmh": 272.0,
+    "gear_vmax": 6,
+    "n_vmax_rpm": 5586.199999999999
+   },
+   "checks": [
+    {
+     "name": "1st-gear gradeability >= 30 % at GVW",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: GVW not public; at ETW mass the traction-limited 1st-gear grade is 46 % (INFO)"
+    },
+    {
+     "name": "overdrive engine speed at 120 km/h in 1,600-2,600 rpm",
+     "ours": 1651.215,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1600, 2600]",
+     "status": "PASS",
+     "note": "r_dyn 342.3 mm from maker rolling circumference"
+    },
+    {
+     "name": "steps within 1.1-1.7",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps [1.5, 1.495, 1.257, 1.295, 1.29, 1.19, 1.254]; kinds ['progression', 'progression', 'progression', 'progression', 'progression', 'overdrive', 'overdrive']"
+    },
+    {
+     "name": "progression steps non-increasing",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps tested [1, 2, 3]; violations after step(s) []; INFO increases after step(s) [3] (8+-speed AT, SPEC v0.3)"
+    },
+    {
+     "name": "overdrive steps <= 1.6",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "steps [1.5, 1.495, 1.257, 1.295, 1.29, 1.19, 1.254]; kinds ['progression', 'progression', 'progression', 'progression', 'progression', 'overdrive', 'overdrive']"
+    },
+    {
+     "name": "synthesis: i_n within 5 %",
+     "ours": 0.6700000000000002,
+     "public": 0.67,
+     "deviation": 0.0,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "INFO (closure, cannot fail): n_cruise target taken from the production set; becomes a check when a pack publishes an n_cruise target (review S1-01)"
+    },
+    {
+     "name": "synthesis: i_1 within 10 % (performance 25 %)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: passenger class sizes 1st at GVW; GVW not public"
+    },
+    {
+     "name": "synthesis: spread within 10 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: passenger class sizes 1st at GVW; GVW not public"
+    },
+    {
+     "name": "top speed reached inside the engine speed range",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "v_max 272.0 km/h in gear 6 at 5586 rpm; EPA coast-down road load; peak-torque engine overstates power above the torque peak"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S01",
+   "sheet_version": "0.4.0",
+   "run_date": "2026-11-01"
+  },
+  {
+   "benchmark": "B6",
+   "application": "VW Golf GTI Mk8 US 2022 (7-speed DSG, DQ381 per brief)",
+   "inputs": {
+    "ratios": {
+     "value": [
+      3.4,
+      2.75,
+      1.76,
+      0.92,
+      0.7,
+      0.75,
+      0.63
+     ],
+     "unit": "-",
+     "source": "B6-S10",
+     "confidence": "High",
+     "note": "gear-pair ratios"
+    },
+    "top_fd": {
+     "value": 3.12,
+     "unit": "-",
+     "source": "B6-S10, B6-S14",
+     "confidence": "High",
+     "note": "7th on Final II: forced by monotonicity (pack inference) and equal to the EPA axle ratio field"
+    },
+    "tyre": {
+     "value": "225/40R18, C_roll 1943 mm",
+     "unit": "-",
+     "source": "B6-S10 (size), B6-S16",
+     "confidence": "Medium-high",
+     "note": ""
+    },
+    "gears_1_3_final": {
+     "value": null,
+     "unit": "-",
+     "source": "B6-S17",
+     "confidence": "",
+     "note": "not published; pack inference is Low and is not used"
+    }
+   },
+   "outputs": {
+    "n_at_120_rpm": 2023.2629953679877,
+    "N_V": 27.134384683479155
+   },
+   "checks": [
+    {
+     "name": "1st-gear gradeability >= 30 % at GVW",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "overdrive engine speed at 120 km/h in 1,600-2,600 rpm",
+     "ours": 2023.2629953679877,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1600, 2600]",
+     "status": "PASS",
+     "note": "7th 0.63 x Final II 3.12 (EPA axle field = Final II); 225/40R18"
+    },
+    {
+     "name": "steps within 1.1-1.7",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "progression steps non-increasing",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "overdrive steps <= 1.6",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "synthesis: i_n within 5 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "synthesis: i_1 within 10 % (performance 25 %)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "synthesis: spread within 10 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "top speed reached inside the engine speed range",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: gears 1-3 Final I/II assignment not published (pack inference Low, not used); n_max not public"
+    },
+    {
+     "name": "INFO: top-gear N/V vs EPA",
+     "ours": 27.134384683479155,
+     "public": 26.7,
+     "deviation": 0.0163,
+     "tolerance": "±3 %",
+     "status": "INFO",
+     "note": ""
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S01",
+   "sheet_version": "0.4.0",
+   "run_date": "2026-11-01"
+  },
+  {
+   "benchmark": "B9",
+   "application": "Tesla Model 3 RWD rear drive unit (3DU)",
+   "inputs": {
+    "i_overall": {
+     "value": 9.04,
+     "unit": "-",
+     "source": "B9-S08, B9-S09",
+     "confidence": "High",
+     "note": ""
+    },
+    "n_max": {
+     "value": 18100,
+     "unit": "rpm",
+     "source": "B9-S11, B9-S12",
+     "confidence": "Medium",
+     "note": ""
+    },
+    "v_max": {
+     "value": null,
+     "unit": "km/h",
+     "source": "",
+     "confidence": "",
+     "note": "per-variant v_max not public (BACKLOG 21)"
+    },
+    "tyres": {
+     "value": "235/45R18, 235/40R19, 235/35R20 (by wheel size)",
+     "unit": "-",
+     "source": "B9-S21",
+     "confidence": "High",
+     "note": "variant-to-wheel mapping not public; circumferences from Continental 2015 (02_Library/_data)"
+    }
+   },
+   "outputs": {},
+   "checks": [
+    {
+     "name": "reduction from v_max at motor n_max within 5 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: per-variant v_max not public; 262 km/h at 18,447 rpm (B9-S19) is Low and variant-unknown"
+    },
+    {
+     "name": "INFO: N/V with 9.04 on 18in 235/45R18 vs EPA 116.1",
+     "ours": 118.86004705882351,
+     "public": 116.1,
+     "deviation": 0.0238,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "tests the radius convention against EPA"
+    },
+    {
+     "name": "INFO: i from 262 km/h at 18,447 rpm on 18in 235/45R18 vs 9.04",
+     "ours": 8.61798778625954,
+     "public": 9.04,
+     "deviation": -0.0467,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "B9-S19 pair is Low, variant not stated"
+    },
+    {
+     "name": "INFO: N/V with 9.04 on 19in 235/40R19 vs EPA 116.1",
+     "ours": 118.45358866634096,
+     "public": 116.1,
+     "deviation": 0.0203,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "tests the radius convention against EPA"
+    },
+    {
+     "name": "INFO: i from 262 km/h at 18,447 rpm on 19in 235/40R19 vs 9.04",
+     "ours": 8.6475593129771,
+     "public": 9.04,
+     "deviation": -0.0434,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "B9-S19 pair is Low, variant not stated"
+    },
+    {
+     "name": "INFO: N/V with 9.04 on 20in 235/35R20 vs EPA 116.1",
+     "ours": 118.28024195121951,
+     "public": 116.1,
+     "deviation": 0.0188,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "tests the radius convention against EPA"
+    },
+    {
+     "name": "INFO: i from 262 km/h at 18,447 rpm on 20in 235/35R20 vs 9.04",
+     "ours": 8.66023282442748,
+     "public": 9.04,
+     "deviation": -0.042,
+     "tolerance": "±5 %",
+     "status": "INFO",
+     "note": "B9-S19 pair is Low, variant not stated"
+    },
+    {
+     "name": "gradeability with the published reduction",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: no stated gradeability"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S01",
+   "sheet_version": "0.4.0",
+   "run_date": "2026-11-01"
+  }
+ ]
+}

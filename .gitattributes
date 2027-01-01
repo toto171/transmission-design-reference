@@ -1,0 +1,10 @@
+# Store every file byte for byte: no line-ending conversion on commit or checkout,
+# whatever core.autocrlf says, so a rollback restores exactly what the lanes wrote.
+* -text
+
+# Binary: no text diff.
+*.pdf binary
+*.xlsx binary
+*.png binary
+*.tgz binary
+*.zip binary

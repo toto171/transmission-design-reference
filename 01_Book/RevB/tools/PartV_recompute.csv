@@ -1,0 +1,371 @@
+id,where,quantity,printed,recomputed,rel_dev,sheet,note
+V-15.01,8.1,6L50 overall 1st-gear ratio i1*ifd,12.89,12.8864,-0.0003,rc,4.027 x 3.20 (both UNSOURCED)
+V-15.02,8.1,6L50 effective ratio at stall (x TR 2.0),25.8,25.7728,-0.0011,rc,12.886 x 2.0 (TR: L01-006 p.18 'about 2')
+V-15.03,8.1,DQ250 overall 1st-gear ratio,14.26,14.2565,-0.0002,S01,3.462 x 4.118 (UNSOURCED)
+V-15.04,8.1,launch wheel-torque advantage AT/DCT at stall,1.81,1.80779,-0.0012,rc,25.773/14.256
+V-15.05,8.1,'final drive a full unit higher' (4.118-3.20),1.0,0.918,-0.0820,rc,4.118 - 3.20; Rev A wording 'a full unit'
+V-15.06,8.2,solid/hollow shaft inertia ratio in L02-009 Table 1,,8,,rc,"L02-009 PDF p.34: solid 0.008, hollow 0.001 kg m2 (Rev A summary: 'an order of magnitude')"
+V-15.07,8.4/T8.2,02E overall ratio gear 1,14.256,14.2565,+0.0000,S01,3.462 x 4.118 (UNSOURCED)
+V-15.08,8.4/T8.2,02E overall ratio gear 2,8.442,8.4419,-0.0000,S01,2.050 x 4.118 (UNSOURCED)
+V-15.09,8.4/T8.2,02E overall ratio gear 3,5.353,5.3534,+0.0001,S01,1.300 x 4.118 (UNSOURCED)
+V-15.10,8.4/T8.2,02E overall ratio gear 4,3.714,3.71444,+0.0001,S01,0.902 x 4.118 (UNSOURCED)
+V-15.11,8.4/T8.2,02E overall ratio gear 5,2.781,2.7813,+0.0001,S01,0.914 x 3.043 (UNSOURCED)
+V-15.12,8.4/T8.2,02E overall ratio gear 6,2.301,2.30051,-0.0002,S01,0.756 x 3.043 (UNSOURCED)
+V-15.13,8.4/T8.2,02E overall reverse,12.139,12.1385,-0.0000,S01,3.989 x 3.043 (UNSOURCED)
+V-15.14,8.4/T8.2,02E step 1-2,1.689,1.68878,-0.0001,S01,overall ratios unrounded
+V-15.15,8.4/T8.2,02E step 2-3,1.577,1.57692,-0.0000,S01,overall ratios unrounded
+V-15.16,8.4/T8.2,02E step 3-4,1.441,1.44124,+0.0002,S01,overall ratios unrounded
+V-15.17,8.4/T8.2,02E step 4-5,1.336,1.3355,-0.0004,S01,overall ratios unrounded
+V-15.18,8.4/T8.2,02E step 5-6,1.209,1.20899,-0.0000,S01,overall ratios unrounded
+V-15.19,8.4,02E spread,6.2,6.19712,-0.0005,S01,14.2565/2.3005
+V-15.20,8.4,02E geometric step (spread^(1/5)),1.44,1.44025,+0.0002,S01,6.197^(1/5)
+V-15.21,8.4/summary,6L50 spread i1/i6,6.04,6.03748,-0.0004,S01,4.027/0.667 (UNSOURCED set; Rev B ch13 'no held source')
+V-15.22,8.4/T8.3,7-speed overall gear 1 (Rev A assignment),16.62,16.62,+0.0000,S01,4.2140 x 3.944; assignment 1-4/5-7 is Rev A's own
+V-15.23,8.4/T8.3,7-speed overall gear 2 (Rev A assignment),12.246,12.2461,+0.0000,S01,3.1050 x 3.944; assignment 1-4/5-7 is Rev A's own
+V-15.24,8.4/T8.3,7-speed overall gear 3 (Rev A assignment),6.8,6.79946,-0.0001,S01,1.7240 x 3.944; assignment 1-4/5-7 is Rev A's own
+V-15.25,8.4/T8.3,7-speed overall gear 4 (Rev A assignment),5.001,5.00099,-0.0000,S01,1.2680 x 3.944; assignment 1-4/5-7 is Rev A's own
+V-15.26,8.4/T8.3,7-speed overall gear 5 (Rev A assignment),4.098,4.09829,+0.0001,S01,1.2700 x 3.227; assignment 1-4/5-7 is Rev A's own
+V-15.27,8.4/T8.3,7-speed overall gear 6 (Rev A assignment),3.385,3.38512,+0.0000,S01,1.0490 x 3.227; assignment 1-4/5-7 is Rev A's own
+V-15.28,8.4/T8.3,7-speed overall gear 7 (Rev A assignment),2.878,2.87752,-0.0002,S01,0.8917 x 3.227; assignment 1-4/5-7 is Rev A's own
+V-15.29,8.4/T8.3,7-speed step 1-2 (Rev A assignment),1.357,1.35717,+0.0001,S01,overall ratios unrounded
+V-15.30,8.4/T8.3,7-speed step 2-3 (Rev A assignment),1.801,1.80104,+0.0000,S01,overall ratios unrounded
+V-15.31,8.4/T8.3,7-speed step 3-4 (Rev A assignment),1.36,1.35962,-0.0003,S01,overall ratios unrounded
+V-15.32,8.4/T8.3,7-speed step 4-5 (Rev A assignment),1.22,1.22026,+0.0002,S01,overall ratios unrounded
+V-15.33,8.4/T8.3,7-speed step 5-6 (Rev A assignment),1.211,1.21068,-0.0003,S01,overall ratios unrounded
+V-15.34,8.4/T8.3,7-speed step 6-7 (Rev A assignment),1.176,1.1764,+0.0003,S01,overall ratios unrounded
+V-15.35,8.4,7-speed spread,5.78,5.77582,-0.0007,S01,16.620/2.8775
+V-15.36,8.4,number of final-drive assignments giving monotonic overall ratios,,8,,rc,"2^7 enumeration, box ratios L02-033 p.16"
+V-15.37,8.4,largest step in smoothest monotonic assignment,,1.47362,,rc,"assignment BBAABBB (A=3.944, B=3.227)"
+V-15.38,8.4,alt. assignment (2nd on 3.227): overall gear 2,,10.0198,,rc,3.105 x 3.227
+V-15.39,8.4,alt. assignment: step 1-2,,1.65871,,rc,16.620/10.020
+V-15.40,8.4,alt. assignment: step 2-3,,1.47362,,rc,10.020/6.799
+V-15.41,8.4,L02-058 'odd/even' reading: overall 4th vs 5th (5th > 4th = non-monotonic),,0.917044,,rc,1.27x3.944 - 1.268x3.227; >0 means the literal odd/even label fails
+V-15.42,8.4,engine speed at which a 1.801 step drops 800 rpm,,1798.7,,rc,800/(1-1/1.801); Rev A gives no shift speed
+V-15.89,8.4,assignments with monotonic ratios AND non-increasing steps,,1,,rc,"only ABAABBB (1,3,4 on 3.944; 2,5,6,7 on 3.227)"
+V-15.43,8.5,i_g^2 for first gear 3.46,12.0,11.9716,-0.0024,S09,3.46^2
+V-15.44,8.5,i_g^2 for sixth 0.756,0.57,0.571536,+0.0027,S09,0.756^2
+V-15.45,8.5,"i^2 ratio first/sixth ('roughly twenty', 'factor of 21')",21.0,20.9706,-0.0014,S09,(3.462/0.756)^2
+V-15.46,8.5,i ratio first/sixth ('factor of 4.6'),4.6,4.57937,-0.0045,S09,3.462/0.756
+V-15.47,8.5 WE,countershaft speed in 1st at 6000 rpm,1733,1733.1,+0.0001,S09,6000/3.462
+V-15.48,8.5 WE,even input speed to reach,3553,3552.86,-0.0000,S09,1733.1 x 2.050
+V-15.49,8.5 WE,"delta omega_in (rad/s), 2nd preselect",319.7,319.695,-0.0000,S09,(3552.9-500) rpm; 500 rpm UNSOURCED
+V-15.50,8.5 WE,"angular acceleration (rad/s2), 2nd",1066,1065.65,-0.0003,S09,319.7/0.300
+V-15.51,8.5 WE,"input-shaft torque (N m), 2nd",32.0,31.9695,-0.0010,S09,0.030 x 1065.7
+V-15.52,8.5 WE,"required synchroniser torque (N m), 2nd",66.6,66.5771,-0.0003,S09,32.0x2.050 + 0.002x(319.7/2.05)/0.3; drag neglected
+V-15.53,8.5 WE,"delta omega_in (rad/s), 6th preselect",157,157.08,+0.0005,S09,1500 rpm (UNSOURCED)
+V-15.54,8.5 WE,"angular acceleration (rad/s2), 6th",524,523.599,-0.0008,S09,157.1/0.300
+V-15.55,8.5 WE,"input-shaft torque (N m), 6th",15.7,15.708,+0.0005,S09,0.030 x 523.6
+V-15.56,8.5 WE,"required synchroniser torque (N m), 6th",13.3,13.2604,-0.0030,S09,15.71x0.756 + gear term
+V-15.57,8.5 WE,ratio 2nd/6th required torque ('factor of five'),5.0,5.02074,+0.0041,S09,66.64/13.26
+V-15.58,8.5 WE,sin 6.5 deg,0.1132,0.113203,+0.0000,S09,
+V-15.59,8.5 WE,"single-cone torque (N m), eq. 8.2 = S09.3",27.8,27.8261,+0.0009,S09,0.09x1000x0.035/0.11320
+V-15.60,8.5 WE,double-cone torque (n x single),55.7,55.6521,-0.0009,S09,eq. 8.2 with n=2
+V-15.61,8.5 WE,triple-cone torque (n x single),83.5,83.4782,-0.0003,S09,eq. 8.2 with n=3
+V-15.62,8.5 WE,margin triple / 2nd demand,1.25,1.25386,+0.0031,S09,83.5/66.6
+V-15.63,8.5 WE,margin double / 2nd demand (<1 = 'would not make it'),,0.835905,,S09,55.7/66.6
+V-15.64,8.5 WE,margin single / 6th demand,2.1,2.09843,-0.0007,S09,27.8/13.3
+V-15.65,8.5 WE,"triple/single capacity, sum-of-diameters (S09.3, FZG TK73/EK73)",,2.78838,,S09,L05-009 Tab.1 p.248 diameters; Rev B ch9 rc III-9.34 = 2.79
+V-15.66,8.5 WE,triple margin on 2nd with sum-of-diameters scaling,,1.16541,,S09,27.83 x 2.788 / 66.64
+V-15.67,8.6,"WLTC efficiency gap C1 SST - C2 TST (3D SM), points",2.5,2.52,+0.0080,rc,"L02-038 Table 2 PDF p.10 (simulation, BEV)"
+V-15.68,8.6,"WLTC efficiency gap C3 TST - C2 TST (3D SM), points",2.0,2.07,+0.0350,rc,L02-038 Table 2
+V-15.69,8.6,"same gap C1 - C2 with the other model (MSM), points",,1.33,,rc,L02-038 Table 2 MSM row
+V-15.70,8.6,"same gap C3 - C2 (MSM), points",,1.08,,rc,L02-038 Table 2 MSM row
+V-15.71,8.6,crankshaft / DMF soft-band stiffness ratio ('roughly 1e5'),100000.0,95000,-0.0500,rc,5.7e6 and 60 N m/rad both UNRESOLVED (lane C row 14)
+V-15.72,8.7,valve hysteresis / static accuracy ('five times'),5.0,4.8,-0.0400,rc,"0.48 and 0.1 bar UNRESOLVED (not in L02-029, L02-057, L06-021)"
+V-15.73,8.8,bulk modulus 5e7 Pa in bar,500,500,+0.0000,S15,5e7/1e5
+V-15.74,8.8,Olivi beta_oil / Rev A 500 bar (Rev A: 'an order of magnitude'),10.0,33.52,+2.3520,S15,L02-057 p.67: beta_oil = 16760 bar
+V-15.75,8.8,"Olivi beta_tot at reduction factor 100 (matched measurement), bar",,167.6,,S15,L02-057 p.67-68
+V-15.76,8.8,"Olivi beta_tot at reduction factor 230 (1.4 % air), bar",,72.8696,,S15,L02-057 p.67
+V-15.77,8.8,"eq. 4.4 check: beta_tot at 0.6 % air, beta_air 1 bar",,165.026,,S15,Olivi table gives factor 100 -> 167.6 bar
+V-15.78,8.8,"eq. 4.4 at 3 % air (S15 CAL default air content), beta_air 1 bar",,33.2672,,S15,vs CAL_S15_beta_eff 7000 bar at 3 % air
+V-15.79,8.8,eq. 4.4 at 3 % air with beta_air = 10 bar (isothermal air at 10 bar),,326.833,,S15,upper bound for S15 comparison
+V-15.80,8.8,torque growth 20->243 C at full position (normalised),3.8,3.84615,+0.0121,rc,"L02-040 Table 1 PDF p.7 (DRY clutch, disk temperature)"
+V-15.81,8.8,same at 0.67 normalised position,,1.72727,,rc,L02-040 Table 1
+V-15.82,8.8,'2/3 R' effective radius from R0 = 89.58 mm,59.7,59.72,+0.0003,S12,R0 UNRESOLVED; 2/3 R is S12.1 r_m only for r_i = 0
+V-15.83,8.8,torque over-prediction using R0 instead of 2/3 R0,1.5,1.5,+0.0000,S12,
+V-15.84,bench B6,"GTI Mk8 overall 5th (Final I, forced)",,2.912,,S01,"0.70 x 4.16 (B6 derived assignment, Low)"
+V-15.85,bench B6,"GTI Mk8 overall 6th (Final II, forced)",,2.34,,S01,0.75 x 3.12
+V-15.86,bench B6,"GTI Mk8 step 5-6 (box-ratio inversion at 5/6, not 4/5)",,1.24444,,S01,
+V-15.87,bench B5,991.1 PDK step 6-7 (widens at top; S01 overdrive exemption),,1.41935,,S01,0.88/0.62
+V-15.88,bench B5,991.1 PDK spread,,6.30645,,S01,3.91/0.62; pack 6.306
+V-16.01,9.1,"sum of k_i, ten interfaces, RevA per-interface series",8.65,8.65,+0.0000,rc,"k_i = 1 - 0.03(i-1), i = 1..10 (RevA reading)"
+V-16.02,9.1,shortfall against z = 10 [%],13.5,13.5,+0.0000,rc,from V-16.01
+V-16.03,9.1,last series term k_10 (RevA: 'down to 0.76'),0.76,0.73,-0.0395,rc,RevA lists 1.00 ... 0.76 (nine terms) but sums ten (8.65 includes 0.73)
+V-16.04,9.1,"Osinski whole-pack factor for n = 10 faces, shortfall [%] (L02-037 Table 1 reading)",,21,,rc,"L02-037 p.3 Table 1: k = 1, 0.97 ... 0.76 for n = 3..11; Ta2 = k r_m n mu F_a (eq. 4)"
+V-16.05,9.2,"r_m uniform pressure, 65/95 mm [mm]",80.94,80.9375,-0.0000,S12,"S12.1; R_i 65, R_o 95 (RevA 'typical', unsourced)"
+V-16.06,9.2,"r_m uniform wear, 65/95 mm [mm]",80.0,80,+0.0000,S12,S12.1 alternative
+V-16.07,9.2,"UP/UW difference, 65/95 [%]",1.2,1.17188,-0.0234,S12,
+V-16.08,9.2,"r_m uniform pressure, 40/95 mm [mm]",71.24,71.2346,-0.0001,S12,
+V-16.09,9.2,"r_m uniform wear, 40/95 mm [mm]",67.5,67.5,+0.0000,S12,
+V-16.10,9.2,"UP/UW difference, 40/95 [%]",5.5,5.53269,+0.0059,S12,
+V-16.11,9.3,"centrifugal head at r_o, 50-64 mm, 6000 rpm [bar]",2.7,2.67782,-0.0082,S12,"RevA eq. (9.7), rho 850 (unsourced in RevA; L02-019 Table 1 p.11 uses 850)"
+V-16.12,9.3,"S12.2 (v0.3) free-surface force, r_fill = 50 mm, 64 mm outer, 6000 rpm [N]",,671.327,,S12,S12.2 v0.3; not printed in RevA (RevA gives only the peak head)
+V-16.13,9.3,area-mean centrifugal pressure on that annulus [bar],,1.33891,,S12,= half the peak head of V-16.11
+V-16.14,9.3,axis-datum / free-surface ratio at r_i/r_o = 0.78,,4.13283,,S12,(r_o^2 + r_i^2)/(r_o^2 - r_i^2); outside S12.2's quoted 1.2-2.9x range (0.3-0.7)
+V-16.15,9.3,chamber annulus area 50-64 mm [cm2] vs piston 40 cm2,,50.1398,,rc,RevA's 40 cm2 piston cannot be the 50-64 mm chamber annulus
+V-16.16,9.3,piston force 15 bar x 40 cm2 [N],6000,6000,+0.0000,S12,S12.1
+V-16.17,9.3,clamp load F_a [N],4900,4900,+0.0000,S12,"S12.1, F_cf balanced to 0"
+V-16.18,9.3,launch-clutch capacity [N m],476,475.913,-0.0002,S12,"S12.1; z 10, mu 0.12, r_m 80.94 mm"
+V-16.19,9.3,margin against 350 N m,1.36,1.35975,-0.0002,S12,S_T; CAL_S12_S_T_rule default 1.3
+V-16.20,9.3,"kiss pressure, 1100 N / 40 cm2 [bar]",2.75,2.75,+0.0000,S12,S12.3 with F_seal = 0
+V-16.21,9.3,"capacity with UW radius (conservative, RevA's own advice) [N m]",,470.4,,S12,RevA advises UW for capacity but uses UP in the example
+V-16.22,9.4,Patir-Cheng phi at H = 5,0.945,0.945271,+0.0003,rc,"RevA eq. (9.8), no held source"
+V-16.23,9.4,Patir-Cheng phi at H = 1,0.486,0.485912,-0.0002,rc,RevA eq. (9.8)
+V-16.24,9.4,"sliding speed at r_m, 3000 rpm [m/s]",25.4,25.4273,+0.0011,rc,
+V-16.25,9.4,"viscous torque, 10 interfaces, h = 300 um [N m]",25.9,25.8618,-0.0015,S12,RevA method tau*A*r_m (mu_oil 0.025 Pa s unsourced); exact S12.5 integral is 1.1 % higher
+V-16.26,9.4,"fraction of 476 N m, h = 300 um [%]",5.4,5.43316,+0.0061,rc,
+V-16.27,9.4,"viscous torque, 10 interfaces, h = 200 um [N m]",38.8,38.7927,-0.0002,S12,RevA method tau*A*r_m (mu_oil 0.025 Pa s unsourced); exact S12.5 integral is 1.1 % higher
+V-16.28,9.4,"fraction of 476 N m, h = 200 um [%]",8.2,8.14974,-0.0061,rc,
+V-16.29,9.4,"viscous torque, 10 interfaces, h = 100 um [N m]",77.6,77.5855,-0.0002,S12,RevA method tau*A*r_m (mu_oil 0.025 Pa s unsourced); exact S12.5 integral is 1.1 % higher
+V-16.30,9.4,"fraction of 476 N m, h = 100 um [%]",16.3,16.2995,-0.0000,rc,
+V-16.31,9.4,"viscous torque, 10 interfaces, h = 50 um [N m]",155,155.171,+0.0011,S12,RevA method tau*A*r_m (mu_oil 0.025 Pa s unsourced); exact S12.5 integral is 1.1 % higher
+V-16.32,9.4,"fraction of 476 N m, h = 50 um [%]",32.6,32.5989,-0.0000,rc,
+V-16.33,9.4,"viscous torque, 10 interfaces, h = 20 um [N m]",388,387.927,-0.0002,S12,RevA method tau*A*r_m (mu_oil 0.025 Pa s unsourced); exact S12.5 integral is 1.1 % higher
+V-16.34,9.4,"fraction of 476 N m, h = 20 um [%]",81.5,81.4974,-0.0000,rc,
+V-16.35,9.5,clamp load at which -0.005 s/m is critical [N],305,305.303,+0.0010,rc,RevA eq. (9.11); c_dl 0.1 N m s/rad unsourced; -0.005 withdrawn by S12 v0.2
+V-16.36,9.5,"torque at that clamp load, mu 0.12 [N m]",30,29.6525,-0.0116,rc,
+V-16.37,9.5,critical gradient at F_a = 4900 N [s/m],-0.00031,-0.000311533,+0.0049,rc,
+V-16.38,9.5,ratio of the two critical gradients ('sixteen'),16,16.0497,+0.0031,rc,
+V-16.39,9.5,"ATF-B/ATF-A flip-time ratio, 0.9 m/s (168 h / 48 h)",,3.5,,rc,L02-043 Table 2 p.4: first '-' at 0.9 m/s
+V-16.40,9.5,"ATF-B/ATF-A flip-time ratio, 0.3 m/s (192 h / 72 h) ('nearly three')",,2.66667,,rc,L02-043 Table 2 p.4: first '-' at 0.3 m/s
+V-16.41,9.6,"laminar drag, 10 gaps, h 0.2 mm, 200 rpm [N m]",2.6,2.61545,+0.0059,S12,"S12.5 (r_e = r_o), RevA eq. (9.12)"
+V-16.42,9.6,"laminar drag, 10 gaps, h 0.2 mm, 2000 rpm [N m]",26,26.1545,+0.0059,S12,S12.5
+V-16.43,9.6,peak rise with oil level 1.75x [%],64,63.7915,-0.0033,rc,"L02-034 p.6 (7.675 N m at 225 rpm), p.9 (12.571 N m at 450 rpm)"
+V-16.44,9.6,peak-speed ratio,2,2,+0.0000,rc,"L02-034 pp.6, 9"
+V-16.45,9.6,Q*_crit = pi/20,0.157,0.15708,+0.0005,S12,"L02-019 p.13-14, eq. after (37)"
+V-16.46,9.6,drag multiplier for doubled R_o (R_i 65 mm kept),16,20.2101,+0.2631,rc,16 holds only for R_i = 0
+V-16.47,9.7,reflected inertia J_eq [kg m2],0.709,0.708885,-0.0002,S12,vehicle of RevA ch 8 (S01 inputs)
+V-16.48,9.7,"slip energy, 2500 rpm launch [kJ]",24.3,24.2931,-0.0003,S12,E_s = 1/2 J w^2 = S11.4 / S12 step 4 with no road load
+V-16.49,9.7,"lock-up road speed, 2500 rpm [km/h]",20.5,20.4886,-0.0006,rc,
+V-16.50,9.7,"friction area, 10 faces [mm2]",150800,150796,-0.0000,S12,
+V-16.51,9.7,"specific energy, 2500 rpm [J/mm2]",0.161,0.161099,+0.0006,S12,e = E/(n_f A_f)
+V-16.52,9.7,"slip energy, 4000 rpm launch [kJ]",62.2,62.1903,-0.0002,S12,
+V-16.53,9.7,"specific energy, 4000 rpm [J/mm2]",0.413,0.412412,-0.0014,S12,
+V-16.54,9.7,mass of six 1.8 mm steels [kg],1.28,1.27845,-0.0012,S12,rho 7850 (unsourced; L02-045 Table 1 has 7800)
+V-16.55,9.7,"bulk rise, gentle launch, all heat to steel [K]",41,41.3086,+0.0075,S12,S12.4 with eta_steel = 1 (RevA); c 460 unsourced
+V-16.56,9.7,"bulk rise, hard launch, all heat to steel [K]",106,105.75,-0.0024,S12,
+V-16.57,9.7,"bulk rise, hard launch, eta_steel 0.9 (CAL_S12_eta_steel) [K]",,95.175,,S12,S12.4 as the sheet will print it
+V-16.58,9.7,plate temperature from 90 C sump after hard launch [C],200,195.75,-0.0212,rc,'near 200'
+V-16.59,9.7,steel effusivity [W s^0.5/(m2 K)],14220,14220.3,+0.0000,rc,"RevA values, unsourced"
+V-16.60,9.7,paper effusivity,1039,1039.23,+0.0002,rc,"RevA values, unsourced"
+V-16.61,9.7,heat fraction into steel,0.93,0.931896,+0.0020,S12,CAL_S12_eta_steel default 0.9
+V-16.62,9.7,conductivity ratio steel/paper ('seventy-five'),75,74.6667,-0.0044,rc,
+V-16.63,9.7,effusivity ratio ('fourteen'),14,13.6835,-0.0226,rc,summary item 14
+V-16.64,9.7,L02-045 heat partition factor (their Table 1) - check of eq. (14),0.5948,0.595082,+0.0005,rc,"L02-045 p.3 Table 1, p.8 value 0.5948: verifies the effusivity form"
+V-16.65,9.7,cooling flow at 0.8 mm3/(mm2 s) [L/min],7.2,7.23823,+0.0053,S15,S15 step 7 (no ID); 0.8 unsourced
+V-16.66,9.7,mass flow [kg/s],0.103,0.102542,-0.0045,S15,
+V-16.67,9.7,dissipation at 30 K rise [kW],6.2,6.1525,-0.0077,S15,Q >= P/(rho c_p dT); c_p 2000 unsourced
+V-16.68,9.7,24.3 kJ every 30 s [W],810,809.77,-0.0003,S19,
+V-16.69,9.7,24.3 kJ every 10 s [kW],2.4,2.42931,+0.0122,S19,
+V-16.70,9.7,hill hold 30 N m x 200 rpm [W],628,628.319,+0.0005,S12,
+V-16.71,9.7,62.2 kJ every 10 s [kW],6.2,6.21903,+0.0031,S19,
+V-16.72,9.8,"nu40/nu100, engine oil",4.7,4.72727,+0.0058,S20,table values unsourced
+V-16.73,9.8,"nu40/nu100, tractor fluid",6.6,6.64286,+0.0065,S20,table values unsourced
+V-16.74,9.8,"nu40/nu100, marine gear oil",8.7,8.66667,-0.0038,S20,table values unsourced
+V-16.81,new,02E K1 r_m uniform pressure [mm],,89.2107,,S12,"L02-024 p.209: R_o,1 0.0965, R_i,1 0.0815 m"
+V-16.82,new,02E K1 UP/UW difference [%],,0.236713,,S12,
+V-16.83,new,02E K2 r_m uniform pressure [mm],,60.8526,,S12,"L02-024 p.209: R_o,2 0.0685, R_i,2 0.0525 m"
+V-16.84,new,02E K2 UP/UW difference [%],,0.582838,,S12,
+V-16.85,new,"02E K1 pressure for 350 N m at mu 0.12, no S_T, F_cf = 0 [bar]",,15.0817,,S12,"L02-024 p.208: N_p 8 interfaces, A_N 4.5e-03 m2; p.209 F_initial 2700 N; mu = CAL_S12_mu_d 0.12"
+V-16.87,new,02E K1 kiss pressure F_initial/A_N [bar],,6,,S12,"S12.3, F_seal = 0"
+V-16.86,new,"02E K2 pressure for 350 N m at mu 0.12, no S_T, F_cf = 0 [bar]",,10.205,,S12,"L02-024 p.208: N_p 10 interfaces, A_N 6.0e-03 m2; p.209 F_initial 1330 N; mu = CAL_S12_mu_d 0.12"
+V-16.88,new,02E K2 kiss pressure F_initial/A_N [bar],,2.21667,,S12,"S12.3, F_seal = 0"
+V-16.89,new,"aeration-onset speed, Leister Table 1 inputs [rpm]",,1061.84,,S12,"Q*_crit = Q nu/(W^2 R2^2 h^3) = pi/20; L02-019 pp.11, 13"
+V-16.90,new,"flooded-branch drag at that speed, one gap, Leister inputs [N m]",,0.29382,,S12,"L02-019 eq. (37), mu 0.0136 Pa s"
+V-17.01,10.1,"total ratio in first, tau_tot = 1/(0.2538*0.2681)",14.7,14.6964,-0.0002,rc,"Serrarens 2004 ratios 0.2538, 0.2681 (L02-049, NOT HELD)"
+V-17.02,10.1,upstream inertia Je+Jc+Jt [kg m2],0.18,0.18,+0.0000,rc,"Table 10.1 Je=0.13 (low end), Jc=0.03, Jt=0.02 (Serrarens, not held)"
+V-17.03,10.1,road-side inertia Jw+Jv [kg m2],116.7,116.7,+0.0000,rc,"Table 10.1 Jw=1.70, Jv=115"
+V-17.04,10.1,reflected upstream inertia in first [kg m2],38.9,38.8773,-0.0006,rc,0.18 x 14.696^2
+V-17.05,10.1,"shuffle frequency, first gear [Hz]",2.28,2.28289,+0.0013,rc (S21 gap),"ks=6000 N m/rad (Serrarens), J1=38.88, J2=116.7"
+V-17.06,10.1,shuffle frequency at tau=8 [Hz],3.8,3.80726,+0.0019,rc (S21 gap),"same model, tau=8"
+V-17.07,10.1,shuffle frequency at tau=5 [Hz],5.9,5.9225,+0.0038,rc (S21 gap),"same model, tau=5"
+V-17.08,10.1,shuffle frequency at tau=3 [Hz],9.8,9.75286,-0.0048,rc (S21 gap),"same model, tau=3"
+V-17.09,10.1,driveshaft stiffness spread 7625/6000-1 [%] ('within 25 %'),25.0,27.0833,+0.0833,rc,"Ks=7625 (Mishra L02-025 p.173, unit printed N-m/rad/s), ks=6000 (Serrarens, not held); 21.3 % if referred to 7625"
+V-17.10,10.1,engine-inertia spread 0.40/0.13 ('factor of three'),3.0,3.07692,+0.0256,rc,"Ie=0.4 (Mishra p.170), 0.13 (Serrarens, not held)"
+V-17.11,10.1,lock-up threshold spread 1/0.01 ('factor of one hundred'),100.0,100,+0.0000,rc,"0.01 rad/s Mishra p.42; 1 rad/s Bhat & Malghan p.27, p.29"
+V-17.12,10.1,"residual shuffle excitation, 200 ms ramp at 2.28 Hz (step = 1)",,0.690687,,rc,Rev A claims a 200 ms torque phase has no content in the band
+V-17.13,10.1,"residual shuffle excitation, 50 ms ramp at 2.28 Hz",,0.978706,,rc,
+V-17.14,10.1,"residual shuffle excitation, 200 ms ramp at tau=3 mode",,0.0252388,,rc,
+V-17.15,10.1,"residual shuffle excitation, 50 ms ramp at tau=3 mode",,0.65226,,rc,
+V-17.16,10.2,Olivi trace: on-coming fill window 161.1-160.7 [s],,0.4,,rc,"Olivi L02-057 p.91: fill from 160.7 s, kiss point at 161.1 s, starting from a held ~1.5 bar"
+V-17.17,10.2,torque-phase boundary error 0.21-0.20 [ms],10.0,10,-0.0000,rc,"Mishra p.134 (0.2 s desired), p.136 (0.21 s)"
+V-17.18,10.2,inertia phase change at 30 % throttle 458/141,,3.24823,,rc,Zou 2022 L01-060 p.11
+V-17.19,10.2,inertia phase change at 80 % throttle 409/736,,0.555707,,rc,Zou 2022 p.12
+V-17.20,10.2,"shift-time spread, lower 450/200",2.0,2.25,+0.1250,rc,"Barr p.140 quotes Walker 300-450 ms, Goetz 500-700 ms, Audi ~200 ms (not Barr's own simulations)"
+V-17.21,10.2,"shift-time spread, upper 700/200",3.0,3.5,+0.1667,rc,as above
+V-17.22,10.7,Barr simulated launch engagement 286.1-147.5 [ms],140.0,138.6,-0.0100,rc,Barr L02-024 p.112 (Rev A says p.150/152)
+V-17.23,10.3,tie-up peak-pressure reduction (2.57-2.25)/2.57 [%],12.0,12.4514,+0.0376,rc,Zou 2022 p.11
+V-17.24,10.3,flare valley rise (2.66-2.35)/2.35 [%],,13.1915,,rc,Zou 2022 p.11
+V-17.25,10.3,torque-phase max gain G_h = 3 control periods x 10 ms [ms],,30,,rc,"Zou 2022 p.9 (Gh = 3 x control period, Gs = control period 10 ms)"
+V-17.26,10.4,crossover scale factor sqrt(muC/muS),1.143,1.14326,+0.0002,rc,Barr Table 5.3 p.119
+V-17.27,10.4,case 1 muC = 0.1558/1.1,0.1416,0.141636,+0.0003,rc,Barr Table 5.6/5.7 p.133-134
+V-17.28,10.4,case 1 muS = 0.1192*1.1,0.1311,0.13112,+0.0002,rc,Barr Table 5.6/5.7 p.133-134
+V-17.29,10.4,case 2 muC = 0.1558/1.2,0.1298,0.129833,+0.0003,rc,Barr Table 5.6/5.7 p.133-134
+V-17.30,10.4,case 2 muS = 0.1192*1.2,0.143,0.14304,+0.0003,rc,Barr Table 5.6/5.7 p.133-134
+V-17.31,10.4,case 5 muC = 0.1558/1.5,0.1039,0.103867,-0.0003,rc,Barr Table 5.6/5.7 p.133-134
+V-17.32,10.4,case 5 muS = 0.1192*1.5,0.1788,0.1788,+0.0000,rc,Barr Table 5.6/5.7 p.133-134
+V-17.33,10.4,strategy A (Hebbale & Kao) 1-2 upshift pk-pk change [%],206.61,206.616,+0.0000,rc,Barr Table 6.2 p.166
+V-17.34,10.4,strategy A 1-2 upshift RMS change [%],97.64,97.6246,-0.0002,rc,Barr Table 6.2 p.166
+V-17.35,10.4,strategy A 1-2 upshift jerk pk-pk change [%],120.21,120.213,+0.0000,rc,Barr Table 6.3 p.166
+V-17.36,10.4,strategy B (Bai) 2-1 downshift pk-pk change [%],306.35,306.35,-0.0000,rc,Barr Table 6.4 p.167
+V-17.37,10.4,strategy B 2-1 downshift jerk pk-pk change [%],133.66,133.652,-0.0001,rc,Barr Table 6.5 p.167
+V-17.38,10.4,proposed strategy launch pk-pk change [%],-21.72,-21.7218,+0.0001,rc,Barr Table 6.6 p.171
+V-17.39,10.4,'triples' pk-pk: 2714.23/885.22,3.0,3.06616,+0.0221,rc,Barr Table 6.2
+V-17.40,10.4,'doubles' jerk: 485.90/220.65,2.0,2.20213,+0.1011,rc,Barr Table 6.3
+V-17.41,10.4,"fixed-map launch pk-pk change, strategy A [%] (the like-for-like comparator of V-17.38)",,7.03319,,rc,Barr Table 6.2 p.166
+V-17.42,10.4,"fixed-map launch pk-pk change, strategy B [%]",,-9.21593,,rc,Barr Table 6.4 p.167
+V-17.43,10.4,"vertical-jerk ratio, C-grade road / flat 4.27/0.89",,4.79775,,rc,Guo 2024 L02-033 p.11
+V-17.44,10.4,"vertical-jerk ratio, 15 % grade / level 5.46/1.36",,4.01471,,rc,Guo 2024 p.14
+V-17.45,10.5,SS mean error FF/compound 0.108/0.005 ('factor of twenty'),20.0,21.6,+0.0800,rc,"Rev A Table 10.4 (Zeng 2019 L02-015, held file is a different paper)"
+V-17.46,10.5,SS mean error FF/open loop 0.108/0.186 ('roughly halves'),0.5,0.580645,+0.1613,rc,Rev A Table 10.4
+V-17.47,10.5,"implied SS reference pressure, open loop [bar]",6.36,6.36115,+0.0002,rc,"mean/rel. error, Rev A Table 10.4"
+V-17.48,10.5,"implied SS reference pressure, feedforward [bar]",6.68,6.68317,+0.0005,rc,"mean/rel. error, Rev A Table 10.4"
+V-17.49,10.5,"implied SS reference pressure, PID [bar]",7.88,7.88006,+0.0000,rc,"mean/rel. error, Rev A Table 10.4"
+V-17.50,10.5,"implied SS reference pressure, compound [bar]",5.44,5.43478,-0.0010,rc,"mean/rel. error, Rev A Table 10.4"
+V-17.51,10.5,SS implied-reference spread 7.88/5.44-1 [%],45.0,44.993,-0.0002,rc,V-17.49/V-17.50
+V-17.52,10.5,"implied dynamic reference pressure, open loop [bar]",,6.37867,,rc,Rev A Table 10.4 dynamic columns
+V-17.53,10.5,"implied dynamic reference pressure, feedforward [bar]",,6.77083,,rc,Rev A Table 10.4 dynamic columns
+V-17.54,10.5,"implied dynamic reference pressure, PID [bar]",,6.44646,,rc,Rev A Table 10.4 dynamic columns
+V-17.55,10.5,"implied dynamic reference pressure, compound [bar]",,5.95568,,rc,Rev A Table 10.4 dynamic columns
+V-17.56,10.5,"pressure change 40->100 C, 22.5/21.5-1 [%]",5.0,4.65116,-0.0698,rc,Yel 2021 L02-013 p.15 (NOT HELD)
+V-17.57,10.5,piston predictor error 0.327-0.324 [ms],3.0,3,+0.0000,rc,"Zhong 2012 L02-047 p.478, 481 (NOT HELD)"
+V-17.58,10.5,GA safety-screen rejections 31/400 [%],,7.75,,rc,Zhong GA 2012 L02-042 (NOT HELD)
+V-17.59,10.6,error decay at pole -100 rad/s [ms],10.0,10,+0.0000,rc,Watechagit L01-058 p.209
+V-17.60,10.6,time constant at -8.2 rad/s [ms],150.0,121.951,-0.1870,rc,Watechagit p.239 ('of order 150 ms')
+V-17.61,10.6,time constant at -6.1 rad/s [ms],150.0,163.934,+0.0929,rc,Watechagit p.239
+V-17.62,10.6,pole ratio 100/8.2 (Rev A: 'a hundred times more aggressive'),100.0,12.1951,-0.8780,rc,"Watechagit p.239: k2 cut by 0.01, poles -100 -> -8.2/-6.1"
+V-17.63,10.6,pole ratio 100/6.1,100.0,16.3934,-0.8361,rc,as above
+V-17.64,10.6,mean of vehicle poles (8.2+6.1)/2 [rad/s] ('about -7'),7.0,7.15,+0.0214,rc,Watechagit p.239
+V-17.65,10.6,s-plane pole of z=0.9 at dt=16 ms [rad/s] (thesis: 'corresponds to -100'),-100.0,-6.58503,-0.9341,rc,"Watechagit p.218-219 (z=0.9, -100 rad/s, dt=16 ms)"
+V-17.66,10.6,s-plane pole of z=0.45 at 64 Hz [rad/s],-50.0,-51.1045,+0.0221,rc,"Watechagit list of figures p.xvi (z=0.45, s=-50 rad/s)"
+V-17.67,10.6,sampling period for z=0.9 <-> -100 rad/s [ms],,1.05361,,rc,implied by the thesis's own pairing
+V-17.68,10.6,"worst |error| in Barr Table 5.7, all six cases [%]",3.36,4.32,+0.2857,rc,Barr Table 5.7 p.134 (3.36 is case 5 muC only)
+V-17.69,10.6,shifts in the online estimate 6 up + 5 down,11.0,11,+0.0000,rc,Barr p.134
+V-17.70,10.7,slip-ramp rate 480 rpm/0.46 s [rpm/s],1040.0,1043.48,+0.0033,rc,Voria L02-032 figures (not on text layer)
+V-17.71,10.7,engagement-time gain (0.88-0.62)/0.88 [%],30.0,29.5455,-0.0152,rc,Voria Table 5.6 p.70
+V-17.72,10.7,best-MPC lock-up time 0.6+0.62 [s],1.26,1.22,-0.0317,rc,"Voria p.69 (dt = tf - 0.6 s), Table 5.6"
+V-17.73,10.7,PID lock-up time 0.6+0.88 [s],1.48,1.48,+0.0000,rc,"Voria p.69, Table 5.6"
+V-17.74,10.7,sigma_Ax PID / best MPC (Rev A: 'lower acceleration variance'),,1,,rc,Voria Table 5.6 p.70
+V-17.75,10.7,RHP zero real part 161.3/2 [1/s],80.65,80.65,+0.0000,rc,Voria p.20
+V-17.76,10.7,RHP zero imaginary part [rad/s],157.6,157.593,-0.0000,rc,Voria p.20
+V-17.77,10.7,actuator pole pair 1 frequency [Hz],8.06,8.05739,-0.0003,rc,Voria p.20
+V-17.78,10.7,actuator pole pair 1 damping,0.812,0.812131,+0.0002,rc,Voria p.20
+V-17.79,10.7,actuator pole pair 2 frequency [Hz],32.9,32.8877,-0.0004,rc,Voria p.20
+V-17.80,10.7,actuator pole pair 2 damping,0.325,0.325204,+0.0006,rc,Voria p.20
+V-17.81,10.7,engine-path speed-up 100/14.15 (compensated vs own lag),7.0,7.06714,+0.0096,rc,Voria p.27
+V-17.82,10.7,actuator DC gain Ga(0),,1.00002,,rc,Voria p.20
+V-17.83,10.7,470 rpm in rad/s,49.0,49.2183,+0.0045,rc,
+V-17.84,10.7,launch slip energy 145 x 25 x 0.46 [J],1670.0,1667.5,-0.0015,S12,Rev A means read off Voria figures
+V-17.85,10.7,same by S12.4 linear ramp 0.5 x 145 x 49.22 x 0.46 [J],,1641.43,,S12,S12.4
+V-17.86,10.7,peak dissipation 160.5 x 50 [W],8000.0,8025,+0.0031,S12,Rev A rounds 49.2 rad/s up to 50
+V-17.87,10.7,peak dissipation with 49.22 rad/s [W],,7899.53,,S12,
+V-17.88,10.7,wet gentle launch / dry launch 24.3/1.67,15.0,14.5509,-0.0299,rc,Rev A sec 9.7 (ch16 brief)
+V-17.89,10.7,wet hard launch / dry launch 62.2/1.67,40.0,37.2455,-0.0689,rc,Rev A sec 9.7
+V-17.90,10.7,torque growth at fixed stroke 1.00/0.26,3.8,3.84615,+0.0121,rc,Pica L02-040 Table 1 p.139 (position 1.00)
+V-17.91,10.7,"torque growth at stroke 0.67, 0.19/0.11",,1.72727,,rc,Pica Table 1 p.139
+V-17.92,10.7,hill-hold dissipation 30 N m x 200 rpm [W],628.0,628.319,+0.0005,S12,Rev A sec 9.7
+V-17.93,10.7,two-speed DCT loss share 2.4 kW / 80 kW [%],,3,,rc,Zhou 2013 L02-056 (NOT HELD)
+V-17.94,10.8,TCU log period at 128 Hz [ms],,7.8125,,rc,Watechagit p.239
+V-17.95,10.8,samples in a 50 ms torque phase at 128 Hz,,6.4,,rc,Rev A: 'barely adequate'
+V-17.96,10.8,micro-slip 25 rpm in rad/s,,2.61799,,rc,Pozzi L02-031 p.58
+V-15.90,15.3 T,GTI assignments of gears 1-3 (8) giving monotonic overall ratios,6,6,+0.0000,rc,"4/5 on Final I, 6/7 on Final II fixed (pack B6); 2^3 enumeration"
+V-15.91,15.3 T,GTI assignments of gears 1-3 giving non-increasing steps,1,1,+0.0000,rc,"only 1 on Final I, 2 and 3 on Final II"
+V-15.92,15.3 T,GTI overall ratio gear 1 (inferred assignment),14.14,14.144,+0.0003,rc,3.40 x 4.16
+V-15.93,15.3 T,GTI overall ratio gear 2 (inferred assignment),8.58,8.58,+0.0000,rc,2.75 x 3.12
+V-15.94,15.3 T,GTI overall ratio gear 3 (inferred assignment),5.49,5.4912,+0.0002,rc,1.76 x 3.12
+V-15.95,15.3 T,GTI overall ratio gear 4 (inferred assignment),3.83,3.8272,-0.0007,rc,0.92 x 4.16
+V-15.96,15.3 T,GTI overall ratio gear 5 (inferred assignment),2.91,2.912,+0.0007,rc,0.70 x 4.16
+V-15.97,15.3 T,GTI overall ratio gear 6 (inferred assignment),2.34,2.34,+0.0000,rc,0.75 x 3.12
+V-15.98,15.3 T,GTI overall ratio gear 7 (inferred assignment),1.97,1.9656,-0.0022,rc,0.63 x 3.12
+V-15.99,15.3 T,GTI step 1-2 (inferred assignment),1.648,1.64848,+0.0003,rc,
+V-15.100,15.3 T,GTI step 2-3 (inferred assignment),1.562,1.5625,+0.0003,rc,
+V-15.101,15.3 T,GTI step 3-4 (inferred assignment),1.435,1.43478,-0.0002,rc,
+V-15.102,15.3 T,GTI step 4-5 (inferred assignment),1.314,1.31429,+0.0002,rc,
+V-15.103,15.3 T,GTI step 5-6 (inferred assignment),1.244,1.24444,+0.0004,rc,
+V-15.104,15.3 T,GTI step 6-7 (inferred assignment),1.190,1.19048,+0.0004,rc,
+V-15.105,15.3 T,"GTI spread, overall 1st / overall 7th",7.20,7.19577,-0.0006,rc,14.144/1.9656
+V-15.106,15.3 err,odd/even reading: overall 4th (1.268 x 3.227),4.092,4.09184,-0.0000,rc,L02-033 p.16 box ratio
+V-15.107,15.3 err,odd/even reading: overall 5th (1.270 x 3.944),5.009,5.00888,-0.0000,rc,
+V-15.108,15.1 WE,AT effective / GTI Mk8 overall first,1.82,1.82217,+0.0012,rc,25.773/14.144
+V-15.109,15.1 WE,"assumed DCT overall first vs GTI Mk8, rel. difference [%]",0.8,0.795503,-0.0056,rc,14.257/14.144 - 1
+V-15.110,15.4 WE,"J_red at second, J_g + i^2 J_in [kg m2]",0.128,0.128075,+0.0006,rc,S09.1 two-term form
+V-15.111,15.4 WE,"gear's own term, 2nd [N m]",1.04,1.03966,-0.0003,rc,J_g (dw_in/i)/t
+V-15.112,15.4 WE,"gear's own term, 6th [N m]",1.39,1.38518,-0.0035,rc,
+V-15.113,15.4 WE,idle even shaft from engine speed: speed to lose [rpm],2447,2447.14,+0.0001,rc,6000 - 3552.9
+V-15.114,15.4 WE,same in rad/s,256.3,256.264,-0.0001,rc,
+V-15.115,15.4 WE,"inertia demand at synchroniser, engine-speed start [N m]",53.4,53.3675,-0.0006,rc,0.030 x 256.3 x 2.05/0.3 + gear term
+V-15.116,15.4 WE,open-clutch drag referred to the synchroniser [N m],10.3,10.25,-0.0049,rc,"5 N m (L02-039 p.9, lower bound reading) x 2.05"
+V-15.117,15.4 WE,"required cone torque, engine-speed start with drag opposing [N m]",63.6,63.6175,+0.0003,rc,
+V-15.118,15.4 WE,triple-cone torque on FZG diameter scaling [N m],77.6,77.5897,-0.0001,rc,27.83 x 2.788
+V-15.119,15.4 WE,double-cone torque on FZG diameter scaling [N m],53.8,53.8432,+0.0008,rc,27.83 x 1.935
+V-15.120,15.4 WE,"triple margin, engine-speed start",1.22,1.21963,-0.0003,rc,
+V-15.121,15.4 WE,"double margin, engine-speed start",0.85,0.846359,-0.0043,rc,
+V-15.122,15.4 WE,"double margin, Rev A start (FZG scaling)",0.81,0.808736,-0.0016,rc,54.0/66.6
+V-15.123,15.4,"i^2 ratio first/seventh, GTI Mk8 box ratios",29.1,29.1257,+0.0009,rc,pack B6
+V-15.124,15.4,"i ratio first/seventh, GTI Mk8",5.40,5.39683,-0.0006,rc,
+V-15.130,15.4 WE,"input-assembly term at the synchroniser, 2nd, Rev A start [N m]",65.5,65.5374,+0.0006,rc,0.030 x 2.05 x 319.7/0.3 (= V-15.51 x 2.05)
+V-15.131,15.4 WE,share of the engine-speed-start demand due to clutch drag,1/6,0.161119,,rc,10.25/63.6 = 0.161
+V-15.125,15.6 C,air bulk modulus needed for 7000 bar at 3 % air [bar],361,360.615,-0.0011,rc,inverting Olivi's series rule
+V-15.126,15.6 C,oil volume to compress 42 cm3 by 8 bar at beta = 7000.0 bar [cm3],0.048,0.048,+0.0000,rc,share of 42 cm3 printed as 0.11 %: 0.114
+V-15.127,15.6 C,oil volume to compress 42 cm3 by 8 bar at beta = 167.6 bar [cm3],2.0,2.00477,+0.0024,rc,share of 42 cm3 printed as 4.8 %: 4.77
+V-15.128lin,15.6 C,oil volume to compress 42 cm3 by 8 bar at beta = 33.3 bar [cm3],10.1,10.1,+0.0000,rc,share of 42 cm3 printed as 24 %: 24
+V-15.129,15.6 C,S15 default / Olivi matched value,42,41.7661,-0.0056,rc,
+V-15.128,15.6 N,"compressing 42 cm3 at 3 % air from 1 to 9 bar abs, isothermal [cm3]",1.14,1.14005,+0.0000,S15,air p V = const plus oil at 16 760 bar
+V-15.141,15.6 N,"same, share of 42 cm3 [%]",2.7,2.7144,+0.0053,S15,
+V-15.142,15.6 N,"same, polytropic n 1.4 [cm3]",1.02,1.01777,-0.0022,S15,
+V-15.143,15.6 N,"air held in the chamber at 1 bar, the upper bound on what can be squeezed out [cm3]",1.26,1.26,+0.0000,rc,
+V-16.91,16.1 conflict,capacity with Osinski k = 0.79 [N m],376,375.971,-0.0001,rc,L02-037 Table 1 p.3
+V-16.92,16.1 conflict,margin over 350 N m with k = 0.79,1.07,1.0742,+0.0039,rc,
+V-16.125,16.3 WE,"area of one face, 65-95 mm [mm2]",15 080,15079.6,,S12,
+V-16.93,16.3 WE,facing pressure at 15 bar [MPa],0.32,0.324941,+0.0154,S12,vs CAL_S12_pf_max 1.0 MPa
+V-16.94,16.3 WE,"capacity hot, mu_d 0.10 [N m]",397,396.594,-0.0010,S12,CAL_S12_mu_d hot minimum
+V-16.95,16.3 WE,margin hot,1.13,1.13313,+0.0028,S12,vs CAL_S12_S_T_rule 1.3
+V-16.126,16.3 WE,capacity lost from mu_d 0.12 to 0.10 [%],17,16.6667,-0.0196,rc,compare Osinski 21 % (V-16.04)
+V-16.96,16.3 WE,"S15 step 3 pressure for S_T 1.3, mu_d 0.10 [bar]",16.8,16.8041,+0.0002,S15,S_T on the torque term only; F_cf = 0
+V-16.97,16.3 WE,"S15 step 3 pressure for S_T 1.3, mu_d 0.12 [bar]",14.5,14.4617,-0.0026,S15,
+V-16.98,16.3,"F_cf (S12.2, 50-64 mm, 6000 rpm) / 1100 N spring",0.61,0.610298,+0.0005,rc,
+V-16.99,16.2 WE,02E K1 r_m uniform wear [mm],89.00,89,+0.0000,S12,
+V-16.100,16.2 WE,02E K2 r_m uniform wear [mm],60.50,60.5,+0.0000,S12,
+V-16.101,16.2 WE,"02E outer diameters K1, K2 [mm]","193, 137","(193.0, 137.0)",,rc,
+V-16.102,16.3 WE,02E K1 spring share of the 350 N m pressure,40 %,0.397833,,S12,6.0 bar (V-16.87) of 15.1 bar (V-16.85)
+V-16.103,16.4 table,"full-film viscous torque, 3000 rpm, h 300 um [N m]",14.2,14.228,+0.0020,S12,"S12.5 laminar term, r_e = r_o, mu_oil 0.0136 Pa s"
+V-16.108,16.4 table,"share of 476 N m capacity, h 300 um [%]",3.0,2.98963,-0.0035,rc,
+V-16.104,16.4 table,"full-film viscous torque, 3000 rpm, h 200 um [N m]",21.3,21.342,+0.0020,S12,"S12.5 laminar term, r_e = r_o, mu_oil 0.0136 Pa s"
+V-16.109,16.4 table,"share of 476 N m capacity, h 200 um [%]",4.5,4.48444,-0.0035,rc,
+V-16.105,16.4 table,"full-film viscous torque, 3000 rpm, h 100 um [N m]",42.7,42.6841,-0.0004,S12,"S12.5 laminar term, r_e = r_o, mu_oil 0.0136 Pa s"
+V-16.110,16.4 table,"share of 476 N m capacity, h 100 um [%]",9.0,8.96889,-0.0035,rc,
+V-16.106,16.4 table,"full-film viscous torque, 3000 rpm, h 50 um [N m]",85.4,85.3681,-0.0004,S12,"S12.5 laminar term, r_e = r_o, mu_oil 0.0136 Pa s"
+V-16.111,16.4 table,"share of 476 N m capacity, h 50 um [%]",17.9,17.9378,+0.0021,rc,
+V-16.107,16.4 table,"full-film viscous torque, 3000 rpm, h 20 um [N m]",213,213.42,+0.0020,S12,"S12.5 laminar term, r_e = r_o, mu_oil 0.0136 Pa s"
+V-16.112,16.4 table,"share of 476 N m capacity, h 20 um [%]",44.8,44.8444,+0.0010,rc,
+V-16.113,16.6,"full-gap laminar drag, example pack, h 0.2 mm, 200 rpm [N m]",1.4,1.4228,+0.0163,S12,S12.5 with r_e = r_o
+V-16.114,16.6,"full-gap laminar drag, example pack, h 0.2 mm, 2000 rpm [N m]",14.2,14.228,+0.0020,S12,S12.5 with r_e = r_o
+V-16.123,16.6 WE,rise of aeration onset for doubled supply flow [%],41,41.4214,+0.0103,rc,omega_crit ~ Q^0.5 (from Q*_crit = pi/20)
+V-16.124,16.6 WE,factor on aeration onset for halved clearance,2.8,2.82843,+0.0102,rc,omega_crit ~ h^-1.5
+V-16.115,16.7 WE,"mass of six 1.8 mm steels, rho 7800 [kg]",1.27,1.27031,+0.0002,S12,
+V-16.116,16.7 WE,"bulk rise, 2500 rpm launch, eta 0.9, c 487 [K]",35,35.3417,+0.0098,S12,S12.4
+V-16.117,16.7 WE,"bulk rise, 4000 rpm launch, eta 0.9, c 487 [K]",90,90.4746,+0.0053,S12,S12.4
+V-16.118,16.7 WE,steel temperature from 90 C sump after hard launch [C],180,180.475,+0.0026,S12,
+V-16.119,16.7 WE,slip time of hard launch at T_c 350 N m [s],0.85,0.848391,-0.0019,S12,"constant engine speed, no road load"
+V-16.120,16.7 WE,specific power at start of slip [W/mm2],0.97,0.972222,+0.0023,S12,vs CAL_S12_e_q_limits 1.5 W/mm2
+V-16.121,16.7 WE,hard-launch specific energy / 1.5 J/mm2 default [%],27.5,27.4942,-0.0002,S12,CAL_S12_e_q_limits
+V-16.122,16.7 WE,"cooling flow for 6.2 kW at 30 K rise, rho 850, c_p 2000 [L/min]",7.3,7.31651,+0.0023,S15,S15 step 7; 30 K requested as a CAL mark
+V-17.97,17.1 WE,"first zero of the ramp residual, t = 1/f, first gear [s]",0.44,0.438041,-0.0045,rc,f = 2.28 Hz (V-17.05)
+V-17.98,17.1 WE,"first zero of the ramp residual, t = 1/f, i_t = 3 mode [s]",0.10,0.102534,+0.0253,rc,f = 9.75 Hz (V-17.08)
+V-17.99,17.7 WE,"Rev A launch energy over closed form, 1667.5/1641.4 - 1 [%]",1.6,1.58826,-0.0073,S12,S12 step 4 closed form
+V-17.100,17.2 WE,fill volume A_p n_f h_gap [cm3],42,42,+0.0000,S12,S12.3; as ch14 sec:hydsupply
+V-17.101,17.2 WE,mean fill flow V/t over Olivi's 0.4 s window [cm3/s],105,105,-0.0000,S12,S12.3
+V-17.102,17.2 WE,same in L/min,6.3,6.3,-0.0000,S12,S12.3
+V-17.103,17.2 WE,flow for a 50 ms fill of the same clutch [L/min],50,50.4,+0.0080,S15,S15.1 transient term; ch14 prints 50
+V-17.104,17.2 WE,fill window / Audi whole-shift ~200 ms,2,2,+0.0000,rc,Barr p.140
+V-17.105,17.2 WE,fill window / 180 ms (longest Cho fill),2.2,2.22222,+0.0101,rc,Watechagit p.145
+V-17.106,17.2 WE,fill window / 50 ms (shortest Cho fill),8,8,+0.0000,rc,Watechagit p.145
+V-17.107,17.7,magnitude of the RHP zero pair sqrt(3.134e4) [rad/s],177,177.031,+0.0002,rc,Voria p.20
+V-17.108,17.7,actuator pole pair 1 natural frequency [rad/s],50.6,50.6261,+0.0005,rc,Voria p.20
+V-17.109,17.7,actuator pole pair 2 natural frequency [rad/s],206.6,206.64,+0.0002,rc,Voria p.20
+V-17.110,17.7,G_a unit-step response 6 ms after the dead time,0.06 (6 %),0.0606501,,rc,"the response rises, stalls and dips slightly; minimum over 0-200 ms is 0.0000 (never negative)"
+V-17.111,17.7,G_a unit-step response 10 ms after the dead time,0.06 (6 %),0.0559651,,rc,final value at 200 ms 0.9999
+V-17.112,erratum,engine inertia 2.7 / 0.40 (Mishra p.170),6.8,6.75,-0.0074,rc,"L02-009 p.31, L02-025 p.170"
+V-17.113,erratum,engine inertia 2.7 / 0.134 (Hermansson p.59),20,20.1493,+0.0075,rc,"L02-009 p.31, L01-005 p.59"
+V-17.140,17.7 WE,"wet gentle launch / this launch, 24.3 kJ / 1641 J",14.8,14.808,+0.0005,rc,
+V-17.141,17.7 WE,"wet hard launch / this launch, 62.2 kJ / 1641 J",37.9,37.9037,+0.0001,rc,

@@ -1,0 +1,22 @@
+sheet,cal_name (empty = mark requested),page,section
+S09,CAL_S09_F_fric,93,8.4
+S09,CAL_S09_eta_link,93,8.4
+S09,CAL_S09_eta_link,94,8.4
+S09,CAL_S09_F_fric,94,8.4
+S09,CAL_S09_targets,95,8.5
+S09,CAL_S09_mu_c,100,9.5
+S09,CAL_S09_mu_z,100,9.5
+S09,CAL_S09_T_drag,101,9.6
+S09,CAL_S09_mu_c,101,9.7
+S09,CAL_S09_p_perm,102,9.7
+S09,CAL_S09_q_perm,102,9.7
+S09,CAL_S09_p_perm,102,9.9
+S11,CAL_S11_mu,106,10.2
+S11,CAL_S11_T_limit,106,10.2
+S11,CAL_S11_pedal_compliance,107,10.3
+S11,CAL_S11_energy_split,107,10.4
+S11,CAL_S11_h_conv,107,10.4
+S01,CAL_S01_f0_f1,107,10.4
+S01,CAL_S01_eta_dl,107,10.4
+S11,CAL_S11_zeta_DMF,109,10.7
+S02,CAL_S02_impact_factor,110,10.7

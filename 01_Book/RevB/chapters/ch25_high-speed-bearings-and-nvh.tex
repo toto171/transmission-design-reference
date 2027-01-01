@@ -1,0 +1,724 @@
+% Chapter 25 -- High-speed bearings, lubrication and NVH of electric drives
+% Part VII is new in Revision B: no Revision A text. Built from the library, the sheet specifications (S07, S20, S21,
+% S05, S19, with S17 and S18 where they own the step) and benchmark packs B9 and B10.
+% Evidence: 05_Evidence/PartVII/ch25_notes.md. Checks: tools/partVII_checks/ch25_bookrows.py (rows VII-25.01 upward).
+\chapter{High-speed bearings, lubrication and NVH of electric drives}
+\label{ch:evbearnvh}
+
+An electric drive puts the transmission's fastest shaft on the motor rotor, and the motor wants to turn fast. The
+Prius traction motor went from 6000\,rpm in 2004 to 17\,000\,rpm in 2017 \src{Burress 2017}{p.19}; the Model~3
+rear unit runs to 18\,100\,rpm (pack B9, B9-S11, B9-S12); the Taycan's machines to 16\,000\,rpm
+\srcs{\one{Robinette 2026}{p.17}; \one{MDPI Vehicles 2023}{p.1184, Table~4}}, and current designs commonly reach
+20\,000\,rpm with a few at 30\,000 \src{MDPI Vehicles 2023}{p.1174}. Chapter~\ref{ch:evreducer} chose the ratio that
+brings this speed down to the wheel. This chapter deals with what the speed does to the parts that carry it.
+
+The conclusion, stated once: at motor speed three things fail that an engine gearbox never tested. The first is the
+rolling bearing, whose cage and lubricant set a speed index $n\,d_m$ that EV bearings now push to about
+$2 \times 10^6$\,mm/min (\S\ref{sec:ebnndm}). The second is the raceway itself, which the inverter's common-mode
+voltage can spark-erode through the oil film (\S\ref{sec:ebnelec}). The third is the ear, which hears gear and motor
+tones in the 1 to 10\,kHz band that an engine used to cover (\S\ref{sec:ebnwhine}, \S\ref{sec:ebnorders}). Each has
+a lever that belongs to the transmission designer: the bearing's size and cage, the path the current takes, and the
+place of every mesh order relative to the motor's orders. Lubrication ties them together, because the same low-viscosity
+oil cools the motor, feeds the bearings, insulates or conducts, and churns (\S\ref{sec:ebnfluid},
+\S\ref{sec:ebnoil}). The Model~3 drive unit of pack B9 is the worked case for the speed check and for the order map;
+its tooth counts and motor geometry are low- and medium-confidence data, and the examples say so where it matters.
+
+Sheet \sheet{S07} owns the bearing speed checks (its step~8), \sheet{S20} the fluid and the oil supply, \sheet{S19} the
+thermal balance, \sheet{S21} the order map and the whine screen, and \sheet{S05} the transmission error.
+\sheet{S17} supplies the motor speed and the e-drive version of several of these checks (its steps 3 and 4), and the
+specifications do not always agree with each other; the conflict boxes say where.
+
+\emph{Notation in this chapter.} $n$ is a shaft speed in rpm and $d_m = (d + D)/2$ the mean bearing diameter in mm,
+so the speed index $n\,d_m$ is in mm/min, as \sheet{S07} writes it; NSK writes the same product $D_{pw} n$ or
+``$d_m n$'' and NTN ``$d_mn$'', both usually in units of $10^4$. The bore speed index $n\,d$ (``DN'') uses the bore
+$d$ instead of $d_m$. $n_{\mathrm{lim}}$ is a catalogue limiting speed. $V_e$ is the cage slip velocity in m/s and
+$F_{c,b}$ the centrifugal force on one ball. For the electrical part, $U_{cm}$ is the inverter's common-mode voltage,
+$U_b$ the voltage across one bearing, $U_{dc}$ the battery bus voltage and BVR $= U_b/U_{cm}$ the bearing voltage
+ratio; $I_c$ is a capacitive current through an insulated bearing. $\Lambda$ is the film parameter of \sheet{S20}
+(\sheq{S20.2}) and $\kappa$ the viscosity ratio of \sheet{S07}. For noise, an order $O$ is a frequency counted in
+events per motor revolution, so $f = O\,n/60$; this is \sheq{S21.1} written for any shaft referred to the motor.
+$N_{pp}$ is the number of pole pairs and $N_s$ the number of stator slots ($p$ stays the bearing life exponent and
+pressure). $\mathrm{TE}_{pp}$ is the peak-to-peak transmission error of \sheet{S05}. $T_{\mathrm{design}}$ is the
+torque at which micro-geometry is optimised.
+
+\section{Where the speed comes from}
+\label{sec:ebnspeed}
+
+Motor power is torque times speed, so a smaller motor for the same power has to turn faster. Oak Ridge's teardowns
+document the trade: from the 2004 Prius to the 2007 Camry the motor speed rose by about 125\,\% and the power density by
+79\,\% \src{Ayers 2013}{p.23}, and in-line planetary reductions of about 3:1 appeared at the motor
+\src{Ayers 2013}{p.19} to bring the higher speed back down to an axle speed of about 1600\,rpm \src{Ayers 2013}{p.6}. The same report states the consequence for the bearings in one
+sentence: the high-speed ends of these drives ``utilized shaft sizes, bearing styles, and lubrication that pushed the
+design speed limit right to the maximum of the bearings without exceeding that. For most of these designs, a 10\,\%
+speed increase would create a need for different (more costly) bearings, different lubrication, or other
+cost-increasing issues'' \src{Ayers 2013}{p.19}. The bearings it found were conventional and of conventional quality. The newer high-speed units in the library are
+not: a 16\,000\,rpm EDU supports its rotor shaft on two hybrid angular-contact ball bearings in an adjusted X
+arrangement ``to accommodate the high rotational speeds'' \src{Ueberbacher 2026}{p.6}.
+Table~\ref{tab:ebnspeeds} collects the speeds the library holds. Pack B10 adds a cross-check for the Taycan: at its
+260\,km/h top speed (B10-S05) in a second gear of about 8:1 (B10-S01), on the 0.368\,m rear rolling radius of
+\src{MDPI Vehicles 2023}{p.1184, Table~4}, the rear machine turns at \rc{VII-25.37} 15\,000\,rpm, inside the
+16\,000\,rpm the same table gives. B10 holds no bearing, fluid or noise data; the rest of the chapter rests on B9 and the
+library.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum motor speeds in the library and the packs. The speed index columns are worked out in
+\S\ref{sec:ebnndm}.}
+\label{tab:ebnspeeds}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}rp{0.44\textwidth}@{}}
+\toprule
+Drive & $n_{\max}$ (rpm) & Source \\
+\midrule
+2004 Prius traction motor & 6000 & \src{Burress 2017}{p.19}; \src{Ayers 2013}{p.3} \\
+2012 Nissan LEAF & 10\,400 & \src{Ayers 2013}{p.10} \\
+2010 Prius MG2 & 13\,500 & \src{Ayers 2013}{p.8} \\
+2007 Camry hybrid motor & 14\,000 & \src{Ayers 2013}{p.5} \\
+Production oil-cooled e-axle, 150\,kW & 15\,000 & \src{Narita 2026}{p.3, Table~1} \\
+Porsche Taycan, front and rear machines & 16\,000 & \src{Robinette 2026}{p.17}; \src{MDPI Vehicles 2023}{p.1184} \\
+2017 Prius traction motor & 17\,000 & \src{Burress 2017}{p.19} \\
+Tesla Model~3 rear drive unit & 18\,100 & pack B9 (B9-S11, B9-S12; medium confidence) \\
+DOE research motor, 2022 & 20\,000 & \src{DOE Electrification 2022}{p.45} \\
+Reported EV units & $> 30\,000$ & \srcs{\one{NSK Motion and Control 34}{p.42}; \one{Crecelius 2021}{p.18}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ORNL reading matters for a designer because it says where the margin went. A LEAF motor bearing of 6207 geometry
+was rated by the catalogue at 11\,000\,rpm on oil against a motor maximum of 10\,400\,rpm \src{Ayers 2013}{p.10}, a
+utilisation of \rc{VII-25.01} 0.945. The Camry's motor bearing, a proprietary part, sits between two catalogue
+bearings rated at 11\,000 and 13\,000\,rpm and so is probably rated near 12\,000\,rpm on a 14\,000\,rpm shaft
+\src{Ayers 2013}{p.5}, \rc{VII-25.02} 17\,\% over. Its planet needles, about 15\,mm bore and 22\,mm outside diameter,
+run at 17\,900\,rpm against a commercial needle rated 17\,000\,rpm on oil \src{Ayers 2013}{p.6}, 5\,\% over
+\rc{VII-25.03}, ``right at the speed limit''. The production drives the library documents run their bearings at the
+catalogue limit or slightly beyond it, and accept the excess for the short time spent at top speed. A 2021 DOE
+project listed ``low-cost bearings for high-speed motor design at 30k RPM'' among its remaining barriers
+\src{Crecelius 2021}{p.18}.
+
+\section{The speed index and how its limits are set}
+\label{sec:ebnndm}
+
+A rolling bearing's speed limit is not a fatigue limit. Life falls as speed rises, through the cycle count of
+\sheq{S07.2} and through the centrifugal load on the rolling elements, but what ends a bearing at speed is heat and the
+cage. NSK's engineering handbook puts it in two lines: the most critical factor for a high-speed bearing is the slip
+between the cage and the rolling elements and on the cage's guide surface, and the allowable speed may finally be
+governed by that slip; the conventional $D_{pw} n$ guideline ``is nothing but the slip speed inside the bearing''
+\src{NSK technical report}{p.248}. For an outer-ring-guided cage with a stationary outer ring,
+\begin{equation}
+V_e = K_e'\, D_{pw}\, n, \qquad K_e' \approx (0.23 \text{ to } 0.245) \times 10^{-4}
+\label{eq:ebncage}
+\end{equation}
+with $D_{pw}$ in mm, $n$ in rpm and $V_e$ in m/s \src{NSK technical report}{p.248, eq.~(1)}. The handbook's own example,
+a 6210 at $D_{pw} n = 31.5 \times 10^4$, gives $V_e = 7.5$\,m/s; the constant range reproduces it as
+\rc{VII-25.04} 7.2 to 7.7\,m/s. At the EV figure of $2.1 \times 10^6$ the same cage slides at \rc{VII-25.05} 48 to
+51\,m/s. That is the number a cage material and its lubrication have to survive, and it is why every high-speed EV
+bearing in the library is a cage development first.
+
+\subsection{The limits the sheet uses}
+
+\sheet{S07} step~8 checks $n \le n_{\mathrm{lim}}$ against the catalogue and then $n\,d_m$ against three held figures:
+$1.8 \times 10^6$\,mm/min for conventional deep-groove ball bearings, $2.1 \times 10^6$ for EV-specification ball
+bearings and $0.5 \times 10^6$ for tapered rollers, the last being DN on the bore by the round-5 ruling
+\sheq{S17.2}. Table~\ref{tab:ebnndm} sets out where each comes from and what it was tested under, because a speed index
+is only as good as the test behind it.
+
+\begin{table}[htbp]
+\centering
+\caption{Speed indices held in the library. Ball-bearing values are $n\,d_m$; the tapered-roller value is $n\,d$ on
+the bore.}
+\label{tab:ebnndm}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.10\textwidth}p{0.27\textwidth}p{0.22\textwidth}@{}}
+\toprule
+Bearing & $10^6$ & Conditions & Source \\
+\midrule
+Conventional deep-groove ball, ``max of conventional specs'' & 1.8 & as stated by the maker & \src{NSK EV bearing 2026}{p.4} \\
+NSK EV ball bearings, Gen~2, 3, 4 & $>1.4$, $>1.8$, $\ge 2.1$ & grease; Gen~4 one hour at $0.1\,C_r$, outer ring held at 120\,\textdegree C & \src{NSK Motion and Control 34}{pp.42--43} \\
+NSK narrow ball bearing, combined plastic cage & 2.14 & high-speed test without cage damage or seizure & \src{NSK EV bearing 2026}{p.4} \\
+NTN EV ball bearing, modified resin cage & 1.6 to 1.8 & oil, temperature-rise test & \src{NTN Technical Review 89}{p.67} \\
+NTN, optimised lubrication and internal design & 2.2 & as stated & \src{NTN Technical Review 89}{p.68} \\
+Tapered roller, conventional rib design & 0.5 (bore) & rib tangential speed about 36\,m/s & \src{Parker 1983}{p.1} \\
+Tapered roller, redesigned rib, cone-rib oil & 2.4 (bore) & helicopter test bearing, jet and through-cone oil & \src{Parker 1983}{p.1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three observations follow. First, the EV figures are grease-lubricated motor bearings or oil-lubricated reducer
+bearings with purpose-made cages, tested for an hour or until temperature stabilises; none is a life test at speed. The
+cage is the reason: a crown-type plastic cage assembled from one side deforms at high speed, which ``can lead to
+fractures at the bottom of cage pocket or damage from contact with the outer ring if maximum rotation speed is
+exceeded'', and the cure is a stiffer cage, which costs width unless the cage is split in two halves
+\src{NSK EV bearing 2026}{p.2}; NTN's changes were a stronger material, a thicker pocket bottom, thinner walls between
+pockets to cut the centrifugal deformation, and oil grooves in the pockets \src{NTN Technical Review 89}{p.67}. Second,
+a catalogue limiting speed for a standard bearing has nothing to do with these figures. The NTN catalogue rates an open
+6207 at 9800\,rpm on grease and 11\,000\,rpm on oil \src{NTN catalogue}{p.B-24}, which is
+$n\,d_m = $ \rc{VII-25.06} $0.59 \times 10^6$, under a third of the EV figure. Third, the tapered roller is a different
+animal: its limit is the rib, where the large end of each roller slides against the cone rib, and centrifugal
+force starves that contact of oil above about $0.5 \times 10^6$ DN unless the rib is redesigned and oiled through the
+cone \src{Parker 1983}{p.1}. NSK's EV tapered roller attacks the same contact from the other side, with micro-grooves
+in a plastic cage that hold oil against the roller end; it ran without seizure at 2\,ml/min where the standard bearing
+needed 60\,ml/min, and resisted seizure about seven times longer with the oil cut off \src{NSK Motion and Control 32}{pp.1, 4--5}.
+
+\begin{conflict}{which steel-ball limit does an e-drive use?}
+\sheet{S07} step~8 sets $1.8 \times 10^6$ for conventional (steel-ball) deep-groove bearings and $2.1 \times 10^6$
+for EV-specification ones, from L10-084 and L10-074. \sheet{S17}'s own mark \calib{S17}{CAL_S17_ndm_limit} defaults to
+$1.0 \times 10^6$ for steel and $1.8 \times 10^6$ for hybrid bearings, on the basis ``bearing-maker e-mobility
+papers''; its step~3 text puts hybrid bearings ``above about $1.5 \times 10^6$''. Neither \sheet{S17} figure is in a held
+source: the held EV figures in Table~\ref{tab:ebnndm} are all steel-ball bearings with special cages, and no held
+document gives a separate figure for hybrid ceramic balls. The two sheets therefore disagree by a factor of \rc{VII-25.31} 1.8 on the
+same check for a steel-ball bearing. This book uses \sheet{S07}'s held values, treats \sheet{S17}'s mark as superseded
+for the speed check, and reads ``hybrid bearings raise the figure'' as a claim waiting for maker data, which \sheet{S07}
+asks for under a mark its specification does not yet name \calib{S07}{}.
+\end{conflict}
+
+\subsection{Centrifugal load and the case for ceramic balls}
+
+At speed each ball presses on the outer race with a centrifugal force that grows with the square of the speed. NSK
+gives $F_{c,b} = K_B\, n^2$ with $K_B = 5.580 \times 10^{-12} D_w^3 D_{pw} (1 - \gamma)^2$\,N, and tabulates $K_B$ by
+bore number; for a 6207 it is $25.5 \times 10^{-8}$\,N/rpm$^2$ \src{NSK technical report}{pp.250--251}. At the
+Model~3's 18\,100\,rpm a 6207-size steel ball would press outward with \rc{VII-25.07} 84\,N. The force is proportional to
+the ball's mass, so a silicon nitride ball of density 3.1 to 3.3\,g/cm$^3$ against 7.8 for bearing steel
+\src{NSK technical report}{p.213, Table~1} cuts it to \rc{VII-25.08} 33 to 35\,N. The same table gives the reasons
+ceramic balls are used at all in EV bearings: low density for high-speed rotation, a lower expansion coefficient and,
+decisively, a volume resistivity of $10^{13}$ to $10^{14}$\,$\Omega$\,cm against about $10^{-5}$ for steel
+\src{NSK technical report}{pp.212--213}. The electrical property is what the market buys them for
+(\S\ref{sec:ebnelec}); the mass advantage comes with it.
+
+\sheet{S07} has no centrifugal term outside its planet-bearing step, and its life calculation assumes the
+outer-race contact load is the external load; on a 6207 at 18\,100\,rpm that assumption is 84\,N per ball out. The
+book's reading, not a held result: run \sheet{S07}'s ISO/TS~16281 step with
+the centrifugal ball load added for motor bearings above about $1 \times 10^6$\,mm/min \nosrc.
+
+\subsection{Preload at speed}
+
+Ball bearings on a motor shaft are usually preloaded axially by a wave spring so that the balls do not skid when the
+load is light. A multi-body model of an EDU at 14\,000\,rpm found that a wave-washer preload shifted the axial
+vibration peaks to higher speed, reduced radial vibration at high speed and cut the low-order components near
+400\,Hz, with a benefit that saturated beyond a certain preload and was larger at 20\,\% load than at 95\,\%
+\src{Hwang 2026}{pp.4, 13}. The paper withholds the preload values for confidentiality, so it fixes the trend and
+not the number; \sheet{S07}'s preload step (\sheq{S07.4}) is written for tapered-roller pairs and has no spring-preload
+case for a motor's ball pair \nosrc.
+
+\begin{workedexample}{a speed budget for the Model~3 rear unit (\sheet{S07}, \sheet{S17})}
+Pack B9 gives a maximum motor speed of 18\,100\,rpm (medium confidence) and tooth counts 31/81 and 24/83 (low confidence,
+from a video summary), which reproduce the EPA axle ratio of 9.04. The pack holds no bearing sizes. The budget can
+still be set before a bearing is chosen.
+
+\emph{Largest mean diameter at the motor.} $d_m \le 1.8 \times 10^6/18\,100 = $ \rc{VII-25.09} 99\,mm for a
+conventional ball bearing and \rc{VII-25.10} 116\,mm at the EV figure of $2.1 \times 10^6$. For the Taycan's
+16\,000\,rpm the same limits give \rc{VII-25.11} 113 and 131\,mm.
+
+\emph{A 6207 on the rotor.} Take the LEAF's motor bearing geometry from ORNL, a 6207 ($d_m = 53.5$\,mm). At
+18\,100\,rpm its speed index is \pend{S07}{$0.968 \times 10^6$}\,mm/min, inside even the conventional limit by a factor
+of \rc{VII-25.32} 1.86. Its catalogue oil limiting speed of 11\,000\,rpm gives $n/n_{\mathrm{lim}} = $ \pend{S07}{1.65}. The two halves
+of \sheet{S07}'s step~8 give opposite verdicts on the same bearing. The catalogue figure belongs to a standard cage and
+standard internal geometry; the $n\,d_m$ figures belong to EV bearings with different cages. The check that governs is
+the one for the bearing actually specified, and a standard 6207 at 18\,100\,rpm runs above its maker's rating by that factor. The
+cage slips at \rc{VII-25.12} 22 to 24\,m/s by \eqref{eq:ebncage}, half the slip at the EV limit; each steel ball carries
+\rc{VII-25.07} 84\,N of centrifugal load, a ceramic one \rc{VII-25.08} 33 to 35\,N.
+
+\emph{The intermediate shaft.} The first stage, 81/31, brings the countershaft to \pend{S17}{6927}\,rpm. A tapered-roller
+pair there may have a bore of at most $0.5 \times 10^6/6927 = $ \rc{VII-25.13} 72\,mm before the rib limit of
+\src{Parker 1983}{p.1} applies. The speed problem is on the rotor and the first-stage pinion; one stage down it has
+gone.
+\end{workedexample}
+
+\section{Electrical damage to bearings}
+\label{sec:ebnelec}
+
+An inverter builds a three-phase sine wave out of switched pulses, and the three phase voltages do not sum to zero at
+every instant. The remainder, the common-mode voltage, couples through the motor's parasitic capacitances to the
+rotor, so the shaft floats at a voltage relative to the housing. A share of it appears across each bearing: the
+bearing voltage ratio BVR $= U_b/U_{cm}$ is typically 3 to 10\,\%, so on supplies of 300\,V and more the bearing
+voltage can reach 30\,V, while the oil film of a running bearing, 0.1 to 1.4\,\textmu m thick at a dielectric strength
+of about 15\,V/\textmu m, withstands only 1.5 to 21\,V \src{Tawfiq 2023}{p.9}. When the film breaks down, the discharge
+locally melts the raceway and the ball \src{NSK Motion and Control 34}{p.3}.
+
+\subsection{What the damage looks like and what drives it}
+
+Repeated discharges leave two marks. Fluting, or ridge marks, is a washboard pattern across the raceway; frosting is a
+dull grey band. In a DC-current test on a 6008, a bearing driven to sustained breakdown showed fluting on the inner
+ring and grey frosting on the outer ring's load zone after 250 minutes \src{Puchtler 2024}{p.7}. NSK judges the damage
+by the increase in the bearing's sound pressure, because in an electric car ``abnormal sliding noise on the raceway
+surfaces caused by ridge marks is a bearing damage problem'' \src{NSK Motion and Control 34}{p.3}. The failure is a
+noise failure before it is a fatigue failure.
+
+Two findings run against intuition. NSK varied the film parameter $\Lambda$ through the oil temperature and found that
+``the larger the oil film parameter and the higher the discharge current value, the greater the electrical corrosion
+damage'' \src{NSK Motion and Control 34}{p.4}: a thicker film holds off a higher voltage and then releases more energy
+when it fails. And the speed at which a new bearing first breaks down is not a clean function of load or speed. On a
+6008 at 4500\,rpm \src{Puchtler 2024}{pp.3, 5} the current stayed below 40\,mA up to 2\,V, rose briefly at 2.5\,V and broke through at 3\,V with
+14\,722 breakdowns per second, individual peaks up to 3.85\,A and an apparent current density of 0.45\,A/mm$^2$ on the
+8.5\,mm$^2$ Hertzian area \src{Puchtler 2024}{p.6}; the authors conclude that load and speed ``play a subordinate role
+compared to stochastic influences'' \src{Puchtler 2024}{p.9}. The density reproduces as \rc{VII-25.14} 0.45. At very
+low speed the film is not there at all: below about 100\,rpm metallic contact bridges the bearing, which behaves as a
+resistor \src{Tawfiq 2023}{p.8}, and grease cannot fully envelop the balls below about 300\,rpm
+\src{Yang 2024}{p.9}.
+
+The inverter sets the excitation. Silicon carbide switches faster and at higher voltage than IGBTs, and in one
+SiC-driven EV motor the bearing voltage exceeded its safe reference of 6.3\,V for switching frequencies from 29.6 to
+136.1\,kHz \src{Yang 2024}{p.10}. Conventional space-vector modulation has a peak common-mode voltage of $U_{dc}/2$; a
+modulation that avoids the zero vectors cuts it to $U_{dc}/6$ \src{Yang 2024}{p.15}, and with a common-mode filter the
+bearing voltage fell to about a quarter of the reference \src{Yang 2024}{p.17}. Those are inverter decisions. The
+transmission designer inherits the residue, and one sentence in the same paper is addressed to the gearbox: an
+insulated motor bearing does not remove the shaft voltage, which ``can create a coupling loop through the non-insulated
+bearing or gear system of the reducer, still leading to electric corrosion'' \src{Yang 2024}{p.2}. On an integrated
+e-axle the rotor and the first-stage pinion are often the same shaft, so the reducer's bearings and the first mesh are in
+the current path unless something else is.
+
+\subsection{Breaking the path}
+
+There are three ways to stop the current, and each has a cost.
+
+\emph{Insulate the bearing.} A ceramic or resin layer on the outer ring's outside diameter and faces makes the bearing a
+capacitor. NSK's calcined resin coating is several tens of micrometres thick, chosen where the capacitive current
+$I_c = 2\pi f C V$ saturates; a coated 6206 survived 20\,h at 50\,V peak-to-peak and 100\,kHz without erosion, where a
+standard 6206 showed ridge marks after 20\,h at 3\,V and 1\,kHz \src{NSK Motion and Control 34}{p.5}. The coating must
+survive outer-ring creep, which on a standard 6206 wore an aluminium housing by about 60\,\textmu m at 20\,000\,rpm;
+NSK reports the coated bearing kept its insulation after creep at 30\,000\,rpm \src{NSK Motion and Control 34}{p.7}. For
+industrial inverter motors NSK's alumina-sprayed ring meets an impedance of 100\,$\Omega$ or more at 1\,MHz, the
+figure IEC~TS~60034-25 recommends \src{NSK Motion and Control 32}{p.31}. Insulation has a catch: an insulated
+bearing lowers the effective capacitance of the bearing path, and the shaft voltage measured with insulated bearings
+rises \src{Lokhande 2025}{p.20}; the voltage then looks for the next path, which may be the gearbox.
+
+\emph{Use ceramic balls.} Hybrid bearings with silicon nitride balls ``can also completely eliminate all types of
+bearing current'', and are often dearer than insulated bearings \src{Tawfiq 2023}{p.17}. In an NTN test of 6203
+bearings at 0.5\,A, steel balls failed by spalling in 19.6\,h, and ceramic-ball bearings ran more than 200\,h without
+damage \src{NTN Technical Review 89}{p.69}, a factor of more than \rc{VII-25.15} 10. NSK developed its coated bearing
+because ceramic balls had become scarce and expensive \src{NSK Motion and Control 34}{p.2}. Ceramic balls also
+conduct heat away from the inner ring more poorly, which one paper notes as a drawback for the rotor's heat path
+\src{Yang 2024}{p.2}.
+
+\emph{Ground the shaft.} A brush or a ring of conductive microfibres from shaft to housing gives the current a
+low-impedance path in parallel with the bearings; brushes wear and need replacing \src{Tawfiq 2023}{p.18}, and
+ceramic bearings are generally combined with a conductive brush for the best result \src{Yang 2024}{p.2}. Conductive
+grease does the same inside the bearing, with doubts about its long-term stability \src{Lokhande 2025}{p.20}.
+
+Table~\ref{tab:ebnelec} puts the options side by side with what the held sources say each costs.
+
+\begin{table}[htbp]
+\centering
+\caption{Ways to keep current out of the bearings, from the held sources.}
+\label{tab:ebnelec}
+\small
+\begin{tabular}{@{}p{0.20\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Measure & What it does & Cost or catch \\
+\midrule
+Insulated ring (resin or alumina coating) & Bearing becomes a capacitor; tens of \textmu m of coating, $I_c = 2\pi f C V$ \src{NSK Motion and Control 34}{p.5} & Capacitive current remains; coating must survive creep; shaft voltage rises and may find the reducer \srcs{\one{Lokhande 2025}{p.20}; \one{Yang 2024}{p.2}} \\
+Hybrid bearing (Si$_3$N$_4$ balls) & Removes the conducting path; $> 200$\,h against 19.6\,h at 0.5\,A \src{NTN Technical Review 89}{p.69} & Cost and supply \src{NSK Motion and Control 34}{p.2}; poorer heat path from the rotor \src{Yang 2024}{p.2} \\
+Grounding brush or microfibre ring & Low-impedance path in parallel with the bearings \src{Tawfiq 2023}{p.18} & Wear and replacement \src{Tawfiq 2023}{p.18} \\
+Conductive grease & Same path inside the bearing \src{Lokhande 2025}{p.20} & Long-term stability in doubt \src{Lokhande 2025}{p.20} \\
+Modulation and filter at the inverter & Peak $U_{cm}$ from $U_{dc}/2$ to $U_{dc}/6$; with a filter, $U_b$ to about a quarter \src{Yang 2024}{pp.15, 17} & Not the transmission designer's lever; the residue still reaches the shaft \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conflict}{how large are the capacitive currents?}
+Two reviews in the library quote the low-speed capacitive bearing current from the same body of work and disagree by a
+factor of \rc{VII-25.33} 20 at the top: 5 to 10\,mA \src{Tawfiq 2023}{p.8} and 5 to 200\,mA \src{Lokhande 2025}{p.9}. Both agree
+that it flows at low speed, below about 100\,rpm, when the film is bridged, and that it is not the damaging current. The
+damaging EDM currents are the breakdown discharges, 0.2 to 1.4\,A in a 1.5\,kW induction motor \src{Tawfiq 2023}{p.9}
+and peaks of 3.85\,A in the 6008 test \src{Puchtler 2024}{p.6}. No held source gives the bearing current or voltage of a
+production EV drive unit, and the book does not quote one.
+\end{conflict}
+
+\begin{conflict}{\sheet{S07} has no electrical check}
+\sheet{S20} step~6 flags conductivity and dielectric strength of the fluid and points to ``bearing-current mitigation
+interplay (S07/collection 10)''. \sheet{S07} has no step, input or output for it: no bearing voltage, no
+film-breakdown comparison, no choice among insulated, hybrid and grounded arrangements, and no flag for a reducer
+bearing that sits in the current path. The library supports a screening step: $U_b = \mathrm{BVR}\,U_{cm}$ with BVR 3
+to 10\,\% \src{Tawfiq 2023}{p.9}, against a film withstand of about 15\,V/\textmu m times the \sheet{S20} film
+thickness, with the damage criterion stated as a noise increase \src{NSK Motion and Control 34}{p.3}. Until
+\sheet{S07} carries it, the decision is made outside the sheets and recorded at gate G3 \nosrc.
+\end{conflict}
+
+\begin{keyidea}{The current path is a transmission decision}
+On an integrated e-axle the rotor, the first-stage pinion and their bearings are one electrical node. Insulating the
+motor bearings alone moves the problem to the reducer's bearings and to the first mesh \src{Yang 2024}{p.2}. Decide the
+path for the whole shaft line at once: either break it at every bearing (insulated or hybrid) or give it a deliberate
+low-impedance route to the housing, and make the fluid's conductivity part of that decision (\S\ref{sec:ebnfluid}).
+\end{keyidea}
+
+\section{The fluid of an electric drive}
+\label{sec:ebnfluid}
+
+The oil in an integrated e-axle lubricates gears and bearings and very often cools the motor too. B9's rear unit has an
+electric oil pump, a spin-on filter and an oil-to-coolant plate heat exchanger, and holds 2.1\,L of Tesla's own fluid,
+ATF-9, EDF2 or KAF1 by build year (pack B9, B9-S14 to S17). A production 150\,kW e-axle studied by Idemitsu sprays the
+oil onto the motor from a dedicated pipe \src{Narita 2026}{p.3}. That combination sets the requirements.
+
+\subsection{What an e-fluid has to do}
+
+A list compiled from the EV-oil literature puts five requirements ahead of the rest: no corrosion of copper conductors
+and contacts, compatibility with the polymers of sensors and insulation and with the seal elastomers, low viscosity
+to move heat quickly, resistance to oxidation, and a balanced set of electrical properties, conductivity, dielectric
+constant and breakdown voltage \src{Barglik 2025}{p.1}. The electrical balance is the new part. A fluid that conducts
+too well lets current leak and arcs; one that conducts too little lets static charge build \src{Barglik 2025}{p.3}.
+There is no standard: ``there are no specifications defined for gear oils for electric cars that indicate the
+dielectric property values'', and the test methods borrowed are those for transformer oils and fuels
+\src{Barglik 2025}{p.4}. A patent quoted in a held paper bounds the conductivity of an EV lubricant at 10 to
+20\,000\,pS/m with a kinematic viscosity of 2 to 20\,mm$^2$/s at 100\,\textdegree C \src{Garcia Tuero 2022}{p.2}; it is
+the only numerical window in the library, and it is second-hand.
+
+Table~\ref{tab:ebnfluids} sets the held fluid data side by side.
+
+\begin{table}[htbp]
+\centering
+\caption{E-drive fluids in the library. Conductivity at 20\,\textdegree C converted to pS/m
+(\rc{VII-25.16}).}
+\label{tab:ebnfluids}
+\small
+\begin{tabular}{@{}p{0.34\textwidth}rrrp{0.22\textwidth}@{}}
+\toprule
+Fluid & $\nu_{40}$ (mm$^2$/s) & $\nu_{100}$ (mm$^2$/s) & $\sigma$ (pS/m) & Source \\
+\midrule
+Oil A, synthetic gear oil sold for EVs, fresh & 32.06 & 7.625 & 72\,500 & \src{Barglik 2025}{p.7} \\
+Oil B, synthetic EV/hybrid transmission oil, fresh & 32.39 & 6.402 & 56\,100 & \src{Barglik 2025}{p.7} \\
+Oil C, synthetic hybrid AT oil, fresh & 36.43 & 7.618 & 3\,310 & \src{Barglik 2025}{p.7} \\
+Idemitsu test fluids A to D (Groups I, II, IV) & 11.8 to 12.0 & -- & -- & \src{Narita 2026}{p.7, Table~4} \\
+MERCON ULV (in an electrified tribometer) & -- & 4.5 & -- & \src{Lee 2023b}{p.2} \\
+\sheet{S20} typical ``e-fluid'' & 20 to 25 & 4.5 to 5.5 & -- & \sheet{S20} \S3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two of the three commercial oils sit above the patent's conductivity window, at \rc{VII-25.16} 72\,500 and
+56\,100\,pS/m, and the hybrid AT oil sits inside it. After a 50\,h oxidation test at 163\,\textdegree C to ASTM~D5704,
+Oil~B's viscosity at 100\,\textdegree C fell by 23.9\,\% and its conductivity rose by 64.7\,\%; the hybrid oil changed
+by about 1\,\% in viscosity \src{Barglik 2025}{pp.5, 7}. The authors read this as the oils sold for EVs losing their
+lubricating properties ``to a significant extent'' \src{Barglik 2025}{p.1}. The 23.9\,\% reproduces from the table as
+\rc{VII-25.17}.
+
+\begin{erratum}{units of fluid properties in two held papers}
+Two tables print impossible units. \src{Narita 2026}{p.7, Table~4} gives the thermal conductivity of its four test
+fluids as 109 to 146 ``W/m$\cdot$K''; a mineral or PAO oil conducts about a thousand times less, and the values are
+mW/(m$\cdot$K), 0.109 to 0.146\,W/(m$\cdot$K). \src{Barglik 2025}{p.7, Table~1} prints kinematic viscosity in
+``mm/s2''; the values (32.06 at 40\,\textdegree C, 7.625 at 100\,\textdegree C) are mm$^2$/s. Neither slip changes the
+papers' conclusions; a sheet that reads the tables as printed would.
+\end{erratum}
+
+\subsection{Viscosity, film and cooling}
+
+The Idemitsu study holds viscosity constant at 11.8\,mm$^2$/s at 40\,\textdegree C and changes only the base oil. On a
+production oil-cooled e-axle the WLTC-weighted efficiency was 92.22, 92.78 and 92.94\,\% with Group~I, II and IV base
+oils, a spread of \rc{VII-25.18} 0.72 points \src{Narita 2026}{p.7}. The Group~IV fluid conducted \rc{VII-25.30} 34\,\% more
+heat (146 against 109 in the paper's units) and delayed the motor coil's rise to 120\,\textdegree C from 85 to 98\,s
+at 2000\,rpm and 200\,N\,m \src{Narita 2026}{pp.7--8}; its traction coefficient was 60\,\% lower than the Group~I
+fluid's, and it cut gear friction loss by an average of 15\,\% against Group~II \src{Narita 2026}{p.1}. Gear friction
+loss fell quickly up to a pitch-line speed of about 10\,m/s and then levelled off, and an additive with lower boundary
+friction helped mainly below 5\,m/s \src{Narita 2026}{p.1}. In other words, base-oil properties decide the high-speed
+end, where the film is full, and additives the low-speed, high-torque end, where it is not.
+
+The cost of thin oil is the film at the slow, loaded contacts: the final drive and the tapered rollers that carry it.
+\sheet{S20}'s pitfall list says it plainly: thin oils buy 0.5 to 1.5\,\% efficiency and cost film thickness, and the
+trade must be shown with the micropitting check, not decided by viscosity alone. NSK's low-viscosity tapered roller
+exists because ``the lubrication environment for tapered roller bearings used in gearboxes has become increasingly
+severe'' with low-viscosity oils \src{NSK Motion and Control 32}{p.1}, and NTN's for the same reason
+\src{NTN Technical Review 89}{pp.69--70}. The film itself is \sheet{S20}'s \sheq{S20.2}, evaluated at the contact
+temperature that \sheet{S19} supplies; the bearing's $\kappa$ follows from it for \sheet{S07} (Chapter~\ref{ch:friction},
+\S\ref{sec:ehl}).
+
+\begin{conflict}{the e-fluid viscosity band of \sheet{S20}}
+\sheet{S20}'s input table gives an e-fluid as $\nu_{40}$ 20 to 25 and $\nu_{100}$ 4.5 to 5.5\,mm$^2$/s, without a
+source. The held fluids bracket that band and none sits in it: the production e-axle test fluids are at 11.8 at
+40\,\textdegree C \src{Narita 2026}{p.7}, the commercial EV gear oils at 32 to 36 \src{Barglik 2025}{p.7}, and
+MERCON ULV at 4.5 at 100\,\textdegree C \src{Lee 2023b}{p.2}. \sheet{S20} also has no default or calibration mark for
+the electrical properties its step~6 flags. Until the specification is sourced, take the fluid's data sheet as the only
+input, treat the band as an unsupported default, and request a conductivity mark whose held basis is the
+10 to 20\,000\,pS/m window \calib{S20}{}.
+\end{conflict}
+
+\subsection{Heat: the motor in the oil}
+
+\sheet{S19} balances the gearbox's heat against its housing and its cooler (\sheq{S19.1}, \sheq{S19.3}). In an
+oil-cooled e-axle the larger heat source in the same oil is the motor. A 1.2\,kW stator loss was carried away through
+about 0.2\,m$^2$ of oil-flushed surface with a 20\,\textdegree C difference in one integrated motor-gearbox design, an
+average coefficient of \rc{VII-25.19} 300\,W/(m$^2$\,K) \src{Montonen 2019}{p.69115}. An NREL study measured the
+coefficients of ATF jets on surfaces like end windings at jet speeds of 0.5 to 10\,m/s and 50 to 90\,\textdegree C, and
+found fluid splatter limiting the gain at the higher speeds \src{Bennion 2015}{pp.3, 7}. B9's oil-to-coolant exchanger
+and electric pump are the production answer: the oil circuit is sized for the motor, and the gears take what they
+need from it.
+
+\begin{conflict}{\sheet{S19} has no motor}
+\sheet{S19}'s thermal network has nodes for the oil, the internals, the housing and the clutch packs, and heat inputs
+from \sheet{S18}, \sheet{S12} and \sheet{S13}. It has no stator, rotor or inverter node and no input from \sheet{S17}'s
+motor loss map. For an oil-cooled e-axle that omits the largest heat source in the oil and sizes the cooler on the
+gearbox alone. Its sustained oil limit for e-fluids, 110 to 120\,\textdegree C under \calib{S19}{CAL_S19_T_oil_max},
+has no held source; the held motor-cooling test ran the coil to 120\,\textdegree C \src{Narita 2026}{p.8}, which is a
+winding limit and not an oil one. Version 0.1 of the specification predates the Part VII work; the book uses it for the
+gearbox share only.
+\end{conflict}
+
+\section{Oil supply, churning and windage}
+\label{sec:ebnoil}
+
+At 15\,000\,rpm the first-stage gear of the Idemitsu e-axle has a pitch-line speed of about 32\,m/s, twice the
+16.6\,m/s of the FZG test that rates gear oils \src{Narita 2026}{p.5}. \sheet{S17} caps first-stage pitch-line speed at
+35\,m/s for splash and 50\,m/s for jet lubrication \calib{S17}{CAL_S17_vt_limit}. The NASA high-speed gear literature
+starts where e-axles stop: it treats ``high speed'' as above 50\,m/s \src{Townsend 1985}{pdf p.2}, and the meshed-spur
+windage tests found high-speed effects significant above 51\,m/s, with shrouding becoming effective above 76\,m/s
+and saving 10\,\% at 127\,m/s \src{Delgado 2017}{p.1}. An EV reducer sits below the speeds at which windage dominates
+and above those at which a deep oil bath is cheap.
+
+\subsection{Churning}
+
+Churning is the drag of gears and bearings dipping in the oil. \sheet{S18} owns its model, the Changenet--Velex
+torque $T_{ch} = \tfrac{1}{2}\rho\omega^2 S_m r_p^3 C_m$ \sheq{S18.3}, which a benchmarking review of EV
+transmissions uses in the same form \src{MDPI Vehicles 2023}{p.1180, eq.~(10)}. The reason it matters more in an e-drive
+is speed: a review of EV gearbox losses puts churning at 40 to 60\,\% of the no-load loss at high speeds
+\src{Senatore 2026}{p.17}, and an e-axle study ties the higher churning to input speeds of 12\,000 to 18\,000\,rpm
+\src{Yan 2024}{p.2}. A measured prototype shows the sensitivity to the fill: its efficiency was on average 1.2\,\% lower
+with 820\,g of oil than with 500\,g, and 3.4\,\% lower at the worst point, 500\,rpm and 21\,N\,m
+\src{MATEC BulTrans 2018}{p.4}. The single-speed benchmark of the review runs at 99\,\% at high torque and low speed
+and drops to about 97\,\% at maximum speed \src{MDPI Vehicles 2023}{p.1180}: the no-load losses, churning first among
+them, set the high-speed end of the map. \sheet{S18}'s correlation is calibrated to a free gear in a bath and needs a
+spin-loss test with the real housing \calib{S18}{CAL_S18_churn_geometry}; its windage term is off below 30\,m/s
+\calib{S18}{CAL_S18_windage}, consistent with the NASA thresholds above.
+
+The bearing makers' response is to take the bearings out of the bath. NSK's micro-groove tapered roller ran at
+2\,ml/min of oil without seizure where the standard bearing needed 60, so that oil-bath lubrication could give way to
+splash and ``the torque loss from churning can be reduced to almost zero'' \src{NSK Motion and Control 32}{p.5}.
+NTN's low-torque tapered roller cut running torque by 66\,\% against a standard 32007X, and reached 100\,\textdegree C
+about ten times later when run with almost no oil \src{NTN Technical Review 89}{p.70}.
+
+\subsection{Jets}
+
+A jet that is to cool a tooth must reach into the tooth space. Townsend's guidance for high-speed gears, from NASA's
+tests: into-mesh jets penetrate best when the jet velocity equals the gear's pitch-line velocity; the bulk of the
+cooling oil usually goes to the out-of-mesh side, with only a small share into mesh, because oil trapped in the mesh
+costs efficiency, loads the teeth and makes noise \src{Townsend 1985}{pdf pp.9--10}. A radial jet aimed near the
+out-of-mesh position gives the best cooling \src{Townsend 1985}{pdf p.10}, and reaches the full working depth when its velocity equals the gear's;
+for standard teeth the pressure that gives that velocity is
+\begin{equation}
+\Delta p \approx V_g^2/22.8 \quad (\Delta p \text{ in N/cm}^2,\ V_g \text{ in m/s})
+\label{eq:ebnjet}
+\end{equation}
+\src{Townsend 1985}{pdf p.12, eq.~(9)}. At 150\,m/s the paper prints about 1014\,N/cm$^2$ (1480\,psi); the metric form
+gives \rc{VII-25.20} 987, and the English form at 500\,ft/s gives \rc{VII-25.36} 1020, so the printed figure is a rounded
+conversion. At an e-axle's 32\,m/s the same relation asks for \rc{VII-25.21} 45\,N/cm$^2$, about 4.5\,bar, an ordinary
+pump pressure. The same paper asks for filtration to 5 or 10\,\textmu m to keep small orifices open
+\src{Townsend 1985}{pdf p.12}.
+
+\begin{conflict}{the jet-velocity rule of \sheet{S20}}
+\sheet{S20} step~4 records ``jet into the out-of-mesh side at $\ge 1.5\times$ pitch-line velocity \ldots{} or the
+into-mesh rule'' and says the sheet takes ``the NASA/FZG guidance from the held reports''. The held NASA report gives
+equal velocities as the optimum for an into-mesh jet and as the condition for full-depth impingement of a radial jet
+\src{Townsend 1985}{pdf pp.9, 12}; it gives no factor of 1.5, and no held FZG report gives one. Until a source is
+found, the book uses jet velocity equal to pitch-line velocity with \eqref{eq:ebnjet} for the pressure, and lists the
+1.5 factor as unsourced.
+\end{conflict}
+
+\begin{conflict}{how much oil an EV reducer holds}
+\sheet{S20} step~4 gives typical fills of 0.8 to 1.5\,L for an EV reducer. B9's rear 3DU takes 2.1\,L, the newer 4DU
+2.3\,L, and only the front 3DU, at 1.3\,L, is inside the band (pack B9, B9-S14, Tesla service manual, high confidence).
+The band fits a splash-lubricated reducer; an e-axle whose oil also cools the motor through a pump and exchanger holds
+more. \sheet{S20}'s level rule needs an e-axle case, with the pump circuit's volume, before its fill check means
+anything for B9.
+\end{conflict}
+
+\section{Gear whine without an engine}
+\label{sec:ebnwhine}
+
+Chapter~\ref{ch:hardware} introduced whine as the mesh's response to transmission error, carried through shafts,
+bearings and housing to the air (\S\ref{sec:nvhorders}); Chapter~\ref{ch:gearrating} sized the tip relief and the
+transmission error estimate of \sheet{S05} (\S\ref{sec:tipreliefte}, \sheq{S05.4}). What changes in an electric drive
+is the listener's situation. Gear noise ``becomes more and more of an issue'' because the masking noise of the engine
+``vanishes completely in the case of an electric driveline'' \src{Mueller and Gorgels 2023}{p.58}. An engine
+powertrain's noise is dominated by engine orders below 1\,kHz; an electric powertrain's lies between 1 and 10\,kHz,
+``more noticeable to human hearing'' \src{Sonnad 2023}{p.1}. The ear canal amplifies 2 to 4\,kHz
+\src{Brecher 2011}{p.50}, and the NVH review literature on EVs concentrates on roughly 3 to 8\,kHz, where gear whine,
+motor orders, inverter sidebands and structural resonances become prominent \src{Horvath 2026a}{p.6}.
+
+\sheet{S21}'s e-drive screen says the mesh orders of a 10 to 20\,krpm first stage land at 3 to 10\,kHz. B9's first
+stage, 31 teeth on the motor shaft, meshes at \pend{S21}{9352}\,Hz at 18\,100\,rpm and at \pend{S21}{5167}\,Hz at
+10\,000\,rpm \sheq{S21.1}: the whole speed range of the car sweeps the first-stage tone through the band of highest
+sensitivity.
+
+\subsection{Targets}
+
+\sheet{S21} asks for a peak-to-peak transmission error of 1\,\textmu m at the design torque for premium gears and
+2\,\textmu m for standard ones \calib{S21}{CAL_S21_TE_target}. A held high-speed EDU, tested to 16\,000\,rpm, set
+0.4\,\textmu m as the quasi-static TE limit for every stage at every one of its 17 load points, traction and
+recuperation, and met it with a transverse contact ratio above 2 (17.5\textdegree{} pressure angle), an integer overlap
+ratio of 3, a total contact ratio slightly above 5 and DIN quality~5 \src{Ueberbacher 2026}{pp.7--8, 13}. That is a
+design target \rc{VII-25.34} 2.5 times tighter than \sheet{S21}'s premium default, set by one team for one unit; it shows
+what a 16\,000\,rpm design aims at, not what every EV needs.
+
+The same paper reports the limit of TE as a target. The measured housing acceleration tracked the input power, not the
+calculated quasi-static TE, which fell with torque; the authors attribute the difference to the structural transfer
+path and to dynamic effects at speed \src{Ueberbacher 2026}{pp.14, 18}. Chapter~\ref{ch:hardware}'s conflict box
+reached the same place from NASA's data: halving TE bought 2 to 3.5\,dB, not 6 (\S\ref{sec:nvhorders}). TE ranks designs; it does not predict
+the sound.
+
+\subsection{The torque at which to optimise}
+
+Micro-geometry is right at one torque (Chapter~\ref{ch:gearrating}, \S\ref{sec:tipreliefte}), and an EV spends most of
+its life at a fraction of its peak. The specifications disagree about which fraction.
+
+\begin{conflict}{the design torque for e-drive micro-geometry}
+\sheet{S05} optimises relief at $T_{\mathrm{design}} = 0.6\,T_{\max}$ by default \calib{S05}{CAL_S05_T_design}, on the
+basis ``NVH-driven practice''. \sheet{S17}, for the first stage of an EV reducer, sets $0.3\,T_{pk}$
+\calib{S17}{CAL_S17_T_design_NVH} and its step~4 text says 20 to 40\,\% of peak ``because EVs cruise at low torque''.
+For an EV pair the two marks differ by a factor of \rc{VII-25.35} 2, and \sheet{S05}'s chain does not say that it takes
+\sheet{S17}'s value. The held EDU avoided the choice by holding TE below 0.4\,\textmu m at all 17 points; its TE was
+higher in recuperation than in traction because symmetric modifications act oppositely on the two flanks, a compromise
+the authors accepted for the lower time share \src{Ueberbacher 2026}{p.13}. The book's reading: for an EV pair, take
+\sheet{S17}'s value as $T_{\mathrm{design}}$ and check TE at \sheet{S02}'s most-used drive and regeneration points, both
+flanks \nosrc.
+\end{conflict}
+
+\subsection{When a perfect gear sounds worse}
+
+A gear made exactly to drawing puts all its excitation into the mesh orders: a low level, but a pure tone. M\"uller and
+Gorgels describe such a set as showing ``tooth mesh orders with a low sound pressure level and a high tonality''; a
+large runout trades the mesh tone for strong sidebands that are sharp and hum. Their answer is to add low-amplitude
+``ghost'' orders on purpose, by modulating the grinding worm's dressing so that the flanks carry a texture well under a
+micrometre, which partially masks the mesh tone without leaving the quality class
+\src{Mueller and Gorgels 2023}{p.61}. A review cites the same result as one of the reasons EV development now treats
+flank waviness and texture as acoustic features \src{Horvath 2026a}{p.2}. The psychoacoustic measures behind it,
+tonality, roughness, sharpness and fluctuation strength, are defined in \src{Brecher 2011}{pp.50--51}.
+
+\sheet{S21} screens with $\mathrm{TE}_{pp}$ and the mesh-force amplitude $F_{dyn} \approx \mathrm{TE}_{pp}\, c_\gamma b$
+\sheq{S21.2}, which says nothing about tonality. That is a sensible limit for a screening sheet, and the book does not
+ask \sheet{S21} to predict perception. It does ask the test matrix of \sheet{S21} step~7 to include a tonality
+assessment for e-drive pairs, since a pair can pass every TE target and still be the loudest tone in the car \nosrc.
+
+\section{Order maps: gear orders against motor orders}
+\label{sec:ebnorders}
+
+An engine gearbox has one strong source of orders below the gear meshes, the firing order. An electric drive has a
+motor whose electromagnetic forces produce orders in the same range as the meshes. The tangential force ripples the
+torque; the radial force breathes the stator and the housing \src{Marano 2021}{p.60}. Marano's table of the main radial
+force frequencies of a permanent-magnet machine, with $N_{pp}$ pole pairs and $N_s$ slots, gives orders at $2N_{pp}$
+and its multiples from the stator and winding harmonics, and at $N_{pp}\,\mathrm{int}(kN_s/N_{pp})$ from the rotor
+field against the slotted stator \src{Marano 2021}{p.60, Table~2}. \sheet{S21} lists ``$6k \times$ pole pairs for PMSM
+torque ripple; $2 \times$ pole pairs radial force'' as typical inputs. Three held measurements show how these sit
+against the gears.
+
+\begin{itemize}
+\item An excavator drive with an 8-pole, 48-slot PMSM and a 27-tooth pinion on the motor shaft: gear orders 27, 54 and
+81; motor orders 8, 24 and 32 from radial and tangential force; torque-ripple orders 24 and 48. The measured
+torque-ripple orders correlated with the model; order 32 deviated because it coincided with a hydraulic pump order
+\src{Sonnad 2023}{pp.11, 29, 35}.
+\item A car with a planetary reducer: interior noise orders 13.3 (planet--ring) and 32.8 (sun--planet) from the gears,
+and 24, 40 and 48, the third, fifth and sixth harmonics of the motor \src{Bahuguna 2021}{p.40}.
+\item An e-axle with a 6-pole, 36-slot motor and two stages, mesh orders 23.00 and 9.98: motor order 24 lies close to
+the first mesh order, and the third harmonic of the second mesh matches motor order 30. Marano's practical rule is that
+gear mesh orders should stay at least 3\,\% from multiples of the pole number \src{Marano 2021}{p.61}.
+\end{itemize}
+
+The first-stage separation in the last case is \rc{VII-25.22} 4.3\,\%, which passes the rule, and the third harmonic
+of the second stage is \rc{VII-25.23} 0.2\,\% from order 30, which fails it.
+
+\begin{conflict}{how far apart must a gear order and a motor order be?}
+\sheet{S21} has no criterion for the separation of two excitation orders. Its coincidence band,
+\calib{S21}{CAL_S21_coinc_band} at $\pm 10\,\%$, applies to an order crossing a structural mode, and \sheet{S17} step~4
+asks only that the tonal orders avoid the motor orders. The held sources give two different answers. Marano's rule is
+3\,\% \src{Marano 2021}{p.61}. In Ueberbacher's tested EDU the cylindrical-stage mesh order 5.6 and the 6-pole motor's
+order 6 are \rc{VII-25.24} 7.1\,\% apart, yet the measurement showed higher amplitudes near the mesh order and an
+``order splitting'' that the authors put down to ``insufficient separation between dominant excitation orders of the
+motor and the cylindrical gear stage'', with modal coupling between motor and gear stage as the mechanism
+\src{Ueberbacher 2026}{p.14}. The two are not contradictory, since 3\,\% is a minimum and coupling depends on the
+structure, but they leave the criterion open. The book screens with Marano's 3\,\% as a hard flag and \sheet{S21}'s
+$\pm 10\,\%$ as a warning, and asks for a named order-separation mark in \sheet{S21} \calib{S21}{}.
+\end{conflict}
+
+\subsection{Planetary stages: the sidebands move the tone}
+
+A planetary first stage puts a different pattern on the map. In Ueberbacher's EDU the planetary stage, sun 29, planet 46,
+ring 121 fixed, three planets, has its mesh order at 23.4 referred to the input; with three sequentially phased planets
+the analytical model puts almost no amplitude at the mesh order itself and the energy into sidebands at orders 22.63,
+23.21, 23.79 and 24.37, at ring-tooth multiples 117, 120, 123 and 126 that are integer multiples of the planet count
+\src{Ueberbacher 2026}{p.9, Table~4}. With the carrier at $29/150$ of sun speed these recompute as \rc{VII-25.25} 22.62,
+23.20, 23.39, 23.78 and 24.36; the printed values scale the rounded 23.4. The measurement confirmed sidebands at the
+predicted orders, but not the predicted ordering of their amplitudes: the 23.79 sideband was the strongest over most of
+the speed range and the 24.37 locally higher \src{Ueberbacher 2026}{p.16}. Planetary phasing is \sheet{S14}'s input to
+\sheet{S21}, and Chapter~\ref{ch:planetary} owns the kinematics; the point for the map is that a phased planetary
+stage shows up as four or five lines near the mesh order, and every one of them has to be kept clear of the motor's.
+The same measurement also showed the motor's orders 6 and 12 and switching-related components from the power
+electronics in the high-frequency range \src{Ueberbacher 2026}{pp.15--16}.
+
+\begin{workedexample}{an order map for the Model~3 rear unit (\sheet{S21})}
+\emph{Data and their confidence.} Tooth counts 31/81 and 24/83 (pack B9, B9-S19, low confidence); motor modelled with 3
+pole pairs and 54 stator slots (pack B9, B9-S12, B9-S13, medium confidence, and the model may be of the front motor);
+maximum speed 18\,100\,rpm (medium). Everything below inherits those labels.
+
+\emph{Gear orders referred to the motor.} First stage: $O_1 = 31$. Second stage: the countershaft turns at $31/81$ of
+motor speed, so $O_2 = 24 \times 31/81 = $ \pend{S21}{9.185}, with harmonics \pend{S21}{18.37}, \pend{S21}{27.56} and
+\pend{S21}{36.74}. At 18\,100\,rpm the second-stage tone is at \pend{S21}{2771}\,Hz and the first-stage tone at
+\pend{S21}{9352}\,Hz.
+
+\emph{Motor orders.} With $N_{pp} = 3$: multiples of 6 from the stator and winding harmonics (6, 12, 18, 24, 30, 36,
+\ldots), torque ripple at 18 and 36 on \sheet{S21}'s $6kN_{pp}$ rule, and the slot order at $3 \times 18 = 54$.
+
+\emph{Separations.} The first-stage order 31 is \rc{VII-25.26} 3.3\,\% above motor order 30: it passes the 3\,\% rule by
+a hair and sits well inside \sheet{S21}'s $\pm 10\,\%$ band. The second and fourth harmonics of the second stage, 18.37
+and 36.74, are both \rc{VII-25.27} 2.1\,\% above the torque-ripple orders 18 and 36, and fail the 3\,\% rule. Its third
+harmonic, 27.56, is \rc{VII-25.28} 8.1\,\% below 30. The slot order 54 is \rc{VII-25.29} 13\,\% below the first-stage second harmonic,
+62.
+
+\emph{Reading.} If the tooth counts and the pole count are right, the second stage's even harmonics run alongside the
+torque ripple over the whole speed range. Even harmonics of a well-relieved mesh are weaker than the fundamental, and the
+torque ripple drives the gear's torsional response directly, so this is a place to look on a run-up, not a verdict. The
+flag that matters is the first-stage order 31 against 30: two strong sources, 3.3\,\% apart, sweeping through the
+most sensitive band of the ear. \sheet{S21}'s present coincidence logic, which compares orders with modes, would not
+raise either flag; the order-separation mark requested above would.
+\end{workedexample}
+
+\section{Bearings as noise sources}
+\label{sec:ebnbearnoise}
+
+Bearings add their own orders, set by the geometry and the cage speed: the fundamental train, ball-pass outer and inner,
+and ball spin frequencies, which \src{Marano 2021}{p.61, Table~4} tabulates for an e-axle; the motor's rotor
+bearings there have outer- and inner-race ball-pass orders of 4.09 and 5.91 and 3.05 and 4.95. These are low orders
+and rarely the whine problem. Two bearing effects are, and both appeared above. Electrical erosion is judged by its
+noise before its fatigue \src{NSK Motion and Control 34}{p.3}. And a ball bearing that skids because it is unloaded at
+speed vibrates; the wave-spring preload of \S\ref{sec:ebnndm} is as much an NVH measure as a life measure
+\src{Hwang 2026}{p.13}. Outer-ring creep, which a whirling rotor load drives in a running fit, wore an aluminium housing
+by about 60\,\textmu m at 20\,000\,rpm in NSK's test \src{NSK Motion and Control 34}{p.7}; NTN's answer is an outer ring
+relieved over part of its circumference so that the travelling wave that drives creep cannot reach the housing
+\src{NTN Technical Review 89}{p.68}. A creeping ring changes the bearing's fit, its clearance and its tilt, which
+\sheet{S23} passes to the misalignment budget of \sheet{S05} as $f_{\mathrm{bearing}}$.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Motor speeds rose from 6000\,rpm (2004 Prius) to 17\,000 (2017 Prius) and 18\,100 (Model~3); current designs
+reach 20\,000 and some 30\,000. ORNL found production drives running their bearings at or slightly over the catalogue
+limit, with no 10\,\% margin left.
+\item A ball bearing's speed limit is the cage slip, $V_e = (0.23 \text{ to } 0.245) \times 10^{-4} D_{pw} n$\,m/s; at
+$n\,d_m = 2.1 \times 10^6$ the cage slides at 48 to 51\,m/s.
+\item \sheet{S07} step~8 uses $1.8 \times 10^6$ (conventional ball), $2.1 \times 10^6$ (EV ball with special cage) and
+$0.5 \times 10^6$ DN on the bore (tapered roller). \sheet{S17}'s 1.0 and $1.8 \times 10^6$ steel and hybrid figures have
+no held source; the book uses \sheet{S07}'s.
+\item A standard bearing's catalogue limiting speed is far below the EV index: a 6207 at 18\,100\,rpm is at
+$0.97 \times 10^6$ but 1.65 times its oil limiting speed. Check the bearing actually specified.
+\item At 18\,100\,rpm a 6207 steel ball carries 84\,N of centrifugal load, a silicon nitride ball 33 to 35\,N; \sheet{S07}
+omits the term outside planet bearings.
+\item Tapered rollers are rib-limited near $0.5 \times 10^6$ DN; in a single-speed EV reducer the problem sits on the
+rotor and first-stage pinion, and one stage down (6927\,rpm in B9) a 72\,mm bore is within the limit.
+\item Bearing voltage is 3 to 10\,\% of the common-mode voltage, up to 30\,V on 300\,V systems, against a film that holds
+1.5 to 21\,V. Damage (fluting, frosting) is judged by noise, grows with film thickness, and is driven mainly by the
+inverter's switching.
+\item Insulated rings, hybrid ceramic balls and shaft grounding each break the path at a cost; an insulated motor bearing
+can push the current through the reducer's bearings and gears. \sheet{S07} has no electrical check.
+\item E-fluids have no electrical specification. The only held conductivity window is 10 to 20\,000\,pS/m, and two of
+three commercial EV oils measured 56\,000 to 72\,500\,pS/m. \sheet{S20}'s 20 to 25\,mm$^2$/s band is unsourced; held
+fluids run from 11.8 to 36\,mm$^2$/s at 40\,\textdegree C.
+\item At equal viscosity, base oil alone moved WLTC e-axle efficiency by 0.72 points and motor warm-up by 13\,s; base
+oil matters above about 10\,m/s, additives below 5\,m/s.
+\item E-axle pitch-line speeds (about 32\,m/s) sit below NASA's 50\,m/s high-speed threshold; churning, 40 to 60\,\% of
+no-load loss at speed, matters more than windage. A full-depth radial jet at 32\,m/s needs about 4.5\,bar; \sheet{S20}'s
+$1.5\times$ jet rule has no held source.
+\item \sheet{S19} has no motor node and \sheet{S20}'s fill band (0.8 to 1.5\,L) excludes B9's 2.1\,L: oil-cooled e-axles
+need both added.
+\item Without an engine, whine lies in 1 to 10\,kHz, where hearing is sharpest. One 16\,000\,rpm EDU held TE below
+0.4\,\textmu m at all load points, and its housing vibration still followed power, not TE.
+\item Keep every gear order and its sidebands at least 3\,\% from the motor's orders; one tested unit coupled at 7\,\%.
+In B9, if the pack's data hold, the first stage (31) is 3.3\,\% from motor order 30 and the second stage's even
+harmonics are 2.1\,\% from the torque-ripple orders.
+\item The design torque for EV micro-geometry is 0.3\,$T_{pk}$ in \sheet{S17} and 0.6\,$T_{\max}$ in \sheet{S05}; take
+\sheet{S17}'s and check both flanks.
+\end{enumerate}

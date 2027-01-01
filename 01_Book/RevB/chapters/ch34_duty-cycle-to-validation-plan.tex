@@ -1,0 +1,123 @@
+% Chapter 34 -- From duty cycle to validation plan
+% New in Revision B (Part X has no Revision A text). Lane B, 2026-11-07, round 10 stage 3.
+% Evidence: 05_Evidence/PartX/ch34_notes.md; rows in tools/partX_checks/ch34_bookrows.py (X-34.01 upward).
+% S02 numbers from the S02 module v0.4.5 run on its benchmark car (Weidler 2005, L11-009); v0.4.5 moved no value (rows rerun 2026-11-08).
+% S25 numbers: S25 v0.1.0 (round 12) reproduces rows X-34.17-34, 39, 40; markers cleared 2026-11-08 [B], round 12.
+\chapter{From duty cycle to validation plan}
+\label{ch:dvp}
+
+\sheet{S02}'s reference car covers 240\,000\,km in \rc{X-34.01} 4482\,h of driving. In second gear it spends \rc{X-34.08} 480\,h, and all but 1\,\% of the tooth-root damage of those hours sits in \rc{X-34.09} 1.8\,h. The pitting damage of the same gear needs \rc{X-34.10} 51\,h to hold 99\,\%. That gap, between the hours that break a tooth and the hours that pit a flank, is what a validation plan has to manage. A rig test is short because almost all of a car's life does no fatigue damage, and which hours do depends on the failure mode being tested.
+
+This chapter takes the life from the duty cycle (\sheet{S02}) to the plan that proves it (\sheet{S25}): which hours to keep, how hard the rig may push, how many parts to test and for how long, and how each test is tied to a failure mode and an acceptance number. It is gate G4 of charter~\S4: does the DVP cover every failure mode in the FMEA, with sample sizes that give the required confidence at the target life?
+
+\section{What the duty cycle hands over}
+\label{sec:dvpin}
+
+\sheet{S02} runs speed--time cycles through the vehicle model of \sheet{S01}, scales them to the life, and bins the input torque and speed per gear (\sheq{S02.1}). Its benchmark car is the one passenger car in the library described completely enough to drive: Weidler's 2.3\,L reference car, 1500\,kg with driver and fuel, about 280\,N\,m at 2500\,rpm, six gears from 4.459 to 0.838 and a 3.27 axle \src{Weidler 2005}{\S5.1, pp.~17--18, Tabelle~1}. On the customer mix and a 300\,mm rolling radius the sheet returns \rc{X-34.02} 4.9\,$\times 10^8$ input revolutions and \rc{X-34.03} 1.58 million shifts for 240\,000\,km.
+
+Five things leave \sheet{S02} for \sheet{S25}: the binned spectrum per gear; the equivalent torque for each Wöhler exponent; the shift and launch counts with their energies; the overload events (clutch dump, curb strike), which are a static-strength case and are kept out of the fatigue spectrum; and the thermal worst-case mission. The equivalent torque is
+\begin{equation}
+T_{\mathrm{eq}}(p) = \left(\frac{\sum_i T_i^{\,p} N_i}{\sum_i N_i}\right)^{1/p}
+\label{eq:dvpteq}
+\end{equation}
+(\sheq{S02.2}), with $p$ = 8.738 for root bending and 6.610 for pitting of case-carburised steel (the ISO 6336-6 exponents as \sheet{S02} carries them, \calib{S02}{CAL_S02_exponents}), 3 for ball and 10/3 for roller bearings. In second gear of the reference car $T_{\mathrm{eq}}$ is \rc{X-34.04} 150\,N\,m for bending and \rc{X-34.05} 125\,N\,m for pitting; in sixth, \rc{X-34.06} 125 and \rc{X-34.07} 99\,N\,m. The same hours give two different design loads.
+
+\begin{keyidea}{The exponent decides which hours count}
+Damage goes as $T^{p}$. With $p$ near 9 a bin at half the maximum torque does $0.5^{8.738}$, about \rc{X-34.37} 1/430, of the damage per cycle of a bin at full torque, so the low-torque hours that fill a car's life drop out of a bending test; \sheet{S02} step~9 notes that bins below about 45\,\% of $T_{\max}$ contribute almost nothing. With $p$ near 6.6 the same bin does \rc{X-34.38} 1/98, and more of the life stays in. Every compression, acceleration and equivalence in this chapter is exact for one exponent and wrong for the others. Name the governing failure mode before compressing anything, and report the damage the test does under the other modes' exponents.
+\end{keyidea}
+
+\section{Compressing the spectrum}
+\label{sec:dvpcompress}
+
+\sheet{S02} step~9 orders the bins of a gear by damage share $T_i^{\,p}N_i$ and drops those whose cumulative share is under 1\,\% (\calib{S25}{CAL_S25_omission}). What is left is the omission-compressed spectrum. \sheet{S25} then goes one step further and replaces it by a block programme of a few torque levels that does the same damage for the governing exponent (\sheq{S25.3}):
+\begin{equation}
+\sum_j T_j^{\,p} N_j\big|_{\mathrm{test}} = \sum_i T_i^{\,p} N_i\big|_{\mathrm{life}},\qquad \mathit{AF} = \frac{T_L}{T_{\mathrm{test}}}
+\label{eq:dvpblock}
+\end{equation}
+The torque may rise only so far. Past the knee of the S--N curve, or past yield, the failure mode changes: pitting becomes scuffing or plastic flow, and bending becomes a static fracture with a different scatter. \sheet{S25} caps a gear test at $1.3\,T_{\max}$ and a bearing test at $C/P \geq 2.5$ (\calib{S25}{CAL_S25_AF_limits}, marked as practice, to be replaced by rig experience).
+
+\begin{workedexample}{how much of second gear's life a rig test keeps}
+\emph{Data.} \sheet{S02}'s reference car as above, 240\,000\,km, customer mix; the module's step~9 on gears 2 and 6, then \sheet{S25}'s block programme (\sheq{S25.3}) on gear~2, which takes the bins from \sheet{S02} through its Imports tab and shows the two single-level cases below on its TestSpectrum tab.
+
+\emph{Omission.} Gear~2 runs \rc{X-34.08} 480\,h on the drive side. Compressed for bending it keeps \rc{X-34.09} 1.8\,h; compressed for pitting, \rc{X-34.10} 51\,h. Gear~6 runs \rc{X-34.12} 789\,h and keeps \rc{X-34.13} 48\,h and \rc{X-34.14} 252\,h. The bending-compressed set of gear~2 still holds \rc{X-34.11} 96.8\,\% of the pitting damage; that of gear~6 holds \rc{X-34.15} 91.5\,\%. Omission alone under-tests pitting by a few per cent.
+
+\emph{One level at full torque.} Run gear~2 at $T_{\max}$ = 280\,N\,m. Bending equivalence gives the test \rc{X-34.17} 1/229 of the life's cycles. Under the pitting exponent that test does \rc{X-34.18} 90\,\% of the life's pitting damage.
+
+\emph{One level at the limit.} At $1.3\,T_{\max}$ the cycles fall to \rc{X-34.19} 1/2268 of the life's, and the pitting damage to \rc{X-34.20} 51\,\%.
+
+\emph{Reading.} The harder the test, the shorter it is and the further it drifts from the other failure modes. A test equivalent for bending at the torque limit proves only half the pitting life. Either run a second block at lower torque that is equivalent for pitting, or let a separate test carry pitting. \sheet{S25} prints the other mode's damage so that this is a decision and not an accident.
+\end{workedexample}
+
+The numbers are cycle ratios. Hours on the rig follow from the rig's input speed, which the test specification sets and the sheet does not choose.
+
+\section{How many parts, and for how long}
+\label{sec:dvpsample}
+
+A life target written as ``B10 $\geq$ 300\,000\,km'' and one written as ``$R$ = 0.97 at 240\,000\,km'' are the same kind of statement only through the Weibull shape $\beta$. \sheet{S25} writes the two-parameter form
+\begin{equation}
+R(t) = \exp\!\left[-\left(\frac{t}{\eta}\right)^{\beta}\right],\qquad B_{10} = \eta\,(0.10536)^{1/\beta}
+\label{eq:dvpweib}
+\end{equation}
+(\sheq{S25.1}), with a failure-free time $t_0$ allowed in place of $t$ by $t - t_0$, and $\beta$ per failure mode from \calib{S25}{CAL_S25_beta}: pitting 1.3, bending 1.8, bearings 1.2, synchroniser wear 2.5, clutch wear 3.0. At $\beta$ = 1.5, $B_{10}$ is \rc{X-34.25} 0.2231\,$\eta$.
+
+Zero failures among $n$ parts each run to $L_v$ times the target life demonstrate $R$ at confidence $C$ when
+\begin{equation}
+n = \frac{\ln(1 - C)}{L_v^{\,\beta}\,\ln R}
+\label{eq:dvpsr}
+\end{equation}
+(\sheq{S25.2}; the success-run form with the Weibull life ratio, \src{CRGRAPH success run}{pdf p.~1}). The classic case, $R$ = 0.9 at $C$ = 0.9 and $L_v$ = 1, needs \rc{X-34.21} 22 parts. Testing each to twice the life cuts that to \rc{X-34.22} 8 at $\beta$ = 1.5 and to \rc{X-34.23} 3 at $\beta$ = 3. Allowing one failure raises the classic case to \rc{X-34.24} 38.
+
+\begin{workedexample}{a gear demonstration at the sheet's defaults}
+\emph{Data.} \calib{S25}{CAL_S25_R_C}: $R$ = 0.97 at life, $C$ = 0.6 for a component demonstration. \calib{S25}{CAL_S25_beta}: pitting 1.3, bending 1.8.
+
+\emph{At one life.} $n = \ln 0.4/\ln 0.97 =$ \rc{X-34.26} 30.1, so 31 parts with no failure, whatever $\beta$.
+
+\emph{At two lives.} Pitting: \rc{X-34.27} 12.2, so 13 parts. Bending: \rc{X-34.28} 8.6, so 9. Had the plan assumed a wear-out $\beta$ of 3 for pitting, it would ask for \rc{X-34.29} 3.8, so 4 parts, and a third of the evidence would be missing.
+
+\emph{Reading.} The life ratio buys samples only through $\beta$, and $\beta$ is a calibration mark until a field or rig fit exists (\sheet{S25} step~6). Print $n$ over the $\beta$ range, as \sheet{S25} \S9 asks, and plan rig hours as $n \times L_v \times$ the compressed test time of \S\ref{sec:dvpcompress}.
+\end{workedexample}
+
+Prior knowledge lowers $n$. Dazer's thesis develops a success-run plan that uses the calculated life as a Bayesian prior \src{Dazer 2019}{}. \sheet{S25} builds the simpler Beyer--Lauster form that the success-run note prints \src{CRGRAPH success run}{pp.~7--8} and prints its assumptions beside the result. It is an option and not the default, because a prior from the same calculation that sized the part is not independent evidence about that part.
+
+\begin{conflict}{is there a failure-free life, and how large?}
+\sheet{S25} takes $t_0$ = 0 by default (\calib{S25}{CAL_S25_t0}, ``conservative''), and step~1 quotes $t_0/B_{10} \approx$ 0.7--0.9 for bearings from Bertsche, a book the library cites and does not hold.
+
+The one held fit for gears says something different again. Cameron and Krantz pooled 950 NASA gear surface-fatigue tests run between 1973 and 2000 and fitted a three-parameter Weibull: a common shape of 1.3 and a minimum life coefficient $C = \gamma/\eta$ = 0.041, the location over the scale \src{Cameron and Krantz 2022}{p.~17}. The shape agrees with \sheet{S25}'s pitting default. The location is not a default: \sheet{S25} prints it on its Targets tab as information and keeps $t_0$ = 0.
+
+The paper's eq.~[3] writes the survival as $\exp[-(L/\eta - C)^{\beta}]$ \src{Cameron and Krantz 2022}{p.~7}, so the location is $t_0 = C\eta$ and the scale stays $\eta$, which is the $(t - t_0)/\eta$ of \sheq{S25.1}. Read that way, \sheet{S25} reproduces the paper's own lives at 95 and 99\,\% survival within 0.6\,\% (its Table~V, p.~22; \sheet{S25} benchmark run L11-015).
+
+What it changes depends on the tail. Put $t_0$ = 0.041\,$\eta$ into \sheq{S25.1} at $\beta$ = 1.3: $B_{10}$ moves from \rc{X-34.30} 0.177\,$\eta$ to \rc{X-34.31} 0.218\,$\eta$, and $B_1$ from \rc{X-34.32} 0.029\,$\eta$ to \rc{X-34.33} 0.070\,$\eta$, a factor of \rc{X-34.34} 2.4. As a ratio to that $B_{10}$ the location is \rc{X-34.35} 0.19, far below the bearing figure of 0.7--0.9; the two are different quantities from different populations and are not to be compared without that conversion. The authors also find the minimum life coefficient rising with the date of the tests and propose steel cleanliness as the cause \src{Cameron and Krantz 2022}{abstract, \S6}, so an old coefficient is a lower bound for a modern steel and not a design value.
+
+\emph{What to do.} Keep $t_0$ = 0 for the demonstration, where it is conservative. For a $B_1$ requirement on gear pitting, show both readings. The gear default is a specification item (BACKLOG~259).
+\end{conflict}
+
+\section{The DVP\&R and the FMEA}
+\label{sec:dvpdvpr}
+
+Each component sheet supplies a rig specification: gears on a back-to-back rig or in the gearbox at the compressed spectrum (\sheet{S04}), bearings at the equivalent load (\sheet{S07}), synchronisers for the counted shifts at the 95th-percentile energy (\sheet{S09}), clutches for energy cycles and repeated launches (\sheet{S11}, \sheet{S12}), the thermal missions (\sheet{S19}), NVH (\sheet{S21}), the housing's burst and misuse cases (\sheet{S22}), and the environmental, leak, high-speed and vehicle durability tests. \sheet{S25} turns each into a DVP\&R line: test, purpose, procedure, samples, duration, acceptance criterion, failure modes covered, FMEA lines closed, status and report.
+
+The rule that makes the matrix worth having is \sheet{S25}'s coverage check (step~5). Every failure mode with severity 8 or above, or action priority High, has a DVP line, and every DVP line has a numerical acceptance value taken from the sheet that owns the failure mode. ``No failure'' is not an acceptance criterion; ``synchroniser wear within the reserve of \sheq{S09.8}'' and ``oil at or below 130\,$^\circ$C after 30\,min of towing'' (\sheet{S19}) are.
+
+\sheet{S25}'s own illustration on the reference car shows the rule at work, and fails gate G4 on purpose. Its gear rig line takes its sample size and cycles from \sheq{S25.2} and \sheq{S25.3}. The bearing, synchroniser and towing lines name \sheet{S07}, \sheet{S09} and \sheet{S19} but carry no acceptance value, because those sheets were not run for this car, and the coverage check flags all three. A shaft-fatigue failure mode with severity 9 has no DVP line at all. The severity, occurrence and detection ratings in the illustration are the builder's examples, not a real FMEA.
+
+The library is thin here, and the sheet says so. The automotive FMEA handbook (AIAG-VDA), SAE J1739 and IEC 60812 are cited and not held (C11-001 to C11-003). The open form is MIL-STD-1629A \src{MIL-STD-1629A}{}, which \sheet{S25} uses for its DFMEA template. No open DFMEA of a vehicle gearbox and no DVP\&R template were found (collection 11 reading guide, \S4). Treat the template as a structure to fill from the programme's own FMEA.
+
+\begin{erratum}[the S02 benchmark case]{the reference driver is counted twice}
+Weidler gives the car's mass ``inklusive Fahrer und Treibstoff'' \src{Weidler 2005}{\S5.1, pp.~17--18}. \sheet{S02}'s payload mark \calib{S02}{CAL_S02_payload} adds two persons and 50\,kg on top, so the cycle mass carries the driver twice: 75\,kg, \rc{X-34.36} 4.4\,\% of the 1700\,kg used. Lane~D's review found it (review S2-04, 00\_Charter/reviews/2026-11-01\_sheets-S01-S02.md) and judged the effect on the sheet's band checks small. It raises every torque bin a little, so the equivalent torques and hours above are slightly high for Weidler's car. Read them as the sheet's case, not as Weidler's.
+\end{erratum}
+
+\section{What is open}
+\label{sec:dvpopen}
+
+\sheet{S25} v0.1.0 is built and produces every \sheet{S25} number in this chapter; lane~D passed it in its batch~12c review (00\_Charter/reviews/2026-11-08\_batch12c.md). Its success-run form reproduces the two held worked examples it was checked on: 29 parts for $R$ = 0.9 at 95\,\% confidence \srcs{Romer 2014, L11-010, p.~22}, and a life ratio of 1.20 \src{CRGRAPH success run}{p.~5}. Its weak point is the plausibility case. \S7(b) gives 300--1000\,h of rig time and 30\,000--60\,000\,km of proving ground for a 240\,000\,km car as a band ``from the literature'' and names no document or exponent. Summed over the six gears of the reference car, the pitting-compressed spectrum is \rc{X-34.40} 796\,h, inside the band, and the bending-compressed one \rc{X-34.39} 258\,h, below it. The miss says what \S\ref{sec:dvpcompress} found for gear~2: a bending-only compression is the shorter test and under-tests pitting. The builder logged it as an erratum and did not tune it (ERRATA, 2026-11-08). The proving-ground figure is not run, because no proving-ground schedule is held; the EPA, NHTSA and Argonne durability programmes were not retrieved (collection 11 reading guide, \S4). \sheet{S25} checks the 1.3\,$T_{\max}$ cap and $C/P$, but the S--N knee and the yield limit that bound acceleration come from \sheet{S04} and stay unchecked until its values are supplied. Start a plan from the worked examples above, and replace $\beta$, $t_0$ and the cap with the programme's own fits as soon as the first rig failures exist.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item \sheet{S02} hands \sheet{S25} the binned spectrum, $T_{\mathrm{eq}}$ per exponent, shift and launch counts, the overload events and the thermal mission. On its reference car, 240\,000\,km is about 4500\,h.
+\item Compression is exponent-specific. In second gear, 1.8\,h of 480 carry 99\,\% of the bending damage and 51\,h the pitting damage. A bending-equivalent test at 1.3\,$T_{\max}$ does about half the pitting damage.
+\item $n = \ln(1 - C)/(L_v^{\beta}\ln R)$: 22 parts for $R$ 0.9 at $C$ 0.9. Testing to two lives saves parts only through $\beta$, which is a mark until fitted.
+\item The one held gear fit (950 tests) gives $\beta$ = 1.3 and a location of 0.041\,$\eta$, which more than doubles $B_1$; \sheet{S25} keeps $t_0$ = 0 and prints the fit as information (BACKLOG~259).
+\item Every DVP line needs a numerical acceptance value from the sheet that owns the failure mode. The open FMEA form is MIL-STD-1629A; no open gearbox DFMEA or DVP\&R template is held.
+\end{enumerate}

@@ -1,0 +1,303 @@
+% Chapter 8 -- Manual gearbox layouts and the shift system
+% New in Revision B (charter section 5, Part III). Evidence brief and recomputations: CHANGES_PartIII.md,
+% tools/recompute_partIII.py (rows III-8.*).
+\chapter{Layouts and the shift system}
+\label{ch:mtlayout}
+
+A manual gearbox is two problems that meet at the sleeve. The first is packaging: six or seven gear pairs, their
+bearings and their synchronisers have to fit between an engine and a body, at a centre distance that also has to
+carry the torque. The second is the shift system: the chain from the driver's hand to the sleeve has to deliver
+the force the synchroniser asks for, at a knob force and a travel the driver will accept. This chapter takes the
+packaging question first, then the shift system and the knob-force budget of \sheet{S09} (step~7, \sheq{S09.6}),
+and ends with gear rattle, the noise that the layout decides before any calibration can touch it. The
+synchroniser itself is Chapter~\ref{ch:synchro}; the clutch and flywheel ahead of the gearbox are
+Chapter~\ref{ch:clutch}.
+
+\emph{Notation in this chapter.} $a$ is the centre distance and $\beta$ the helix angle (\sheet{S03});
+$\varphi_{k,k+1}$ the step between gears $k$ and $k{+}1$ (\sheet{S01}); $F_s$ the sleeve force, $F_{\mathrm{det}}$
+the detent force, $i_{\mathrm{lev}}$ the lever ratio of the shift linkage and $\eta_{\mathrm{link}}$ its
+efficiency (\sheet{S09}).
+
+\section{Two layouts, and the one number that sizes them}
+\label{sec:mtlayouts}
+
+Passenger-car manual gearboxes come in two layouts. A transverse front-drive unit is a two-shaft gearbox: the
+input shaft carries the driving gears, the output shaft carries the driven gears and the final-drive pinion, and
+every forward ratio is one mesh. A longitudinal rear-drive unit is a three-shaft gearbox: input and output shafts
+are coaxial, a countershaft runs beside them, every indirect gear is two meshes in series, and one gear is direct,
+input locked to output with no mesh at all \std.
+
+Two current units show the scale. Honda's six-speed for a 1.5-litre-class car is a parallel two-shaft gearbox,
+352\,mm long and 47\,kg wet, rated above 175\,N\,m; all forward gears are constant-mesh with synchronisers and
+reverse is a selective sliding gear \src{Honda 6MT 2006}{Table~1, pp.28--29, \S3}. Tremec's TR-6060, the B1
+benchmark, is a three-shaft gearbox 813\,mm long and 66.3\,kg wet with input-torque ratings from 583\,N\,m to
+880\,N\,m across its six ratio sets, a triple-supported output shaft and countershaft, needle bearings under every
+speed gear, and double- and triple-cone synchronisers (pack B1).
+
+The number that sizes either layout is the centre distance $a$. It fixes the sum of tooth counts for a chosen
+module and helix angle, $z_1 + z_2 \approx 2 a \cos\beta / m_n$ \sheq{S03.2}, and through the pitch diameters it
+fixes the tooth load for a given torque. The TR-6060 runs at $a = 85$\,mm (pack B1), inside the 60\,mm to 90\,mm
+that \sheet{S03} takes as typical for cars (\sheet{S03} input table). Sheet \sheet{S03} sizes $a$ from the
+first-gear pinion's contact stress \sheq{S03.1}; the rating behind that is Chapter~\ref{ch:gearrating}.
+
+\begin{keyidea}{Length is the transverse gearbox's scarce dimension}
+A transverse gearbox sits between the engine and a chassis rail, so every millimetre of axial length is fought
+for. Honda's six-speed recovered about 5\,mm across the six gears by shortening the sleeve stroke with stepped
+sleeve teeth, and 4\,mm by narrowing gears \src{Honda 6MT 2006}{\S4.2 p.29, \S4.3 p.30}. A longitudinal gearbox
+trades length for a direct top gear and a countershaft that can carry triple support. The layout decision is
+mostly made by the vehicle before the gearbox engineer is asked.
+\end{keyidea}
+
+\section{Handing the ratios over}
+\label{sec:mtratios}
+
+The ratio set comes from \sheet{S01} (Chapter~\ref{ch:purpose}); the gearbox has to realise it with whole tooth
+counts at one centre distance. Table~\ref{tab:mtratios} shows what three current units hand over. The steps are not
+geometric. Honda's run down from 1.681 to 1.173. The Type R's are not strictly progressive: its 5--6 step is larger
+than its 4--5 step, as the B2 pack itself notes. The TR-6060's form a bathtub, falling to 1.300 at 3--4 and rising
+again to 1.480 at 5--6, because fifth and sixth are overdrives sized for cruise; \sheet{S01} leaves overdrive steps
+out of its progression check for that reason.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gear ratios and steps $\varphi_{k,k+1}$ of three manual gearboxes. Ratios as cited; steps, spreads and
+overall ratios recomputed. Honda from \src{Honda 6MT 2006}{Table~1, p.29}, \rc{III-8.01 to III-8.03}; B1 and B2 from
+their packs, where the printed steps agree with the \sheet{S01} recomputation, rows III-8.04a to III-8.07e.}
+\label{tab:mtratios}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & 1 & 2 & 3 & 4 & 5 & 6 & Spread & Final drive\\
+\midrule
+Honda 6MT (2006) & 3.142 & 1.869 & 1.303 & 1.054 & 0.853 & 0.727 & 4.322 & 4.294\\
+\quad step & & 1.681 & 1.434 & 1.236 & 1.236 & 1.173 & & \\
+B2 Civic Type R (FK8 EU) & 3.625 & 2.115 & 1.529 & 1.125 & 0.911 & 0.734 & 4.939 & 4.111\\
+\quad step & & 1.714 & 1.383 & 1.359 & 1.235 & 1.241 & & \\
+B1 TR-6060 (Camaro SS set) & 2.66 & 1.78 & 1.30 & 1.00 & 0.74 & 0.50 & 5.32 & 3.73\\
+\quad step & & 1.494 & 1.369 & 1.300 & 1.351 & 1.480 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conflict}{which TR-6060 ratios?}
+The B1 pack carries several ratio sets for the same gearbox: Tremec's ``Camaro ZL1'' columns (2.29, 1.63, 1.21,
+1.00, 0.82, 0.54, with a 0.68 sixth in another set), a different ZL1 set from a secondary source (2.66, 1.78,
+1.30, 1.00, 0.80, 0.63), and the Camaro SS sets of 2010--15. The pack takes Tremec's columns and notes that the sets
+probably differ by model year. Table~\ref{tab:mtratios} uses the SS column because its steps and spread are the
+ones the pack prints. Any benchmark run on B1 has to name the column it uses.
+\end{conflict}
+
+What the hand-over cannot yet include is the step after the ratio: tooth counts, modules and helix angles. No
+document in the library prints them for a production manual gearbox, and neither benchmark pack has them. The
+\sheet{S03} acceptance test, ratios reproduced to four decimals from tooth counts, therefore has no production
+case to run on, and \sheet{S03} falls back on a published worked example of a gear pair.
+
+\section{What sits where inside}
+\label{sec:mtinternal}
+
+Inside, a six-speed carries three double-acting sleeves for the six forward gears and a fourth rail for reverse.
+Each sleeve is moved by a fork on a rail, and each rail is located by detents. Dylla's study of a Porsche six-speed
+describes the usual arrangement: four rails, four rail detents, and three detents in series for every gear, one
+central, one on the rail or rocker, and one in the sleeve \src{Dylla 2010}{\S2.1, Figs.~2-5, 2-6, pp.8--10}. An
+interlock lets only one rail move at a time \std. Tremec locates the TR-6060's rails with a spring-loaded roller in
+broached detent grooves on the mainshaft and blocks reverse with a lockout controlled by vehicle speed (pack B1).
+
+Two internal dimensions matter to the driver as well as to the package. The sleeve stroke sets axial length, as
+above, and it also sets how far the sleeve travels between the end of synchronisation and dog contact, where the
+``second bump'' arises. Honda's shorter stroke cut the second-bump effort by 30\,\% \src{Honda 6MT 2006}{\S6.3,
+p.32}. Chapter~\ref{ch:synchro} explains the mechanism: drag re-opens a small speed difference during that free
+travel, and the dog chamfers then have to turn the gear against it.
+
+\section{The external shift system and the knob-force budget}
+\label{sec:knobforce}
+
+Between the knob and the sleeve sit a gear lever, a linkage (two cables, or a rod), a shifter on the gearbox, an
+internal rail and a fork. Sheet \sheet{S09} reduces the chain to a lever ratio that may vary with travel, an
+efficiency and a fixed friction:
+\begin{equation}
+F_{\mathrm{knob}}(x) = \frac{F_s(x) + F_{\mathrm{det}}(x)}{i_{\mathrm{lev}}(x)\, \eta_{\mathrm{link}}} + F_{\mathrm{fric}}
+\sheq{S09.6}
+\label{eq:knobforce}
+\end{equation}
+Here $i_{\mathrm{lev}}$ is a force multiplier from knob to sleeve: a lever ratio of 8 turns 40\,N at the knob into
+320\,N at the sleeve before losses. The detent force $F_{\mathrm{det}}$ is the force at the sleeve; a profile measured
+at the knob is converted by $i_{\mathrm{lev}}(x)\eta_{\mathrm{link}}$ before it enters. $F_{\mathrm{fric}}$ is a fixed
+friction at the knob (\calib{S09}{CAL_S09_F_fric}, default 5\,N). Every term is a function of travel $x$. Sheet \sheet{S09} (step~7) splits the
+travel into six phases: free travel, pre-synchronisation, the synchronisation plateau where
+$F_s = F_{s,\mathrm{req}}$ from the cone sizing, the unblocking dip, the second-bump risk, and engagement against
+the back taper. It reports the plateau and peak knob force, hot and cold, and the total travel.
+
+\begin{caution}{Say which way the lever ratio runs, and where the detent force is measured}
+Sources write the ratio both ways. Dylla's ``longer'' ratio means shorter knob travel and higher knob force
+\src{Dylla 2010}{\S6.2.2, p.158}, the inverse of $i_{\mathrm{lev}}$ here. The detent force in \eqref{eq:knobforce} is
+the sleeve-side force; a value read off a knob trace has already passed through the linkage and must be converted, not
+divided again.
+\end{caution}
+
+\begin{workedexample}{Forces through a two-stage lever chain (\sheet{S09})}
+A short student paper prints the one end-to-end lever calculation in the library \src{Singh and Sameer 2022}{pp.14--15}.
+It is a low-confidence source, so take the arithmetic, not the values, from it.
+
+\textbf{Chain.} Gear lever arms of 45 and 5 give a first stage of 9; shifter arms of 22.5 and 12 give a second
+stage of 1.875. The overall ratio is $9 \times 1.875 = 16.875$ \rc{III-8.15}.
+
+\textbf{Forces.} A hand force of 1.81\,kgf, 17.75\,N as printed, becomes $17.75 \times 9 = 159.75$\,N after the
+first stage and $159.75 \times 22.5/12 = 299.53$\,N at the fork \rc{III-8.16}. Second gear, 2.49\,kgf at the knob,
+gives 412.09\,N at the fork; the paper prints 412.08 because it truncates rather than rounds \rc{III-8.17}.
+
+\textbf{Read backwards through \eqref{eq:knobforce}.} The paper assumes a loss-free chain, which needs
+$299.53/16.875 = 17.75\unit{N}\,\rc{III-8.40}$ at the knob. With $\eta_{\mathrm{link}} = 0.8$, the shift-direction
+efficiency a supplier sets as its target for a cable shifter (below; the sheet's default is 0.75,
+\calib{S09}{CAL_S09_eta_link}), the efficiency term alone gives $299.53/(16.875 \times 0.8) = 22.2\unit{N}\,\rc{III-8.18}$.
+Adding the fixed friction gives 27.2\unit{N}\,\rc{III-8.41} at the sheet's default of 5\,N, and 30.2\unit{N}\,\rc{III-8.42}
+at the supplier's whole-shifter target of 8\,N: half as much again as the loss-free figure\,\rc{III-8.43}, or 70\,\%\,\rc{III-8.43b}
+more. The paper's ratio of 16.9 also lies well above the range either \sheet{S09} or the literature gives
+(next box), so it is a lever arrangement, not a typical value.
+\end{workedexample}
+
+\begin{conflict}{how large is the lever ratio?}
+Sheet \sheet{S09} takes $i_{\mathrm{lev}}$ from 7 to 12 as a typical input. The one held production linkage, a cable
+shift on a multipurpose vehicle's five-speed, has a design lever ratio of 5.47, a load efficiency of 0.75 and 40\,N of
+self-locking and interlock resistance at the sleeve \src{Yang 2014}{eq.~(12), p.9; Tables~3--4, p.7}, below the sheet's
+range.
+Arslan and Sagirli limit their shift mechanical ratio to at most 6 for passenger cars and 7.5 for heavy commercial
+vehicles, on the basis of ``research and experimental results'' they do not cite \src{Arslan and Sagirli 2018}{Fig.~7,
+eq.~(11), p.56}. A commercial-vehicle source quoted by Bedmar gives 7:1 to 12:1 \src{Bedmar 2013}{p.33}. Neither
+range rests on a measured production linkage, and a ratio cannot be read off a gearbox without the lever geometry,
+which no manual gearbox in the library prints. Until a programme measures its own, carry the ratio as a programme
+input and do not quote either range as a design value.
+
+\end{conflict}
+
+Honda's six-speed shows why the ratio is a function of travel: its shift arm has two radii, so the ratio is higher
+only during synchronisation. Together with the shorter stroke this cut the synchronising effort by 14\,\%
+\src{Honda 6MT 2006}{\S6.2, Figs.~14--15, pp.31--32}. Sheet \sheet{S09} takes $i_{\mathrm{lev}}(x)$, so it can
+represent that arm.
+
+\emph{Efficiency and friction.} Sheet \sheet{S09} carries both: an efficiency that scales every loss with the force
+(\calib{S09}{CAL_S09_eta_link}, 0.75 for a cable linkage) and a fixed friction (\calib{S09}{CAL_S09_F_fric}). The
+reason is in a shifter supplier's requirements, written for one customer: shifter and cables together must reach at
+least 80\,\% efficiency in the shift direction and 75\,\% in select, measured at $\pm$100\,N, and their internal friction
+at no load must stay within 8\,N in shift and 7\,N in select \src{Ninarello 2020}{Tables~2.4--2.5, pp.21--22}. These are
+targets for a whole shifter, not a measured friction. A fixed 8\,N is 27\,\% of a 30\,N knob force and 8\,\% of a
+100\,N one \rc{III-8.19}, so no single efficiency covers the range of forces a shift passes through.
+
+What the library does hold is measured knob force. Arslan and Sagirli measured a light-commercial six-speed with
+a Ricardo gear-shift quality rig and simulated the same shifts \src{Arslan and Sagirli 2018}{Tables~4--5, p.59}:
+upshifts from 1--2 to 5--6 took 28, 22, 12, 17 and 14\,N, and downshifts from 2--1 to 6--5 took 49, 41, 13, 14 and
+12\,N. The downshifts into first and second are the heaviest, which is consistent with \sheq{S09.5}, where drag
+works against a downshift; the paper does not print the drag, shift speeds or reflected inertias needed to test it.
+Measured over simulated averages 0.87 on upshifts and 0.82 on downshifts, with one downshift at 0.60
+\rc{III-8.12, III-8.13}. The paper's inputs for drag inertia, efficiencies and synchronisation time are not
+printed, so the simulation cannot be rerun from the page.
+
+\begin{erratum}{a lever ratio applied the wrong way, and a fourth gear below fifth}
+\src{Arslan and Sagirli 2018}{eqs.~(2), (11), pp.55--56} write the knob force as
+$F_{\mathrm{knob}} = K F_{\mathrm{cone}}/(\gamma_h \gamma_m \gamma_i)$, multiplying by the shift mechanical ratio
+$K$. The paper defines $K = (AB/BC)(DE/EF)$ from its Fig.~7, and a moment balance on that figure gives
+$F_{\mathrm{finger}} = K F_{\mathrm{knob}}$, which is the paper's own eq.~(12). The ratio divides:
+$F_{\mathrm{knob}} = F_{\mathrm{cone}}/(K \gamma_h \gamma_m \gamma_i)$. (Two different equations in the paper are
+both numbered (11).)
+
+The same paper's Table~2 (p.57) prints the gear ratios as 3.62, 2.05, 1.19, 0.810, 0.902 and 0.71. Fourth is below
+fifth, so the 4--5 step is 0.898 \rc{III-8.09} and an upshift from fourth to fifth would need the input side to speed
+up: with \sheq{S09.2} at 3000\,rpm the speed difference comes out at $-35.7$\,rad/s \rc{III-8.11}. The two values
+are probably swapped, which gives steps of 1.766, 1.723, 1.319, 1.114 and 1.141 \rc{III-8.10}; the paper does not
+allow that to be confirmed.
+\end{erratum}
+
+\section{Shift quality: what the driver feels}
+\label{sec:shiftquality}
+
+A shift that meets its force budget can still feel poor. Dylla's dissertation is the library's one systematic study
+of how measured forces map onto what drivers report \src{Dylla 2010}{}. Three of its results bear on design.
+
+Peak force is a poor predictor of a bad shift. Needle-like force spikes are barely felt, and the candidate metrics
+for double bump are energy-based: the disturbance energy in millijoules, its ratio to the synchronisation work, and
+the peak disturbance power \src{Dylla 2010}{p.120}. In one 1--2 upshift at 2000\,rpm and 80\,\textdegree C,
+disturbances appeared only below a mean shift force of 77\,N \src{Dylla 2010}{Fig.~4-34, p.122}: push harder and the
+second bump is overrun.
+
+The mean shift force against synchronisation time follows a hyperbola offset on both axes, which Dylla fits to
+50 curves of 60 shifts each, at $-10$, 0 and 80\,\textdegree C \src{Dylla 2010}{pp.117--118, Fig.~4-30}. This is
+\sheq{S09.5} in measured form. Solving it for the sleeve force gives
+$F_s \propto J_{\mathrm{red}}\Delta\omega/t_s \mp T_{\mathrm{drag}}$, a hyperbola in $t_s$ offset on the force axis by
+the drag term; Dylla's offset on the time axis is the pre-synchronisation phase that \sheq{S09.5} leaves out.
+
+The cross-gate (select) movement has its own optimum. Dylla's panel of 15 put the preferred select travel at 25\,mm
+(17 to 39), the select force at 17\,N (12 to 21) and the reverse-lockout force at 86\,N (78 to 96)
+\src{Dylla 2010}{Table~6-2, p.148}. These are provisional optima for one vehicle series and for the select
+direction, not shift-direction targets.
+
+\begin{keyidea}{The targets are a calibration, and the library's measurements sit below them}
+Sheet \sheet{S09} judges a design against a hot plateau of 50\,N and a hot peak of 80\,N at the knob
+\calib{S09}{CAL_S09_targets}, drawn from premium benchmarks the library does not hold. Lechner and Naunheimer's acceptable
+knob effort, as one held paper quotes it, is below 120 to 80\,N for a car and 250 to 180\,N for a commercial vehicle, with
+a slipping time below 0.25 to 0.15\,s \src{Yang 2014}{Table~2, p.5}. The forces the library holds mostly sit below them:
+29 to 83\,N mean on four shifts of a multipurpose vehicle \src{Yang 2014}{p.4}, 12\,N to 49\,N measured on a light-commercial six-speed, and 17\,N to 30\,N peak static force on two
+variants of one sports-car series \src{Dylla 2010}{Table~6-9, p.160}. A programme sets its targets from its own subjective and
+objective shift-quality work; Dylla's method is the library's route to doing that.
+\end{keyidea}
+
+\section{Gear rattle is decided by the layout}
+\label{sec:rattle}
+
+Rattle is the impact of loose gears crossing their backlash under the engine's torsional irregularity. Every idle
+gear, one running free on its shaft or carried round unloaded, is a rattle point, so the count is a property of
+the layout and of the gear engaged. Ryborz counts four idle-gear rattle points in neutral and five in first for a
+transverse five-speed, five in neutral and four to seven in gear for a coaxial five-speed with direct fifth (the
+most in direct), and seven for a truck range-change gearbox in neutral and in direct
+\src{Ryborz 2003}{\S3.2, Fig.~3.6, p.17}.
+
+What keeps an idle gear quiet is its drag torque. A loose gear stays on one flank while its drag torque exceeds
+its inertia times the angular acceleration imposed on its shaft, $J\ddot\theta \le T_d$; above that it lifts off and
+rattles \src{Bortoluzzi 2026}{\S2.2, eq.~(16), pp.7--8}. The drag on an idle gear is the sum of squeeze-film,
+synchroniser, bearing, splash and windage terms \src{Ryborz 2003}{eq.~(3.15), p.28}, and the excitation is large:
+up to 600\,rad/s$^2$ at petrol-engine idle, about twice that for a turbocharged direct-injection diesel
+\src{Ryborz 2003}{\S3.1, pp.14--16}. As an order of magnitude, an idle gear of $4.26 \times 10^{-4}$\,kg\,m$^2$ needs
+0.26\,N\,m of drag to stay on its flank at 600\,rad/s$^2$ \rc{III-8.24}; the gear inertia is from an agricultural
+gearbox \src{Bortoluzzi 2026}{Table~5}, so treat this as scale, not as a car value.
+
+Drag falls steeply with oil temperature, which makes rattle in neutral a cold-and-warm problem in different ways.
+A synchronised in-line gear set dragged 0.9\,N\,m at 25\,\textdegree C and 0.38\,N\,m at 80\,\textdegree C, at
+1000\,rpm, a 58\,\% fall \src{Novak 2010}{\S7.2.2, pp.93--94} \rc{III-8.22}; with the countershaft coupled through
+the constant pinion, another gearbox fell from 1.85 to 1.05\,N\,m between 25 and 75\,\textdegree C at 2000\,rpm
+\src{Stockmeier 2008}{\S7.3.1, pp.100--101} \rc{III-8.23}. Decoupling the fixed gears so that they too run idle
+reduced drag by 40\,\% cold, 50\,\% at 50\,\textdegree C and up to 80\,\% at 80\,\textdegree C
+\src{Novak 2010}{p.94}. Larger backlash makes each impact louder \src{Stockmeier 2008}{\S6.3.3, pp.74--75}, so the
+backlash that \sheet{S03} sets for the mesh is an allowance rattle will punish. The torsional damper or dual-mass
+flywheel ahead of the gearbox attacks the excitation instead (Chapter~\ref{ch:clutch}).
+
+\section{What the sheets check, and what the library cannot yet support}
+\label{sec:mtchecks}
+
+Sheet \sheet{S03} checks the layout's geometry and \sheet{S09} the shift-effort budget. Neither can yet be validated
+end to end on a production manual gearbox. No held document and neither benchmark pack gives tooth counts or a detent
+profile. One held paper gives the rest for a multipurpose vehicle's five-speed: mean cone radius, half-angle, dynamic
+friction and reflected inertia per gear, the lever ratio and measured knob-force traces \src{Yang 2014}{Tables~1, 6, pp.4,
+10}; it is the library's one knob-to-cone set. Its Table~1 column of maximum manual effort, 148 to 422\,N, contradicts the
+paper's own text and traces (29 to 83\,N) and is not used. The \sheet{S09} benchmark asks for the Type R's
+hot shift time and plateau knob force, and the B2 pack has no synchroniser type, cone data, reflected inertia or
+shift-force data to run it with. The knob-force budget in this chapter is therefore a method with sourced parts:
+measured forces, a supplier's efficiency and friction targets, and an end-to-end lever calculation from a weak
+source. Closing it needs one gearbox measured from knob to sleeve.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A transverse manual gearbox is a two-shaft unit with every ratio one mesh; a longitudinal one is a three-shaft
+unit with a direct top gear and two meshes in every other ratio. Centre distance sizes both \sheq{S03.2}; the
+TR-6060 runs at 85\,mm.
+\item Length is the transverse unit's scarce dimension: Honda's six-speed saved about 5\,mm by shortening the sleeve
+stroke and 4\,mm by narrowing gears.
+\item Production ratio steps are not geometric; overdrive steps can grow again at the top, which \sheet{S01} allows.
+\item The knob-force budget is \sheq{S09.6}: a lever ratio that may vary with travel, an efficiency and a fixed
+friction, with the detent force taken at the sleeve. State the direction of the lever ratio. The library holds one
+production lever ratio, a design value of 5.47; \sheet{S09}'s 7 to 12 and a paper's limit of 6 are unmeasured.
+\item A single linkage efficiency hides a fixed friction of several newtons: in the worked example it adds 5 to
+8\,N to 22\,N.
+\item Peak force does not rank double bump; disturbance energy does. Mean shift force against synchronisation time is
+the hyperbola \sheq{S09.5} predicts.
+\item Rattle points are counted per layout and per gear engaged. An idle gear stays quiet while its drag exceeds
+$J\ddot\theta$; drag falls by half or more from cold to hot, and backlash makes each impact louder.
+\end{enumerate}

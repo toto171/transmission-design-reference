@@ -1,0 +1,18 @@
+{
+ "title": "S04 life-factor curves (ISO 6336-2 / -3 Method B, as straight lines in log-log between the listed points)",
+ "form": "Between two points (N_a, f_a), (N_b, f_b) the factor is f_a (N/N_a)^(ln(f_b/f_a)/ln(N_b/N_a)); below the first point f is held at the static value; beyond the knee f is held at 1.0 ('flat', SPEC §9 OEM practice, pitting not permitted) or follows the line through the knee and 0.85 at 1e10, extrapolated beyond 1e10 ('decline', the standard's optional long-life reduction).",
+ "sources": {
+  "form": "L07-014 (KISSsoft manual §15.2.6.7): ISO S-N lines straight in log-log, slope 13.2 for case-carburised pitting in the finite-life range; reduction to 0.85 at 1e10 'normal' option",
+  "Eh": "SPEC S04 §5 step 2 (transcribed from ISO 6336-6, 'verify'); S03 v0.3 header uses the same end points",
+  "NT": "ISO 6336-2/-3 (cited, transcribed); knee 2e6 (pitting) and 3e6 (bending) and the 0.85-at-1e10 decline reproduce L07-009 set 1 (sigma_HP 811.06/837.00, sigma_FP 459.57/493.46) to 0.01 %",
+  "V": "ISO 6336-2/-3 (cited, transcribed), through-hardened, no pitting permitted; Medium"
+ },
+ "curves": {
+  "Eh": {"pitting": [[1e5, 1.6], [5e7, 1.0]], "bending": [[1e3, 2.5], [3e6, 1.0]], "confidence": "Medium-high"},
+  "IF": {"pitting": [[1e5, 1.6], [5e7, 1.0]], "bending": [[1e3, 2.5], [3e6, 1.0]], "confidence": "Medium"},
+  "NT": {"pitting": [[1e5, 1.3], [2e6, 1.0]], "bending": [[1e3, 1.1], [3e6, 1.0]], "confidence": "Medium-high"},
+  "NV": {"pitting": [[1e5, 1.1], [2e6, 1.0]], "bending": [[1e3, 1.02], [3e6, 1.0]], "confidence": "Medium"},
+  "V":  {"pitting": [[1e5, 1.6], [5e7, 1.0]], "bending": [[1e4, 2.5], [3e6, 1.0]], "confidence": "Medium"}
+ },
+ "long_life": {"N": 1e10, "factor": 0.85}
+}

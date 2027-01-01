@@ -1,0 +1,876 @@
+{
+  "code": "B6",
+  "name": "VW DQ381 / DQ500 (with DQ250 predecessor)",
+  "variants": [
+    "DQ381 (0GC, -7F/-7A)",
+    "DQ500 (0BH/0BT)",
+    "DQ250 (02E/0D9)"
+  ],
+  "type": "7-speed wet dual-clutch DSG, transverse (DQ250: 6-speed)",
+  "pack_version": "0.2",
+  "built_utc": "2026-10-31T07:32:49Z",
+  "values": {
+    "designation": {
+      "value": [
+        "DQ381",
+        "DQ500",
+        "DQ250 (predecessor)"
+      ],
+      "unit": "-",
+      "source": "B6-S04; B6-S01,B6-S13",
+      "confidence": "Medium-high",
+      "note": "Codes come from the task brief and Wikipedia leads (B6-S05); the retrieved VW brochures print only '7-speed DSG' / '6-speed DSG' without the DQ code, so the code-to-vehicle mapping below is NOT confirmed by a primary document. Pass 2: VW's own newsroom page (B6-S13) names the 7-speed DSG of the Arteon R (2.0 TSI 420 Nm) as DQ500. DQ381 and DQ250 are still not named by any maker document retrieved (only aftermarket pages, not used)."
+    },
+    "type": {
+      "value": "wet multi-plate dual-clutch, transverse engine, FWD and 4MOTION (7-speed DSG in Golf R / Caravelle; 6-speed DSG in Golf GTI 230)",
+      "unit": "-",
+      "source": "B6-S01; B6-S03; B6-S04",
+      "confidence": "Medium",
+      "note": "Caravelle brochure prints 'Diesel, transverse ... front-wheel drive / 4MOTION all-wheel drive' (High for that statement); wet-clutch applies to the six-speed per S04 and to the seven-speed only by external knowledge."
+    },
+    "clutch_type_statement": {
+      "value": "Five or six speed manual, six or seven speed automatic DSG gearbox ... (wet clutch on six speed DSG models)",
+      "unit": "-",
+      "source": "B6-S04",
+      "confidence": "Medium",
+      "note": "Verbatim brochure sentence. It says nothing explicit about the seven-speed clutch type; 7-speed DSG in the same brochure covers both dry (small petrol/diesel) and wet (GTI Performance, R, 2.0 TDI) units, so wet/dry for a given model cannot be taken from this source."
+    },
+    "forward_speeds": {
+      "value": {
+        "DQ381": 7,
+        "DQ500": 7,
+        "DQ250": 6
+      },
+      "unit": "-",
+      "source": "B6-S04; B6-S01",
+      "confidence": "Medium",
+      "note": "Brochure engine/gearbox rows ('7-spd auto DSG', '6-spd auto DSG', '7-speed dual clutch gearbox'); code assignment per brief"
+    },
+    "supplier_plant": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public; VW Group (Kassel / Mosel etc. not stated in any retrieved document)"
+    },
+    "production_years": {
+      "value": null,
+      "unit": "year",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents (Wikipedia lead: DQ250 2003-2020, DQ500 2009-, DQ381 2017-; unverified)"
+    },
+    "max_input_torque_DQ381": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents; lead (Wikipedia, unverified): 420-430 Nm. Consistent bound from sources: Golf R paired with 7-speed DSG at 400 Nm DSG torque (B6-S04) and GTI Performance 370 Nm"
+    },
+    "max_input_torque_DQ500": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents; lead (Wikipedia, unverified): 600 Nm. Consistent bound from sources: 450 Nm 2.0 BiTDI paired with 7-speed DSG (B6-S01, B6-S02)"
+    },
+    "max_input_torque_DQ250": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents; lead (Wikipedia, unverified): 400 Nm"
+    },
+    "highest_engine_torque_seen_with_7speed_DSG": {
+      "value": {
+        "2.0 BiTDI 204 PS Caravelle/Transporter 6.1": 450,
+        "Golf R 310 PS (DSG figure)": 400,
+        "Golf GTI Performance 245 PS": 370,
+        "Golf GTD 2.0 TDI 184 PS": 380,
+        "Audi RS 3 (8Y) 7-speed S tronic wet": 500,
+        "Audi TT RS 7-speed S tronic": 480,
+        "Golf R Mk8 (US 2024) automatic (295 lb-ft x 1.3558)": 400,
+        "Golf GTI Mk8 (US 2022) (273 lb-ft x 1.3558)": 370
+      },
+      "unit": "Nm",
+      "source": "B6-S01; B6-S02; B6-S04,B6-S08,B6-S09,B6-S10,B6-S11",
+      "confidence": "Medium",
+      "note": "Engine torque, not gearbox rating. Lower bounds for whichever 7-speed unit is fitted (code not stated in the brochures). Pass 2 adds RS 3 500 Nm (Audi sheet, High), TT RS 480 Nm, Golf R and GTI Mk8 US ratings (summariser, converted from lb-ft). A 500 Nm 7-speed wet unit in production sets a lower bound on that unit's input rating but is still not a gearbox rating."
+    },
+    "ratios": {
+      "value": {
+        "Audi TT RS (8S) 7-speed S tronic, 480 Nm": [
+          3.563,
+          2.526,
+          1.679,
+          1.022,
+          0.788,
+          0.761,
+          0.635
+        ],
+        "Audi RS 3 Sportback (8Y) 7-speed S tronic, 500 Nm": [
+          3.56,
+          2.53,
+          1.68,
+          1.02,
+          0.79,
+          0.76,
+          0.63
+        ],
+        "VW Golf GTI Mk8 (US 2022) automatic": [
+          3.4,
+          2.75,
+          1.76,
+          0.92,
+          0.7,
+          0.75,
+          0.63
+        ],
+        "VW Golf R Mk8 (US 2024) automatic": [
+          3.19,
+          2.75,
+          1.9,
+          1.04,
+          0.79,
+          0.86,
+          0.66
+        ]
+      },
+      "unit": "-",
+      "source": "B6-S09,B6-S08,B6-S10,B6-S11",
+      "confidence": "High",
+      "note": "As printed in maker sheets. Maker sheets never print the DQ code: mapping of the Audi set to DQ500 and the Golf sets to DQ381 follows the task brief and is unconfirmed. Printed values are NOT monotonic in the VW sheets (e.g. 4th > 5th < 6th) and Audi 5th/6th differ by only 1.04, which indicates gear-pair ratios feeding two different final drives (Final I / Final II); the sheets do not state which gear uses which final drive, so total ratios were not computed. VW sheets read via summariser (S10, S11)."
+    },
+    "reverse_ratio": {
+      "value": {
+        "Audi TT RS": 2.789,
+        "Audi RS 3 (8Y)": 2.79,
+        "Golf GTI Mk8 (US 2022)": 2.9,
+        "Golf R Mk8 (US 2024)": 2.75
+      },
+      "unit": "-",
+      "source": "B6-S09,B6-S08,B6-S10,B6-S11",
+      "confidence": "High",
+      "note": "Printed reverse values; reverse is also subject to the final-drive assignment problem noted under ratios."
+    },
+    "final_drive_ratios": {
+      "value": {
+        "Golf GTI Mk8 (US 2022) automatic": {
+          "Final I": 4.16,
+          "Final II": 3.12
+        },
+        "Golf R Mk8 (US 2024) automatic": {
+          "Final I": 4.47,
+          "Final II": 3.3
+        },
+        "Audi RS 3 (8Y)": {
+          "final drive 1-2": 4.059
+        },
+        "Audi TT RS": "not printed (NA)"
+      },
+      "unit": "-",
+      "source": "B6-S10,B6-S11,B6-S08,B6-S12",
+      "confidence": "High",
+      "note": "Two final drives (Final I / Final II) are printed for the VW automatic sheets, matching the two-output-shaft layout of the dual-clutch units. Audi RS 3 sheet prints one value (4.059). Manual-gearbox columns of the VW sheets are ignored."
+    },
+    "overall_spread": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not derivable without ratios"
+    },
+    "mass": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents; lead (Wikipedia, unverified): DQ380 85 kg"
+    },
+    "overall_length": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "centre_distance": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "housing_material": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "clutches": {
+      "value": {
+        "type": "wet multi-plate dual clutch, hydraulically operated (Audi RS 3 8Y, 7-speed S tronic)",
+        "Audi TT RS": "dual clutch, wet/dry not stated"
+      },
+      "unit": "-",
+      "source": "B6-S08,B6-S09",
+      "confidence": "High",
+      "note": "Audi RS 3 data sheet: 'Hydraulically operated dual clutch (wet)'. Plate count, diameters, friction material not published. DQ code not printed."
+    },
+    "actuation": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "pump_line_pressure": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "friction_material": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "fluid_spec_and_quantity": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents (owner's manuals not retrieved)"
+    },
+    "service_interval": {
+      "value": null,
+      "unit": "km",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "efficiency": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public; no ANL/EPA test of a DQ381/DQ500 vehicle retrieved (ANL host returns a bot-check page)"
+    },
+    "shift_time": {
+      "value": null,
+      "unit": "s",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "teardown_cost": {
+      "value": null,
+      "unit": "USD",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents; EPA/FEV DCT teardown (VW DQ250) was not located"
+    },
+    "part_count": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public in retrieved documents"
+    },
+    "dq250_reference_application": {
+      "value": {
+        "Golf GTI 230 PS, 6-spd auto DSG": {
+          "torque_Nm": 350,
+          "unladen_kg": 1386
+        }
+      },
+      "unit": "mixed",
+      "source": "B6-S04",
+      "confidence": "Medium",
+      "note": "Golf (UK, Jul 2017) 2.0 TSI 230 PS: 258 lb-ft / 350 Nm, unladen 1,386 kg (DSG). Brochure says 'wet clutch on six speed DSG models'; DQ250 code is the brief's/Wikipedia's, not printed."
+    },
+    "gear_pair_ratio_spread_derived": {
+      "value": {
+        "Audi TT RS": 5.611,
+        "Audi RS 3": 5.651,
+        "Golf GTI Mk8": 5.397,
+        "Golf R Mk8": 4.833
+      },
+      "unit": "-",
+      "source": "B6-S09,B6-S08,B6-S10,B6-S11",
+      "confidence": "Medium",
+      "note": "DERIVED printed 1st/7th gear-pair ratio only; this is NOT the overall spread because the two final drives differ (see ratios). Provided for orientation; overall_spread stays null until the gear-to-final-drive assignment is sourced."
+    },
+    "gti_mk8_us2022_dsg_sheet_values": {
+      "value": {
+        "engine_torque": "273 lb-ft @ 1750 rpm (as printed; 370 Nm derived)",
+        "engine_power": "241 hp SAE @ 5000 rpm (as printed)",
+        "wheelbase_mm": 2631,
+        "curb_weight_kg_NHTSA": {
+          "manual": 1412,
+          "DSG": 1447
+        },
+        "GVWR_kg": {
+          "manual": 1930,
+          "DSG": 1970
+        },
+        "Cd": 0.31,
+        "frontal_area_m2": null,
+        "tyres": {
+          "18 x 7.5J": "225/40 R18 92H all-season",
+          "19 x 8J": "235/35 R19 91Y summer"
+        },
+        "Final_I": 4.16,
+        "Final_II": 3.12,
+        "max_engine_speed_rpm": null,
+        "idle_rpm": null
+      },
+      "unit": "mixed",
+      "source": "B6-S10",
+      "confidence": "Medium-high",
+      "note": "Re-read of the VW US 2022 Golf GTI technical specification sheet (B6-S10) through the WebFetch summariser (VW media host refuses curl with a JS gate; not bypassed), so values are not verified from a local copy. Sheet states: \"Max engine speed/redline: not stated\", \"Idle: not stated\", frontal area not stated, and does not say which gears use which final drive. Torque rpm 1750 is the lower end of the plateau (UK 2017 brochure in pack: 1600-4300 rpm)."
+    },
+    "golf_r_mk8_us2024_dsg_sheet_values": {
+      "value": {
+        "engine_torque": {
+          "manual": "280 lb-ft @ 1900 rpm",
+          "DSG": "295 lb-ft @ 2000 rpm (400 Nm derived)"
+        },
+        "engine_power": {
+          "manual": "315 hp @ 5900 rpm",
+          "DSG": "315 hp @ 5600 rpm"
+        },
+        "wheelbase_mm": 2631,
+        "curb_weight_kg_NHTSA": {
+          "manual": 1541,
+          "DSG": 1575
+        },
+        "GVWR_kg": {
+          "manual": 2020,
+          "DSG": 2050
+        },
+        "Cd": 0.33,
+        "frontal_area_m2": null,
+        "tyres": {
+          "19 x 8J": "235/35 R19 91Y summer"
+        },
+        "Final_I": 4.47,
+        "Final_II": 3.3,
+        "max_engine_speed_rpm": null,
+        "idle_rpm": null
+      },
+      "unit": "mixed",
+      "source": "B6-S11",
+      "confidence": "Medium-high",
+      "note": "Re-read of the VW US 2024 Golf R sheet (B6-S11) through the summariser. Gear ratios, Final I/II and reverse match the pack. Redline not stated; no gear-to-final assignment stated."
+    },
+    "engine_full_load_curve_ref_vehicles": {
+      "value": null,
+      "unit": "Nm",
+      "source": "",
+      "confidence": "",
+      "note": "not public as numbers in the documents read; VW/Audi brochures give peak torque with an rpm range only (GTI 370 Nm 1600-4300 rpm UK 2017; 273 lb-ft @ 1750 US 2022; Golf R 400 Nm DSG). See sheet values above."
+    },
+    "n_max_ref_vehicles": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not stated in the VW US sheets (B6-S10, B6-S11); not found elsewhere in open sources within budget."
+    },
+    "epa_road_load_golf_gti_r_dsg7": {
+      "value": {
+        "Golf GTI 7-speed DSG MY2022 (EPA, \"Automated Manual-Selectable\")": {
+          "model_year": 2022,
+          "represented_model": "Golf GTI",
+          "test_vehicle_id": "VW38002-0084",
+          "ETW_lb": 3625.0,
+          "ETW_kg_derived": 1644.0,
+          "axle_ratio_epa": 3.13,
+          "N_V_epa": 26.7,
+          "rated_hp_epa": 241.0,
+          "A_lbf": 33.18,
+          "B_lbf_per_mph": 0.1375,
+          "C_lbf_per_mph2": 0.01852,
+          "SI_derived": {
+            "A_N": 147.59,
+            "B_N_per_ms": 1.368,
+            "C_N_per_ms2": 0.4122
+          },
+          "test_numbers": [
+            "NVGA10070834",
+            "NVGA91004814",
+            "NVGA91004815",
+            "NVGA91004816"
+          ],
+          "test_procedures": [
+            "SC03",
+            "US06",
+            "HWFE",
+            "Federal fuel 2-day exhaust (w/can load)"
+          ],
+          "file_rows": [
+            4372,
+            4373,
+            4374,
+            4375
+          ],
+          "cold_CO_row_target_coefs": {
+            "A_lbf": 36.5,
+            "B_lbf_per_mph": 0.1512,
+            "C_lbf_per_mph2": 0.02037,
+            "test_number": "NVGA10070833",
+            "file_row": 4371
+          },
+          "source_file": "https://www.epa.gov/system/files/documents/2023-06/22-testcar-2023-06-13.xlsx"
+        },
+        "GTI 7-speed DSG MY2023": {
+          "model_year": 2023,
+          "represented_model": "GTI",
+          "test_vehicle_id": "VW38003-0081",
+          "ETW_lb": 3625.0,
+          "ETW_kg_derived": 1644.0,
+          "axle_ratio_epa": 3.12,
+          "N_V_epa": 26.7,
+          "rated_hp_epa": 241.0,
+          "A_lbf": 33.19,
+          "B_lbf_per_mph": 0.1368,
+          "C_lbf_per_mph2": 0.0191,
+          "SI_derived": {
+            "A_N": 147.64,
+            "B_N_per_ms": 1.361,
+            "C_N_per_ms2": 0.4251
+          },
+          "test_numbers": [
+            "PVGA10074585",
+            "PVGA10074589",
+            "PVGA10074837",
+            "PVGA10074838"
+          ],
+          "test_procedures": [
+            "US06",
+            "SC03",
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE"
+          ],
+          "file_rows": [
+            4429,
+            4431,
+            4432,
+            4433
+          ],
+          "cold_CO_row_target_coefs": {
+            "A_lbf": 36.5,
+            "B_lbf_per_mph": 0.1504,
+            "C_lbf_per_mph2": 0.02101,
+            "test_number": "PVGA10074588",
+            "file_row": 4430
+          },
+          "source_file": "https://www.epa.gov/system/files/documents/2024-05/23-testcar-2024-05-17_0.xlsx"
+        },
+        "Golf R 7-speed (EPA: \"Automatic\", AWD) MY2022": {
+          "model_year": 2022,
+          "represented_model": "Golf R",
+          "test_vehicle_id": "VW38002-0064",
+          "ETW_lb": 3750.0,
+          "ETW_kg_derived": 1701.0,
+          "axle_ratio_epa": 3.3,
+          "N_V_epa": 28.8,
+          "rated_hp_epa": 315.0,
+          "A_lbf": 36.51,
+          "B_lbf_per_mph": 0.3524,
+          "C_lbf_per_mph2": 0.01892,
+          "SI_derived": {
+            "A_N": 162.4,
+            "B_N_per_ms": 3.507,
+            "C_N_per_ms2": 0.4211
+          },
+          "test_numbers": [
+            "NVGA10070822",
+            "NVGA10070823",
+            "NVGA10070824",
+            "NVGA10070825"
+          ],
+          "test_procedures": [
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE",
+            "US06",
+            "SC03"
+          ],
+          "file_rows": [
+            4387,
+            4388,
+            4389,
+            4390
+          ],
+          "cold_CO_row_target_coefs": {
+            "A_lbf": 40.16,
+            "B_lbf_per_mph": 0.3876,
+            "C_lbf_per_mph2": 0.02082,
+            "test_number": "NVGA10070821",
+            "file_row": 4386
+          },
+          "source_file": "https://www.epa.gov/system/files/documents/2023-06/22-testcar-2023-06-13.xlsx"
+        },
+        "Golf R MY2023 (same test vehicle)": {
+          "model_year": 2023,
+          "represented_model": "Golf R",
+          "test_vehicle_id": "VW38002-0064",
+          "ETW_lb": 3750.0,
+          "ETW_kg_derived": 1701.0,
+          "axle_ratio_epa": 3.3,
+          "N_V_epa": 28.8,
+          "rated_hp_epa": 315.0,
+          "A_lbf": 36.51,
+          "B_lbf_per_mph": 0.3524,
+          "C_lbf_per_mph2": 0.01892,
+          "SI_derived": {
+            "A_N": 162.4,
+            "B_N_per_ms": 3.507,
+            "C_N_per_ms2": 0.4211
+          },
+          "test_numbers": [
+            "NVGA10070822",
+            "NVGA10070823",
+            "NVGA10070824",
+            "NVGA10070825"
+          ],
+          "test_procedures": [
+            "Federal fuel 2-day exhaust (w/can load)",
+            "HWFE",
+            "US06",
+            "SC03"
+          ],
+          "file_rows": [
+            4425,
+            4426,
+            4427,
+            4428
+          ],
+          "cold_CO_row_target_coefs": {
+            "A_lbf": 40.16,
+            "B_lbf_per_mph": 0.3876,
+            "C_lbf_per_mph2": 0.02082,
+            "test_number": "NVGA10070821",
+            "file_row": 4424
+          },
+          "source_file": "https://www.epa.gov/system/files/documents/2024-05/23-testcar-2024-05-17_0.xlsx"
+        }
+      },
+      "unit": "lbf, lbf/mph, lbf/mph**2",
+      "source": "B6-S14,B6-S15",
+      "confidence": "High",
+      "note": "EPA Target Coef A/B/C from the standard (Federal fuel / HWFE / US06 / SC03) rows; the Cold CO row carries ~10 % higher coefficients and is stored in cold_CO_row_target_coefs. EPA axle ratio equals Final II (3.13/3.12 GTI, 3.30 Golf R) - the sheet B6-S10/S11 prints 3.12 and 3.30; EPA MY2022 GTI says 3.13, MY2023 says 3.12. Tiguan is not included: US Tiguan 2018-2023 uses an 8-speed Aisin automatic (EPA rows: 8 gears, SA), not a DSG."
+    },
+    "top_gear_final_drive_epa_nv_check": {
+      "value": {
+        "GTI 235/35R19: 7th 0.63 x Final II 3.12": 26.7,
+        "GTI 225/40R18": 27.1,
+        "EPA N/V GTI": 26.7,
+        "Golf R 235/35R19: 7th 0.66 x Final II 3.30": 29.6,
+        "EPA N/V Golf R": 28.8
+      },
+      "unit": "rpm/mph",
+      "source": "B6-S10,B6-S11,B6-S14,B6-S16",
+      "confidence": "Medium",
+      "note": "DERIVED cross-check: N/V = i7 x i_fd x (1609344 mm / C_roll) / 60 with Continental C_roll (1973 mm for 235/35R19, 1943 mm for 225/40R18). With Final II the GTI gives 26.7-27.1 against the EPA 26.7; with Final I (4.16) it would be 36. Golf R gives 29.6 vs EPA 28.8 (+2.8 %). Supports \"7th gear runs on Final II\" but is indirect."
+    },
+    "final_drive_gear_assignment_dq381_derived": {
+      "value": {
+        "method": "Enumerated all 2^7 assignments of gears 1-7 to Final I / Final II using the printed gear-pair ratios of the US 2022 GTI (Final 4.16/3.12) and US 2024 Golf R (4.47/3.30); kept those with strictly decreasing overall ratios.",
+        "forced_by_monotonicity_both_cars": {
+          "Final I": [
+            4,
+            5
+          ],
+          "Final II": [
+            6,
+            7
+          ]
+        },
+        "undetermined_by_monotonicity": "gears 1, 2, 3 (six admissible combinations in both cars)",
+        "smoothest_step_progression_candidate": {
+          "Final I": [
+            1,
+            4,
+            5
+          ],
+          "Final II": [
+            2,
+            3,
+            6,
+            7
+          ]
+        },
+        "overall_GTI_candidate": [
+          14.14,
+          8.58,
+          5.49,
+          3.83,
+          2.91,
+          2.34,
+          1.97
+        ],
+        "steps_GTI_candidate": [
+          1.65,
+          1.56,
+          1.43,
+          1.31,
+          1.24,
+          1.19
+        ],
+        "overall_GolfR_candidate": [
+          14.26,
+          9.07,
+          6.27,
+          4.65,
+          3.53,
+          2.84,
+          2.18
+        ],
+        "steps_GolfR_candidate": [
+          1.57,
+          1.45,
+          1.35,
+          1.32,
+          1.24,
+          1.3
+        ]
+      },
+      "unit": "-",
+      "source": "B6-S10,B6-S11",
+      "confidence": "Low",
+      "note": "NOT A PUBLISHED STATEMENT. Inference only because the VW self-study programme (B6-S17) could not be retrieved. Gears 4/5 on Final I and 6/7 on Final II are forced by the printed ratios in both cars; the assignment of 1-3 is a smoothness choice and must be replaced by the SSP statement. Golf R step 6-7 (1.30) is larger than 5-6 (1.24), so the progressive-step argument is not perfect for that car."
+    },
+    "final_drive_gear_assignment_dq381_published": {
+      "value": null,
+      "unit": "-",
+      "source": "B6-S17",
+      "confidence": "",
+      "note": "not public in retrieved documents; VW SSP 556 (B6-S17) is the source; VW US spec sheets list Final I/Final II without gear assignment (stated in the sheets)."
+    },
+    "final_drive_gear_assignment_dq500": {
+      "value": null,
+      "unit": "-",
+      "source": "B6-S18",
+      "confidence": "",
+      "note": "not public in retrieved documents; Audi RS 3 sheet prints a single value (4.059), TT RS none; VW SSP 454 (B6-S18) not retrievable."
+    },
+    "final_drive_ratios_dq500": {
+      "value": {
+        "Audi RS 3 (8Y)": 4.059
+      },
+      "unit": "-",
+      "source": "B6-S08",
+      "confidence": "High",
+      "note": "Re-listing of the single printed value already in final_drive_ratios; no second ratio is printed in the Audi sheets read."
+    },
+    "tyre_rolling_circumference_ref_vehicles_mm": {
+      "value": {
+        "225/40R18": 1943,
+        "235/35R19": 1973,
+        "245/35R19": 1998,
+        "265/30R19": 1961,
+        "225/35R19": 1955
+      },
+      "unit": "mm",
+      "source": "B6-S16",
+      "confidence": "Medium-high",
+      "note": "Continental data book values at 60 km/h; see library/tyre_revs_per_km.csv for all parsed sizes."
+    },
+    "topup_2026-10-31_new_keys": {
+      "value": [
+        "engine_full_load_curve_ref_vehicles",
+        "epa_road_load_golf_gti_r_dsg7",
+        "final_drive_gear_assignment_dq381_derived",
+        "final_drive_gear_assignment_dq381_published",
+        "final_drive_gear_assignment_dq500",
+        "final_drive_ratios_dq500",
+        "golf_r_mk8_us2024_dsg_sheet_values",
+        "gti_mk8_us2022_dsg_sheet_values",
+        "n_max_ref_vehicles",
+        "top_gear_final_drive_epa_nv_check",
+        "topup_2026-10-31_new_keys",
+        "tyre_rolling_circumference_ref_vehicles_mm"
+      ],
+      "unit": "-",
+      "source": "B6-S14",
+      "confidence": "High",
+      "note": "Added 2026-10-31 by data-gathering top-up (BACKLOG 21). Existing values untouched; this list names the new leaves."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Volkswagen Golf GTI Performance (UK, Jul 2017)",
+      "engine": "2.0 l TSI 245 PS (180 kW), 4-cyl turbo",
+      "engine_torque_Nm": 370,
+      "kerb_mass_kg": 1415,
+      "kerb_mass_basis": "UK 'unladen weight' (EU 95/48 criteria: fuel tank 90% full, driver 68 kg, luggage 7 kg), DSG, 3-door",
+      "tyres_front_rear": "225/40 R18 (7.5J) or 225/35 R19 (7.5J) - listed GTI wheel options; standard wheel not identifiable from the layout",
+      "final_drive_ratio": null,
+      "final_drive_note": "not printed in the retrieved brochure",
+      "transmission": "7-speed auto DSG (DQ381 per brief; code not printed)",
+      "drive_layout": "transverse, FWD",
+      "years": "2017",
+      "source": "B6-S04",
+      "note": "273 lb-ft / 370 Nm at 1600-4300 rpm"
+    },
+    {
+      "vehicle": "Volkswagen Golf R (UK, Jul 2017)",
+      "engine": "2.0 l TSI 310 PS (228 kW), 4-cyl turbo",
+      "engine_torque_Nm": 400,
+      "kerb_mass_kg": 1505,
+      "kerb_mass_basis": "UK 'unladen weight' (EU 95/48 criteria: fuel tank 90% full, driver 68 kg, luggage 7 kg), DSG, 3-door, 4MOTION",
+      "tyres_front_rear": "235/35 R19 (8J 'Pretoria' wheel, R wheel list)",
+      "final_drive_ratio": null,
+      "final_drive_note": "not printed in the retrieved brochure",
+      "transmission": "7-speed auto DSG (DQ381 per brief; code not printed)",
+      "drive_layout": "transverse, 4MOTION AWD",
+      "years": "2017",
+      "source": "B6-S04",
+      "note": "380 Nm manual, 400 Nm (295 lb-ft) DSG figure in parentheses"
+    },
+    {
+      "vehicle": "Volkswagen Caravelle 6.1 SE long wheelbase 2.0 TDI 204 PS",
+      "engine": "2.0 l BiTDI 204 PS, 4-cyl biturbo diesel",
+      "engine_torque_Nm": 450,
+      "kerb_mass_kg": 2448,
+      "kerb_mass_basis": "UK 'unladen weight' (about 90% fuel and 75 kg driver), GVW 3,080 kg",
+      "tyres_front_rear": "215/60 R17, 235/55 R17 or 255/45 R18 (alloy options printed; standard for this trim not isolated)",
+      "final_drive_ratio": null,
+      "final_drive_note": "not printed in the retrieved brochure",
+      "transmission": "7-speed DSG (DQ500 per brief; code not printed)",
+      "drive_layout": "transverse, FWD (4MOTION optional)",
+      "years": "",
+      "source": "B6-S01",
+      "note": "450 Nm at 1400-2250 rpm; 4MOTION unladen weight 2,545 kg (Executive SWB)"
+    },
+    {
+      "vehicle": "Volkswagen Caravelle 6.1 SE long wheelbase 2.0 TDI 150 PS",
+      "engine": "2.0 l TDI 150 PS, 4-cyl diesel",
+      "engine_torque_Nm": 340,
+      "kerb_mass_kg": 2446,
+      "kerb_mass_basis": "UK 'unladen weight' (about 90% fuel and 75 kg driver), GVW 3,080 kg",
+      "tyres_front_rear": "as above",
+      "final_drive_ratio": null,
+      "final_drive_note": "not printed in the retrieved brochure",
+      "transmission": "7-speed DSG (code not printed)",
+      "drive_layout": "transverse, FWD",
+      "years": "",
+      "source": "B6-S01",
+      "note": "340 Nm at 1500-3000 rpm"
+    },
+    {
+      "vehicle": "Volkswagen Golf GTD (UK, Jul 2017)",
+      "engine": "2.0 l TDI 184 PS, 4-cyl diesel",
+      "engine_torque_Nm": 380,
+      "kerb_mass_kg": 1416,
+      "kerb_mass_basis": "UK 'unladen weight' (EU 95/48 criteria: fuel tank 90% full, driver 68 kg, luggage 7 kg), DSG, 3-door",
+      "tyres_front_rear": "225/35 R19 'Brescia'/'Santiago' (GTD list) or 17-18 in options",
+      "final_drive_ratio": null,
+      "final_drive_note": "not printed in the retrieved brochure",
+      "transmission": "7-speed auto DSG (code not printed)",
+      "drive_layout": "transverse, FWD",
+      "years": "2017",
+      "source": "B6-S04",
+      "note": "280 lb-ft / 380 Nm"
+    },
+    {
+      "vehicle": "Volkswagen Golf GTI 230 PS (UK, Jul 2017) - DQ250 reference",
+      "engine": "2.0 l TSI 230 PS, 4-cyl turbo",
+      "engine_torque_Nm": 350,
+      "kerb_mass_kg": 1386,
+      "kerb_mass_basis": "UK 'unladen weight' (EU 95/48 criteria: fuel tank 90% full, driver 68 kg, luggage 7 kg), DSG, 3-door",
+      "tyres_front_rear": "225/40 R18 or 225/35 R19 (GTI wheel options)",
+      "final_drive_ratio": null,
+      "final_drive_note": "not printed in the retrieved brochure",
+      "transmission": "6-speed auto DSG (wet clutch per brochure; DQ250 per brief)",
+      "drive_layout": "transverse, FWD",
+      "years": "2017",
+      "source": "B6-S04",
+      "note": "258 lb-ft / 350 Nm"
+    },
+    {
+      "vehicle": "Volkswagen Golf GTI Mk8 (US 2022), 7-speed DSG",
+      "engine": "2.0 l TSI, 241 hp SAE",
+      "engine_torque_Nm": 370,
+      "kerb_mass_kg": 1447,
+      "kerb_mass_basis": "NHTSA curb weight, automatic (3190 lb)",
+      "tyres_front_rear": "225/40 R18 92H all-season or 235/35 R19 91Y summer",
+      "final_drive_ratio": {
+        "Final I": 4.16,
+        "Final II": 3.12
+      },
+      "transmission": "7-speed DSG (DQ381 per brief; not printed)",
+      "drive_layout": "transverse, FWD",
+      "years": "2022",
+      "source": "B6-S10",
+      "note": "273 lb-ft x 1.3558 = 370 Nm (derived). Read via summariser."
+    },
+    {
+      "vehicle": "Volkswagen Golf R Mk8 (US 2024), 7-speed DSG",
+      "engine": "2.0 l TSI, 315 hp SAE",
+      "engine_torque_Nm": 400,
+      "kerb_mass_kg": 1575,
+      "kerb_mass_basis": "NHTSA curb weight, automatic (3472 lb)",
+      "tyres_front_rear": "235/35 R19 91Y summer",
+      "final_drive_ratio": {
+        "Final I": 4.47,
+        "Final II": 3.3
+      },
+      "transmission": "7-speed DSG (DQ381 per brief; not printed)",
+      "drive_layout": "transverse, 4MOTION AWD",
+      "years": "2024",
+      "source": "B6-S11",
+      "note": "295 lb-ft x 1.3558 = 400 Nm (derived). Read via summariser."
+    },
+    {
+      "vehicle": "Audi TT RS Coupe (8S, EU, 2022), 7-speed S tronic",
+      "engine": "2.5 l TFSI 5-cyl, 294 kW (400 PS)",
+      "engine_torque_Nm": 480,
+      "kerb_mass_kg": 1475,
+      "kerb_mass_basis": "Audi 'unladen weight without driver' (1550 kg with driver)",
+      "tyres_front_rear": "245/35 R19 (basic, 9J)",
+      "final_drive_ratio": "not printed",
+      "transmission": "7-speed S tronic (DQ500 per brief; not printed)",
+      "drive_layout": "transverse engine, quattro AWD",
+      "years": "eTD status 11/2022; model line sold until 2023 (Audi page title)",
+      "source": "B6-S09,B6-S12",
+      "note": "US curb weight 3,296 lb (1495 kg) with 255/30 tyres on 20-in wheels (S12, summariser)."
+    },
+    {
+      "vehicle": "Audi RS 3 Sportback (8Y, 2024), 7-speed S tronic",
+      "engine": "2.5 l TFSI 5-cyl, 294 kW (400 PS)",
+      "engine_torque_Nm": 500,
+      "kerb_mass_kg": 1570,
+      "kerb_mass_basis": "Audi 'unladen weight without driver' (1645 kg with driver)",
+      "tyres_front_rear": "265/30 ZR19 front, 245/35 ZR19 rear (basic)",
+      "final_drive_ratio": 4.059,
+      "transmission": "7-speed S tronic, hydraulically operated wet dual clutch (code not printed)",
+      "drive_layout": "transverse, quattro AWD",
+      "years": "2021-",
+      "source": "B6-S08",
+      "note": "Audi sheet prints one final-drive value (4.059)."
+    },
+    {
+      "vehicle": "Volkswagen Arteon R (2020), 7-speed DSG named DQ500 by VW",
+      "engine": "2.0 l TSI, 235 kW (320 PS)",
+      "engine_torque_Nm": 420,
+      "kerb_mass_kg": null,
+      "kerb_mass_basis": "not retrieved",
+      "tyres_front_rear": null,
+      "final_drive_ratio": null,
+      "transmission": "7-speed DSG, 'DQ500' (VW newsroom)",
+      "drive_layout": "transverse, 4MOTION AWD",
+      "years": "2020",
+      "source": "B6-S13",
+      "note": "Only application where a maker document names the DQ code."
+    }
+  ],
+  "sources_file": "sources.csv",
+  "status": "PARTIAL - few primary technical documents retrieved; see pack_report.md"
+}

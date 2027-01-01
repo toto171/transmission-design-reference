@@ -1,0 +1,607 @@
+% Chapter 11 -- The torque converter as a turbomachine
+% Rebuilt from Revision A Part II chapter 4, with the June torque-converter study guide merged.
+% Evidence: partIV brief ch11 (2026-11-02); recomputations in tools/recompute_partIV.py (rows IV-11.*),
+% agent script in tools/partIV_checks/ch11_recompute.py.
+\chapter{The torque converter}
+\label{ch:converter}
+
+Every step-ratio transmission needs a launch element: something that connects an engine making no torque at zero
+speed to a vehicle standing still, and holds that condition for as long as the driver wants. A dry clutch does it
+by wearing (Chapter~\ref{ch:clutch}). A wet clutch does it by heating oil, which is Part~V's subject. The torque
+converter gives up the mechanical connection altogether and passes power through the momentum of a circulating
+fluid. In doing so it also multiplies torque, damps torsional vibration and cannot stall the engine.
+
+This chapter explains how the converter does that, how it is characterised, how sheet \sheet{S13} matches it to an
+engine, and what limits it: cavitation at low speed ratio and heat at stall. Lock-up, the damper and shudder follow in
+Chapter~\ref{ch:lockup}.
+
+\emph{Notation in this chapter.} The three elements are the impeller (pump), turbine and stator; their torques are
+$T_{\mathrm{imp}}$, $T_{\mathrm{tur}}$, $T_{\mathrm{sta}}$ and their speeds $n_{\mathrm{imp}}$, $n_{\mathrm{tur}}$ (rpm)
+or $\omega_{\mathrm{imp}}$, $\omega_{\mathrm{tur}}$ (rad/s). \sheet{S13} writes $T_p$ and $n_p$ for the pump; NOTATION
+keeps $T_p$ for pinion torque and $n_p$ for the number of planets, so this chapter does not. SR is the speed ratio, TR
+the torque ratio, $\eta$ the efficiency, $K$ the capacity factor in rpm/$\sqrt{\mathrm{N\,m}}$, CF the capacity
+factor in N\,m/(rad/s)$^2$ and $\lambda$ \sheet{S13}'s dimensionless torque coefficient (not the film parameter of
+Chapter~\ref{ch:friction}). Blade angles are $\alpha_{bl}$, the cavitation number is $\sigma_{\mathrm{cav}}$ and a
+capacity constant is $C_{\mathrm{cap}}$, so that $\alpha$, $\sigma$ and $C$ keep their gear and bearing meanings.
+
+\section{Why a fluid coupling}
+\label{sec:whycoupling}
+
+A fluid coupling has two bladed wheels facing each other in a torus of oil. The driven wheel throws oil outward;
+the oil crosses to the other wheel, gives up its angular momentum, and returns inward. Nothing touches. Slip costs
+energy but no material, which is the property a launch element needs: the car can stand at a traffic light in gear,
+at 100\,\% slip, until the fuel runs out.
+
+Two more properties come with it. The first is torsional isolation: ``the main advantage of a torque converter is its
+damping characteristic, which enables engine torque pulsations to be attenuated before being transmitted to the
+driveline'' \src{Watechagit 2004}{p.38}. The damping is the slope of the converter's own steady map: the partial
+derivatives of pump and turbine torque with respect to the two speeds form the damping matrix of the driveline
+model. At one operating point of an analytical study (pump torque about 30\,N\,m, turbine torque 55.85\,N\,m, pump
+speed 104.3\,rad/s, so a speed ratio of 0.54 and a torque ratio of 1.86 \rc{IV-11.01}), a 5\,Hz driveline oscillation
+was ``eliminated after 2 to 3 time periods'' by the converter alone \src{Sayin and Schoeftner 2017}{pp.5--6}. The
+paper states no damping ratio, and the one implied depends on what residual counts as eliminated (0.16 to 0.37 for
+5\,\% to 1\,\% left after 2 to 3 periods, \rc{IV-11.03}); the point is qualitative. The shuffle mode that
+Chapter~\ref{ch:hardware} treated as a control problem is, with a converter in the path, largely absorbed.
+
+The second property is torque multiplication, which a two-element coupling cannot provide. It needs a third element.
+
+\section{The stator and the one-way clutch}
+\label{sec:stator}
+
+Torque balance on the three elements, with the case as the reference, is
+\begin{equation}
+-T_{\mathrm{imp}} + T_{\mathrm{tur}} - T_{\mathrm{sta}} = 0 \quad\Longrightarrow\quad T_{\mathrm{tur}} = T_{\mathrm{imp}} + T_{\mathrm{sta}}
+\label{eq:tcbalance}
+\end{equation}
+\src{Li and Sunden 2016}{eqs.~2.3--2.4, p.16}. Turbine torque exceeds pump torque by exactly the reaction the stator
+carries to the case. Without a stator there is no external reaction, and the torque ratio is one at every speed
+ratio.
+
+\begin{keyidea}{Multiplication comes from the stator, not from the fluid}
+A fluid coupling multiplies nothing. A converter multiplies because its stator is held against the case, and it
+multiplies by the share of the circulating angular momentum that the stator removes. Equation \eqref{eq:tcbalance} is
+the whole argument.
+\end{keyidea}
+
+The mechanism is angular-momentum bookkeeping. At low speed ratio the oil leaving the turbine swirls backwards
+relative to the pump, because the turbine has taken so much angular momentum out of it. Fed straight back into the
+pump, that oil would first have to be stopped and then re-accelerated. The stator sits between turbine exit and pump
+inlet, at the inner radius of the torus, and turns the flow so that it enters the pump already swirling with the
+pump's rotation. The pump starts from a higher inlet angular momentum, the difference is reacted through the stator
+into the case, and it reappears at the turbine as multiplication. The stator passage is shaped for this: ``guide vanes
+(torque converter stator) are designed in converged--diverged sectional shape in order to increase the pressure at the
+pump entrance'' \src{Khafagy 2015}{p.2}.
+
+As speed ratio rises, the turbine-exit swirl weakens and eventually reverses. ``At a certain point, typically around
+SR = 0.85, the flow will start to impact the back-side of the stator blades'', the stator torque changes sign, and
+the one-way clutch lets the stator turn with the other elements \src{Li and Sunden 2016}{p.18}. With the stator
+free, $T_{\mathrm{sta}} = 0$ and \eqref{eq:tcbalance} gives $T_{\mathrm{tur}} = T_{\mathrm{imp}}$: the converter has
+become a coupling. Without the one-way clutch the output torque would be lower than the input above that point
+\src{Li and Sunden 2016}{p.18}. The one-way clutch is what lets the same machine multiply torque when the car is slow
+and couple when it is fast.
+
+\section{Inside the torus}
+\label{sec:torus}
+
+The three blade rows sit in a closed toroidal circuit. Oil leaves the pump at large radius, crosses to the turbine,
+is turned inward through the turbine, passes the stator near the core radius and re-enters the pump. Nothing enters
+or leaves except the charge flow. Blade counts in the library are mutually prime or nearly so, like gear tooth counts,
+so that blades do not all pass each other at once: 20/23/22 (pump/turbine/stator) on a 335\,mm unit
+\src{Khafagy 2015}{Table~1, p.2}, 29/24/22 on a 375\,mm unit \src{Ran 2022a}{p.4}, 41/37/35 on a 241\,mm
+flow-visualisation model of a production design \src{Kunisaki 2020}{p.2}, and 31/29 pump/turbine with 1.0\,mm blades
+on a 250\,mm unit \src{Wu 2018}{p.3}.
+
+\emph{Velocity triangles.} At any station the absolute oil velocity splits into a meridional component $c_m$ along
+the toroidal streamline and a tangential component $c_u$. With the blade angle $\alpha_{bl}$ measured from the
+meridional direction, the circulating flow $Q$ and the through-flow area $A$,
+\begin{equation}
+c_u = \omega R + \frac{Q}{A}\tan\alpha_{bl}, \qquad c_m = \frac{Q}{A},
+\label{eq:cu}
+\end{equation}
+so the swirl a row delivers is its blade speed plus what the blade angle adds to the through-flow. \emph{Euler's
+equation} gives the torque on a row as the rate of change of angular momentum through it,
+\begin{equation}
+T = \rho Q\,(R_2 c_{u2} - R_1 c_{u1}),
+\label{eq:euler}
+\end{equation}
+and the standard one-dimensional converter model, Hrovat and Tobler's, is \eqref{eq:euler} applied along a mean
+streamline with the inertia of the oil column added \src{Li and Sunden 2016}{eqs.~2.12--2.18, pp.22--23}. The
+blade and torus geometry collapses into three shape integrals, one per row, plus the exit angles. That is why the
+model is useful, and also the limit of what it can say. Its stated assumptions are a single mean streamline, constant
+flow area, no gap between rows, no blade thickness and no thermal effects \src{Li and Sunden 2016}{p.22}; the
+original paper is not in the library.
+
+\emph{Losses} come in two groups: shock (incidence) loss at each leading edge, and friction along the passages
+\src{Li and Sunden 2016}{eqs.~2.19--2.22, pp.23--24}. The shock velocity is the tangential mismatch between what the
+upstream row delivers and what the downstream blade accepts. For the turbine,
+\begin{equation}
+V_{sh,t} = R_{\mathrm{imp}}(\omega_{\mathrm{imp}} - \omega_{\mathrm{tur}}) + \frac{Q}{A}\bigl(\tan\alpha_{bl,\mathrm{imp}} - \tan\alpha_{bl,\mathrm{tur}}\bigr),
+\label{eq:shock}
+\end{equation}
+which is zero at one speed ratio only. That is the structural reason a converter has a single efficiency peak: the
+blade angles can match the flow at one operating point and nowhere else.
+
+\section{Characterising a converter}
+\label{sec:tcchar}
+
+Three definitions are common to every source:
+\begin{equation}
+\mathrm{SR} = \frac{n_{\mathrm{tur}}}{n_{\mathrm{imp}}}, \qquad \mathrm{TR} = \frac{T_{\mathrm{tur}}}{T_{\mathrm{imp}}},
+\qquad \eta = \mathrm{SR}\cdot\mathrm{TR}.
+\label{eq:tceta}
+\end{equation}
+The last is exact: it is output power over input power written in the converter's variables.
+
+The fourth quantity, capacity, is how much torque the converter absorbs at a given pump speed, and it comes in three
+conventions. Sheet \sheet{S13} stores the dimensionless one and converts:
+\begin{equation}
+T_{\mathrm{imp}} = \lambda(\mathrm{SR})\, \rho\, \omega_{\mathrm{imp}}^2 D^5, \qquad
+K(\mathrm{SR}) = \frac{n_{\mathrm{imp}}}{\sqrt{T_{\mathrm{imp}}}} = \frac{1}{\sqrt{\lambda \rho\, (2\pi/60)^2 D^5}}
+\sheq{S13.1}
+\label{eq:s131}
+\end{equation}
+with $D$ the torus outer diameter in metres and $K$ in rpm/$\sqrt{\mathrm{N\,m}}$. The $K$-factor is ``a
+semi-dimensionless parameter commonly used in industry to compare torque converters with the same diameter and fluid
+properties'' \src{Stuhldreher 2020}{p.5}; a higher $K$ is a looser converter with a higher stall speed. The capacity
+factor of the lookup-table models, $\mathrm{CF} = T_{\mathrm{imp}}/\omega_{\mathrm{imp}}^2 = \lambda\rho D^5$, links to
+$K$ by $K = (30/\pi)/\sqrt{\mathrm{CF}}$. A Chinese-literature ``capacity constant'' $C_{\mathrm{cap}}$, in
+kg\,m$^{-3}$\,rad$^{-2}$, is $\lambda\rho$ \src{Liu 2022}{p.11}. US sources give $K$ in rpm/$\sqrt{\mathrm{lb\,ft}}$,
+which differs by $\sqrt{1.3558}$ (\sheet{S13} specification, \S9).
+
+\begin{workedexample}{two converters, two conventions, one comparison (\sheet{S13})}
+\textbf{Given.} The Chalmers example converter has a stall capacity factor of $3.272 \times 10^{-3}$\,N\,m/(rad/s)$^2$
+\src{Li and Sunden 2016}{Table~2.1, p.21}. The US EPA's stall tests on a Toyota UB80E eight-speed measured 2639\,rpm at
+203.3\,N\,m and 2622\,rpm at 201.0\,N\,m, in sixth gear with the output held and the oil near 90\,\textdegree C
+\src{Stuhldreher 2020}{Table~4, p.5}.
+
+\textbf{$K$ from the capacity factor.} $K = 9.5493/\sqrt{3.272 \times 10^{-3}} = 166.9\,\rc{IV-11.04}$\,rpm/$\sqrt{\mathrm{N\,m}}$.
+
+\textbf{$K$ from the stall tests.} $2639/\sqrt{203.3} = 185.1\,\rc{IV-11.05}$ and $2622/\sqrt{201.0} = 184.9\,\rc{IV-11.06}$.
+
+\textbf{Reading.} The two tests repeat to 0.1\,\%, and the UB80E converter is the looser one: its capacity factor is
+$(9.5493/185.1)^2 = 2.66 \times 10^{-3}\,\rc{IV-11.07}$, 19\,\%\,\rc{IV-11.08} less capacity than the Chalmers unit, so for
+the same engine torque its stall speed is 11\,\%\,\rc{IV-11.09} higher. A looser converter launches more softly and
+multiplies torque over a wider road-speed range, and pays for it in slip. A transmission that locks up early
+(Chapter~\ref{ch:lockup}) can afford that slip.
+\end{workedexample}
+
+\begin{conflict}{a capacity factor in impossible units}
+The Chalmers thesis labels its capacity-factor column ``N\,m$\times 10^{-3}$ per rpm$^2$'' and writes the pump speed in
+rpm in its lookup equation \src{Li and Sunden 2016}{eq.~2.8, Table~2.1, p.21}. Read literally, a 2639\,rpm stall would
+put $3.272 \times 10^{-3} \times 2639^2 = 22\,800$\,N\,m \rc{IV-11.10} on the pump of a passenger-car converter. Read
+per (rad/s)$^2$, the same column gives 143.5\,N\,m at 2000\,rpm \rc{IV-11.12-Tp0} and a $K$ of the same order as the EPA
+measurements. \sheet{S13} and this book use rad/s. A second fitted model, Kotwicki's, whose author states SI units,
+has coefficients of the same order: its stall-branch coefficient $7.1315 \times 10^{-3}$ is within 2\,\% of the Chalmers
+$\mathrm{TR}\cdot\mathrm{CF} = 2.14 \times 3.272 \times 10^{-3}$ \src{Watechagit 2004}{eqs.~3.1--3.3, p.57}, \rc{IV-11.60},
+though the two converters are different. Dimension-check every capacity column before using it.
+\end{conflict}
+
+\section{The characteristic curve}
+\label{sec:tccurve}
+
+Everything a converter does at steady state is in two curves against speed ratio: torque ratio and capacity.
+Table~\ref{tab:tcchar} is the Chalmers thesis's example lookup table; the thesis calls it an example of a steady-state
+table and does not name the converter \src{Li and Sunden 2016}{Table~2.1, p.21}. Figure~\ref{fig:tcchar} plots it.
+
+\begin{table}[htbp]
+\centering
+\caption{An example converter characteristic \src{Li and Sunden 2016}{Table~2.1, p.21}. $\eta$, pump torque at
+2000\,rpm and $K$ are computed from TR and CF (\sheq{S13.1}).}
+\label{tab:tcchar}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+SR & TR & CF ($10^{-3}$\,N\,m\,s$^2$) & $\eta$ (\%) & $T_{\mathrm{imp}}$ at 2000\,rpm (N\,m) & $K$ (rpm/$\sqrt{\mathrm{N\,m}}$)\\
+\midrule
+0.00 & 2.14 & 3.272 & 0.0 & 143.5 & 166.9\\
+0.20 & 1.84 & 3.228 & 36.8 & 141.6 & 168.1\\
+0.40 & 1.56 & 3.112 & 62.4 & 136.5 & 171.2\\
+0.60 & 1.30 & 2.887 & 78.0 & 126.6 & 177.7\\
+0.80 & 1.06 & 2.481 & 84.8 & 108.8 & 191.7\\
+0.85 & 1.00 & 2.370 & 85.0 & 104.0 & 196.2\\
+0.90 & 1.00 & 1.842 & 90.0 & 80.8 & 222.5\\
+0.95 & 1.00 & 1.237 & 95.0 & 54.3 & 271.5\\
+1.00 & 1.00 & 0.187 & 100.0 & 8.2 & 698.3\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Computed columns: the \sheet{S13} forms, rows IV-11.11-eta0 to IV-11.11-eta8, IV-11.12-Tp0 to
+IV-11.12-Tp8 and IV-11.69-0 to IV-11.69-8.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-II_fig4-1_p009.pdf}{0.85}
+\caption{Torque ratio, efficiency and capacity factor of Table~\ref{tab:tcchar} against speed ratio (Revision~A
+Figure~4.1). TR falls almost linearly to the coupling point at SR 0.85 and then stays at one; capacity falls by
+\rc{IV-11.13}~92\,\% over the last 0.15 of speed ratio. To be regenerated by \sheet{S13} with $K(\mathrm{SR})$ added.}
+\label{fig:tcchar}
+\end{figure}
+
+Three things can be read from it. First, torque ratio falls nearly linearly from 2.14 at stall to one at the coupling
+point. A car accelerating from rest sweeps along that line, so the converter gives its largest multiplication when
+the car needs it and gives it up as speed builds, with no control system involved. Second, the torque ratio stays at
+one from SR 0.85: the stator is freewheeling. Third, capacity collapses near the coupling point. The circulating flow is
+driven by the head difference between pump and turbine, and as their speeds converge it vanishes. In $K$ terms the
+converter loosens by 17.5\,\%\,\rc{IV-11.69-5} between stall and the coupling point and by 63\,\%\,\rc{IV-11.69-7}
+by SR 0.95.
+
+\begin{keyidea}{Efficient only where it carries nothing}
+The last row of Table~\ref{tab:tcchar} shows 100\,\% efficiency at SR 1 and almost no capacity: at 2000\,rpm the
+converter carries 104\,N\,m at SR 0.85 and 8\,N\,m at SR 1. Under any real load the operating point is pulled back
+down the curve, and the slip that comes with it is lost. That is the case for the lock-up clutch.
+\end{keyidea}
+
+\emph{Stall torque ratio} is the one number on most specification sheets. ``A modern torque converter for passenger
+car applications typically has a stall torque ratio of about 2'', most manufacturers choosing 1.8 to 2.2; ``the
+higher the stall torque ratio is, the more efficient the converter will typically be at low speed ratios. However,
+this also leads to lower peak efficiency and lower efficiency at high speed ratios'' \src{Li and Sunden 2016}{p.18}.
+The EXEDY flow-visualisation model has 1.7 with a coupling point at SR 0.75 \src{Kunisaki 2020}{p.2}. The reason for
+the trade is \eqref{eq:shock}: a high stall torque ratio needs stator angles matched to the low-speed-ratio flow, and
+those are badly mismatched at high speed ratio. The designer chooses where to put the one point of zero incidence.
+A brochure stall torque ratio is at SR 0; at a real drive-away, at SR 0.1 to 0.3, the multiplication is lower
+(\sheet{S13} specification, \S9).
+
+\section{Matching the converter to the engine}
+\label{sec:tcmatch}
+
+Revision~A stopped at the characteristic. The design step is to place it on an engine. At stall the turbine is held,
+SR is zero, and the pump absorbs $T_{\mathrm{imp}} = (n/K_{\mathrm{stall}})^2$, a parabola in the engine's torque--speed
+plane. The stall point is where the parabola meets the full-load curve, and the gear set receives the turbine torque
+there:
+\begin{equation}
+T_e(n_{\mathrm{stall}}) = \left(\frac{n_{\mathrm{stall}}}{K_{\mathrm{stall}}}\right)^2, \qquad
+T_{\mathrm{tur,stall}} = \mathrm{TR}_{\mathrm{stall}}\, T_e(n_{\mathrm{stall}})
+\sheq{S13.2}
+\label{eq:s132}
+\end{equation}
+For a new converter the sheet inverts the law for the diameter that gives a target stall $K$,
+\begin{equation}
+D_{\mathrm{req}} = \left[\frac{1}{\lambda_{\mathrm{stall}}\, \rho\, (2\pi/60)^2 K_{\mathrm{stall,req}}^2}\right]^{1/5}
+\sheq{S13.3}
+\label{eq:s133}
+\end{equation}
+The turbine torque at stall, not the engine's peak, is the input torque for rating the gear set at launch (\sheet{S01}
+step~10 and \sheet{S13} step~2), and the driveline must carry it times $i_1 i_{\mathrm{fd}}$ in a stall-in-gear test.
+With the car stopped in Drive at idle, the converter also loads the engine with $(n_{\mathrm{idle}}/K_{\mathrm{stall}})^2$
+and pushes the car with the creep torque (\sheet{S13} step~7).
+
+\begin{workedexample}{a converter sized from a stall point (\sheet{S13})}
+\textbf{Given.} A model of an Audi A4 quattro powertrain fits the stall point of its converter, 317\,N\,m at 2600\,rpm
+with a 276.2\,mm torus, to a torque coefficient $\lambda = 3.1 \times 10^{-3}$ with $\rho = 860$\,kg/m$^3$
+\src{Diachuk and Easa 2022}{eq.~14, p.8}.
+
+\textbf{Stall $K$.} $K_{\mathrm{stall}} = 2600/\sqrt{317} = 146.0\,\rc{IV-11.100}$\,rpm/$\sqrt{\mathrm{N\,m}}$.
+
+\textbf{Diameter by \sheq{S13.3}.} With $\lambda_{\mathrm{stall}} = 3.1 \times 10^{-3}$ the sheet returns
+$D_{\mathrm{req}} = 0.276\unit{m}\,\rc{IV-11.80}$, the torus the paper started from. To make this converter as loose as
+the UB80E's ($K = 185.1$) with the same blade design, the diameter would fall to 0.251\unit{m}\,\rc{IV-11.81}.
+
+\textbf{Sensitivity.} At constant $\lambda$, $K \propto D^{-5/2}$: a 10\,\% larger torus multiplies $K$ by
+0.788\,\rc{IV-11.82} and capacity by 1.61\,\rc{IV-11.82b}. If the engine's torque were flat, stall speed would follow $K$.
+
+\textbf{Idle load.} At a 700\,rpm idle (the idle speed of \sheet{S11}'s placement example) the A4 converter absorbs
+23.0\,N\,m\,\rc{IV-11.83-146}, 1.7\,kW\,\rc{IV-11.84-146}, and the looser UB80E converter 14.3\,N\,m\,\rc{IV-11.83-185}, 1.0\,kW\,\rc{IV-11.84-185}.
+That load is idle fuel and idle heat, and \sheet{S19} and \sheet{S15} carry it.
+
+\textbf{Reading.} Two levers set the stall point: the diameter, through the fifth power, and the blade design, through
+$\lambda$. The diameter moves capacity in large steps and is usually fixed by the bellhousing, so the fine trim is done
+with the blades and the torus shape (\S\ref{sec:tclevers}).
+\end{workedexample}
+
+\emph{The specification's stall coefficient (corrected 2026-11-02).} When this chapter was drafted, \sheet{S13} gave
+the stall torque coefficient as 2.0 to $4 \times 10^{-5}$ per (rad/s)$^2$ and called a high-$K$ converter ``tighter''.
+With $\omega$ in rad/s, as \sheq{S13.1} writes it, $3 \times 10^{-5}$ on a 250\,mm torus gives $K = 1900$\,rpm/$\sqrt{\mathrm{N\,m}}$
+\rc{IV-11.85}, ten times the typical 100 to 200, and \sheq{S13.3} would size a 0.63\,m torus for the UB80E's $K$
+\rc{IV-11.86}. The held data give $\lambda_{\mathrm{stall}} \approx 3.1 \times 10^{-3}$ (worked example above),
+$4.0 \times 10^{-3}$ for the Chalmers $K$ on a 250\,mm torus, and $5.3 \times 10^{-3}$ for the 400\,mm converter of
+\src{Liu 2022}{Table~8, p.11} (rows IV-11.61 to IV-11.66); the old default was $3.1 \times 10^{-3}\,(\pi/30)^2 =
+3.4 \times 10^{-5}$, a coefficient per rpm$^2$. \sheet{S13} v0.2 corrected both points (ERRATA, 2026-11-02): higher $K$
+is looser. The arithmetic above stays as the record of why.
+
+\emph{Which stall coefficient the sheet holds (ruled 2026-11-02, round 6).} The held values are of two kinds, and an
+interim version of \sheet{S13} read them as one. The Chalmers capacity factor is the dimensional whole-converter
+coefficient $K_T = T_{\mathrm{pump}}/\omega_p^2$, $3.27 \times 10^{-3}$\,N\,m\,s$^2$; the A4 figure of the worked example is
+the dimensionless $\lambda = 3.1 \times 10^{-3}$, printed with its own $\rho$ and $D$ \src{Diachuk and Easa 2022}{eq.~14, p.8},
+which is a $K_T$ of \rc{IV-11.96} $4.3 \times 10^{-3}$\,N\,m\,s$^2$. Read as $K_T$, the A4's $3.1 \times 10^{-3}$ would give
+$\lambda_{\mathrm{stall}} = 2.2 \times 10^{-3}$ \rc{IV-11.98} and a stall $K$ of 171 against the measured 146
+\rc{IV-11.99}. \sheet{S13} now holds $K_T$: \calib{S13}{CAL_S13_KT_stall}, $4.0 \times 10^{-3}$\,N\,m\,s$^2$ in a band of
+3.3 to $4.3 \times 10^{-3}$, with $\lambda_{\mathrm{stall}} = K_T/(\rho D^5)$ listed beside each case with that case's $\rho$
+and $D$. The two kinds agree in number only near a \rc{IV-11.95} 261\,mm torus at 830\,kg/m$^3$. The band gives
+$K_{\mathrm{stall}} = 9.549/\sqrt{K_T}$ of 146\,\rc{IV-11.100} to 166\,\rc{IV-11.101}\,rpm/$\sqrt{\mathrm{N\,m}}$, 151\,\rc{IV-11.102} at the
+default, which brackets both held car converters. Liu's 400\,mm unit, $K_T$ \rc{IV-11.97} 0.045\,N\,m\,s$^2$, is a
+heavy-vehicle converter and is not in the car band.
+
+\section{Design levers}
+\label{sec:tclevers}
+
+\emph{Diameter.} Capacity goes with $D^5$, so a 10\,\% larger torus has 61\,\%\,\rc{IV-11.16} more capacity. Car units in
+the library run from 241 to 276\,mm (\src{Kunisaki 2020}{p.2}; \src{Wu 2018}{p.3}; \src{Diachuk and Easa 2022}{p.8});
+\sheet{S13} lists 220 to 280\,mm as typical for cars. The 335 to 400\,mm units elsewhere in this chapter are truck,
+construction-machine and tracked-vehicle converters.
+
+\emph{Torus flatness.} Squashing the torus axially frees length for more gears and a larger lock-up clutch. On a 250\,mm
+unit, reducing the torus width from 51.0 to 39.53\,mm (22.5\,\% \rc{IV-11.18}) cost 0.4\,\% of stall torque ratio and
+1.7\,\% of peak efficiency once the blades were redesigned for the new shape \src{Wu 2018}{pp.3--8}.
+
+\begin{conflict}{do flat converters lose efficiency, and by which measure of flatness?}
+One statement has flat-torus efficiency ``typically lower''; the design study above measures 1.7\,\% for a 22.5\,\%
+narrower torus. The difference is whether the blades were re-optimised: the study redesigned them. The second problem
+is the word itself. The study's flatness $e$ (1.0 to 0.7) is a ratio of the torus ellipse's axes; the ``about 0.2''
+below which ``overall performance deteriorates'' is another author's measure quoted by it \src{Wu 2018}{p.2}; and the
+0.55 of the EXEDY model \src{Kunisaki 2020}{p.2} is a third. Revision~A compared the three as one number. Ask any
+flatness penalty two questions: which ratio, and were the blades redone.
+\end{conflict}
+
+\emph{Blade angles.} An L25 design of experiments on six blade angles of the 250\,mm unit ranks their influence
+\src{Wu 2018}{Table~4, p.7}. On stall torque ratio the turbine exit angle comes first (25\,\%), then stator exit (22\,\%),
+turbine inlet (17\,\%), stator inlet (16\,\%), impeller exit (13\,\%) and impeller inlet (7\,\%); on peak efficiency the
+turbine exit angle comes first again (21\,\%), with stator exit, turbine inlet and impeller exit close behind. The
+turbine exit angle dominates both because turbine-exit swirl is what the stator has to work with
+(\S\ref{sec:stator}). The best case of the study reached a stall torque ratio of 1.8426 at 83.24\,\% peak efficiency
+\src{Wu 2018}{p.8}. The direction of each angle's effect comes from the one-factor sensitivity runs of the same paper
+\src{Wu 2018}{p.5}, not from the averages of its table.
+
+\emph{Stator shape.} A thin stator blade in place of a thick round-nosed one raised the torque ratio at SR 0 by about
+15\,\% and the peak efficiency from about 75 to 80\,\%, with little change in the coupling point
+\src{Khafagy 2015}{p.4}. The absolute efficiencies come from a coarse standard $k$--$\varepsilon$ model; read them as a
+trend. The thin blade also lowers the suction-surface pressure, which is where cavitation starts.
+
+\emph{Stator diffusion angle.} On a high-power converter, reducing the stator's diffusion angle from 34.66 to
+21.16\textdegree{} raised the nominal torque from 735.6 to 946.8\,N\,m (\rc{IV-11.37} 28.7\,\%), cost at most 2.31\,\% of
+torque ratio and 0.9 points of peak efficiency, and narrowed the cavitating range of speed ratio from 0--0.5 to 0--0.15;
+the redesigned stator was 3D-printed and run on a rig \src{Wang 2024}{pp.3, 13, 16--19}. It is one stator on one
+converter, but it is a geometric change with no cost in mass or parts, and \S\ref{sec:cavitation} explains why it works.
+
+\section{Cavitation}
+\label{sec:cavitation}
+
+Where the static pressure in the oil falls below its vapour pressure the oil boils. The vapour is swept into higher
+pressure and collapses. Three things follow: the effective density in the passage falls, so the row turns less
+momentum and torque falls; the collapse radiates noise; and it erodes the stator's leading edges.
+
+\emph{Where and when.} In a converter, cavitation is a stator suction-surface event at low speed ratio, where the
+incidence on the stator is largest. One study maps it as turbine and stator cavitating at SR up to 0.1, the stator
+alone from 0.1 to 0.3, and negligible above \src{Ran 2021}{p.22}. Low speed ratio is where the converter is asked to
+multiply, so the loss arrives when the torque is wanted most. A rotating-speed sweep on a 315\,mm unit in CFD gives
+onset criteria for that unit: no significant cavitation below a pump speed of 1500\,rpm, a critical pump--turbine speed
+difference of about 1400\,rpm, and onset when the passage-average velocity exceeds 17\,m/s and the passage-average
+pressure falls below 0.453\,MPa \src{Guo 2022}{pp.1, 13, 16}. The speed difference is the useful one: on that unit
+4000\,rpm pump and 2800\,rpm turbine is safe, 2000 and 400\,rpm is not \rc{IV-11.22}. On that unit, slip and not speed drives it. The
+numbers belong to one converter and one oil; they are not general limits.
+
+\emph{The cavitation number} measures the pressure margin against the dynamic head,
+\begin{equation}
+\sigma_{\mathrm{cav}} = \frac{p_{\mathrm{ref}} - p_v}{\tfrac12 \rho_l v_{\mathrm{ref}}^2}, \qquad v_{\mathrm{ref}} = \frac{\dot m}{A \rho_l}
+\label{eq:sigmacav}
+\end{equation}
+with $p_{\mathrm{ref}}$ the charge pressure, $p_v$ the oil's vapour pressure and $\dot m$ the circulating mass flow
+\src{Liu 2022}{eqs.~7--8, p.11}. The velocity enters squared: a 20\,\% lower circuit velocity buys a factor of 1.56
+\rc{IV-11.21}.
+
+\emph{What it costs.} At stall with the pump at 3000\,rpm, a fully cavitating converter lost 20.3\,\% of its turbine
+torque and 18.1\,\% of its capacity \src{Guo 2022}{pp.9, 14}. The torque ratio therefore fell only
+$(1 - 0.203)/(1 - 0.181) = 0.973$ \rc{IV-11.24}: the converter does not stop multiplying, it stops being big. By the
+fifth-power law a 280\,mm converter in that state has the capacity of a clean 269\,mm one \rc{IV-11.26}, and a
+calibration built on the clean map commands the wrong line pressure and shift points.
+
+\begin{conflict}{an efficiency loss quoted where efficiency is zero}
+The same study reports a 5.8\,\% efficiency penalty ``at stall'' \src{Guo 2022}{p.9}. By \eqref{eq:tceta} the efficiency at
+SR 0 is zero, so the figure must be the change in peak efficiency or the change somewhere in the cavitating band. The
+paper does not say which. Before quoting a delta from a converter paper, find the speed ratio it was taken at; ``at
+stall'' is used for both SR 0 and the low-speed-ratio region.
+\end{conflict}
+
+\emph{Charge pressure} is the countermeasure already in the hydraulic system: it is the numerator of
+\eqref{eq:sigmacav}. A 400\,mm converter at 2000\,rpm, stall and 90\,\textdegree C, charged at the stator and drained at
+the pump, gave Table~\ref{tab:charge} \src{Liu 2022}{Tables~8--9, pp.11--12}.
+
+\begin{table}[htbp]
+\centering
+\caption{Charge pressure at stall on a 400\,mm converter \src{Liu 2022}{Tables~8--9, pp.11--12}. $C_{\mathrm{cap}}$ and
+TR are test values; $\sigma_{\mathrm{cav}}$ and the mass flow are from the paper's CFD; $v_{\mathrm{ref}}$ is the mass flow
+over $A\rho_l$ with $A = 2.7 \times 10^{-2}$\,m$^2$ and $\rho_l = 830$\,kg/m$^3$ (\rc{IV-11.30}).}
+\label{tab:charge}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Charge pressure (MPa) & $C_{\mathrm{cap}}$ (kg\,m$^{-3}$\,rad$^{-2}$) & TR & $\sigma_{\mathrm{cav}}$ & $\dot m$ (kg/s) & $v_{\mathrm{ref}}$ (m/s)\\
+\midrule
+0.3 & 4.43 & 2.19 & 3.343 & 330.8 & 14.8\\
+0.6 & 4.58 & 2.17 & 4.909 & 386.1 & 17.2\\
+0.9 & 4.97 & 2.18 & 6.614 & 407.4 & 18.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raising the charge pressure from 0.3 to 0.9\,MPa bought 12.2\,\% capacity \rc{IV-11.27} with the torque ratio
+unchanged, the effect a 2.3\,\% larger diameter would give \rc{IV-11.28}. The circulating mass flow rose 23\,\%
+\rc{IV-11.32}: suppressing the vapour restores the liquid flow around the torus, and the flow makes the torque. The
+same CFD with the cavitation model switched off gives $C_{\mathrm{cap}}$ 6.11 at 0.3\,MPa and 6.12 at 0.9\,MPa
+\src{Liu 2022}{Tables~4--5, p.6}: without vapour in the model, charge pressure does nothing. Where the oil enters matters
+too: at 0.6\,MPa, charging pump-to-turbine gave a capacity constant of 4.10 against 5.07 turbine-to-stator and 4.93
+stator-to-pump in CFD, a 19\,\% penalty for the wrong port \src{Liu 2022}{Table~5, p.6}, \rc{IV-11.34}.
+
+\begin{conflict}{does charge pressure affect performance?}
+A study of axial forces states that charge pressure has no effect on converter performance \src{Liu 2023}{p.12}; the
+study above measures 12.2\,\%. The first models non-cavitating flow, in which the absolute pressure cancels from the
+momentum equation and only differences drive the flow. The second resolves vapour, whose formation depends on absolute
+pressure through $p_v$. Both are right. A converter model without a phase change cannot see charge-pressure effects, and
+a rig test that changes charge pressure and sees nothing has shown that the converter was not cavitating.
+\end{conflict}
+
+\begin{caution}{Charge pressure is paid for at the thrust bearings}
+The pressure in the torus acts on the projected areas of the pump and turbine shells, which are not symmetric, so the
+net axial force is large and one-sided: 10\,000 to 15\,000\,N on the pump of a tracked-vehicle converter
+\src{Liu 2023}{p.8}. Its change is linear, $\Delta F = \Delta p\, S$, with effective areas of $-0.006$\,m$^2$ (pump),
+0.001\,m$^2$ (turbine) and zero (stator) \src{Liu 2023}{p.13}: about 600\,N and 100\,N per 0.1\,MPa \rc{IV-11.35-P0.1}
+for that converter. The areas belong to that converter; Revision~A applied them to the 400\,mm unit of
+Table~\ref{tab:charge}, which is a different machine. In a converter with a lock-up clutch the same pressures also act
+on the clutch piston (Chapter~\ref{ch:lockup}), a load path the study does not include.
+\end{caution}
+
+\emph{Designing it out.} Charge pressure treats the symptom; the stator diffusion angle of \S\ref{sec:tclevers} removes the
+low-pressure region. The same study gives two rig detectors that need no optical access \src{Wang 2024}{pp.16--19}.
+The first is a capacity coefficient that varies with speed: by \sheq{S13.1} it should not, and the cavitating unit gave
+978.5\,N\,m of nominal torque at 1000\,rpm against 735.6\,N\,m at 1700\,rpm, a 33\,\% spread \rc{IV-11.39}. The second is
+the charge-flow balance: inflow minus outflow went from $+1.8$ to $-0.2$\,L/min at 1000\,rpm and from $+0.9$ to
+$-2.1$\,L/min at 1700\,rpm as the unit entered cavitation, because vapour occupies volume. Where the angle cannot change,
+slotting the stator blades lets high-pressure oil refill the suction side; the best slotting plan of one study nearly
+removed cavitation for a loss of 6.81\,\% capacity and 3.23\,\% torque ratio \src{Ran 2022a}{pp.1, 16}. The two studies
+are on different converters, so the comparison is indicative.
+
+\begin{keyidea}{If the capacity constant drifts with speed, you are measuring vapour}
+Speed-invariance of $\lambda$ is the assumption behind every capacity number in \S\ref{sec:tcchar}. When a measured
+coefficient changes with pump speed at the same speed ratio, the converter is cavitating, and the size of the drift says
+how badly.
+\end{keyidea}
+
+\section{Heat and stall duty}
+\label{sec:tcheat}
+
+Everything the converter does not transmit becomes heat in the oil:
+\begin{equation}
+P_{\mathrm{loss}} = T_{\mathrm{imp}}\,\omega_{\mathrm{imp}} - T_{\mathrm{tur}}\,\omega_{\mathrm{tur}} = T_{\mathrm{imp}}\,\omega_{\mathrm{imp}}\,(1 - \eta)
+\label{eq:tcloss}
+\end{equation}
+(\sheet{S13} step~3, passed to \sheet{S18} and \sheet{S19}). At stall $\eta = 0$ and all of the engine's output goes
+into the oil.
+
+\begin{workedexample}{how long can a converter hold stall? (\sheet{S19})}
+\textbf{Given.} The UB80E stall point, 203.3\,N\,m at 2639\,rpm \src{Stuhldreher 2020}{Table~4, p.5}. Thermal masses: 7.47\,kg of oil (9\,L at 830\,kg/m$^3$, near the top of \sheet{S19}'s 1.5 to 9\,kg) at
+2000\,J/(kg\,K), a 10\,kg aluminium housing at 900 and 20\,kg of steel internals at 480, the low ends of \sheet{S19}'s 10 to 40 and 20 to
+60\,kg (\sheet{S19} specification, \S3).
+Start at 90\,\textdegree C; the limit is the fluid's 150\,\textdegree C peak (\calib{S19}{CAL_S19_T_oil_max}, 130 sustained).
+
+\textbf{Heat input.} $P = 203.3 \times 276.35 = 56.2\unit{kW}\,\rc{IV-11.41}$.
+
+\textbf{All nodes together.} $C = 7.47 \times 2000 + 10 \times 900 + 20 \times 480 = 33.5\unit{kJ/K}\,\rc{IV-11.87}$, so
+the bulk heats at 1.68\unit{K/s}\,\rc{IV-11.88} and reaches 150\,\textdegree C in 36\unit{s}\,\rc{IV-11.89}.
+
+\textbf{Oil alone.} The heat enters the oil and reaches the metal through conductances (\sheq{S19.1}). If the oil node took
+it all, it would heat at 3.76\unit{K/s}\,\rc{IV-11.90} and reach 150\,\textdegree C in 16\unit{s}\,\rc{IV-11.91}. The truth lies
+between, and the oil leaving the torus is hotter than the sump: at \sheet{S15}'s 5 to 10\,L/min of converter through-flow
+the whole stall power would raise the through-flow by 406\unit{K}\,\rc{IV-11.94} at 5\,L/min and 203\unit{K}\,\rc{IV-11.48} at
+10\,L/min, which cannot happen, so
+most of the heat stays in the recirculating oil of the torus.
+
+\textbf{The cooler.} By \sheq{S19.3} a cooler rejects at most $UA$ times the oil-to-coolant difference. With \sheet{S19}'s
+largest typical $UA$ of 300\,W/K, oil at 130\,\textdegree C and coolant at 100\,\textdegree C, that is
+9\unit{kW}\,\rc{IV-11.92}, a sixth of the stall loss.
+
+\textbf{Reading.} Stall duty is limited by thermal mass and measured in seconds to tens of seconds; the cooler does not
+enter. The converter's worst case is high slip at high torque (launch, holding on a grade, towing), not high speed, and a
+cooler sized at cruise is sized on the wrong case. Above 100\,\textdegree C the fluid ages twice as fast for every 10\,K
+(\calib{S19}{CAL_S19_ageing}).
+\end{workedexample}
+
+The oil properties used in converter studies differ: density 830, 835.2 and 860\,kg/m$^3$, dynamic viscosity $9 \times
+10^{-3}$, $1.46 \times 10^{-2}$ and 0.0258\,Pa\,s, and vapour pressure 110 or 700\,Pa (\src{Liu 2022}{p.4};
+\src{Guo 2021}{p.20}; \src{Ran 2022a}{}). Some of the spread is product, some is temperature not stated. For cavitation
+it matters: by \eqref{eq:sigmacav} the factor of 6.4 in $p_v$ and the 3.6\,\% in $\rho_l$ go straight into a predicted
+onset boundary. A cavitation threshold that does not name its oil and temperature does not transfer.
+
+\section{How converters are analysed}
+\label{sec:tccfd}
+
+Most numbers in this chapter after \S\ref{sec:tcchar} come from CFD, validated against a dynamometer to a greater or lesser
+degree. A reader does not need to run those models but does need to referee them.
+
+\emph{Fidelity is chosen by purpose.} A scale-resolving study ran an eleven-level grid sequence and settled on about
+19.7 million cells at 2.73\,\% pump-torque variation, at 100\,h of computing per case against 370\,h for the next level
+\src{Zhang 2023}{pp.8--9}. Design-exploration studies such as the blade-angle ranking above use one passage per row, a
+moving reference frame and standard $k$--$\varepsilon$ \src{Wu 2018}{}. A coarse model ranks blade angles against each
+other and does not predict an absolute efficiency; that is why the stator-shape efficiencies above are read as a trend.
+
+\emph{Turbulence and cavitation models.} Against rig data at stall, the hybrid SBES model erred at most 3.1\,\% on capacity,
+2.3\,\% on torque ratio and 1.3\,\% on efficiency; at one stall probe on the blade surface SST $k$--$\omega$ erred 24.43\,\%
+and SBES 13.32\,\% \src{Zhang 2023}{pp.12--14}. Accuracy rises with speed ratio, so stall, the case of most interest, is
+the hardest. The standard cavitation model's defaults are set for water. Calibrated for transmission oil, the maximum
+capacity error fell from 19.6\,\% with no cavitation model to 6.7\,\% with the uncalibrated one and below 2\,\% for SR
+below 0.4 after calibration \src{Guo 2021}{pp.5--10}. A predicted stall capacity from a model without vapour can be 20\,\%
+optimistic.
+
+\emph{Boundary condition and time.} The circuit is closed: the only pressure anchor is the charge port, typically
+0.4\,MPa at the pump--stator interface in the calibrated study \src{Guo 2021}{p.20}. In cavitating runs the vapour field
+depends on it; in non-cavitating runs it does not matter, which is the same fact behind the charge-pressure conflict.
+Cavitation shedding has its own frequency, 279\,Hz in the scale-resolving study \src{Zhang 2023}{p.21}, and a transient
+window should cover several shedding cycles.
+
+\emph{Validation.} Integral quantities go against dynamometer sweeps; blade pressures against instrumented blades; flow
+fields against particle image velocimetry. A PIV study at 200\,rpm and SR 0.1, 0.4 and 0.7, processed by dynamic mode
+decomposition, found a tip vortex at the turbine blade edge and a circulation on the turbine pressure side caused by the
+mismatch between blade inlet angle and inflow angle \src{Kunisaki 2020}{pp.2--3, 5}: \eqref{eq:shock} made visible.
+
+\emph{Optimisation.} A parametrised blade (camberline as a cubic NURBS with the inlet and outlet angles fixed, three
+design variables), thirty Latin-hypercube samples and a genetic algorithm widened the $\eta > 0.75$ region by 7.2\,\%
+\rc{IV-11.52} and raised peak efficiency from 0.823 to 0.845, 2.2 points \src{Ran 2022b}{pp.18--23}, \rc{IV-11.54}. The
+diffusion-angle fix of \S\ref{sec:tclevers} gained 28.7\,\% in nominal torque. Getting the flow physics right is worth an
+order of magnitude more than optimising around a problem left in place.
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 4}
+\emph{Numbers.} ``A 280\,mm converter in heavy cavitation behaves like a clean 265\,mm one'': by the fifth-power law it is
+269\,mm \rc{IV-11.26}. ``Two and a half points of peak efficiency'': 0.823 to 0.845 is 2.2 points \rc{IV-11.54}. The stall
+heat example used 900\,J/(kg\,K) for steel; \sheet{S19} uses 480, and the example is redone with its ranges. The 15\,L/min
+charge flow, the ``seven times'' cooler capacity and the ``five seconds'' workshop limit had no source and are replaced or
+dropped. ``Fifty years'' in one place and ``seventy'' in another: both dropped. Revision~A's ``damping ratio of order 0.2
+to 0.3'' was its own inference; the source states none.
+
+\emph{Sources.} The cavitation number was cited to a paper that does not define it; the definition is \src{Liu 2022}{eqs.~7--8,
+p.11}. Table~4.1 was called ``measured''; the thesis calls it an example table. The 241\,mm EXEDY ``production unit'' is a
+Plexiglass flow-visualisation model of a production design run on silicone oil at 200\,rpm \src{Kunisaki 2020}{p.2}.
+``29/25/22 on a 380\,mm torus'' combined three sources (29/25/22 on a construction-machine unit of unstated diameter
+\src{Zhang 2023}{Table~2, p.7}; 29/24/22 on 375\,mm; 380\,mm with no blade counts \src{Ran 2022b}{p.11}). Kotwicki's
+converter is a Hyundai F4A42, not a Mitsubishi \src{Watechagit 2004}{p.55}. The implied reference velocities of the
+charge-pressure table were back-calculated with $\rho = 860$\,kg/m$^3$ and $p_v = 700$\,Pa, which are not the paper's
+inputs; Table~\ref{tab:charge} now uses the paper's mass flows. The 600\,N per 0.1\,MPa belongs to a tracked-vehicle
+converter, not the 400\,mm one.
+\end{erratum}
+
+\begin{erratum}{a coefficient in a fitted converter model, and a cell count}
+Kotwicki's static model, as reproduced in an Ohio State thesis, prints the cross term of the converter-phase branch as
+$-0.30135 \times 10^{-3}\,\omega_{\mathrm{imp}}\omega_{\mathrm{tur}}$ \src{Watechagit 2004}{eqs.~3.1--3.2, p.57}.
+Revision~A's errata list reported a second source with $-3.0135 \times 10^{-3}$; that source is not in the library. The
+model's own branches decide it: at the switch, SR 0.9, the converter-phase branch should meet the coupling branch. With
+the printed coefficient the two differ by 157\,\%; with $-3.0135 \times 10^{-3}$ by 3.7\,\% \rc{IV-11.59a}, \rc{IV-11.59b}.
+The printed exponent is very probably a slip. Do not use Kotwicki's constants as design data in either form. A second,
+smaller slip: the scale-resolving study's three element counts add to 19.30 million cells while its grid table lists
+19.67 million \src{Zhang 2023}{pp.8--9}, \rc{IV-11.50}.
+\end{erratum}
+
+\begin{erratum}[the torque-converter study guide]{what changed in the merge}
+The June study guide's converter sections cite four books and no paper. Of them only the SAE \emph{Design Practices} volume
+is in the library, and as a table of contents \src{SAE AE-29 contents}{}. Kept and rebuilt on held sources: the roles of
+the three elements, the torque balance and the definitions of SR, TR, $\eta$ and $K$ (\S\ref{sec:stator} and
+\S\ref{sec:tcchar}), with the unit of $K$ added. Corrected: the guide's coupling range of SR 0.85 to 0.95 is wider than the
+held units, which couple between 0.75 and 0.85. Dropped: the guide's characteristic table, a set of round numbers that
+differs from the one held full table (TR 1.7 against 1.84 at SR 0.2); the claim that the impeller exit angle dominates
+capacity, which the held design study does not support (it ranks the turbine exit angle first and does not rank
+capacity); lock-up efficiency ``98\,\%+'', unsourced. The lock-up, centrifugal-pendulum and shudder material moves to
+Chapter~\ref{ch:lockup}. The guide is frozen and is not edited; its errata are applied here.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A fluid coupling can slip indefinitely because slip costs energy, not material. It also damps driveline
+oscillation through the slope of its own map.
+\item Multiplication comes from the stator being held, $T_{\mathrm{tur}} = T_{\mathrm{imp}} + T_{\mathrm{sta}}$. The one-way
+clutch lets the stator free above the coupling point, near SR 0.85, so the same machine couples at speed.
+\item Shock loss vanishes at one speed ratio, which is why a converter has one efficiency peak and why every blade choice
+decides where to put it.
+\item $\eta = \mathrm{SR}\cdot\mathrm{TR}$ exactly. Capacity comes as $K$, CF or $\lambda$; \sheq{S13.1} links them.
+Higher $K$ is looser. Check units before comparing: a capacity column in the wrong unit is off by $(30/\pi)^2$.
+\item Efficiency reaches one only where capacity has gone; that is the case for lock-up.
+\item \sheq{S13.2} places the stall point on the engine curve and \sheq{S13.3} sizes the torus with a dimensionless
+$\lambda_{\mathrm{stall}} = K_T/(\rho D^5)$, from a whole-converter $K_T$ of 3.3 to $4.3 \times 10^{-3}$\,N\,m\,s$^2$
+(\calib{S13}{CAL_S13_KT_stall}), stall $K$ 146 to 166\,rpm/$\sqrt{\mathrm{N\,m}}$. \sheet{S13}'s default was per rpm$^2$ until
+v0.2.
+\item Capacity goes with $D^5$. Blade angles, torus shape and stator geometry are the fine trim; the turbine exit angle
+matters most.
+\item Cavitation is a stator suction-surface event at low speed ratio. It costs capacity, not torque ratio. Charge
+pressure suppresses it and is paid for at the thrust bearings; the stator diffusion angle removes it.
+\item At stall all of the input power, 56\,kW in the UB80E, becomes heat; stall duty lasts tens of seconds at most and the
+cooler does not enter.
+\item Converter CFD without a cavitation model can be 20\,\% optimistic on capacity at low speed ratio, the range where
+capacity is specified.
+\end{enumerate}

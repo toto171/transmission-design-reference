@@ -1,0 +1,14 @@
+# Deviating verified_numbers rows, Parts VII and VIII (BACKLOG 231(a))
+
+Lane B, 2026-11-07, round 10 stage 3. Read against the chapters and the row scripts (tools/partVII_checks/ch2*_bookrows.py, tools/partVIII_checks/). The 34 rows are those `09_Tools/rerun_verified_numbers.py --list` reports over 0.5 % for Parts VII and VIII. As in tools/verified_numbers_classes_r7.md, "printed" in these rows is the value of the source the row checks (a paper, a press figure, a figure reading), not necessarily what Revision B prints. No row is a Revision B error.
+
+Classes (as in r7): **corrected** = the id is cited, and Revision B prints the recomputed value beside or instead of a different source value (an erratum box or a source-comparison table); **record** = the id is not cited in the text, and the row records the source's printed value next to ours (Revision B prints a sheet value or the recomputation elsewhere, or nothing); **rounding** = Revision B prints the recomputation at its own precision or as a range. Suggested status: corrected and record → "source value, corrected in RevB"; rounding → "ok (rounding)".
+
+| Part | Class | Count | Ids | Where documented |
+| --- | --- | --- | --- | --- |
+| VII | corrected | 7 | VII-22.86, VII-23.93, VII-23.96, VII-24.23, VII-23.76a, VII-23.76b, VII-23.76c | 22.86 ch22 erratum (Blomqvist's ~90 km/h, 93.6 from his own data); 23.93 and 23.96 ch23 erratum box (front reducer 8.05 printed against 8.16 from the teeth; Jeong Table 9 efficiency); 24.23 ch24 erratum (66 mph printed in L10-071/L10-038, 56 from the ratios); 23.76a–c ch23 Taycan upshift table, Robinette Table 1 energies (21/31/34 kJ) printed beside ours |
+| VII | record | 9 | VII-23.27a, VII-23.27b, VII-23.108a, VII-23.108b, VII-23.108c, VII-23.111a, VII-23.111b, VII-23.111c, VII-23.123 | 23.27a/b: L10-017 p.21's 10 700 rpm (read from its Fig. 4) and ~97 km/h against φ·n_base; 23.108a–c: Robinette's t_ip against S12.9 (the table prints the S12 values under pend); 23.111a–c: S12.8 as written against Robinette's energies, the table's point that S12.8 omits the torque phase (CHANGES_PartVII.md); 23.123: Rosenberger prints +0.30 %, recomputed 0.31 |
+| VII | rounding | 16 | VII-23.16, VII-25.02, VII-25.03, VII-25.04, VII-25.05, VII-25.07, VII-25.08, VII-25.12, VII-25.14, VII-25.15, VII-25.22, VII-25.24, VII-25.26, VII-25.27, VII-25.28, VII-25.29 | ch23 §tspwhy (1.28 % printed, source 1.29); ch25 prints over-speeds, cage slip, ball force, current density, life ratio and order separations to two figures or as ranges ("7.2 to 7.7", "22 to 24") |
+| VIII | rounding | 2 | VIII-28.47, VIII-28.57 | ch28 worked example 5.1 kW (5.06); 1.1^4 − 1 printed 46 % (46.4) |
+
+Total 34 (32 Part VII, 2 Part VIII), matching BACKLOG 231(a). Lane C sets the status column on the next `--update`; lane B does not write verified_numbers.csv.

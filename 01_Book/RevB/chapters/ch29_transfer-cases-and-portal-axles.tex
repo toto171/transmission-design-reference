@@ -1,0 +1,143 @@
+% Chapter 29 -- Transfer cases and portal axles
+% New in Revision B (Part VIII has no Revision A text). Lane B, 2026-11-07.
+% Evidence: 05_Evidence/PartVIII/ch29_notes.md; every \rc value is a row in tools/partVIII_checks/ch29_bookrows.py.
+% Held material is one thesis (L09-074) and patents without a text layer, cited by title for the mechanism only.
+\chapter{Transfer cases and portal axles}
+\label{ch:transferportal}
+
+A low range and a portal hub do the same job at opposite ends of the driveline: each adds reduction for an off-road vehicle. They
+differ in what they spare. A transfer-case low range multiplies torque ahead of the propshaft, so everything behind it sees the
+multiplied torque up to the traction limit. A portal or hub reduction multiplies torque at the wheel, so the shafts and the
+differential behind it run at less torque for the same tractive force. That difference, worked on one vehicle, is the centre of this
+chapter.
+
+The held evidence here is thin, and the chapter says so where it matters. For portal axles the library has one thesis, Gullstrand and
+Indridason's concept study of a hub reduction for a Toyota Hilux on 44-inch tyres, whose vehicle data this chapter reuses
+\src{Gullstrand 2017}{Table~1.1, p.4}, and three patents. For transfer cases it has four patents, cited here by title for the mechanism
+they name, and no held design study. No sheet owns either assembly (BACKLOG~204), so a design uses the sheets for their parts:
+\sheet{S14} for a planetary range set, \sheet{S03} and \sheet{S04} for gears, \sheet{S12} for clutches, \sheet{S06} and \sheet{S07} for
+shafts and bearings, \sheet{S01} for the overall ratios and the traction limit. The numbers below are hand arithmetic on printed values,
+marked as such.
+
+\emph{Notation in this chapter.} $i_{\mathrm{low}}$ is the low-range ratio, $i_{\mathrm{fd}}$ the final drive, $i_1$ first gear, $i_{\mathrm{hub}}$
+the hub or portal ratio, $z_s$, $z_r$ the sun and ring teeth of a simple planetary set, and $r_w$ the tyre radius.
+
+\section{What a transfer case does}
+\label{sec:tcjob}
+
+A transfer case takes the gearbox output of a longitudinal driveline and feeds two propshafts, usually through a chain or gears to the
+offset front output \nosrc. Three separate functions can be built into it, and they are often confused:
+
+\begin{table}[h]
+\centering\small
+\caption{Transfer cases by how the axles are joined.}
+\label{tab:tcTypes}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.34\textwidth}p{0.2\textwidth}p{0.2\textwidth}@{}}
+\toprule
+Type & How the axles are joined & Merit & Cost \\
+\midrule
+Part-time & Locked together by a dog or clutch, for loose surfaces only & Simple; full lock & Tight-corner braking on firm ground (Chapter~\ref{ch:couplings}) \\
+Full-time & Centre differential, with a biasing clutch to stop one axle spinning \src{Williams 1997}{} & Usable on any surface & A planetary set and a clutch in the torque path \\
+On-demand & Wet clutch metering torque to the second axle \srcs{\one{Williams 2001}{}; \one{Mizon 2006}{}; \one{JTEKT 2023}{}} & Rear-drive feel; second axle follows the controller & All of Chapter~\ref{ch:couplings}'s thermal and calibration work \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A \emph{centre differential} splits torque in a fixed ratio set by its gears. A Torsen type~C does this with an epicyclic set, and the
+split comes from the different tooth counts on ring and sun: 58\,\% to the rear in Guilin's example, a torque ratio of
+\rc{VIII-29.22} 1.38 \src{Guilin 2025}{p.42}, with the bias of a helical unit on top (JTEKT makes the type C as a planetary centre
+differential, \src{Sakai 2016}{pdf p.5}). The bias relations of Chapter~\ref{ch:differential} apply unchanged, with axles in place of wheels.
+A \emph{clutch} in an on-demand case is the coupling of Chapter~\ref{ch:couplings} with the two outputs at the same place: the ball-ramp
+actuator of \src{Mizon 2006}{}, for example, has the same gain relation as \eqref{eq:cpgain}, and \sheet{S12} sizes the pack.
+A \emph{range set} is the subject of the next section.
+
+The whole path costs energy. In Stadtfeld's whole-driveline budget a four-wheel-drive layout with a longitudinal engine totals 31.0\,\% against 31.9\,\% for rear-wheel drive, \rc{VIII-29.23} 2.8\,\% lower, with
+its axles at 96\,\% in place of 97.5\,\% and extra propshaft joints; the budget carries no separate line for the transfer case
+\src{Stadtfeld 2020a}{pdf p.6}. The efficiency conflict of Chapter~\ref{ch:finaldrive} applies to those axle numbers. No held source
+measures a transfer case's own loss, so \sheet{S18} has nothing to check one against.
+
+\section{The low range}
+\label{sec:tcrange}
+
+A simple planetary set with sun input, ring fixed and carrier output gives
+\begin{equation}
+i_{\mathrm{low}} = 1 + \frac{z_r}{z_s}
+\end{equation}
+\src{Gullstrand 2017}{eq.~2.39, p.27}, the \sheet{S14} result of Chapter~\ref{ch:planetary}. The same thesis notes that this layout cannot give less than about 2.5:1,
+which suits a low range, and which is why it rejected the arrangement for its own 1.5--2.5 target \src{Gullstrand 2017}{p.27}. High range locks the set up at 1:1. The shift
+moves a sliding member, such as the sliding annulus of \src{Williams 2001}{}. An electromagnetic clutch lets a range shift happen on the move \src{Showalter 1993}{}, where a plain
+dog needs the vehicle stopped or the speeds matched, the same engagement problem as the differential lock of Chapter~\ref{ch:differential}.
+
+\begin{keyidea}{Low range multiplies torque only until the tyres say no}
+The sizing load behind a low range is the smaller of engine torque through the ratios and the traction limit, as in \sheet{S01} and $T_{\mathrm{axle,max}}$ of \sheet{S08}. Low range usually moves a vehicle from
+the first into the second. Size its output and the shafts behind it for the traction limit, with spectrum time at crawl speed, and check for shock loads, not just for the product of the ratios.
+\end{keyidea}
+
+\begin{workedexample}{the Hilux low range on 44-inch tyres}
+\emph{Printed data} \src{Gullstrand 2017}{Table~1.1, p.4}: low range 2.566, high range 1, first gear 3.6, final drive printed as 4.1/3.6 (we take 4.1), wheel radius 0.55\,m on 44-inch tyres and 0.39\,m standard, maximum traction torque 6950\,N\,m at one wheel, a value Arctic Trucks provided \src{Gullstrand 2017}{p.40}.
+The table's text layer is scrambled; the labels are matched to the values by order.
+
+\emph{Range set.} If it is a sun-input planetary, $z_r/z_s =$ \rc{VIII-29.01} 1.57. The thesis prints no tooth counts.
+
+\emph{Overall ratio in first.} \rc{VIII-29.02} 14.8 in high and \rc{VIII-29.03} 37.9 in low.
+
+\emph{What the big tyres cost.} Radius rises by a factor of \rc{VIII-29.04} 1.41, so low range's reduction per metre of tyre radius falls from \rc{VIII-29.05} 97 to \rc{VIII-29.06} 69. Larger wheels give greater torque at the axle for a given force, and they drive the vehicle faster
+in each gear \src{Gullstrand 2017}{p.2}.
+
+\emph{Load behind the range set.} At the traction limit one axle carries \rc{VIII-29.07} 13\,900\,N\,m and its propshaft \rc{VIII-29.08} 3390\,N\,m, whichever range is selected. Broken axles and final drives are the failures the thesis shows on such vehicles \src{Gullstrand 2017}{Fig.~1.2, p.2}, and a transfer-case range cannot help them, because it sits upstream.
+\end{workedexample}
+
+\section{Portal axles and hub reduction}
+\label{sec:portal}
+
+A portal axle puts the drive axle above the wheel centre, through a gear reduction at the hub. It can raise or lower ground clearance depending on how the reduction is installed, and it relieves the driveline of torque; the AM General Hummer H1 and the Mercedes-Benz Unimog are the thesis's examples
+\src{Gullstrand 2017}{p.2}. Trucks and heavy machines commonly use planetary hub reduction for the torque alone \src{Gullstrand 2017}{p.2}. The held patents cover the wheel end in heavy vehicles and a portal drive for an electric axle
+\srcs{\one{Sullivan 2002}{}; \one{Armfield 2009}{}; \one{Luka 2021}{}}.
+
+The simple portal is one pair of gears, $i_{\mathrm{hub}} = z_2/z_1$ \src{Gullstrand 2017}{eq.~2.38, p.26}. A pair reverses rotation, so the differential has to be changed to suit. Adding two idlers between pinion and gear splits the force over two paths, which allows a smaller pinion and gear, and it brings pinion and gear back to the
+same direction, so the differential needs no modification \src{Gullstrand 2017}{p.26}. That single decision settles most of the hub's layout.
+
+\begin{workedexample}{the spur portal concept for the Hilux}
+\emph{Printed data} \src{Gullstrand 2017}{Tables 4.6--4.7, pp.69--70}: pinion 20, gear 42, two idlers of 19, normal module 4\,mm, face width 56\,mm, pitch diameters 80, 168 and 76\,mm, ratio 2.1, estimated gear mass 14.9\,kg.
+
+\emph{Torque.} With $i_{\mathrm{hub}} =$ \rc{VIII-29.09} 2.1 the 6950\,N\,m at the wheel is \rc{VIII-29.10} 3310\,N\,m at the halfshaft, and the 1390\,N\,m life torque is \rc{VIII-29.11} 662\,N\,m. The propshaft's traction-limit torque falls from 3390 to
+\rc{VIII-29.12} 1614\,N\,m. For the same tractive force as the standard tyres, the halfshaft carries \rc{VIII-29.13} 0.67 of its original torque even on the larger tyre. On the same tyre the reduction is the plain ratio, which is the thesis's claim of power-train stress more than halved at 2.19
+\src{Gullstrand 2017}{p.83}.
+
+\emph{Force in the train.} The pinion's tangential force is \rc{VIII-29.15} 83\,kN at the traction limit, or \rc{VIII-29.16} 41\,kN per idler path if the two paths share equally. Equal sharing is the assumption the concept depends on and that a tolerance stack in \sheet{S23} has to deliver.
+
+\emph{Geometry.} The centre distances are \rc{VIII-29.17} 78\,mm from pinion to idler and \rc{VIII-29.18} 122\,mm from idler to gear, against \rc{VIII-29.19} 124\,mm for a direct pair of those two gears. The idlers are what let the designer set the pinion-to-gear distance, and hence the portal drop, apart from the gear diameters.
+
+\emph{Rating.} The thesis reports contact stresses of 1227 and 1074\,MPa with safety factors 1.2 and 1.4 and static bending safety of 1.2 to 1.5. \sheet{S04} would rate the same train as two meshes per path, with the idler taking reversed bending; the thesis lists its idler bending as 184/653\,MPa.
+
+\emph{Cost.} Two meshes in series at 99--99.8\,\% each \src{Joachim 2012}{p.59} give \rc{VIII-29.20} 98.0 to \rc{VIII-29.21} 99.6\,\%, and the thesis lists lower efficiency, added weight, complexity and expense as the cons \src{Gullstrand 2017}{p.83}. The gears alone add \rc{VIII-29.24} 60\,kg over four corners, and that mass is unsprung.
+\end{workedexample}
+
+\begin{conflict}{portal or planetary at the hub?}
+The thesis prefers a compound planetary, with a ratio of 2.19, and rejects the portal: at ratios near 2.15 and similar face widths the portal ``weighs roughly 2.5 times as much'' as the compound sets and takes up more space \src{Gullstrand 2017}{p.69}. Its own introduction says the Hummer H1 and Unimog use portals and that trucks use planetary reduction
+\src{Gullstrand 2017}{p.2}. The two are consistent if the deciding requirement differs. The Hilux brief was torque in a fixed package, where a portal's offset buys nothing. A vehicle bought for ground clearance gets something from the offset that no planetary hub can give, since a planetary's input and output are coaxial, and the
+thesis notes the portal's parallel axes also ease a central tyre-inflation feed \src{Gullstrand 2017}{p.62}. No held source sizes a production portal, so the 2.5 factor rests on one concept design. Weigh it against the clearance actually wanted.
+\end{conflict}
+
+\begin{erratum}{two slips around the held material}
+\emph{Gullstrand and Indridason, Table~4.7.} The row for the portal pinion's bending stress reads ``bending stress sun'' \src{Gullstrand 2017}{p.70}. The portal has no sun gear; the label is carried over from the planetary tables.
+
+\emph{The library's reading guide.} Collection 09's guide says of transfer cases and portal axles ``nothing found''. That was written before L09-074 and L09-086 to L09-092 were added. Rely on the manifest (BACKLOG~204).
+\end{erratum}
+
+\section{What to do without a sheet}
+\label{sec:tcopen}
+
+Until BACKLOG~204 is ruled, treat a transfer case or a hub reduction as an assembly of checked parts. Take overall ratios and the traction limit from \sheet{S01} and build a spectrum with crawl time in \sheet{S02}. Design the range set in \sheet{S14}, and the gears in \sheet{S03} and \sheet{S04}, with the hub pair's load at the wheel torque divided by its ratio and an idler's reversed bending
+stated. Run the clutch through \sheet{S12} with the coupling caveats of Chapter~\ref{ch:couplings}. Then write down the two things no held source gives you: a measured loss for the assembly, for \sheet{S18}, and the load sharing of the idler paths, for \sheet{S23}.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A transfer case can join the axles rigidly, through a centre differential or through a metering clutch, and it can carry a range set. Those are separate functions.
+\item A sun-input planetary gives $1 + z_r/z_s$, and low range multiplies torque only up to the traction limit. The Hilux's 2.566 raises the first-gear overall ratio from 14.8 to 37.9.
+\item A hub or portal reduction sits downstream of the shafts: at 2.1 it takes the Hilux's 6950\,N\,m at the wheel to 3310\,N\,m at the halfshaft.
+\item Idlers split the load and restore the direction of rotation, and they add a mesh and mass; the concept study found the portal 2.5 times as heavy as a compound planetary.
+\item No sheet owns these assemblies, and no held source gives a measured loss (BACKLOG 204).
+\end{enumerate}

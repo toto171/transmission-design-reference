@@ -1,0 +1,123 @@
+% Chapter 35 -- Weight, cost and the benchmark band
+% New in Revision B (Part X has no Revision A text). Lane B, 2026-11-07, round 10 stage 3.
+% Evidence: 05_Evidence/PartX/ch35_notes.md; rows in tools/partX_checks/ch35_bookrows.py (X-35.01 upward).
+% Values from the benchmark packs' data.json rows and L12-019 slide 11 (table read from the slide image), first by the S26 SPEC v0.2
+% forms by hand; S26 v0.1.0 (round 12) reproduces X-35.01-13, 18-20, 23 (Metrics tab 'Book match') and markers were cleared
+% 2026-11-08 [B]. Round 12 adds the L12-001 US increment (rows X-35.26, 27).
+\chapter{Weight, cost and the benchmark band}
+\label{ch:benchband}
+
+The Tesla Model~3 rear drive unit makes \rc{X-35.09} 40.3\,N\,m/kg. The Tremec TR-6060 makes \rc{X-35.02} 13.3 at its highest rating and the ZF 8HP70 \rc{X-35.03} 8.05. The drive unit is not five times better. Its torque is taken at the axle, after a reduction of about nine, and its mass includes a motor and an inverter; the gearboxes' torques are at the input and their masses include oil and nothing else. Taken on the motor's torque, the same 91\,kg gives \rc{X-35.13} 4.6\,N\,m/kg. Before a torque density is a number it is three choices, which torque, which mass and which class, and the comparator in \sheet{S26} exists to make those choices visible.
+
+This chapter covers the metrics that gates G2 and G4 judge a design by (charter~\S4): are weight, cost and torque density at or inside the benchmark band? It reads the benchmark packs B1--B13 the way \sheet{S26} does, shows where their bases differ, and sets out what the public teardown studies can and cannot say about cost.
+
+\section{The metrics and their bases}
+\label{sec:bbmetrics}
+
+\sheet{S26} defines the two headline numbers as
+\begin{equation}
+\rho_T = \frac{T_{\max}}{m_{\mathrm{basis}}},\qquad c_T = \frac{C_{\mathrm{unit}}}{T_{\max}}
+\label{eq:bbdens}
+\end{equation}
+(\sheq{S26.1}), with the mass basis stated in every row (dry or wet; with or without flywheel, converter, clutch, final drive, motor, inverter) and, since round~8, the torque basis too: motor or axle for a drive unit, the axle by default (RULINGS round~8, \S183). Volumetric density, power density in kW/L and cost per kW follow the same rule: the volume basis is stated, and a 3-in-1 mass includes the inverter.
+
+\begin{table}[h]
+\centering\small
+\caption{Torque density from the packs, with the basis each row carries. $\rho_T$ by \sheq{S26.1}; ``pack'' is the pack's own derived value where it has one (\sheet{S26} \S8 requires the two to agree, and on every row that has both they do).}
+\label{tab:bbdens}
+\begin{tabular}{@{}p{0.22\textwidth}rrp{0.21\textwidth}p{0.18\textwidth}r@{}}
+\toprule
+Unit & $T$ (N\,m) & $m$ (kg) & Basis & $\rho_T$ & pack \\
+\midrule
+TR-6060, lowest rating (B1-S01) & 583 & 66.3 & input; wet; flywheel and clutch not stated & \rc{X-35.01} 8.79 & 8.79\\
+TR-6060, highest rating (B1-S01) & 880 & 66.3 & as above & \rc{X-35.02} 13.27 & 13.27\\
+ZF 8HP70 (B3-S01, B3-S03) & 700 & 87 & input; with oil & \rc{X-35.03} 8.05 & 8.05\\
+GM 10L90 (B4-S09, B4-S10) & 881 & 107.6 & input; not stated & \rc{X-35.04} 8.19 & --\\
+PDK 7DT45 (B5-S10, B5-S17) & 450 & 115 & input; ``fully wet'', trade press, Low & \rc{X-35.05} 3.91 & 3.91\\
+Jatco JF016E (B7-S05) & 250 & 94.0 & input; wet, with converter & \rc{X-35.06} 2.66 & --\\
+Hewland LLS-200, Mg (B13-S01) & 610 & 58 & input; not stated & \rc{X-35.07} 10.52 & 10.52\\
+Hewland LWS-200, Mg (B13-S02) & 935 & 63 & input; not stated & \rc{X-35.08} 14.84 & 14.84\\
+Tesla Model 3 rear EDU & 3669 & 91 & axle; 3-in-1 with motor and inverter & \rc{X-35.09} 40.3 & --\\
+Jaguar I-PACE EDU & 3146 & 93.4 & axle; 2-in-1, no inverter & \rc{X-35.10} 33.7 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two drive units come from AAM's benchmark table, which gives peak power, axle torque, mass and volume for each \src{Crecelius 2021}{slide~11}. Its Model~3 figures, 211\,kW and 91\,kg, give \rc{X-35.18} 11.2\,kW/L on the 18.8\,L motor-inverter volume the table uses, as it prints, and \rc{X-35.19} 5.6\,kW/L on the 37.8\,L of the whole unit. The same table carries AAM's own 3-in-1 at \rc{X-35.11} 43.8\,N\,m/kg and the DOE target design at \rc{X-35.12} 51.9, with a target of 17.8\,kW/L and \$6.50/kW \src{Crecelius 2021}{slide~11}. Chapter~\ref{ch:evreducer} reconciles the axle figure with the motor torque and the reducer ratio.
+
+\begin{keyidea}{Compare within a basis, then within a class}
+A density compares two designs only if their torques are taken at the same shaft and their masses include the same parts. Even then, the band belongs to a class: the Hewland units beat the passenger manuals on $\rho_T$ because a racing gearbox trades life and noise for mass, and \sheet{S26} \S9 asks for both classes to be shown and never ranked together. And a design at the lower edge of the leaders' band can still win if its cost is lower, which is why the sheet plots cost against density instead of giving a rank.
+\end{keyidea}
+
+\begin{conflict}{what the packs' masses include}
+No two rows of Table~\ref{tab:bbdens} weigh the same thing.
+
+\emph{Fluid and attachments.} The TR-6060's 66.3\,kg is wet, with flywheel and clutch not stated, and is applied by the pack to all six of Tremec's torque columns (pack B1, B1-S01). ZF gives 87\,kg for an 8HP70 ``including oil'' (B3-S03); the FEV/ICCT teardown prints 196\,lb, \rc{X-35.15} 88.9\,kg, with ATF and does not say whether the converter is in (B3-S01), \rc{X-35.16} 2.2\,\% heavier. Jatco's wet mass implies the converter. Hewland's spec tables say ``Weight'' and nothing more. GM's 10L90 figure comes from an installation kit's instructions. The PDK row mixes a ZF rating with a trade-press mass (B5-S17, Low), and the same article quotes 440\,N\,m against ZF's 450.
+
+\emph{Torque.} The 8HP70's 700\,N\,m is the teardown report's 516\,lb\,ft, \rc{X-35.14} 699.6\,N\,m, a ``maximum torque capacity''. ZF's own page gives only the family range, 220 to 1000\,N\,m (B3-S03). Tremec's columns are input-torque ratings per vehicle application, the drive units' are axle torques, and the Hewland figure is a ``maximum engine torque''.
+
+\emph{What to do.} Carry the basis with every mass and every torque, as \sheet{S26} does. Compare rows only after converting to one basis and writing down the conversion. Where a conversion would need a part mass the source does not give, as for the converter, compare within a row's own family and say so.
+\end{conflict}
+
+\section{What a teardown can say about cost}
+\label{sec:bbcost}
+
+\sheet{S26} builds a unit cost the way the EPA and FEV teardown studies do (\sheq{S26.2}): for each part, material mass times price, plus the labour and machine time of each operation; then purchased parts, assembly and test; then the mark-ups. The specification puts scrap on the material and burden, SG\&A, profit and warranty on the unit. The built sheet places them as FEV does, because that is the structure the held reports print: burden sits in the machine rate, and end-item scrap, SG\&A, profit and engineering are rates on each part's manufacturing cost, set by the supplier's class \srcs{FEV pilot study, L12-005, pp.~7-26 to 7-28}. A part the carmaker makes itself carries no supplier mark-up: its cost to the carmaker is the manufacturing and packaging cost, and the carmaker's own overheads enter through an indirect cost multiplier \srcs{EPA FEV 2013, L12-001, p.~3-22}. The specification's terms stay as inputs at zero, and the form is with the specification's owner (BACKLOG~301(b)). The rates, \calib{S26}{CAL_S26_rates}, default to the pilot study's US labour and machine rates at 2009/2010 levels, and the region factors are ones the specification itself calls rough (\calib{S26}{CAL_S26_region_factors}).
+
+The held gearbox costs are differences, not prices, and two studies price the same pair: the ZF 8HP70 against the six-speed 6HP28 it replaced, subsystem by subsystem (Table~\ref{tab:bbincr}).
+
+\begin{table}[h]
+\centering\small
+\caption{Net incremental direct manufacturing cost of the 8HP70 over the 6HP28. US: EPA-420-R-13-007, case 1005, 2009/2010 production-year rates, 450\,000 units a year, North American plants \srcs{EPA FEV 2013, L12-001, Table~1-1, p.~1-7; pp.~2-13 to 2-14, Table~2-2}. Europe: FEV for ICCT, 2010/11 \src{FEV ICCT 2013}{Table~E-12} (pack B3, B3-S01). The two are on different rates and currencies and are not converted here.}
+\label{tab:bbincr}
+\begin{tabular}{@{}p{0.55\textwidth}rr@{}}
+\toprule
+Subsystem & US (USD) & Europe (EUR) \\
+\midrule
+Gear train (four planetary sets replace one simple and one Ravigneaux) & +74.40 & +49 \\
+Internal clutches & $-12.56$ & $-7$ \\
+Electrical controls & +12.97 & +10 \\
+\midrule
+Net & \rc{X-35.26} +74.81 & +52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With indirect costs and learning the European increment falls from 73\,EUR in 2012 to 54\,EUR in 2025, \rc{X-35.22} 26\,\% lower (Tables~14 and E-14). Neither study says what an 8HP costs to make.
+
+The US report is the primary benchmark of \sheet{S26}, though not in the form the specification expects. Its \S7 names an EPA/FEV teardown of the 8HP45; the held report is the 8HP70 case, and it prints subsystem roll-ups of material, labour, burden and mark-ups with no part masses (BACKLOG~301(a)). Fed those printed roll-ups, \sheet{S26} returns the +74.81\,USD to the cent (\sheq{S26.2}). With the sheet's default supplier class \calib{S26}{CAL_S26_markups} in place of the printed mark-ups it returns \rc{X-35.27} 71.04\,USD, 5\,\% low, from the mark-ups alone.
+
+\begin{workedexample}{a drive unit at the DOE target}
+\emph{Data.} DOE target EDU from AAM's table: 180\,kW peak, 3269\,N\,m at the axle, 63\,kg, cost target \$6.50/kW \src{Crecelius 2021}{slide~11}.
+
+\emph{Cost.} At the target the unit costs \rc{X-35.23} \$1170, for motor, inverter and gearbox together, which is the basis the target is set on.
+
+\emph{Density.} \rc{X-35.12} 51.9\,N\,m/kg at the axle, against the Model~3's 40.3 on the same basis.
+
+\emph{Reading.} A cost per kW and a density at the axle are the right metrics for a drive unit because they are what the vehicle buys. They cannot be set beside a gearbox's euros and input torque. To place the reducer alone, \sheet{S26} needs the reducer's own mass and cost, which no held source separates from the motor and inverter.
+\end{workedexample}
+
+\section{The band over time}
+\label{sec:bbtrend}
+
+\sheet{S26} step~5 plots the leaders' density and cost per N\,m against the year of introduction, from the packs' production years, and sets a new design's target as ``match the leader of five years ago at launch, the current leader at mid-life''. On the packs as they stand, \sheet{S26} finds one dated row, the 7DT45 of 2008 with its trade-press mass, and draws no line. The trend is \sheet{S27}'s context as much as \sheet{S26}'s. The roadmap tracker records the regulation and technology changes that move the band, and the synthesis in Chapter~\ref{ch:synthesis} reads the two together.
+
+\begin{erratum}[the S26 specification]{two examples that the packs do not bear out}
+\sheet{S26} \S7 describes B1 as ``\textasciitilde600\,lb-ft class at \textasciitilde65--70\,kg per pack''. The pack gives six ratings from 430 to 650\,lb\,ft (\rc{X-35.25} 583 to \rc{X-35.24} 881\,N\,m converted; the pack's N\,m figure for the top rating, used in Table~\ref{tab:bbdens}, is 880) against one wet mass of 66.3\,kg (B1-S01). \S5 step~1 offers ``manual 6-speed $\approx$ 8--12\,N\,m/kg incl. clutch housing?'' with its own question mark and leaves the band to the packs. The pack's values run 8.79--13.27 on a wet mass that does not state whether the clutch is in. Use the pack's rows, as the specification says and as \sheet{S26} v0.1.0 does: it reads all six ratings against the one mass and sets the band of that group, wet mass and input torque, at 8.79--13.27. The two phrases are still in the specification text, ruled ``as built'' (BACKLOG~264).
+\end{erratum}
+
+\section{What is open}
+\label{sec:bbopen}
+
+\sheet{S26} v0.1.0 is built and produces every density and cost above; lane~D passed it in its batch~12c review. Its cost structure passes the identity test on the US 8HP70 report, but the other half of its primary benchmark, the unit mass from the report's bill of materials within 5\,\%, is not run, because the report prints no part masses. No CVT teardown is held, so the B7 cost case is not run either. A bottom-up mass needs the geometry sheets' part masses, and today only \sheet{S22} exports one, the housing; the sheet's illustrative six-speed takes the gears, shafts, bearings and shift system as labelled user inputs. The comparator places a design only against the group that shares its class, torque basis and mass basis, and it leaves the Low rows, the 7DT45's trade-press mass and the Model~3 on its motor torque, out of the band. A bottom-up cost needs plant rates no public source gives. Before a programme commits to a cost target, replace \calib{S26}{CAL_S26_rates} with quotes, state the mass and torque basis of each competitor, and plot the design on the cost--density plane.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item $\rho_T = T_{\max}/m_{\mathrm{basis}}$ and $c_T = C_{\mathrm{unit}}/T_{\max}$ (\sheq{S26.1}), with the torque and mass bases stated in each row.
+\item Passenger gearboxes in the packs run about 2.7 to 13.3\,N\,m/kg at the input; the Model~3 drive unit 40.3 at the axle and 4.6 on its motor's torque, with motor and inverter in the mass.
+\item No two pack masses include the same parts. Convert to one basis, or compare within a family.
+\item The held gearbox costs are increments of the 8HP70 over the 6HP28: +74.81\,USD direct in the US study (2009/2010 rates, 450\,000 a year), 52\,EUR in the European one (2010/11), 73 falling to 54\,EUR with indirect costs. \sheet{S26} reproduces the US figure to the cent.
+\item Drive units are judged in kW/L and \$/kW on the whole unit; the DOE target is 17.8\,kW/L and \$6.50/kW.
+\end{enumerate}

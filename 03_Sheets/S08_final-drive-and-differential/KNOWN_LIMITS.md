@@ -1,0 +1,7 @@
+# S08: known faults in this version
+
+Found after version 1.0 was released. Fixes are being made for version 1.1.
+
+**S04 and S08: contact stress reads too low for helical gears.** Confirmed in v1.0, fix coming in v1.1. S04 leaves out a factor that ISO 6336:2019 adds for helical gears. For an overlap ratio of 1 or more, its contact stress is about 9.5 % too low with no flank modification and about 3.4 % too low where the modification comes from experience. This is the unsafe direction: a pair that passes in the sheet can fail. S08 uses the same calculation for its final-drive pair. Bending stress is not affected in the unsafe direction: a second factor is left out there, which keeps the result on the higher, safe side. **Do not rely on version 1.0 of S04 for the contact rating of helical gears.**
+
+**S08: shear and bending in the differential pin read too low.** Confirmed in v1.0, fix coming in v1.1. The sheet loads the cross pin as if it were held at both ends and pushed in the middle, which is not how a differential loads it. Shear reads low, and so does bending for most real designs. This is the unsafe direction. In the example in chapter 27, shear rises from 74 to 111 MPa, assuming a case-bore radius of 40 mm. The corrected form comes from a force balance. It has no published source, and its independent check is still to come. **Do not rely on version 1.0 of S08 for the strength of the differential pin.**

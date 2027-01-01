@@ -1,0 +1,706 @@
+% Chapter 22 -- The EV reducer and the e-axle
+% Part VII is new in Revision B: no Revision A text. Built from the library (collections 02, 04, 09, 10, 12), the
+% sheet specifications S17 v0.1, S01 v0.5.2, S18 v0.2.1, S19 v0.1, S20 v0.4.2, S21 v0.4.3, S26 v0.1 and benchmark
+% pack B9 (v0.2). Evidence: 05_Evidence/PartVII/ch22_notes.md. Checks: tools/partVII_checks/ch22_bookrows.py
+% (rows VII-22.01 upward).
+\chapter{The EV reducer and the e-axle}
+\label{ch:evreducer}
+
+A single-speed electric drive has one ratio, and top speed chooses it. The motor's maximum speed divided by the
+wheel speed at the car's top speed gives the largest ratio the car can use, and production units sit at or near that
+ceiling. Gradeability, which sizes the first gear of every engine-driven gearbox, leaves a wide margin: the Tesla
+Model 3 rear drive unit could climb a 30\,\% grade at full load with a ratio of 5.7, and it has 9.04. Traction leaves
+none. At 9.04 the motor's peak torque would spin the rear wheels from rest, so the controller, not the gearbox, sets
+the launch. Once the ratio is fixed this way, the gearbox's design problems are speed problems: a first-stage pinion
+that turns at 18\,000\,rpm, mesh orders in the band where the ear is most sensitive and where the motor has orders of
+its own, and an efficiency that matters most at the 5\,\% of peak torque where the car cruises.
+
+The chapter follows that order. \S\ref{sec:evrratio} sets the ratio window with \sheet{S17}'s equation and runs it on
+benchmark pack B9. \S\ref{sec:evrlayout} compares the two-stage parallel-axis and the coaxial planetary layouts and
+splits the ratio between stages. \S\ref{sec:evrspeed} chooses module and helix at high pitch-line speed and checks the
+mesh orders against the motor's; Chapter~\ref{ch:evbearnvh} takes the bearings, lubrication and noise further.
+\S\ref{sec:evrrating} gives the rating torque, \S\ref{sec:evrpark} the park lock and the disconnect. The last three
+sections treat the e-axle as a system: one oil for motor and gears (\S\ref{sec:evroil}), one efficiency map for
+motor, inverter and gears over a cycle (\S\ref{sec:evreff}), and the mass, density and cost a programme is judged by
+(\S\ref{sec:evrmass}). Two-speed units are Chapter~\ref{ch:twospeed}'s subject, dedicated hybrid transmissions
+Chapter~\ref{ch:dht}'s.
+
+\sheet{S17} (EV reducer and two-speed) owns the ratio window, the stage split, the high-speed checks, the drive-unit
+efficiency map and the park-lock sizing. It is at version 0.1 and thin in places; where it is silent or behind its
+own benchmark pack the chapter says so in a conflict box, and the notes list each case as a spec item. \sheet{S01}
+supplies the vehicle and road load, \sheet{S03} and \sheet{S04} the gear geometry and rating, \sheet{S18} the gear
+losses, \sheet{S19} and \sheet{S20} the heat and the oil, \sheet{S21} the order screen, and \sheet{S26} mass, density
+and cost.
+
+\emph{Notation in this chapter.} $i$ is the overall single-speed ratio, motor to wheel (\sheet{S17}'s $i_{single}$);
+$i_a$ and $i_b$ are the ratios of the first (motor-side) and second stage, $i = i_a i_b$. $T_{m,pk}$ and $n_{m,max}$
+are the motor's peak torque and maximum speed, $P_{m,pk}$ its peak power. $r_{dyn}$, $m$, $f_0$, $\mu_{max}$ and $\xi$
+are \sheet{S01}'s dynamic radius, vehicle mass, rolling-resistance constant, adhesion and driven-axle load share.
+$\theta_t$ is the target gradient angle (\sheet{S01}'s $\theta_g$). $\eta$ in \sheq{S17.1} is the efficiency from
+motor shaft to wheel, \sheet{S01}'s $\eta_{dl}$. $v_t$ is the pitch-line velocity and $d$ the reference diameter of a
+gear, $m_n$ its normal module, $\beta$ its helix angle. A mesh order $O$ is the number of tooth contacts per motor
+revolution, so the mesh frequency is $O\,n_m/60$; $O_1$ and $O_2$ belong to the first and second stage. $p$ is the
+motor's number of pole pairs and $Q_s$ its stator slots. $\eta_{unit}$ is the efficiency of the drive unit from the
+inverter's DC terminals to the output shaft. The symbols $T_p$, $n_p$, $\alpha$, $\sigma$, $C$ and $R$ keep their
+NOTATION meanings and are not used here.
+
+\section{Choosing the one ratio}
+\label{sec:evrratio}
+
+A single ratio has to serve the whole speed range, so it has two hard limits and one soft one. At top speed the motor
+must not exceed its maximum speed; that is an upper bound on $i$. On the steepest grade the car must hold and climb
+with the motor at peak torque; that is a lower bound. Between them, traction decides how much of the motor's torque
+the tyres can use. \sheet{S17} writes the two bounds as one window:
+\begin{equation}
+\frac{r_{dyn}\, m\, g\, (\sin\theta_t + f_0 \cos\theta_t)}{T_{m,pk}\,\eta} \;\le\; i \;\le\;
+\frac{2\pi\, r_{dyn}\, n_{m,max}}{60\, v_{max}} \sheq{S17.1}
+\label{eq:evrwindow}
+\end{equation}
+with $n_{m,max}$ in rpm and $v_{max}$ in m/s. The upper bound is the wheel speed at $v_{max}$ divided into the motor's
+limit. If the window is empty, a single ratio cannot serve the car: the motor needs more torque, more speed, or a
+second gear (Chapter~\ref{ch:twospeed}).
+
+The upper bound is a kinematic fact, and it binds. Table~\ref{tab:evrratios} lists the single-speed reducers the
+library documents. Whatever the motor speed, the ratio puts the wheel at 1300 to 2000\,rpm at the motor's limit (\rc{VII-22.29} to \rc{VII-22.33}), because
+the wheel speed is the top speed over the tyre radius, and car top speeds do not differ much. The ratio is the motor's
+speed limit divided by that wheel speed, and the motor's speed limit has risen from 10\,400\,rpm in the 2012 LEAF to
+the 18\,000--20\,000\,rpm that current machines commonly reach \src{MDPI Vehicles 2023}{p.1174}. The AAM prototype
+specification, a 30\,000\,rpm induction machine built on a Model 3 as donor car, needs 22.93:1 for a 160.9\,km/h
+(100\,mph) top speed \src{Crecelius 2021}{slide~23}. Its printed tyre radius and wheel speed are consistent: 785
+revolutions per mile is a radius of \rc{VII-22.34} 0.326\,m, and 30\,000\,rpm through 22.93 is \rc{VII-22.33}
+1308\,rpm at the wheel and \rc{VII-22.35} 160.9\,km/h. Its axle torques also carry an efficiency: design~B's 192\,N\,m through 22.93 is \rc{VII-22.36} 4403\,N\,m, and the
+printed 4359\,N\,m at the axle is \rc{VII-22.37} 0.990 of it; design~A gives \rc{VII-22.38} 0.990 as well
+\src{Crecelius 2021}{slide~23}. The specification thus assumes a 99\,\% reducer at peak torque.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Single-speed reductions in the library. Wheel speed at the motor's speed limit is $n_{m,max}/i$.}
+\label{tab:evrratios}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Unit & $n_{m,max}$ [rpm] & $i$ & wheel [rpm] & Layout and source\\
+\midrule
+2012 Nissan LEAF & 10\,400 & 7.93 & 1312 & four gears, no planetary \src{Ayers 2013}{p.10}\\
+``Tesla'' (model not stated) & 15\,000 & 8.275 & 1813 & \src{Ayers 2013}{Table~1, p.20}\\
+Tesla Model 3 rear (B9) & 18\,100 & 9.04 & 2002 & two parallel stages (pack B9)\\
+Robinette's C-segment case & 13\,500 & 8.0 & 1688 & \src{MDPI Vehicles 2023}{pp.1171--1172}\\
+AAM DOE prototype & 30\,000 & 22.93 & 1308 & specification \src{Crecelius 2021}{slide~23}\\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize Wheel speeds: \rc{VII-22.29} to \rc{VII-22.33}.}
+\end{table}
+
+Robinette's sizing example shows the logic in a printed case. A 1628\,kg front-driven C-segment car with a
+0.3234\,m tyre radius, a 200\,km/h top speed and a 12\,\% grade target gets a 206\,kW motor with 375\,N\,m, 5250\,rpm
+base speed and 13\,500\,rpm maximum, and an overall ratio of 8.0 \src{MDPI Vehicles 2023}{pp.1171--1172}. Run
+through \eqref{eq:evrwindow} with \sheet{S01}'s defaults, the window is \pend{S17}{1.85} (VII-22.40) to
+\pend{S17}{8.23} (VII-22.129), and 8.0 reaches \pend{S17}{206\unit{km/h}} (VII-22.39) at the motor's limit. The grade
+bound is more than four times below the chosen ratio. Robinette places the motor's base speed where the traction limit
+meets the torque needed for the acceleration target, at 70 to 80\,km/h \src{MDPI Vehicles 2023}{p.1172}; 5250\,rpm
+through 8.0 is \pend{S17}{80.0\unit{km/h}} (VII-22.41). The ratio follows top speed, and the motor is then chosen so
+that its corner falls where the tyres stop limiting.
+
+\begin{keyidea}{The ratio is the motor's speed limit over the wheel's}
+For a single-speed car, $i \approx n_{m,max}/n_{wheel}(v_{max})$, and production units sit at that ceiling. The
+gradeability bound in \sheq{S17.1} is several times lower and rarely binds; traction, not gradeability, limits launch.
+A faster motor buys a higher ratio, and with it a lighter motor for the same wheel torque, at the price of a faster
+first stage.
+\end{keyidea}
+
+Pack B9 is thin for a gearbox benchmark, and its values differ in kind. Table~\ref{tab:evrb9} lists what the worked
+examples of this chapter take from it, with the confidence the pack gives each value. The government and service-manual
+entries are firm; the motor torque, the motor speed limit and the tooth counts are not.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pack B9 values used in this chapter (pack v0.2, sources.csv).}
+\label{tab:evrb9}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & Value & Source and confidence\\
+\midrule
+Overall ratio & 9.0 (2017--18 LR), 9.04 (2019 RWD) & EPA test-car lists, B9-S06 to S09; High\\
+Tooth counts & 31/81, 24/83 & teardown video summary, B9-S19; Low\\
+Motor peak torque & 416\,N\,m (307\,lb\,ft) & trade press, B9-S01; Low\\
+Motor speed limit & 18\,100\,rpm & Politecnico di Torino model, B9-S11, S12; Medium\\
+Motor poles and slots & 3 pole pairs, 54 slots & thesis model, B9-S13; Medium\\
+Drive unit: power, axle torque, mass, volume & 211\,kW, 3669\,N\,m, 91\,kg, 37.8\,L & AAM benchmark, B9-S10 and \src{Crecelius 2021}{slide~11}; Medium-high\\
+Test weight, road load & 3875\,lb; $A$, $B$, $C$ & EPA, B9-S08; High\\
+Tyres & 235/45R18, 235/40R19, 235/35R20 & service manual, B9-S21; High, variant mapping not public\\
+Oil system and fill & electric pump, filter, heat exchanger; 2.1\,L & service manual, B9-S14 to S17; High\\
+Module, helix, centre distances, bearings, efficiency map & not public & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{workedexample}{the Model 3 ratio window (B9, \sheet{S17}, \sheet{S01})}
+\textbf{Given.} Overall ratio 9.04, the EPA axle-ratio field for the 2019 Standard Range, Standard Range Plus and Mid
+Range RWD test cars (pack B9, B9-S08). Motor speed limit 18\,100\,rpm, the maximum operating speed Politecnico di
+Torino uses for its Model 3 motor model (pack B9, B9-S12, Sec.~V; Medium). The drive unit delivers 3669\,N\,m at the
+axle \src{Crecelius 2021}{slide~11}, which is $T_{m,pk}\eta = 3669/9.04 = \rc{VII-22.09}$ 405.9\,N\,m referred to the
+motor, with no efficiency assumed. Tyre 235/45R18, rolling circumference 2040\,mm (Continental data, 02\_Library/\_data;
+size from pack B9, B9-S21), so $r_{dyn} = \pend{S01}{324.7\unit{mm}}$ (VII-22.01). Equivalent test weight of the SR+
+RWD car 3875\,lb, \rc{VII-22.03} 1758\,kg (pack B9, B9-S08). For the grade case, the 5400\,lb (\rc{VII-22.04}
+2449\,kg) gross vehicle weight and the over-30\,\% grade at GVW of AAM's Model 3-donor specification
+\src{Crecelius 2021}{slide~23}; $f_0 = 0.010$ \calib{S01}{CAL_S01_f0_f1}.
+
+\textbf{Upper bound.} Tesla's top speed for the variant is not in the pack, so read \eqref{eq:evrwindow} the other
+way: 18\,100\,rpm through 9.04 is \pend{S17}{245\unit{km/h}} (VII-22.05) on 18-inch tyres and \pend{S17}{246\unit{km/h}}
+(VII-22.06) on 20-inch. For any top speed up to 245\,km/h the upper bound is at or above \pend{S17}{9.04} (VII-22.126).
+The power at that speed is enough: the motor model's 176\,kW at 18\,100\,rpm (pack B9, B9-S12, Sec.~V) gives
+\rc{VII-22.19} 2480\,N at the wheel at $\eta = 0.96$ \calib{S01}{CAL_S01_eta_dl}, against \rc{VII-22.18} 1790\,N of
+road load from the EPA target coefficients, extrapolated well beyond the coast-down speeds they were fitted on
+(pack B9, B9-S08).
+
+\textbf{Lower bound.} A 30\,\% grade is \rc{VII-22.130} 16.7\textdegree. At GVW, $i_{min} = \pend{S17}{5.71}$ (VII-22.10):
+the production ratio is \rc{VII-22.128} 1.58 times the gradeability need. Inverted, 3669\,N\,m at the axle holds GVW on
+\pend{S17}{52\,\%} (VII-22.11).
+
+\textbf{Traction.} 3669\,N\,m at the wheel is \pend{S17}{11\,300\unit{N}} (VII-22.13). With $\mu_{max} = 0.9$
+\calib{S01}{CAL_S01_mu_max} and half the weight on the rear axle \calib{S01}{CAL_S01_xi}, the static limit at test
+weight is \pend{S17}{7760\unit{N}} (VII-22.14): the motor can deliver \rc{VII-22.15} 1.46 times what the tyres take, and
+\sheet{S17}'s static traction cap on the ratio is \pend{S17}{6.21} (VII-22.12), below the production 9.04. Load transfer
+during launch raises the rear-axle share, but closing the gap through \sheq{S01.5a} would take $h/L = \rc{VII-22.16}$
+0.35, a 1.44\,m wheelbase at \sheet{S01}'s 0.5\,m centre-of-gravity height \calib{S01}{CAL_S01_h_cg} (\rc{VII-22.122}).
+The car is traction-limited from rest, and torque control keeps the tyres at the limit \nosrc.
+
+\textbf{Base speed.} If the rear motor shares the front motor model's base speed above 4200\,rpm (pack B9, B9-S11), full
+torque lasts to \pend{S17}{57\unit{km/h}} (VII-22.17), below the 70--80\,km/h at which Robinette places the corner for
+his case. The rear motor's own base speed is not in the pack.
+
+\textbf{Cruise.} At 120\,km/h the road load is \rc{VII-22.20} 530\,N, \rc{VII-22.21} 17.7\,kW. The motor turns
+\pend{S17}{8860\unit{rpm}} (VII-22.22) and delivers \rc{VII-22.23} 19\,N\,m, \rc{VII-22.24} 4.6\,\% of its 416\,N\,m peak.
+
+\textbf{Reading.} The window for a 245\,km/h car on this motor is 5.7 to 9.04, and Tesla's ratio sits at its top. The
+chosen ratio overshoots traction by 46\,\%, which a single-speed EV does on purpose, and it puts the motor at less than
+5\,\% of its torque on the highway. \S\ref{sec:evreff} returns to that cruise point.
+\end{workedexample}
+
+The worked example also checks the radius convention. With 9.04 on the 2040\,mm circumference, the engine-speed to
+road-speed ratio is \rc{VII-22.07} 118.9\,rpm per mph, \rc{VII-22.08} 2.4\,\% above the EPA test-car field of 116.1 for
+every Model 3 row (pack B9, B9-S06 to S09). \sheet{S01}'s benchmark run reports the same deviation as INFO.
+
+\begin{conflict}{what $T_{m,pk}$ is: 416\,N\,m at the motor or 3669\,N\,m at the axle}
+The only motor torque in pack B9 is 307\,lb\,ft, 416\,N\,m, from trade press quoting an early owner's manual (pack B9,
+B9-S01; Low). Through 9.04 that is \rc{VII-22.25} 3761\,N\,m at the axle before losses. AAM's benchmark table gives
+3669\,N\,m at the axle for a Model 3 drive unit \src{Crecelius 2021}{slide~11}, \rc{VII-22.26} 0.976 of it, but does
+not name the variant or say how the number was obtained. Politecnico di Torino's requirement list for its Model 3 motor
+model asks for more than 430\,N\,m (pack B9, B9-S11), and that paper's conclusion calls it the front-axle motor.
+The worked example uses AAM's axle figure because it removes the efficiency assumption; if 416\,N\,m and 0.96 are
+used instead, every bound moves by \rc{VII-22.131} 1.6\,\%. No primary Tesla figure is held.
+\end{conflict}
+
+\begin{conflict}{the top-speed pair 262\,km/h at 18\,447\,rpm}
+Pack B9 carries a top speed of 262\,km/h at 18\,447\,rpm from a teardown video summarised by trade press (pack B9,
+B9-S19; Low, variant not stated). Through the 9.0363 of the tooth counts it implies a rolling radius of
+\rc{VII-22.27} 340\,mm, \rc{VII-22.28} 4.9\,\% larger than the 18-inch tyre and larger than any Model 3 size Tesla
+lists (pack B9, B9-S21). With the pack's 18\,100\,rpm instead, 262\,km/h would need $i \le \pend{S17}{8.46}$
+(VII-22.125), below the EPA ratio. The pair is not used here; the variant's top speed remains open
+(pack B9, key \texttt{v\_max\_by\_variant}).
+\end{conflict}
+
+\begin{conflict}{\sheet{S17} v0.1 is behind pack B9 and behind \sheet{S01}}
+\textit{Ratio.} \sheet{S17} step~1, \S7 and \S9 carry the Model 3 ratio as ``9.0 per pack, Low confidence until the
+ORNL report is fetched''. The pack now holds the EPA axle-ratio fields, 9.0 for the 2017--2018 Long Range test cars and
+9.04 for the 2019 RWD variants (High), and the tooth counts give 9.0363 (pack B9, B9-S06 to S09, S19).
+\textit{Traction.} \sheet{S17} step~1 makes traction a cap on the ratio with the static form
+$r_{dyn}\mu\xi m g/(T_{m,pk}\eta)$. The B9 case shows production EVs exceed that cap by design, and \sheet{S01} v0.3 has
+already turned the traction ceiling into a reported flag for the performance class and, in v0.5.2, uses one dynamic form
+$F_{z,drive}$ \sheq{S01.5a} (RULINGS round~5 \S105(d)). \sheet{S17} should report traction as a flag with the dynamic
+form. \textit{Mass and grade.} \sheq{S17.1} does not say at which mass ($m_k$ + driver, test weight or GVW) or for which
+grade target the lower bound is taken; \sheet{S01} step~5 uses GVW. \textit{Power at $v_{max}$.} \sheq{S17.1} checks
+only speed; the motor's power at $n_{m,max}$ against the road load at $v_{max}$, which the worked example had to add,
+is not a step of the sheet.
+\end{conflict}
+
+\section{Layout and stage split}
+\label{sec:evrlayout}
+
+Robinette sorts production single-speed units into a few arrangements \src{MDPI Vehicles 2023}{p.1177}. The layshaft,
+parallel-axis design, with the differential offset from or coaxial with the motor, is ``by far the most common'' and
+covers overall ratios of about 6:1 to 10:1. A simple planetary alone reaches only 2:1 to 5:1. A planetary followed by a
+parallel-axis stage covers 6:1 to 11:1, two planetaries or a stepped-pinion planetary more. Amine's review reaches the
+same division of labour: parallel-axis gearboxes are mature and economical but need more shafts and housing volume for
+high reductions; planetaries give coaxial packaging and ratio density, and their efficiency and noise depend on load
+sharing, carrier stiffness and mesh phasing \src{Amine 2026}{p.19}. The planetary algebra is
+Chapter~\ref{ch:planetary}'s; this section uses only its ratio $1 + z_r/z_s$ for a fixed ring.
+
+Three held designs show the choices (Table~\ref{tab:evrsplits}). The Model 3 and Marano's e-axle are two parallel
+stages; Ueberbacher's FZG gearbox puts a planetary on the motor shaft and a helical stage to the differential.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Stage splits of three held reducers. Ueberbacher's first stage is a planetary (sun/planet/ring), fixed ring.}
+\label{tab:evrsplits}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Design & Stage 1 & Stage 2 & Overall & Source\\
+\midrule
+Tesla Model 3 rear & 81/31 = 2.613 & 83/24 = 3.458 & 9.036 & B9-S19 (Low)\\
+Marano, front e-axle & 53/23 = 2.304 & 89/23 = 3.870 & 8.917 & \src{Marano 2021}{Table~3, p.61}\\
+Ueberbacher, FZG & 29/46/121: 5.172 & 90/29 = 3.103 & 16.05 & \src{Ueberbacher 2026}{Table~1, p.6}\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Ratios from the tooth counts: \rc{VII-22.42} to \rc{VII-22.44}; \rc{VII-22.46} to \rc{VII-22.48};
+\rc{VII-22.49} to \rc{VII-22.51}.}
+\end{table}
+
+\sheet{S17} step~2 gives the motor-side stage the smaller ratio, $i_a \le i_b$, keeps the pinion at 17 to 19 or more
+teeth at a small module, and holds the first stage's pitch-line velocity within 30--40\,m/s; \texttt{CAL\_S17\_stage\_split}
+lets the user override the order (fable-3 \S256). The two held parallel designs do exactly this: both put the smaller
+ratio first, 2.3 and 2.6, and the larger in the slow stage. Up to v0.2 the specification said the reverse, larger stage
+first with a first-stage band of 3--4; the spec owner struck that wording against these two designs (BACKLOG~256, ERRATA
+2026-11-07), and a reader holding an older copy of \sheet{S17} should read it the way this paragraph does. The reason is speed: the first stage runs at motor speed, and a small $i_a$ lets its
+pinion carry many teeth (31 and 23) at a module that keeps $v_t$ down (\S\ref{sec:evrspeed}). The second stage carries
+the torque at well under half of motor speed and can take the larger ratio on a coarser module \nosrc. Both Tesla stages
+are hunting pairs: 31 and 81 share no factor, nor do 24 and 83.
+
+The planetary layout reverses the split. Ueberbacher's sun is the rotor shaft, the ring is fixed and the three planets'
+carrier drives the pinion of the helical stage \src{Ueberbacher 2026}{pp.5--6}. The planetary takes the larger ratio
+first, because its relative speeds are lower than the input speed: at the 16\,000\,rpm of the validation runs the carrier
+turns at \rc{VII-22.59} 3093\,rpm, and the sun--planet mesh sees the speed difference (\S\ref{sec:evrspeed}). The tooth
+counts assemble with three equally spaced planets, $(29 + 121)/3 = \rc{VII-22.53}$ 50.
+
+\begin{workedexample}{the Model 3 stage split (B9, \sheet{S17} step~2)}
+\textbf{Given.} Tooth counts 31 and 81 for the first stage, 24 and 83 for the second (pack B9, B9-S19; Low, from a video
+summary, unit assumed to be the rear 3DU).
+
+\textbf{Ratios.} $i_a = \rc{VII-22.42}$ 2.613, $i_b = \rc{VII-22.43}$ 3.458, overall \rc{VII-22.44} 9.0363,
+\rc{VII-22.45} $-0.04$\,\% from the EPA field of 9.04, which is rounded to two decimals. Counts and EPA agree; the 9.0
+of the 2017--2018 test cars is either rounding or an earlier ratio, and EPA does not say which (pack B9, B9-S06, S07).
+
+\textbf{Against \sheet{S17} step~2.} $i_a = \rc{VII-22.42}$ 2.61, below 3.5, and the pinion has 31 teeth, well above the 17--19 floor.
+\sheet{S17} enumerates splits with \sheet{S03}'s tooth-count logic; with $i_a$ near 2.6 its first stage is
+\S\ref{sec:evrspeed}'s worked example. Module, helix angle, face width and centre distances are not public (pack B9),
+so the check stops at the ratios.
+\end{workedexample}
+
+\begin{conflict}{``Tesla's gear drive'', $i = 9.73$}
+Senatore and Csob\'an describe ``Tesla's gear drive'' as a two-stage, constant-ratio ($i = 9.73$), helical cylindrical
+gear unit on deep-groove ball bearings \src{Senatore 2026}{p.3}, without naming the model or a source for the ratio.
+It is not the Model 3's 9.0 or 9.04 (pack B9), and ORNL's 2013 table lists 8.275 for an unnamed Tesla at 15\,000\,rpm
+\src{Ayers 2013}{Table~1, p.20}. Do not use 9.73 for B9.
+\end{conflict}
+
+\begin{erratum}{Ueberbacher's overall ratio}
+Ueberbacher et al.\ print the overall ratio as 16.03, from a planetary stage of 5.17 (29/46/$-$121) and a helical stage
+of 3.10 (29/90) \src{Ueberbacher 2026}{p.6 and Table~1}. The tooth counts give $(1 + 121/29)(90/29) = \rc{VII-22.51}$
+16.05; 16.03 is the product of the rounded stage ratios, $5.17 \times 3.10 = \rc{VII-22.52}$ 16.03. Use 16.05.
+\end{erratum}
+
+Ayers' teardown survey adds an observation that bears on the layout choice more than on any one gear. The traction
+drives he examined used conventional bearings, and in each the high-speed end ran the bearings ``right to the maximum''
+of their catalogue speed. The LEAF's motor-shaft ball bearing is close to a 6207, rated 11\,000\,rpm with oil, and the
+motor turns 10\,400\,rpm, \rc{VII-22.136} 95\,\% of the rating \src{Ayers 2013}{p.10}. The 2007 Camry's reduction
+planets spin at 17\,900\,rpm on needle bearings close to a catalogue part rated 17\,000\,rpm, \rc{VII-22.135} 5\,\%
+over it, ``right at the speed limit'' \src{Ayers 2013}{p.6}. ``For most of these designs, a 10\,\% speed increase would
+create a need for different (more costly) bearings'' \src{Ayers 2013}{p.19}. Each rise in motor speed that \S\ref{sec:evrratio} turns into ratio and lighter motors
+lands first on the motor-side bearings. Chapter~\ref{ch:evbearnvh} treats the bearing limits ($n d_m$, hybrid ceramic
+bearings, the default \calib{S17}{CAL_S17_ndm_limit}) and bearing currents.
+
+\section{Module, helix and orders at high pitch-line speed}
+\label{sec:evrspeed}
+
+The first stage of an EV reducer runs faster than any gear in an engine-driven car. \sheet{S17} checks its pitch-line
+velocity with
+\begin{equation}
+v_t = \frac{\pi\, d\, n}{60\,000} \sheq{S17.2}
+\end{equation}
+($d$ in mm, $n$ in rpm, $v_t$ in m/s) against \calib{S17}{CAL_S17_vt_limit}, 35\,m/s for splash lubrication and
+50\,m/s with oil jets. For a planetary the speed in \sheq{S17.2} is the sun's speed relative to the carrier.
+\sheet{S17} step~4 then fixes the gear choices for whine: helix 20--30\textdegree, total contact ratio
+$\varepsilon_\gamma \ge 2.5$ with the overlap ratio near an integer, module 1.0 to 1.5\,mm, ISO quality 5--6, and
+micro-geometry optimised at the low torque the car actually cruises at, \calib{S17}{CAL_S17_T_design_NVH}
+$0.3\,T_{m,pk}$, which is \pend{S17}{125\unit{N\,m}} (VII-22.75) for B9. The held designs sit near those bands:
+Ueberbacher's planetary has $m_n = 1.3$\,mm, 17.5\textdegree{} pressure angle and 19.5\textdegree{} helix, a profile
+contact ratio slightly above 2 and an overlap ratio slightly above 3, and his helical stage $m_n = 2.23$\,mm at
+23.5\textdegree{} \src{Ueberbacher 2026}{Table~5, pp.12--13}; Marano's first stage has $m_n = 2.5$\,mm at
+30\textdegree, the second 2.6\,mm at 15\textdegree{} \src{Marano 2021}{Table~3, p.61}. Both designs were optimised for
+quasi-static transmission error; Ueberbacher held it below 0.4\,\textmu m \src{Ueberbacher 2026}{p.7}.
+
+The speeds are high enough to leave the test standards behind. Narita et al.\ measured a production oil-cooled e-axle
+whose counter drive gear reaches about 32\,m/s at the motor's 15\,000\,rpm, \rc{VII-22.134} 1.9 times the 16.6\,m/s of the FZG A10/16.6R
+scuffing test, and built a back-to-back rig for 40\,m/s to rate the oil at the speeds the gears see
+\src{Narita 2026}{p.5}. In Ueberbacher's planetary at 16\,000\,rpm the sun--planet mesh runs at \rc{VII-22.60} 27\,m/s
+in the carrier frame and the planets spin at \rc{VII-22.61} 8140\,rpm on their pins.
+
+The second check is the mesh order against the motor's own orders. A permanent-magnet machine excites torque ripple
+and radial forces at multiples of its pole number and slot count; Marano tabulates them for a six-pole, 36-slot machine
+(orders 6, 12, 18 \ldots{} from the windings, 36, 72 \ldots{} from the slotting) and gives the design rule to keep gear
+mesh orders at least 3\,\% from multiples of the pole number \src{Marano 2021}{p.61}. In his own e-axle the motor's
+order 24 lies \rc{VII-22.72} 4.3\,\% from the first-stage mesh order 23, and the third harmonic of the second-stage
+order \rc{VII-22.71} 9.98 sits \rc{VII-22.73} 0.2\,\% from the motor order 30, a coincidence the paper shows in its
+order map. \sheet{S21} step~5 runs this screen; its separation band is \calib{S21}{CAL_S21_nvh_bands} with no number,
+and Marano's 3\,\% is the only printed value held.
+
+\begin{workedexample}{first-stage speed and orders of the Model 3 reducer (\sheet{S17} steps~3--4, \sheet{S21})}
+\textbf{Given.} Pinion 31 teeth at up to 18\,100\,rpm (\S\ref{sec:evrlayout}); module and helix not public. Motor model:
+3 pole pairs, 54 stator slots (pack B9, B9-S13, Table~7.1, p.53; Medium, a model built from published analyses).
+
+\textbf{Pitch-line speed.} At \sheet{S17}'s helix of 25\textdegree, a 31-tooth pinion has $d = \pend{S17}{34.2\unit{mm}}$
+(VII-22.55) at $m_n = 1.0$ and \pend{S17}{51.3\unit{mm}} (VII-22.56) at 1.5, so \sheq{S17.2} gives
+\pend{S17}{32.4\unit{m/s}} (VII-22.57) and \pend{S17}{48.6\unit{m/s}} (VII-22.58). The splash limit of 35\,m/s allows
+$d \le \pend{S17}{36.9\unit{mm}}$ (VII-22.123), a module of at most \pend{S17}{1.08\unit{mm}} (VII-22.124). Anything
+coarser needs forced oil to the mesh. The rear unit has an electric oil pump, a spin-on filter and an oil-to-coolant
+heat exchanger (pack B9, B9-S15 to S17), so forced lubrication is available; whether it jets the first mesh is not
+public.
+
+\textbf{Mesh orders.} $O_1 = \pend{S17}{31}$ (VII-22.62), $O_2 = 24 \times 31/81 = \pend{S17}{9.185}$ (VII-22.63). At
+18\,100\,rpm they are \pend{S17}{9350\unit{Hz}} (VII-22.64) and \pend{S17}{2770\unit{Hz}} (VII-22.65) by \sheq{S21.1}.
+
+\textbf{Against the motor.} With $2p = 6$ the nearest motor orders to $O_1$ are 30 and 36, \pend{S17}{3.3\,\%}
+(VII-22.66) and \pend{S17}{13.9\,\%} (VII-22.127) away: the fundamental just clears Marano's 3\,\%. The second-stage
+harmonics do not: $2O_2 = \pend{S17}{18.37}$ (VII-22.67), $4O_2 = \pend{S17}{36.74}$ (VII-22.68) and
+$6O_2 = \pend{S17}{55.11}$ (VII-22.69) each lie \pend{S17}{2.1\,\%} (VII-22.70) from the motor orders 18, 36 and the slot
+order 54.
+
+\textbf{Reading.} On the published counts and the modelled motor, the second stage's harmonics crowd three motor orders
+inside the 3\,\% rule. Harmonics carry less energy than the fundamental and the motor data are a model, so this is a
+screening flag for \sheet{S21}, not a finding about the car \nosrc. Chapter~\ref{ch:evbearnvh} takes the order map and
+the transfer to the cabin further.
+\end{workedexample}
+
+A planetary first stage changes the order arithmetic. Its mesh order on the input shaft is
+$z_s(1 - 1/i_{pl})$ by \sheq{S21.1}, \rc{VII-22.74} 23.4 for Ueberbacher's stage, not an integer, and sequential phasing
+of the planets adds sidebands whose frequencies are calculable and whose amplitudes are not; the paper measured them
+\src{Ueberbacher 2026}{p.7}.
+
+\begin{conflict}{\sheet{S17} step~4 bands against the held designs}
+\sheet{S17} step~4 asks for a helix of 20--30\textdegree{} and an overlap ratio near an integer. Marano's second stage
+runs at 15\textdegree{} with overlap ratios of 1.46 and 1.20 \src{Marano 2021}{Table~3, p.61}; Ueberbacher's planetary
+at 19.5\textdegree{} \src{Ueberbacher 2026}{Table~5, p.12}. Both are NVH-optimised designs. The band should apply to the
+first, fastest stage and be stated as such. \sheq{S17.2} also needs its planetary form, $n_s - n_c$, which step~3 names
+(``planet relative speeds'') but the equation does not carry.
+\end{conflict}
+
+\section{Rating torque and the load spectrum}
+\label{sec:evrrating}
+
+An EV's gears see two spectra in one. On the highway they turn many cycles at low torque; on launches and in
+regeneration they see short bursts near peak in both directions. \sheet{S17} step~7 rates the gears on \sheet{S02}'s
+spectrum in motor coordinates, with a peak design torque of the motor's peak times \calib{S17}{CAL_S17_overload} 1.2
+for torque overshoot and road impacts, \pend{S17}{499\unit{N\,m}} (VII-22.76) for B9 on its 416\,N\,m. Regeneration
+loads the coast flank at torques an engine's overrun never produces, so the spectrum carries negative bins to
+\sheet{S04}. The FZG design spectrum shows the proportion: 17 points, nine in traction and eight in recuperation, with
+recuperation taking 31\,\% of the operating time \src{Ueberbacher 2026}{p.7}. The rating methods are
+Chapter~\ref{ch:gearrating}'s.
+
+\section{Park lock and disconnect}
+\label{sec:evrpark}
+
+\subsection{The park lock}
+An EV reducer has no engine braking and no gear to leave it in, so the park pawl is the parking brake's mechanical
+backup and the requirement that sizes it. The US standard FMVSS~114, as Swami Narayan summarises it, requires the park
+lock to hold the vehicle on a 10\,\% gradient with no more than 150\,mm of roll-back \src{Swami Narayan 2020}{pp.1, 11}.
+Programmes set more: AAM's Model 3-donor specification asks for a grade of over 30\,\% at GVW ``including the park
+function'' \src{Crecelius 2021}{slide~23}, and Ongaro's customer specification sizes a park actuator for the worst
+case of maximum weight on a 30\,\% slope \src{Ongaro 2019}{p.21}.
+
+\sheet{S17} step~8 sizes the pawl from the torque at the park gear with the vehicle on the grade, carried back through
+the gear train. On the B9 numbers (GVW 2449\,kg, $r_{dyn}$ 324.7\,mm, rolling resistance ignored):
+
+\begin{table}[htbp]
+\centering\small
+\caption{Torque the park gear must hold, B9 at GVW, by grade and position (\sheet{S17} step~8).}
+\label{tab:evrpark}
+\begin{tabularx}{\textwidth}{@{}l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+Grade & at the differential & at the intermediate shaft & at the motor shaft\\
+\midrule
+30\,\% & \pend{S17}{2242\unit{N\,m}} (VII-22.77) & \pend{S17}{648\unit{N\,m}} (VII-22.78) & \pend{S17}{248\unit{N\,m}} (VII-22.79)\\
+10\,\% & \pend{S17}{776\unit{N\,m}} (VII-22.80) & \pend{S17}{224\unit{N\,m}} (VII-22.81) & \pend{S17}{86\unit{N\,m}} (VII-22.82)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The higher up the train the park gear sits, the smaller the pawl load, and the less roll-back each tooth pitch allows.
+Swami Narayan notes that the park gear can sit on either shaft in an EV transmission and that its tooth count and tooth
+width set the roll-back distance \src{Swami Narayan 2020}{p.3}. If one tooth pitch of free travel is the worst case, the
+150\,mm limit needs at least \rc{VII-22.83} 14 teeth on a park gear at the differential, \rc{VII-22.84} 4 on the
+intermediate shaft and \rc{VII-22.85} 2 on the motor shaft \nosrc. The roll-back rule therefore binds only a park gear
+on the wheel side; on the faster shafts the pawl load falls with the ratio and the engagement speed limit becomes the
+constraint. A pawl ratchets over the gear above an engagement speed and must engage below it; Swami Narayan defines both
+limits \src{Swami Narayan 2020}{p.11}, and \sheet{S17} step~8 states 3--5\,km/h for the ratcheting band without a source
+\calib{S17}{}. A park gear on the intermediate shaft turns \rc{VII-22.43} 3.46 times as fast as one on the differential, which
+narrows that window by the same factor in vehicle speed per tooth \nosrc.
+
+The release, not the engagement, sizes the actuator. With the car loaded against the pawl on a slope, the force to pull
+the pawl out is highest in the first millimetres of travel and then falls fast \src{Ongaro 2019}{p.14}. Ongaro's
+specification asks 500\,N to disengage against 200\,N to engage, over 12.5\,mm of travel in at most 700\,ms
+\src{Ongaro 2019}{p.21}.
+
+\begin{conflict}{the park grade: 10\,\% by regulation, 30\,\% by \sheet{S17}}
+\sheet{S17} step~8 writes the regulatory requirement as ``hold on 30\,\%'' under CMVR, AIS and FMVSS~114. The held
+reading of FMVSS~114 is 10\,\% with 150\,mm of roll-back \src{Swami Narayan 2020}{pp.1, 11}; the 30\,\% figures in the
+library are programme and customer specifications \srcs{\one{Crecelius 2021}{slide~23}; \one{Ongaro 2019}{p.21}}. No
+CMVR or AIS park-lock clause has been found in collection~13. The sheet should take the park grade and the roll-back
+limit as programme inputs, each with its basis; the ratcheting speed band needs a source or a calibration mark.
+\end{conflict}
+
+\subsection{The disconnect}
+A permanent-magnet motor dragged round without current still loses power in its iron, so a secondary axle that only
+boosts or recuperates gains from being uncoupled \nosrc. Tesla's dual-motor cars use an induction machine in the front
+unit and a permanent-magnet synchronous reluctance machine in every rear unit
+\src{MDPI Vehicles 2023}{p.1189}; the front machine adds power or regeneration when asked (pack B9, B9-S19; Low). A
+disconnect is the alternative for a magnet machine.
+
+Blomqvist and Schneider designed one for a 48\,V P4 drive, with targets from BorgWarner. The element is a dog clutch,
+engaged at a speed difference of 0 to 30\,rpm \src{Blomqvist 2020}{p.14}. It must disconnect above the motor's safe
+speed, on a detected motor fault and when its own actuator fails; above the motor's corner speed the inverter's safe
+state is an active short circuit, whose braking torque the disconnect must overcome \src{Blomqvist 2020}{pp.11, 27, 31}.
+The torque to be released is the motor's drag plus the short-circuit torque, multiplied up by each gear stage between
+motor and clutch, plus the drag of the intermediate shafts \src{Blomqvist 2020}{eqs.~3.1--3.4, p.29}; with an 80\,N\,m
+motor the short-circuit torque is 5.6\,N\,m and the drag 0.6\,N\,m \src{Blomqvist 2020}{Table~3.3, p.28}. BorgWarner's
+timing targets are 100\,ms for a normal connect and a monostable disconnect and 500\,ms for a disconnect under short
+circuit \src{Blomqvist 2020}{Table~3.4, p.30}; competitor products connect in about 300\,ms
+\src{Blomqvist 2020}{p.29}. A clutch close to the motor releases the smallest torque and spins the fewest parts when
+open; a clutch at the output leaves the whole gearbox turning \nosrc. \sheet{S17} step~8 points the engagement window
+to \sheet{S10}'s dog-clutch logic with the motor pre-synchronising; dog engagement is Part~IX's subject.
+
+\begin{erratum}{the disconnect speed in Blomqvist and Schneider}
+The thesis computes the vehicle speed at the motor's 20\,000\,rpm limit through a 25:1 gearing and a 1.95\,m tyre as
+$V_{max} = (V_{max,EM}/60)\,U D_{tire} \cdot 3.6 = (20\,000/60) \cdot 25 \cdot 1.95 \cdot 3.6 \approx 90$\,km/h
+\src{Blomqvist 2020}{p.28}. As printed the expression multiplies by the ratio and gives \rc{VII-22.87} 58\,500\,km/h.
+The ratio divides: $20\,000/(60 \times 25) \times 1.95 \times 3.6 = \rc{VII-22.86}$ 93.6\,km/h, and 1.95\,m is a rolling
+circumference, not a diameter. The design value of about 90\,km/h is close but not the result of the printed numbers.
+\end{erratum}
+
+\section{One oil for motor and gears}
+\label{sec:evroil}
+
+An integrated e-axle uses the gearbox oil to cool the motor. In the Model 3 rear unit an electric oil pump bolted to the
+drive unit, a spin-on filter and an oil-to-coolant heat exchanger serve the gearbox (pack B9, B9-S15 to S17); the
+oil-cooled stator is stated only in the teardown summary (pack B9, B9-S19; Low). The refill is 2.1\,L for the rear
+3DU, 2.3\,L for the later 4DU and 1.3\,L for the front unit, and Tesla moved the fluid from ATF-9 and EDF2 to KAF1
+(pack B9, B9-S14). Narita's production e-axle sprays oil from an electric pump onto the top of the motor through a
+cooling pipe, and the same fluid lubricates the three-shaft reduction \src{Narita 2026}{p.3}. Direct oil cooling
+simplifies the thermal system against a water jacket, and in urban driving copper loss can be about half the motor's
+loss \src{Narita 2026}{p.2}.
+
+The shared fluid makes the oil a motor component. Narita's tests hold the viscosity fixed at 11.8\,mm$^2$/s at
+40\,\textdegree C and change only the base oil \src{Narita 2026}{Table~4, p.7}. The WLTC-weighted e-axle efficiency
+rises from 92.22\,\% with the Group~I oil to 92.94\,\% with the Group~IV oil, \rc{VII-22.88} 0.72 points, with duplicate
+runs within 0.05 points \src{Narita 2026}{p.7}. That is \rc{VII-22.89} 9\,\% of the unit's loss. Two properties move
+together: the Group~IV oil has a 60\,\% lower traction coefficient \src{Narita 2026}{p.9} and the highest thermal
+conductivity. In a cooling test at 2000\,rpm and 200\,N\,m the stator coil reached 120\,\textdegree C after 85, 91 and
+98\,s with the three oils, \rc{VII-22.90} 13\,s later with the Group~IV oil \src{Narita 2026}{p.8}. The authors do not
+separate the two effects \src{Narita 2026}{p.8}. A low-viscosity transaxle fluid at 12.2\,mm$^2$/s had already improved
+hybrid fuel economy by 1\,\% or more against a conventional ATF \src{Narita 2026}{p.6}.
+
+The integrated unit pays for its cooling. Montonen et al.\ count the oil pump and the cooling unit as losses of their
+oil-cooled permanent-magnet motor with an integrated planetary, and find that they lower the system efficiency by
+2.5 percentage points on their laboratory cooling unit \src{Montonen 2019}{pp.69111--69112}; their oil is a gear oil of
+169\,mm$^2$/s at 40\,\textdegree C \src{Montonen 2019}{Table~5, p.69113}, \rc{VII-22.133} 14 times Narita's e-fluid. Copper losses
+dominate their machine at every speed \src{Montonen 2019}{p.69113}. The e-fluid's choice (viscosity against film
+thickness, electrical properties, copper compatibility) belongs to \sheet{S20} and Chapter~\ref{ch:evbearnvh}.
+
+\begin{erratum}{oil thermal conductivity in Narita et al.}
+Table~4 prints the thermal conductivity of the four test oils as 108 to 146 in W/(m\,K) \src{Narita 2026}{Table~4,
+p.7}. Mineral and synthetic oils conduct about a tenth of a watt per metre-kelvin; the dielectric coolant EC-140, for
+comparison, is listed at 0.16\,W/(m\,K) \src{DOE Electrification 2018}{Table~I.11.2, p.102}, \rc{VII-22.92} a
+thousandth of Narita's printed value. The unit is mW/(m\,K): Sample~C is \rc{VII-22.91} 0.146\,W/(m\,K). The ratios
+between the oils are unaffected.
+\end{erratum}
+
+\begin{conflict}{the shared oil falls between \sheet{S19} and \sheet{S20}}
+\sheet{S19} takes its heat inputs from \sheet{S18}, \sheet{S12} and \sheet{S13} and has no motor or inverter loss term,
+though in an oil-cooled e-axle the motor's copper loss enters the same oil. Its sustained oil limit lists e-fluids at
+110--120\,\textdegree C in the inputs table, but \calib{S19}{CAL_S19_T_oil_max} has only the ATF/DCTF default of
+130\,\textdegree C. \sheet{S20}'s fluid record has viscosity, density and electrical properties but no thermal
+conductivity, which Narita's tests tie to motor cooling and to efficiency. \sheet{S17} names \sheet{S19} as a consumer
+of its heat output but has no step that produces it.
+\end{conflict}
+
+\section{The efficiency map over a cycle}
+\label{sec:evreff}
+
+The figure of merit for a drive unit is its cycle energy, not its peak efficiency. \sheet{S17} step~6 builds the unit
+map as
+\begin{equation}
+\eta_{unit}(T, n) = \frac{P_{out}}{P_{out} + P_{loss,mot+inv} + P_{loss,gear}}
+\end{equation}
+over the motor's operating region, takes the gear losses from \sheet{S18}, weights the map by \sheet{S02}'s time at each
+point, and runs regeneration through the same map with the power flow reversed. The motor and inverter map is
+\calib{S17}{CAL_S17_motor_loss_map}, by default an ORNL or ANL measured map scaled by rating.
+
+Three measured facts shape what that map looks like. First, motor and inverter peak where the car seldom drives. ORNL
+measured the 2010 Prius motor at 96\,\% between about 4500 and 6500\,rpm and its inverter above 99\,\% above
+4500\,rpm and 30\,N\,m, for a combined peak of 95\,\% \src{Burress 2011}{pp.62, 63, 67}. For an EV drive system ORNL
+reports efficiencies from 70\,\% at about 500\,rpm to a peak of 96\,\% at 6400--8600\,rpm and 80--100\,N\,m; the UDDS
+points fall below 4000\,rpm and within $\pm$100\,N\,m, the HWFET points mostly at 0--50\,N\,m and 5000--6000\,rpm,
+``neither \ldots{} in the peak efficiency area'' \src{Ozpineci 2015}{pp.19--20}. A Porsche Taycan's measured unit map (inverter, motor
+and two-speed gearbox together, in first gear) runs from 39\,\% at 465\,rpm and 5\,N\,m to 97\,\% at 9375\,rpm and 240\,N\,m
+\src{Rosenberger 2025}{p.11}. Second, the gearbox alone is above 99\,\% at load and falls at low torque. Bro\v{u}sek and
+Zvolsk\'y measured an EV gearbox (overall ratio 5.857) above 99\,\% at 40 to 86\,N\,m input and 500 to 1500\,rpm, and at
+85.6 to 95.4\,\% near 20\,N\,m over 500 to 3000\,rpm; the larger of two oil fills cost 1.2 points on average and 3.4 at
+500\,rpm and 21\,N\,m \src{MATEC BulTrans 2018}{pp.2, 4}. Third, the motor carries most of the cycle loss. Hengst et
+al.\ simulated a single-speed C-segment car (1750\,kg, ratio 11.12) over the WLTC with component loss maps and report
+transmission and motor efficiencies of 95.64 and 86.71\,\% in a backward model and 92.08 and 81.00\,\% in a forward one
+\src{Hengst 2022}{pp.394--395, Tables~2--3, pp.397--398}. The gearbox then takes \rc{VII-22.94} 22\,\% and
+\rc{VII-22.96} 25\,\% of the combined gearbox and motor loss; the two models differ by \rc{VII-22.97} 3.6 points on the
+gearbox alone, because the forward model's dynamic driver puts more torque through it \src{Hengst 2022}{p.397}.
+
+\begin{keyidea}{The highway point is a low-torque point}
+The Model 3 at 120\,km/h asks 19\,N\,m of a 416\,N\,m motor at 8860\,rpm (\S\ref{sec:evrratio}). That is the corner of
+every map above where gear losses are speed-dependent rather than load-dependent and the motor runs far below its best.
+Size gears, bearings, seals and oil level for the spin loss at high speed and low torque, not for full-load efficiency.
+\end{keyidea}
+
+The levers that move a cycle number are of a few points or less. In AAM's simulation on the Model 3 donor platform with
+its 22.93 reduction, the motor's average cycle efficiency over WLTP, EPA city and highway changes from 94.70\,\% with
+M15 laminations to 95.65\,\% with the best cobalt-iron grade and 90.68\,\% with the thickest silicon steel
+\src{DOE Electrification 2022}{Table~I.2.7.1, p.255}: \rc{VII-22.99} 0.95 points up and \rc{VII-22.98} 4.0 points down.
+The base oil moved Narita's e-axle by 0.72 points (\S\ref{sec:evroil}), and the oil fill moved Bro\v{u}sek's gearbox by
+1.2. A second ratio moves the motor's operating points instead. In Hengst's backward model, a two-speed gearbox with one
+clutch per countershaft raises the motor's WLTC efficiency by \rc{VII-22.137} 3.05 points over the single-speed unit
+while its own efficiency falls by only \rc{VII-22.138} 0.25 \src{Hengst 2022}{Tables~2--3, pp.397--398}. That is
+the case Chapter~\ref{ch:twospeed} weighs against mass, cost and shift quality. For a single-speed unit the same result
+argues for placing the motor's efficient region on the cruise points, through the choice of motor, since the ratio is
+already fixed by top speed \nosrc.
+
+\begin{conflict}{no measured map for B9, and the \sheet{S17} and \sheet{S18} checks that need one}
+\sheet{S17} step~6 and \S7 compare the sheet's cycle energy with ANL/ORNL measured drive-unit maps and with the
+EPA/ANL drive-unit values for the B9 vehicle, ``when fetched''; \sheet{S18} \S7 plans the same for B9. The library holds
+no Model 3 drive-unit map: the ORNL Model 3 benchmarking and the ANL test pages were not retrieved (pack B9, B9-S03,
+S04; listed to source), and the drive-cycle efficiencies of about 94--96\,\% in the DOE report belong to AAM's simulated
+motor at 22.93:1, not to Tesla's unit (pack B9, key \texttt{efficiency\_map}). Both checks are NOT\_RUN. \sheet{S17}
+step~6 also carries no equation number and does not say whether $P_{loss,mot+inv}$ is taken at the DC link or at the
+inverter's AC side.
+\end{conflict}
+
+\section{Mass, torque density and cost}
+\label{sec:evrmass}
+
+The drive unit is judged as one part. AAM's benchmark table gives the peak power, axle torque, mass and volume of four
+units: a Jaguar I-PACE two-in-one (motor and gearbox, inverter separate), AAM's own Gen~5 baseline, AAM's DOE target
+design and a Tesla Model 3 rear three-in-one \src{Crecelius 2021}{slide~11}. \sheq{S26.1} turns them into torque
+density $\rho_T = T_{max}/m$, and Table~\ref{tab:evrmass} adds power per mass and per volume, which \sheet{S26} does not
+list as metrics.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Drive units in AAM's benchmark \src{Crecelius 2021}{slide~11}. The table does not say whether the values are
+measured or catalogue, nor which Model 3 variant.}
+\label{tab:evrmass}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Unit & $P$ [kW] & $T$ axle [N\,m] & $m$ [kg] & $V$ [L] & N\,m/kg & kW/kg & kW/L motor+inv.\\
+\midrule
+Model 3, 3-in-1 & 211 & 3669 & 91 & 37.8 & 40.3 & 2.32 & 11.2\\
+I-PACE, 2-in-1 & 147 & 3146 & 93.4 & 30.8 & 33.7 & 1.57 & 8.6\\
+AAM Gen 5, 3-in-1 & 155 & 3150 & 72 & 23.3 & 43.8 & 2.15 & 13.1\\
+AAM DOE target & 180 & 3269 & 63 & 21.6 & 51.9 & 2.86 & 17.8\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize N\,m/kg by \sheq{S26.1}: \rc{VII-22.100}, \rc{VII-22.104}, \rc{VII-22.108}, \rc{VII-22.112}. kW/kg:
+\rc{VII-22.101}, \rc{VII-22.105}, \rc{VII-22.109}, \rc{VII-22.113}. kW/L on AAM's motor-and-inverter volume estimate:
+\rc{VII-22.103}, \rc{VII-22.107}, \rc{VII-22.111}, \rc{VII-22.115}.}
+\end{table}
+
+The power densities reproduce the printed row (11.2, 8.6, 13.1 and 17.8\,kW/L on AAM's motor-and-inverter volume
+estimate). The Model 3's motor and inverter take 18.8 of its 37.8\,L, so \rc{VII-22.117} half the unit's volume is
+gearbox, differential, housing and the rest. The basis of every density needs stating. On the motor torque of
+\S\ref{sec:evrratio} the Model 3's density is 4.57\unit{N\,m/kg}\,\rc{VII-22.116}, a ninth of its axle-basis
+value, because the axle torque is \rc{VII-22.132} 8.8 times the motor torque. The integration also shows in the service manual: the inverter bolts to the gearbox case with twelve bolts and
+the three-phase terminals land inside the drive unit (pack B9, B9-S18), so there are no AC cables between motor and
+inverter. Robinette puts the best complete drive units ``nearing 20\,kW/L and 8\,kW/kg'' \src{MDPI Vehicles 2023}{p.1174},
+\rc{VII-22.118} 3.5 times the Model 3's power per mass in AAM's table, without stating the basis.
+
+Cost data for drive units are scarce and dated. UBS's 2017 teardown-based estimates, as the ICCT adapts them for a
+150\,kW car, give \$1200 for the electric drive module and \$697 for the inverter in 2017, \$1080 and \$523 in 2025
+\src{Lutsey 2019}{Table~3, p.5}: \rc{VII-22.119} 12.6 and \rc{VII-22.120} 10.7\,\$/kW. The DOE target that AAM designs
+to is \$6.50/kW \src{Crecelius 2021}{slide~11}, \rc{VII-22.121} \$1170 for the 180\,kW target unit, with a programme
+goal below \$7/kW \src{Crecelius 2021}{slide~10}. These are estimates and targets, not quotes; \sheet{S26}'s bottom-up
+model \sheq{S26.2} would replace them with a parts-level cost.
+
+\begin{conflict}{\sheet{S26} has no drive-unit basis}
+\sheet{S26}'s pitfalls name the mass basis; for drive units the torque basis matters as much: \sheq{S26.1} with the
+motor torque or the axle torque differs by the ratio, \rc{VII-22.132} 8.8 for B9 (\S\ref{sec:evrmass}). \sheet{S17} lists
+``torque density of the unit'' as an output to \sheet{S26} without a basis. \sheet{S26} has no power-density metric, no
+drive-unit cost benchmark (its benchmark is the FEV teardown of the ZF~8HP45), and no rule for a three-in-one unit whose
+mass includes the inverter. The two leader bands held (AAM's table and Robinette's survey) differ by \rc{VII-22.118} 3.5 times in power
+per mass and neither states its basis \srcs{\one{Crecelius 2021}{slide~11}; \one{MDPI Vehicles 2023}{p.1174}}.
+\end{conflict}
+
+The open question for a programme using this chapter is the one pack B9 cannot yet answer: how much of a modern
+single-speed unit's cycle loss is gearbox, measured rather than simulated. The ORNL Model 3 benchmarking is on the
+library's list to source (C10-015); until it is held, \sheet{S17} and \sheet{S18} run their B9 efficiency checks on
+nothing, and Hengst's 22--25\,\% is a simulated share.
+
+\section{A design sequence for a single-speed e-axle}
+\label{sec:evrsequence}
+
+The sections above combine into one order of work. Each step names the sheet that does it and the decision it closes.
+The order matters because each step fixes an input of the next; where a step reopens an earlier one, the arrow says so.
+
+\begin{enumerate}
+\item \textbf{Targets} (\sheet{S01}). Top speed, gradeability at GVW, launch and acceleration targets, tyre, test
+weight and road-load coefficients; the park grade and roll-back limit as programme inputs
+(\S\ref{sec:evrpark}).
+\item \textbf{Ratio} (\sheet{S17} step~1). The window \sheq{S17.1} with the motor's $n_{m,max}$ and $T_{m,pk}$; take the
+upper end unless the motor's power at $n_{m,max}$ cannot hold $v_{max}$. Report traction as a flag. If the window is
+empty, go to Chapter~\ref{ch:twospeed} or back to the motor.
+\item \textbf{Layout} (\sheet{S17} step~2). Two parallel stages up to about 10:1, a planetary plus a parallel stage or
+two planetaries beyond, or where the axle must be coaxial with the motor (\S\ref{sec:evrlayout}).
+\item \textbf{Stage split and tooth counts} (\sheet{S17} step~2, \sheet{S03}). Smaller ratio at motor speed in a
+parallel layout; hunting pairs; first-stage $v_t$ from \sheq{S17.2} against the lubrication available.
+\item \textbf{Orders} (\sheet{S17} step~4, \sheet{S21}). Mesh orders and harmonics against the motor's pole and slot
+orders; move tooth counts before micro-geometry, because counts are cheap now and expensive later
+(\S\ref{sec:evrspeed}) $\rightarrow$ back to step~4 if a fundamental coincides.
+\item \textbf{Rating} (\sheet{S17} step~7, \sheet{S04}). Peak at $1.2\,T_{m,pk}$, the spectrum in motor coordinates
+with regeneration on the coast flank; micro-geometry at $0.3\,T_{m,pk}$ (\S\ref{sec:evrrating}).
+\item \textbf{Bearings and lubrication} (\sheet{S07}, \sheet{S20}; Chapter~\ref{ch:evbearnvh}). $n d_m$ at the
+motor-side bearings, oil supply to the first mesh, e-fluid choice with the motor's cooling need
+(\S\ref{sec:evroil}).
+\item \textbf{Park lock and disconnect} (\sheet{S17} step~8). Park-gear position from pawl load against roll-back and
+engagement speed; disconnect torque from drag and short-circuit torque (\S\ref{sec:evrpark}).
+\item \textbf{Unit efficiency and heat} (\sheet{S17} step~6, \sheet{S18}, \sheet{S19}). Gear loss map at the cruise
+points; combine with the motor and inverter map; cycle energy; heat into the shared oil $\rightarrow$ back to step~7
+if the oil runs hot.
+\item \textbf{Mass, density and cost} (\sheet{S26}). With the torque and mass basis stated; against the leaders' band
+(\S\ref{sec:evrmass}).
+\end{enumerate}
+
+Steps 5 and 9 are where single-speed units are won or lost, because both are fixed early by the tooth counts and the
+oil system and both show only on a running unit \nosrc.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item The single-speed ratio window is \sheq{S17.1}: grade at peak torque from below, motor speed limit at top speed
+from above. Production ratios sit at the top: the Model 3's 9.04 reaches 245\,km/h at 18\,100\,rpm and is 1.58 times
+its 30\,\% gradeability need.
+\item Whatever the motor speed, the ratio puts the wheel at 1300--2000\,rpm at the motor's limit; faster motors
+(10\,400\,rpm LEAF, 18\,100\,rpm Model 3, 30\,000\,rpm AAM prototype) buy larger ratios (7.93, 9.04, 22.93).
+\item Traction, not gradeability, limits an EV's launch: the Model 3's axle torque is 1.46 times the static rear
+traction limit. Report traction as a flag, as \sheet{S01} does, not as a cap on the ratio as \sheet{S17} v0.1 does.
+\item Check power at top speed as well as speed: on the B9 numbers 176\,kW at 18\,100\,rpm gives 2480\,N at 245\,km/h
+against about 1790\,N of road load.
+\item Two parallel stages cover 6:1 to 10:1 and are the common layout; both held two-stage designs put the smaller ratio
+(2.3, 2.6) at motor speed. A planetary first stage takes the larger ratio because its meshes run at the speed relative
+to the carrier.
+\item At 18\,100\,rpm a 31-tooth pinion exceeds the 35\,m/s splash limit above $m_n \approx 1.08$\,mm at 25\textdegree{}
+helix; coarser modules need forced oil. E-axle gears run at about twice the FZG scuffing-test speed.
+\item Keep mesh orders and their harmonics at least 3\,\% from the motor's orders (multiples of $2p$, slot orders). The
+Model 3's published counts clear it with the fundamental (31 against 30) but not with the second-stage harmonics
+(2.1\,\% from 18, 36 and 54).
+\item Rate the gears at 1.2 times peak motor torque, 499\,N\,m for B9, on a spectrum with regeneration on the coast
+flank; recuperation took 31\,\% of the FZG design spectrum's time.
+\item The park requirement is 10\,\% and 150\,mm roll-back by FMVSS~114; programmes ask 30\,\%. On B9 at GVW that is
+2242\,N\,m at the differential or 248\,N\,m at the motor shaft; roll-back binds only a park gear on the wheel side.
+\item A disconnect for a magnet machine releases motor drag plus active-short-circuit torque multiplied up the gear train,
+in 100\,ms normally and 500\,ms under short circuit (BorgWarner targets).
+\item The shared oil is a motor component: at equal viscosity the base oil moved a production e-axle's WLTC efficiency
+by 0.72 points and delayed coil heating by 13\,s.
+\item The gearbox is above 99\,\% at load and falls to 86--95\,\% near 20\,N\,m; on the highway a single-speed EV runs
+its motor at about 5\,\% of peak torque. In simulation the gearbox carries 22--25\,\% of the drive unit's WLTC loss.
+\item On AAM's benchmark the Model 3 unit has 40\,N\,m/kg at the axle, 2.3\,kW/kg and 11.2\,kW/L for motor and inverter;
+the DOE target is 17.8\,kW/L and \$6.50/kW. State the torque basis: at the motor it is 4.6\,N\,m/kg.
+\end{enumerate}

@@ -1,0 +1,1506 @@
+{
+ "set": "Transmission design calculation sheets",
+ "version": "0.1",
+ "date": "2026-10-31",
+ "conventions": "03_Sheets/SPEC_CONVENTIONS.md",
+ "sheets": [
+  {
+   "id": "S01",
+   "folder": "S01_vehicle-targets-and-ratios",
+   "name": "Vehicle targets and ratios",
+   "stage": "1 and 2",
+   "gates": "G1 (targets frozen) and G2 (concept chosen)",
+   "inputs_from": [
+    "S27"
+   ],
+   "outputs_to": [
+    "S02",
+    "S03",
+    "S13",
+    "S14",
+    "S16",
+    "S17",
+    "S18",
+    "S26"
+   ],
+   "benchmarks": [
+    "B1",
+    "B3",
+    "B6",
+    "B9"
+   ],
+   "calibrations": [
+    "CAL_S01_eta_dl",
+    "CAL_S01_f0_f1",
+    "CAL_S01_h_cg",
+    "CAL_S01_kdyn",
+    "CAL_S01_lf_L",
+    "CAL_S01_mu_max",
+    "CAL_S01_n_eco_up",
+    "CAL_S01_n_launch",
+    "CAL_S01_overrun",
+    "CAL_S01_shift_hyst",
+    "CAL_S01_t_shift",
+    "CAL_S01_v1_target",
+    "CAL_S01_xi"
+   ],
+   "equations": [
+    "S01.1",
+    "S01.2",
+    "S01.3",
+    "S01.4",
+    "S01.5",
+    "S01.5a",
+    "S01.5b",
+    "S01.6",
+    "S01.7"
+   ],
+   "spec": "03_Sheets/S01_vehicle-targets-and-ratios/SPEC.md",
+   "version": "0.4.0",
+   "status": "built v0.4.0; benchmark rows in 04_Benchmarks/results/S01.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s01_vehicle_targets_ratios.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "schema.json",
+    "S01_vehicle-targets-and-ratios.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S02",
+   "folder": "S02_duty-cycle-and-load-spectrum",
+   "name": "Duty cycle and load spectrum",
+   "stage": "1",
+   "gates": "G1",
+   "inputs_from": [
+    "S01",
+    "S27"
+   ],
+   "outputs_to": [
+    "S04",
+    "S06",
+    "S07",
+    "S09",
+    "S11",
+    "S12",
+    "S18",
+    "S19",
+    "S25"
+   ],
+   "benchmarks": [
+    "B9"
+   ],
+   "calibrations": [
+    "CAL_S02_exponents",
+    "CAL_S02_impact_factor",
+    "CAL_S02_mountain_grade",
+    "CAL_S02_overrun_torque",
+    "CAL_S02_p_misuse",
+    "CAL_S02_payload",
+    "CAL_S02_presel_cancel",
+    "CAL_S02_shift_counts",
+    "CAL_S02_usage_mix",
+    "CAL_S02_wot_share"
+   ],
+   "equations": [
+    "S02.1",
+    "S02.2"
+   ],
+   "spec": "03_Sheets/S02_duty-cycle-and-load-spectrum/SPEC.md",
+   "version": "0.4.6",
+   "status": "built v0.4.6 (SPEC v0.4.6); benchmark rows in 04_Benchmarks/results/S02.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s02_duty_cycle_load_spectrum.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S02_duty-cycle-and-load-spectrum.xlsx",
+    "spectrum.csv",
+    "thermal_worst.csv",
+    "cycles/",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S03",
+   "folder": "S03_gear-macro-geometry",
+   "name": "Gear macro-geometry",
+   "stage": "4",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S14",
+    "S24"
+   ],
+   "outputs_to": [
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S18",
+    "S20",
+    "S21",
+    "S22"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "calibrations": [
+    "CAL_S03_K_prelim",
+    "CAL_S03_bands",
+    "CAL_S03_beta_prelim",
+    "CAL_S03_eps_prelim",
+    "CAL_S03_peak_cycles",
+    "CAL_S03_psi_d",
+    "CAL_S03_sigma_HP_prelim",
+    "CAL_S03_tip_thickness_min"
+   ],
+   "equations": [
+    "S03.1",
+    "S03.2",
+    "S03.3",
+    "S03.4",
+    "S03.5",
+    "S03.9"
+   ],
+   "spec": "03_Sheets/S03_gear-macro-geometry/SPEC.md",
+   "version": "0.3.1",
+   "status": "built v0.3.1; benchmark rows in 04_Benchmarks/results/S03.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s03_gear_macro_geometry.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S03_gear-macro-geometry.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S04",
+   "folder": "S04_gear-rating",
+   "name": "Gear rating",
+   "stage": "4",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S03",
+    "S05",
+    "S20",
+    "S24"
+   ],
+   "outputs_to": [
+    "S05",
+    "S24",
+    "S25",
+    "S26"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "calibrations": [
+    "CAL_S04_AFF_perm",
+    "CAL_S04_D_max",
+    "CAL_S04_FZG_stage",
+    "CAL_S04_Kmaterial",
+    "CAL_S04_Ktau_per",
+    "CAL_S04_SS_min",
+    "CAL_S04_Slambda_min",
+    "CAL_S04_Smin",
+    "CAL_S04_lambda_GFT",
+    "CAL_S04_peen_factor",
+    "CAL_S04_sigmaFE_Eh",
+    "CAL_S04_sigmaHlim_Eh",
+    "CAL_S04_theta_S"
+   ],
+   "equations": [
+    "S04.1",
+    "S04.2",
+    "S04.3",
+    "S04.4",
+    "S04.5"
+   ],
+   "spec": "03_Sheets/S04_gear-rating/SPEC.md",
+   "version": "0.2.2",
+   "status": "built v0.2.2; benchmark rows in 04_Benchmarks/results/S04.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s04_gear_rating.py",
+    "s04_factors.py",
+    "sn_curves.json",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S04_gear-rating.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S05",
+   "folder": "S05_micro-geometry-and-misalignment",
+   "name": "Micro-geometry and misalignment",
+   "stage": "4",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S03",
+    "S06",
+    "S07",
+    "S22",
+    "S23",
+    "S24"
+   ],
+   "outputs_to": [
+    "S04",
+    "S21",
+    "S23"
+   ],
+   "benchmarks": [],
+   "calibrations": [
+    "CAL_S05_T_design",
+    "CAL_S05_cprime",
+    "CAL_S05_end_effect",
+    "CAL_S05_f_housing",
+    "CAL_S05_thermal_parallel"
+   ],
+   "equations": [
+    "S05.1",
+    "S05.2",
+    "S05.3",
+    "S05.4",
+    "S05.5"
+   ],
+   "spec": "03_Sheets/S05_micro-geometry-and-misalignment/SPEC.md",
+   "version": "0.3.1",
+   "status": "built v0.3.1; benchmark rows in 04_Benchmarks/results/S05.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s05_micro_geometry.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S05_micro-geometry-and-misalignment.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S06",
+   "folder": "S06_shafts-and-splines",
+   "name": "Shafts and splines",
+   "stage": "5",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S03",
+    "S07",
+    "S24"
+   ],
+   "outputs_to": [
+    "S05",
+    "S07",
+    "S21",
+    "S22",
+    "S23"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "calibrations": [
+    "CAL_S06_KV",
+    "CAL_S06_beta_pressfit",
+    "CAL_S06_beta_spline_runout",
+    "CAL_S06_hub_stiffening",
+    "CAL_S06_k_slope",
+    "CAL_S06_k_slope_tau",
+    "CAL_S06_mu_pressfit",
+    "CAL_S06_ncrit_margin",
+    "CAL_S06_p_spline",
+    "CAL_S06_pressfit_smoothing",
+    "CAL_S06_slip_safety",
+    "CAL_S06_spline_hw",
+    "CAL_S06_spline_phi",
+    "CAL_S06_static_K2F_gammaF",
+    "CAL_S06_tau_allow"
+   ],
+   "equations": [
+    "S06.1",
+    "S06.2",
+    "S06.3",
+    "S06.4",
+    "S06.5"
+   ],
+   "spec": "03_Sheets/S06_shafts-and-splines/SPEC.md",
+   "version": "0.1.0",
+   "status": "built v0.1.0; benchmark rows in 04_Benchmarks/results/S06.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s06_shafts_splines.py",
+    "din743_fits.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S06_shafts-and-splines.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S07",
+   "folder": "S07_bearings",
+   "name": "Bearings",
+   "stage": "5",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S06",
+    "S14",
+    "S19",
+    "S20",
+    "S23"
+   ],
+   "outputs_to": [
+    "S05",
+    "S06",
+    "S18",
+    "S22",
+    "S23"
+   ],
+   "benchmarks": [
+    "B3"
+   ],
+   "calibrations": [
+    "CAL_S07_BVR",
+    "CAL_S07_S0_min",
+    "CAL_S07_a1",
+    "CAL_S07_aiso_claim_cap",
+    "CAL_S07_dT_bearing",
+    "CAL_S07_eC",
+    "CAL_S07_fit_reduction",
+    "CAL_S07_ndm_hybrid",
+    "CAL_S07_preload_target",
+    "CAL_S07_qc_ratio"
+   ],
+   "equations": [
+    "S07.1",
+    "S07.2",
+    "S07.3",
+    "S07.4",
+    "S07.5",
+    "S07.11"
+   ],
+   "spec": "03_Sheets/S07_bearings/SPEC.md",
+   "version": "0.1.2",
+   "status": "built v0.1.2 (SPEC v0.3.4); benchmark rows in 04_Benchmarks/results/S07.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s07_bearings.py",
+    "catalogue.json",
+    "digitise_aiso_chart.py",
+    "aiso_chart_points.json",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S07_bearings.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S08",
+   "folder": "S08_final-drive-and-differential",
+   "name": "Final drive and differential",
+   "stage": "4/5",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S20",
+    "S24"
+   ],
+   "outputs_to": [
+    "S04",
+    "S07",
+    "S21",
+    "S22",
+    "S23",
+    "S26"
+   ],
+   "benchmarks": [
+    "B1",
+    "B6"
+   ],
+   "calibrations": [
+    "CAL_S08_J_fit",
+    "CAL_S08_KHbe",
+    "CAL_S08_K_presize",
+    "CAL_S08_SF_static",
+    "CAL_S08_YNT_static",
+    "CAL_S08_ZI_fit",
+    "CAL_S08_backlash",
+    "CAL_S08_beta_v",
+    "CAL_S08_coast_frac",
+    "CAL_S08_corner_frac",
+    "CAL_S08_diff_spectrum",
+    "CAL_S08_hypoid_derate",
+    "CAL_S08_life_h",
+    "CAL_S08_mu_LSD",
+    "CAL_S08_presize_factors",
+    "CAL_S08_rate_frac"
+   ],
+   "equations": [
+    "S08.1",
+    "S08.1a",
+    "S08.1b",
+    "S08.2",
+    "S08.3",
+    "S08.4"
+   ],
+   "spec": "03_Sheets/S08_final-drive-and-differential/SPEC.md",
+   "version": "0.1.3",
+   "status": "built v0.1.3 (SPEC v0.1.3); benchmark rows in 04_Benchmarks/results/S08.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S09",
+   "folder": "S09_synchronisers-and-shift-effort",
+   "name": "Synchronisers and shift effort",
+   "stage": "6",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S03",
+    "S06",
+    "S07",
+    "S11",
+    "S18",
+    "S20",
+    "S24"
+   ],
+   "outputs_to": [
+    "S02",
+    "S21",
+    "S25"
+   ],
+   "benchmarks": [
+    "B2"
+   ],
+   "calibrations": [
+    "CAL_S09_F_fric",
+    "CAL_S09_Sb_min",
+    "CAL_S09_T_drag",
+    "CAL_S09_e_perm",
+    "CAL_S09_eta_link",
+    "CAL_S09_idle_shaft_speed",
+    "CAL_S09_mu_c",
+    "CAL_S09_mu_z",
+    "CAL_S09_p_perm",
+    "CAL_S09_q_perm",
+    "CAL_S09_targets",
+    "CAL_S09_wear_rate"
+   ],
+   "equations": [
+    "S09.1",
+    "S09.2",
+    "S09.3",
+    "S09.4",
+    "S09.5",
+    "S09.6"
+   ],
+   "spec": "03_Sheets/S09_synchronisers-and-shift-effort/SPEC.md",
+   "version": "0.1.4",
+   "status": "built v0.1.4 (SPEC v0.5.4); benchmark rows in 04_Benchmarks/results/S09.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s09_synchronisers.py",
+    "export_workbook.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S09_synchronisers-and-shift-effort.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S10",
+   "folder": "S10_dog-clutches-and-sequential-shift",
+   "name": "Dog clutches and sequential shift",
+   "stage": "6",
+   "gates": "G3 (racing and drag programmes; also motorcycle-type and EV dog engagement)",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S03",
+    "S09",
+    "S11",
+    "S24"
+   ],
+   "outputs_to": [
+    "S14",
+    "S21",
+    "S25"
+   ],
+   "benchmarks": [
+    "B12",
+    "B13"
+   ],
+   "calibrations": [
+    "CAL_S10_cut_profile",
+    "CAL_S10_eta_cam",
+    "CAL_S10_k_path",
+    "CAL_S10_mu_dog",
+    "CAL_S10_ramp_EV",
+    "CAL_S10_sigma_impact",
+    "CAL_S10_t_p_rise",
+    "CAL_S10_wear_law",
+    "CAL_S10_zd_eff"
+   ],
+   "equations": [
+    "S10.1",
+    "S10.2",
+    "S10.3",
+    "S10.4"
+   ],
+   "spec": "03_Sheets/S10_dog-clutches-and-sequential-shift/SPEC.md",
+   "version": "0.2.0",
+   "status": "built v0.2.0 (SPEC v0.3.0); benchmark rows in 04_Benchmarks/results/S10.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s10_dog_clutches.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S10_dog-clutches-and-sequential-shift.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S11",
+   "folder": "S11_dry-clutch-and-dual-mass-flywheel",
+   "name": "Dry clutch and dual-mass flywheel",
+   "stage": "6",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S09",
+    "S21",
+    "S24"
+   ],
+   "outputs_to": [
+    "S02",
+    "S06",
+    "S09",
+    "S21",
+    "S25"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "calibrations": [
+    "CAL_S11_F_assist",
+    "CAL_S11_Jdisc_factor",
+    "CAL_S11_S_T_worn_min",
+    "CAL_S11_T_drag_rel",
+    "CAL_S11_T_fade",
+    "CAL_S11_T_limit",
+    "CAL_S11_cushion",
+    "CAL_S11_energy_split",
+    "CAL_S11_engage_travel",
+    "CAL_S11_free_play",
+    "CAL_S11_h_conv",
+    "CAL_S11_mu",
+    "CAL_S11_mu_sintered",
+    "CAL_S11_pedal_compliance",
+    "CAL_S11_pedal_speed",
+    "CAL_S11_pf_max",
+    "CAL_S11_plate_props",
+    "CAL_S11_ramp_time",
+    "CAL_S11_zeta_DMF"
+   ],
+   "equations": [
+    "S11.1",
+    "S11.2",
+    "S11.3",
+    "S11.4",
+    "S11.5"
+   ],
+   "spec": "03_Sheets/S11_dry-clutch-and-dual-mass-flywheel/SPEC.md",
+   "version": "0.2.1",
+   "status": "built v0.2.1 (SPEC v0.4.1); benchmark rows in 04_Benchmarks/results/S11.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S12",
+   "folder": "S12_wet-clutches-and-brakes",
+   "name": "Wet clutches and brakes",
+   "stage": "6",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S08",
+    "S14",
+    "S15",
+    "S19",
+    "S20",
+    "S24"
+   ],
+   "outputs_to": [
+    "S11",
+    "S15",
+    "S18",
+    "S19",
+    "S25"
+   ],
+   "benchmarks": [
+    "B3",
+    "B5",
+    "B6",
+    "B11"
+   ],
+   "calibrations": [
+    "CAL_S12_F_seal",
+    "CAL_S12_Qstar_crit",
+    "CAL_S12_S_T_rule",
+    "CAL_S12_T_steel_max",
+    "CAL_S12_buckling",
+    "CAL_S12_dmu_dv_min",
+    "CAL_S12_drag_coeffs",
+    "CAL_S12_e_q_limits",
+    "CAL_S12_eta_steel",
+    "CAL_S12_h_oil",
+    "CAL_S12_jerk_max",
+    "CAL_S12_launches_life",
+    "CAL_S12_mu_d",
+    "CAL_S12_mu_v_table",
+    "CAL_S12_pf_max",
+    "CAL_S12_rho_oil",
+    "CAL_S12_steel_props",
+    "CAL_S12_t_shift"
+   ],
+   "equations": [
+    "S12.1",
+    "S12.2",
+    "S12.3",
+    "S12.4",
+    "S12.5",
+    "S12.6",
+    "S12.7",
+    "S12.8",
+    "S12.9",
+    "S12.10"
+   ],
+   "spec": "03_Sheets/S12_wet-clutches-and-brakes/SPEC.md",
+   "version": "0.2.1",
+   "status": "built v0.2.1 (SPEC v0.6.1); benchmark rows in 04_Benchmarks/results/S12.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s12_wet_clutches.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S12_wet-clutches-and-brakes.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S13",
+   "folder": "S13_torque-converter-matching",
+   "name": "Torque converter matching",
+   "stage": "3/6",
+   "gates": "G2, G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S14",
+    "S15",
+    "S19"
+   ],
+   "outputs_to": [
+    "S01",
+    "S12",
+    "S14",
+    "S18",
+    "S19",
+    "S21"
+   ],
+   "benchmarks": [
+    "B3",
+    "B4"
+   ],
+   "calibrations": [
+    "CAL_S13_KT_stall",
+    "CAL_S13_family_curve",
+    "CAL_S13_lockup_schedule",
+    "CAL_S13_lockup_slip",
+    "CAL_S13_rho"
+   ],
+   "equations": [
+    "S13.1",
+    "S13.2",
+    "S13.3",
+    "S13.4",
+    "S13.5",
+    "S13.6"
+   ],
+   "spec": "03_Sheets/S13_torque-converter-matching/SPEC.md",
+   "version": "0.1.3",
+   "status": "built v0.1.3; benchmark rows in 04_Benchmarks/results/S13.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s13_torque_converter.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S13_torque-converter-matching.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S14",
+   "folder": "S14_planetary-synthesis",
+   "name": "Planetary synthesis",
+   "stage": "3",
+   "gates": "G2 (concept), Stage 4 input",
+   "inputs_from": [
+    "S01",
+    "S13"
+   ],
+   "outputs_to": [
+    "S03",
+    "S04",
+    "S06",
+    "S07",
+    "S12",
+    "S15",
+    "S18",
+    "S21",
+    "S26"
+   ],
+   "benchmarks": [
+    "B3",
+    "B4",
+    "B8",
+    "B12"
+   ],
+   "calibrations": [
+    "CAL_S14_Kgamma",
+    "CAL_S14_eta_mesh",
+    "CAL_S14_ratio_tol"
+   ],
+   "equations": [
+    "S14.1",
+    "S14.2",
+    "S14.3",
+    "S14.4",
+    "S14.5"
+   ],
+   "spec": "03_Sheets/S14_planetary-synthesis/SPEC.md",
+   "version": "0.5.2",
+   "status": "built v0.5.2 (SPEC v0.5.2); benchmark rows in 04_Benchmarks/results/S14.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s14_planetary.py",
+    "export_workbook.py",
+    "benchmark_cases.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S14_planetary-synthesis.xlsx",
+    "levers/",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S15",
+   "folder": "S15_hydraulic-system",
+   "name": "Hydraulic system",
+   "stage": "6",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S12",
+    "S13",
+    "S14",
+    "S16",
+    "S18",
+    "S19",
+    "S20"
+   ],
+   "outputs_to": [
+    "S12",
+    "S18",
+    "S19",
+    "S22"
+   ],
+   "benchmarks": [
+    "B3",
+    "B4"
+   ],
+   "calibrations": [
+    "CAL_S15_C_struct",
+    "CAL_S15_Cd",
+    "CAL_S15_beta_eff",
+    "CAL_S15_dT_pack",
+    "CAL_S15_dp_control",
+    "CAL_S15_dp_lube_min",
+    "CAL_S15_eta_epump",
+    "CAL_S15_eta_mech",
+    "CAL_S15_eta_vol",
+    "CAL_S15_fluid",
+    "CAL_S15_leak_clutch",
+    "CAL_S15_leak_valve",
+    "CAL_S15_p_min",
+    "CAL_S15_reg_droop",
+    "CAL_S15_t_solenoid",
+    "CAL_S15_x_air"
+   ],
+   "equations": [
+    "S15.1",
+    "S15.2",
+    "S15.3",
+    "S15.4"
+   ],
+   "spec": "03_Sheets/S15_hydraulic-system/SPEC.md",
+   "version": "0.1.3",
+   "status": "built v0.1.3 (SPEC v0.3.5); benchmark rows in 04_Benchmarks/results/S15.json; review state in 00_Charter/INDEX.md",
+   "files": [
+    "s15_hydraulics.py",
+    "export_workbook.py",
+    "run_benchmark.py",
+    "make_schema.py",
+    "schema.json",
+    "S15_hydraulic-system.xlsx",
+    "tests/",
+    "CHANGES.md"
+   ]
+  },
+  {
+   "id": "S16",
+   "folder": "S16_cvt-variator",
+   "name": "CVT variator",
+   "stage": "4/6",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S13",
+    "S15",
+    "S20"
+   ],
+   "outputs_to": [
+    "S07",
+    "S15",
+    "S18",
+    "S19",
+    "S21"
+   ],
+   "benchmarks": [
+    "B7"
+   ],
+   "calibrations": [
+    "CAL_S16_F_spring",
+    "CAL_S16_Fv_line",
+    "CAL_S16_K4",
+    "CAL_S16_S_clamp",
+    "CAL_S16_T_s_max",
+    "CAL_S16_alpha_abs",
+    "CAL_S16_applied_fraction",
+    "CAL_S16_belt_SN",
+    "CAL_S16_c_cf",
+    "CAL_S16_dr_dF",
+    "CAL_S16_eta_map",
+    "CAL_S16_k_ratio",
+    "CAL_S16_kappa_map",
+    "CAL_S16_mu_eff",
+    "CAL_S16_mu_max",
+    "CAL_S16_p_min",
+    "CAL_S16_p_range",
+    "CAL_S16_psi_min",
+    "CAL_S16_r_p,min",
+    "CAL_S16_ratio_ends",
+    "CAL_S16_ratio_points",
+    "CAL_S16_traction_peak"
+   ],
+   "equations": [
+    "S16.1",
+    "S16.1a",
+    "S16.1b",
+    "S16.2",
+    "S16.2a",
+    "S16.2b",
+    "S16.2c",
+    "S16.2d",
+    "S16.3",
+    "S16.3a",
+    "S16.4a",
+    "S16.4b",
+    "S16.4c",
+    "S16.4d",
+    "S16.5",
+    "S16.6",
+    "S16.9a",
+    "S16.9b",
+    "S16.9c",
+    "S16.9d",
+    "S16.9e",
+    "S16.9f"
+   ],
+   "spec": "03_Sheets/S16_cvt-variator/SPEC.md",
+   "version": "0.1.2",
+   "status": "built v0.1.2 (SPEC v0.2.5); benchmark rows in 04_Benchmarks/results/S16.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S17",
+   "folder": "S17_ev-reducer-and-two-speed",
+   "name": "EV reducer and two-speed",
+   "stage": "2–4",
+   "gates": "G2, G3",
+   "inputs_from": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S07",
+    "S14",
+    "S18",
+    "S20",
+    "S21"
+   ],
+   "outputs_to": [
+    "S01",
+    "S02",
+    "S03",
+    "S07",
+    "S18",
+    "S19",
+    "S21",
+    "S26"
+   ],
+   "benchmarks": [
+    "B8",
+    "B9",
+    "B10"
+   ],
+   "calibrations": [
+    "CAL_S17_eta_m",
+    "CAL_S17_motor_loss_map",
+    "CAL_S17_ndm_limit",
+    "CAL_S17_overload",
+    "CAL_S17_ratchet_speed",
+    "CAL_S17_shift_hyst",
+    "CAL_S17_stage_split",
+    "CAL_S17_vt_limit"
+   ],
+   "equations": [
+    "S17.1",
+    "S17.1b",
+    "S17.2",
+    "S17.6",
+    "S17.9"
+   ],
+   "spec": "03_Sheets/S17_ev-reducer-and-two-speed/SPEC.md",
+   "version": "0.1.1",
+   "status": "built v0.1.1 (SPEC v0.2.3); benchmark rows in 04_Benchmarks/results/S17.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S18",
+   "folder": "S18_losses-and-efficiency-map",
+   "name": "Losses and efficiency map",
+   "stage": "7",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S03",
+    "S07",
+    "S12",
+    "S13",
+    "S15",
+    "S16",
+    "S17",
+    "S19",
+    "S20"
+   ],
+   "outputs_to": [
+    "S01",
+    "S17",
+    "S19",
+    "S26"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "calibrations": [
+    "CAL_S18_XL",
+    "CAL_S18_churn_geometry",
+    "CAL_S18_churn_transition",
+    "CAL_S18_fuel_sens",
+    "CAL_S18_phi_ish",
+    "CAL_S18_phi_rs",
+    "CAL_S18_reaction_loss",
+    "CAL_S18_seal",
+    "CAL_S18_windage"
+   ],
+   "equations": [
+    "S18.1",
+    "S18.2",
+    "S18.3",
+    "S18.4",
+    "S18.5",
+    "S18.6"
+   ],
+   "spec": "03_Sheets/S18_losses-and-efficiency-map/SPEC.md",
+   "version": "0.1.1",
+   "status": "built v0.1.1 (SPEC v0.3.4); benchmark rows in 04_Benchmarks/results/S18.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S19",
+   "folder": "S19_thermal-balance",
+   "name": "Thermal balance",
+   "stage": "7",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S12",
+    "S13",
+    "S15",
+    "S18",
+    "S20",
+    "S22"
+   ],
+   "outputs_to": [
+    "S07",
+    "S12",
+    "S18",
+    "S20",
+    "S23",
+    "S25"
+   ],
+   "benchmarks": [
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "calibrations": [
+    "CAL_S19_G_clutch",
+    "CAL_S19_G_cond",
+    "CAL_S19_G_int",
+    "CAL_S19_T_bay",
+    "CAL_S19_T_engine",
+    "CAL_S19_T_oil_max",
+    "CAL_S19_ageing",
+    "CAL_S19_bay_fraction",
+    "CAL_S19_c_p",
+    "CAL_S19_h_bay",
+    "CAL_S19_h_ext",
+    "CAL_S19_motor_node",
+    "CAL_S19_thermostat"
+   ],
+   "equations": [
+    "S19.1",
+    "S19.2",
+    "S19.3"
+   ],
+   "spec": "03_Sheets/S19_thermal-balance/SPEC.md",
+   "version": "0.1.1",
+   "status": "built v0.1.1 (SPEC v0.2.0); benchmark rows in 04_Benchmarks/results/S19.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S20",
+   "folder": "S20_lubrication",
+   "name": "Lubrication",
+   "stage": "4–7",
+   "gates": "G3",
+   "inputs_from": [
+    "S03",
+    "S07",
+    "S09",
+    "S12",
+    "S16",
+    "S18",
+    "S19"
+   ],
+   "outputs_to": [
+    "S04",
+    "S07",
+    "S09",
+    "S12",
+    "S15",
+    "S16",
+    "S18",
+    "S19",
+    "S23",
+    "S25"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2",
+    "B6"
+   ],
+   "calibrations": [
+    "CAL_S20_FZG_stage",
+    "CAL_S20_GFT",
+    "CAL_S20_Lambda_target",
+    "CAL_S20_Rq_Ra",
+    "CAL_S20_XL",
+    "CAL_S20_alpha_p",
+    "CAL_S20_conductivity",
+    "CAL_S20_efluid_nu",
+    "CAL_S20_fill",
+    "CAL_S20_fluid_typical",
+    "CAL_S20_gamma_lim",
+    "CAL_S20_immersion",
+    "CAL_S20_jet_ratio",
+    "CAL_S20_rho_T",
+    "CAL_S20_roelands",
+    "CAL_S20_thermal_corr"
+   ],
+   "equations": [
+    "S20.1",
+    "S20.2",
+    "S20.2a"
+   ],
+   "spec": "03_Sheets/S20_lubrication/SPEC.md",
+   "version": "0.1.1",
+   "status": "built v0.1.1 (SPEC v0.4.6); benchmark rows in 04_Benchmarks/results/S20.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S21",
+   "folder": "S21_nvh-screening",
+   "name": "NVH screening",
+   "stage": "7",
+   "gates": "G3",
+   "inputs_from": [
+    "S01",
+    "S03",
+    "S05",
+    "S06",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S17",
+    "S22"
+   ],
+   "outputs_to": [
+    "S03",
+    "S05",
+    "S22",
+    "S25"
+   ],
+   "benchmarks": [
+    "B3"
+   ],
+   "calibrations": [
+    "CAL_S21_TE_target",
+    "CAL_S21_coinc_band",
+    "CAL_S21_engine_irreg",
+    "CAL_S21_eps_alpha_tol",
+    "CAL_S21_housing_modes",
+    "CAL_S21_k_tyre",
+    "CAL_S21_nvh_bands",
+    "CAL_S21_order_sep",
+    "CAL_S21_rattle_margin",
+    "CAL_S21_subharmonic"
+   ],
+   "equations": [
+    "S21.1",
+    "S21.2",
+    "S21.3",
+    "S21.4"
+   ],
+   "spec": "03_Sheets/S21_nvh-screening/SPEC.md",
+   "version": "0.2.0",
+   "status": "built v0.2.0 (SPEC v0.5.0); benchmark rows in 04_Benchmarks/results/S21.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S22",
+   "folder": "S22_housing-and-joints",
+   "name": "Housing and joints",
+   "stage": "5",
+   "gates": "G3",
+   "inputs_from": [
+    "S02",
+    "S03",
+    "S06",
+    "S07",
+    "S08",
+    "S14",
+    "S19",
+    "S24"
+   ],
+   "outputs_to": [
+    "S05",
+    "S21",
+    "S23",
+    "S25",
+    "S26"
+   ],
+   "benchmarks": [
+    "B2",
+    "B6"
+   ],
+   "calibrations": [
+    "CAL_S22_C_bore",
+    "CAL_S22_S_slip",
+    "CAL_S22_alloy",
+    "CAL_S22_alpha_A",
+    "CAL_S22_burst_factor",
+    "CAL_S22_fZ",
+    "CAL_S22_mu_G_K",
+    "CAL_S22_mu_T",
+    "CAL_S22_p_seal",
+    "CAL_S22_sigma_AS",
+    "CAL_S22_wall_rules"
+   ],
+   "equations": [
+    "S22.1",
+    "S22.2",
+    "S22.3",
+    "S22.4"
+   ],
+   "spec": "03_Sheets/S22_housing-and-joints/SPEC.md",
+   "version": "0.2.0",
+   "status": "built v0.2.0 (SPEC v0.5.0); benchmark rows in 04_Benchmarks/results/S22.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S23",
+   "folder": "S23_tolerance-stacks-and-fits",
+   "name": "Tolerance stacks and fits",
+   "stage": "5",
+   "gates": "G3",
+   "inputs_from": [
+    "S03",
+    "S07",
+    "S09",
+    "S12",
+    "S19",
+    "S22",
+    "S24"
+   ],
+   "outputs_to": [
+    "S03",
+    "S05",
+    "S07",
+    "S12",
+    "S24",
+    "S25",
+    "S26"
+   ],
+   "benchmarks": [
+    "B1",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "calibrations": [
+    "CAL_S23_Cp_process",
+    "CAL_S23_bearing_tol",
+    "CAL_S23_bore_position",
+    "CAL_S23_f_bearing",
+    "CAL_S23_fit_reduction",
+    "CAL_S23_iso286_tables",
+    "CAL_S23_meas_error",
+    "CAL_S23_process_capability",
+    "CAL_S23_shim_step",
+    "CAL_S23_sn_allowance"
+   ],
+   "equations": [
+    "S23.1",
+    "S23.2",
+    "S23.3"
+   ],
+   "spec": "03_Sheets/S23_tolerance-stacks-and-fits/SPEC.md",
+   "version": "0.2.0",
+   "status": "built v0.2.0 (SPEC v0.2.5); benchmark rows in 04_Benchmarks/results/S23.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S24",
+   "folder": "S24_materials-and-heat-treatment",
+   "name": "Materials and heat treatment",
+   "stage": "4",
+   "gates": "G3",
+   "inputs_from": [
+    "S03",
+    "S04",
+    "S06",
+    "S07",
+    "S09",
+    "S11",
+    "S12",
+    "S18",
+    "S20",
+    "S26"
+   ],
+   "outputs_to": [
+    "S04",
+    "S05",
+    "S06",
+    "S22",
+    "S23",
+    "S25",
+    "S26"
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "calibrations": [
+    "CAL_S24_capability",
+    "CAL_S24_class_limits",
+    "CAL_S24_cost_index",
+    "CAL_S24_f_eff",
+    "CAL_S24_grind_stock",
+    "CAL_S24_hv_shape",
+    "CAL_S24_iso6336_5_table",
+    "CAL_S24_k_carb",
+    "CAL_S24_peen_factor",
+    "CAL_S24_residual_stress"
+   ],
+   "equations": [
+    "S24.1"
+   ],
+   "spec": "03_Sheets/S24_materials-and-heat-treatment/SPEC.md",
+   "version": "0.1.0",
+   "status": "built v0.1.0 (SPEC v0.4.3); benchmark rows in 04_Benchmarks/results/S24.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S25",
+   "folder": "S25_reliability-and-dvp",
+   "name": "Reliability and DVP",
+   "stage": "1 and 8",
+   "gates": "G1, G4",
+   "inputs_from": [
+    "S02",
+    "S04",
+    "S06",
+    "S07",
+    "S09",
+    "S11",
+    "S12",
+    "S19",
+    "S21",
+    "S22",
+    "S23",
+    "S24"
+   ],
+   "outputs_to": [
+    "S27"
+   ],
+   "benchmarks": [],
+   "calibrations": [
+    "CAL_S25_AF_limits",
+    "CAL_S25_R_C",
+    "CAL_S25_beta",
+    "CAL_S25_omission",
+    "CAL_S25_t0"
+   ],
+   "equations": [
+    "S25.1",
+    "S25.2",
+    "S25.3"
+   ],
+   "spec": "03_Sheets/S25_reliability-and-dvp/SPEC.md",
+   "version": "0.1.0",
+   "status": "built v0.1.0 (SPEC v0.1); benchmark rows in 04_Benchmarks/results/S25.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S26",
+   "folder": "S26_weight-cost-and-benchmark-comparator",
+   "name": "Weight, cost and benchmark comparator",
+   "stage": "3 and 9",
+   "gates": "G2, G4",
+   "inputs_from": [
+    "S03",
+    "S06",
+    "S07",
+    "S18",
+    "S22",
+    "S24",
+    "S27"
+   ],
+   "outputs_to": [
+    "S27"
+   ],
+   "benchmarks": [
+    "B1",
+    "B3",
+    "B5",
+    "B6",
+    "B7",
+    "B13"
+   ],
+   "calibrations": [
+    "CAL_S26_inflation",
+    "CAL_S26_markups",
+    "CAL_S26_mass_misc",
+    "CAL_S26_rates",
+    "CAL_S26_region_factors",
+    "CAL_S26_tolerances"
+   ],
+   "equations": [
+    "S26.1",
+    "S26.2"
+   ],
+   "spec": "03_Sheets/S26_weight-cost-and-benchmark-comparator/SPEC.md",
+   "version": "0.1.0",
+   "status": "built v0.1.0 (SPEC v0.2); benchmark rows in 04_Benchmarks/results/S26.json; review state in 00_Charter/INDEX.md"
+  },
+  {
+   "id": "S27",
+   "folder": "S27_technology-roadmap-tracker",
+   "name": "Technology roadmap tracker",
+   "stage": "1 and 9",
+   "gates": "G1, G4; refreshed on every refinement pass",
+   "inputs_from": [
+    "S26"
+   ],
+   "outputs_to": [
+    "S01",
+    "S02",
+    "S04",
+    "S07",
+    "S26"
+   ],
+   "benchmarks": [],
+   "calibrations": [],
+   "equations": [],
+   "spec": "03_Sheets/S27_technology-roadmap-tracker/SPEC.md",
+   "version": "0.1.0",
+   "status": "built v0.1.0; register sheet, no benchmark case (accepted on JSON/CSV outputs and schema validation); review state in 00_Charter/INDEX.md"
+  }
+ ]
+}

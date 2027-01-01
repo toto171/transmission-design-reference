@@ -1,0 +1,302 @@
+% Chapter 7 -- Materials and heat treatment (new in Revision B)
+% Evidence: scratchpad brief_ch07 (lane B agent, 2026-10-31), checks in tools/recompute_partII.py (II-7.*).
+\chapter{Materials and heat treatment}
+\label{ch:materials}
+
+The commonest error in a home-built gear sheet is a factor of two in the bending allowable. ISO~6336-5 tabulates
+the bending endurance of a material as $\sigma_{FE}$, which already contains the stress-correction factor of the
+standard test gear, $Y_{ST} = 2$; the rating equations in ISO~6336-3 want $\sigma_{F\lim}$, which does not. Enter
+one where the other is expected and the root strength doubles on paper \src{KISSsoft manual}{p.242}. The error
+is easy because both are called ``the allowable'', and harmless-looking because a gear rated at twice its real
+strength passes every check.
+
+That trap opens a chapter about what the rating sheets of Chapters~\ref{ch:gearrating} and \ref{ch:shafts}
+receive from metallurgy: allowable stresses, case depth, hardness, residual stress, surface finish and accuracy
+grade. Sheet \sheet{S24} chooses the steel and the route and hands those numbers on. It is also the part of the
+set with the largest gap between what a plant knows and what the open literature prints: the ISO~6336-5 tables
+of allowable stress by material class are cited, not held, and no document in the library reproduces them.
+Where this chapter gives a number, it comes from a test report, a steel maker's data sheet or a published
+analysis, and it says which.
+
+\section{What the allowable is}
+
+ISO~6336-5 defines three material qualities for each steel and process: ML, the minimum that can be relied on
+without process control; MQ, what an experienced manufacturer reaches at moderate cost; and ME, which requires
+the full set of process controls and, in the 2019 edition, carries an explicit warning that it ``relies heavily on
+the experience of the manufacturer'' \src{Dinner 2021}{p.61}. The allowable stresses $\sigma_{H\lim}$ and
+$\sigma_{FE}$ rise from ML to ME.
+
+\sheet{S04} and \sheet{S24} store the bending allowable as $\sigma_{FE}$, name it so, and divide by $Y_{ST} = 2$
+inside the rating. Their defaults for case-carburised steel of quality MQ are $\sigma_{H\lim} = 1500$\,MPa and
+$\sigma_{FE} = 920$\,MPa (\calib{S04}{CAL_S04_sigmaHlim_Eh}, \calib{S04}{CAL_S04_sigmaFE_Eh}); they are transcriptions
+that no held document confirms, and the class table as a whole is a calibration mark
+(\calib{S24}{CAL_S24_iso6336_5_table}) until the standard itself is consulted.
+
+\begin{conflict}{is \texorpdfstring{$\sigma_{FE}$}{sigma FE} twice \texorpdfstring{$\sigma_{F\lim}$}{sigma Flim}?}
+In ISO~6336 and DIN~3990, yes: $\sigma_{FE} = Y_{ST}\,\sigma_{F\lim}$ with $Y_{ST} = 2$, and a test report that gives
+$\sigma_{F\lim}$ from an FZG pulsator test must be doubled before it is compared with an ISO table
+\srcs{\one{KISSsoft manual}{p.242}; \one{Tobie 2007}{eq.~3, p.47}}. In the older VDI~2545 method for plastic gears,
+no: there $\sigma_{FE} = \sigma_{F\lim}$, while Niemann, the modified VDI~2545 and VDI~2736 use the factor two
+\src{KISSsoft manual}{Table~15.3, p.243}. The factor is a convention of the method, not a property of the
+material. Every allowable that crosses from a report into a sheet must say which symbol it is.
+\end{conflict}
+
+\section{Case depth: one gear, six rules}
+\label{sec:casedepth}
+
+A carburised case must be deep enough to put the subsurface shear peak of the contact inside hard material, and
+shallow enough that the tooth tip does not become brittle through-hardened steel. Sheet \sheet{S24} brackets it:
+\begin{gather}
+0.15\, m_n \le \mathrm{CHD}_{550} \le \min\bigl(0.3\, m_n,\ 0.4\, m_n - \text{tip rule}\bigr) \sheq{S24.1} \label{eq:chd}\\
+\mathrm{CHD}_{550} \ge 2.1\, y_{\tau\max}\ \text{(MQ, ME; 3.2 for ML)}, \quad y_{\tau\max} \approx 0.78\, b_H, \qquad
+\mathrm{CHD}_{550} \approx f_{\mathrm{eff}}\, k \sqrt{t_{\mathrm{carb}}} \notag
+\end{gather}
+where $\mathrm{CHD}_{550}$ is the depth at which hardness falls to 550\,HV, $b_H$ the Hertzian half-width at the
+rating load, $y_{\tau\max}$ the depth of the maximum shear stress, $t_{\mathrm{carb}}$ the carburising time, $k$ the
+carburising coefficient of the total case depth and $f_{\mathrm{eff}}$ the ratio of effective to total depth. Each of
+the three parts rests on different evidence.
+
+\begin{workedexample}{case depth of a NASA test gear by every rule (\sheet{S24})}
+NASA's surface-fatigue test gears are among the best documented in the open literature: AISI~9310, 28 teeth,
+module 3.175\,mm (8 diametral pitch), 20\textdegree, 6.35\,mm face, run 1:1 at 10\,000\,rpm and 1.71\,GPa maximum
+Hertz stress, carburised to a 0.97\,mm case at 58\,HRC over a 40\,HRC core \src{Townsend and Zaretsky 1982}{Tables~I,
+IV, pp.2, 4}.
+
+\textbf{Contact.} With the printed pitch-line load of 578\,N/mm taken as tangential, the normal load is 615.5\,N/mm,
+the reduced radius of curvature 7.60\,mm, and the line-contact Hertz stress 1711\unit{MPa}\,\rc{II-7.01}, matching the
+printed 1.71\,GPa. The half-width is 0.229\unit{mm}\,\rc{II-7.02} and the depth of maximum shear
+$0.78\,b_H = 179\unit{\mu m}\,\rc{II-7.03}$; the report prints 178\,\textmu m \src{Townsend and Zaretsky 1982}{p.7}.
+
+\textbf{The rules.}
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Rule & CHD (mm) & 0.97\,mm is\\
+\midrule
+\sheet{S24} lower bound, $0.15\,m_n$ & 0.48\,\rc{II-7.1-0.15} & 2.0 times it\\
+\sheet{S24} upper bound, $0.3\,m_n$ & 0.95\,\rc{II-7.1-0.3} & 2\,\% above\\
+Tip cap, $0.4\,m_n$ & 1.27\,\rc{II-7.1-0.4} & inside\\
+
+ISO 6336-5 cl.~5.6.2c, $2.1\,y_{\tau\max}$ (MQ, ME) & 0.38\,\rc{II-7.1-2.1} & above\\
+ISO 6336-5 cl.~5.6.2c, $3.2\,y_{\tau\max}$ (ML) & 0.57\,\rc{II-7.1-3.2} & above\\
+MAAG minimum, $(m_n/2 + 1.1)^{1/2} - 1$ & 0.64\,\rc{II-7.1-MAAG} & above\\
+MAAG mid curve, $0.4730\,m_n^{0.6198}$ & 0.97\,\rc{II-7.1-MAAGb} & on it\\
+Tobie optimum, $(\rho_C + 10)/25$, $\rho_C = 7.60$\,mm & 0.70\,\rc{II-7.1-Tobie} & 0.27\,mm above\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ISO clause, the MAAG curves and their multipliers are as reproduced by Errichello and Milburn
+\src{Errichello 2020}{pp.60--64}; Tobie's optimum is from the FZG case-depth programme \src{Tobie 2007}{eq.~4,
+p.47}, with $\rho_C$ the relative radius of flank curvature at the pitch point \src{Tobie 2007}{p.41}, here the
+pair's 7.60\,mm.
+
+\textbf{Reading.} The gear clears every minimum, sits exactly on MAAG's middle curve, and is 2\,\% over the top of
+the \sheet{S24} band. The report does not say whether its 0.97\,mm is measured to 550\,HV or to 50\,HRC; at 50\,HRC
+the 550\,HV depth is about 10\,\% less \src{Errichello 2020}{p.58}, which would put it inside the band.
+\end{workedexample}
+
+The minimum below the Hertzian shear peak is ISO~6336-5 clause~5.6.2c as reproduced: the clause sets the minimum
+effective case depth through a material constant $U_H$ (66\,000 for MQ and ME, 44\,000 for ML), and the authors
+reproducing it state that this is 2.1 or 3.2 times the depth to the maximum shear \src{Errichello 2020}{eq.~1,
+p.60}; AGMA~2101 uses the 3.2 case. KISSsoft locates the depth with a safety of 1.63 on the shear stress and
+proposes twice that depth \src{KISSsoft manual}{\S23.4.4, p.550}, the same rule rounded. The first \sheet{S24}
+specification used 1.2 times the depth, which the NASA gear's 0.97\,mm would have cleared four times over; v0.2 adopted
+the ISO multiples.
+
+\begin{conflict}{which depth is the optimum, and where the cap applies}
+
+The \emph{optimum} depth for pitting is $0.15\,m_n$ in the ISO figure for
+modules 2 to 10 \src{Errichello 2020}{Annex~A, p.63}, but Tobie's FZG programme found it depends on the radius of
+curvature, not on the module: two of his gears with the same 9.5\,mm curvature radius and modules of 3 and 5 have
+the same optimum, 0.78\,\rc{II-7.3-EhtC1E} and 0.80\,mm\,\rc{II-7.3-EhtC2E}, where the module rule would give 0.45 and 0.75\,mm
+\src{Tobie 2007}{Table~3}. And the cap of $0.4\,m_n$ applies at mid-flank in ISO~6336-5 and AGMA~2101 but at the tip
+in Dudley and AGMA~911; Errichello and Milburn recommend the tip form, $\min(0.4\,m_n, 0.56\,s_{\mathrm{top}})$
+\src{Errichello 2020}{Table~5, p.62}, which is what \sheet{S24}'s ``tip rule'' does. The book follows the sheet on both
+points and reports Tobie's optimum beside the module rule.
+\end{conflict}
+
+The third part of \eqref{eq:chd}, the time law, predicts the total case depth and scales it to the effective depth.
+No held document states the Harris relation itself; \sheet{S24} carries its coefficient as a total-depth value
+(\calib{S24}{CAL_S24_k_carb}, 0.635\,mm/$\sqrt{\mathrm h}$ at 925\,\textdegree C) as a function of temperature,
+$k(T) = 0.635\exp[-9000(1/T - 1/1198)]$ with $T$ in kelvin, which puts it at 0.54\,\rc{II-4.50} at 900\,\textdegree C and the
+ratio of effective to total depth as \calib{S24}{CAL_S24_f_eff}, default 0.6. The NASA gear was carburised at about
+900\,\textdegree C for 8\,h \src{Townsend and Zaretsky 1982}{Table~III}: the total depth is 1.53\,mm\,\rc{II-7.28}, and its
+measured 0.97\,mm effective depth gives $f_{\mathrm{eff}} = 0.635\,\rc{II-7.29}$. With the default 0.6 the law predicts
+0.92\,mm\,\rc{II-7.29b}, 5.5\,\%\,\rc{II-7.29e} short of the measurement. Total case is typically 1.5 to 2 times the 550\,HV
+depth \src{Errichello 2020}{p.60}, an $f_{\mathrm{eff}}$ of 0.5 to 0.67, so the default is in the published range and
+the one held case agrees with it.
+
+\begin{erratum}{a centre distance that is the reference distance}
+In Errichello and Milburn's case-depth paper, Table~3 gives the centre distance of the module-2 example as 98\,mm
+\src{Errichello 2020}{Table~3, p.61}. The same table's operating pitch diameters are 51.02 and 148.98\,mm, whose mean
+is 100.00\,mm\,\rc{II-7.40}, and the module-10 and module-40 columns match their diameters exactly. 98\,mm is the
+zero-shift reference distance $m_n(z_1 + z_2)/2$; the profile-shifted pair runs at 100\,mm. Anyone using the table's
+geometry as an input should take 100.
+\end{erratum}
+
+\section{Hardness, retained austenite and residual stress}
+
+A carburised tooth is specified by its surface hardness, its core hardness at the root, its case depth and the
+profile between them. The FZG test gears behind much of the published allowable data ran at $720 \pm 50$\,HV1 at the
+surface over a core of about 350\,HV10 \src{Tobie 2007}{p.42}; the NASA 9310 gears at 58 to 60\,HRC over 38 to
+40\,HRC \src{Townsend and Zaretsky 1982}{p.2}. Core hardness is measured at the centre of the tooth at the root
+\src{Errichello 2020}{Fig.~1}, not at the rim. The hardness profile through the case feeds the flank-fracture check
+of \sheet{S04}; its generic shape is in ISO/TS~6336-4, cited, not held.
+
+\emph{Retained austenite.} \sheet{S24} leaves the class limits for retained austenite and intergranular oxidation
+blank until the standard is consulted (\calib{S24}{CAL_S24_class_limits}). What the open sources say is weaker and
+more useful: the 2019 edition of ISO~6336-5 raised one retained-austenite limit from 25 to 30\,\% \src{Dinner 2021}{p.61},
+and the FZG programme found that 5 to 20\,\% retained austenite had no relevant influence on bending or pitting results
+\src{Tobie 2007}{p.43}. This book does not print class-specific limits.
+
+\emph{Intergranular oxidation.} Gas carburising oxidises the manganese, chromium and silicon at the prior austenite
+grain boundaries just below the surface, leaving a soft layer where bending cracks start; silicon is the most
+influential \src{Horimoto 2019}{pp.99--103}. Measured depths grow with case depth, from about 5\,\textmu m at a 0.3\,mm
+case to about 35\,\textmu m at 2.1\,mm (read from a graph, $\pm 3$\,\textmu m) \src{Tobie 2007}{Fig.~7}. A steel maker
+reports 10 to 15\,\textmu m in 16MnCr5 against under 2\,\textmu m in a low-oxidation grade and a 48\,\% higher
+pulsator strength for the latter \src{Loethman 2026}{p.36}; that is a vendor's claim and is cited as one.
+
+\emph{Residual stress.} Carburising leaves the surface layer in compression, $-200$ to $-400$\,MPa, and shot peening
+can raise it to $-1200$\,MPa over the outer 0.10 to 0.15\,mm \src{Guntner 2018}{pp.60, 62, 68}. The profile is a
+calibration mark (\calib{S24}{CAL_S24_residual_stress}, $-300$\,MPa at the surface) until an X-ray diffraction
+profile of the actual process replaces it.
+
+\section{Carburising route and distortion}
+
+Gas carburising is cheap and oxidises the grain boundaries; low-pressure (vacuum) carburising with high-pressure gas
+quenching does not oxidise, runs hotter, and distorts less. The distortion figures are the strongest open evidence:
+for transmission ring gears, low-pressure carburising with an optimised helium quench, dynamic quench control and
+carbon-fibre fixtures cut the average circularity change from 67 to 7\,\textmu m and the maximum from 132 to
+41\,\textmu m, against a specification of 150\,\textmu m, over 229 monitored loads \src{Heuer 2011}{pp.91--92}. Less
+distortion means less grinding stock, and the cost argument for the process rests on that and on shorter cycles: a
+heat-treat vendor cites carburising at or above 990\,\textdegree C and halving a 16\,h cycle \src{Hemsath 2022}{pp.22--23},
+which is a vendor's argument rather than a cost study.
+
+\section{Shot peening and superfinishing}
+
+Both treatments buy strength the design can use, and both are claimed more often than they are qualified.
+
+\emph{Shot peening} raises the root bending strength by putting the fillet in compression. Pulsator tests on
+16MnCr5 gears of module 1.75 to 5 found 42 to 66\,\% more strength peened than unpeened, and 27 to 43\,\% from blast
+cleaning alone \src{Guntner 2018}{p.64}; a steel maker's tests on 20MnCr5 found 26\,\%\,\rc{II-7.5-duplex-peened 50\%} at 50\,\% failure
+probability for duplex peening and 31\,\%\,\rc{II-7.5-duplex-peened 1\%} at 1\,\% \src{Loethman 2026}{Table~5, p.37}. Peening helps the
+root only: a later flank grind removes the 0.10 to 0.15\,mm it affects, it roughens the flank from $R_a$ 0.30 to
+0.87\,\textmu m unless followed by a barrel finish, and peened roots can fail from subsurface inclusions instead
+\src{Guntner 2018}{pp.65--67}, so the credit comes with a cleanliness requirement.
+
+\begin{conflict}{how much bending credit peening earns}
+The \sheet{S24} specification allows $\sigma_{FE} \times 1.15$ to 1.30 for peening. The note to ISO~6336-5:2016
+\S6.7.2, as KISSsoft prints it, allows a technology factor of 1.0 for ML, 1.1 for MQ and 1.05 for ME on a peened
+case-hardened root \src{KISSsoft manual}{Table~15.21, p.295}, an ordering (ME below MQ) that should be checked against
+the standard; AGMA~2004 credits 25\,\% \src{KISSsoft manual}{\S24.2.12, p.578}; laboratory results run from 26 to
+66\,\%. The defensible split is: up to the ISO credit without testing, more only when a pulsator comparison of the
+actual process qualifies it. That is how the sheets carry it, with the factor a calibration mark
+(\calib{S04}{CAL_S04_peen_factor}, default 1.0).
+\end{conflict}
+
+\emph{Superfinishing} attacks the flank instead. NASA's superfinished 9310 gears, $R_a$ 0.380 reduced to 0.071\,\textmu m,
+ran 3.8\,\rc{II-7.60} times the 10\,\% life and 4.0\,\rc{II-7.61} times the 50\,\% life of ground gears at 1.71\,GPa
+\src{Krantz 2000}{Tables~3, 5}; in the FZG-C micropitting test a superfinished gear ($R_a$ 0.48 to 0.10\,\textmu m)
+survived to load stage 10 where the ground baseline failed at stage 8 \src{Winkelmann 2009}{Tables~1--3}.
+Chapter~\ref{ch:friction} explained why: the film parameter rises because the roughness falls faster than the film.
+Both are single rig programmes on one steel each; they show the direction and the size of the effect, not a factor
+to put in \sheet{S04}.
+
+The same NASA programme measured what shot peening does to surface fatigue: peened gears ran 1.6 times the 10\,\%
+life and 1.5 times the mean life of standard gears \src{Townsend and Zaretsky 1982}{p.5}, and the report's appendix
+explains the gain from the residual stress with a life-versus-shear-stress model to the ninth power.
+
+\begin{erratum}{a nearly doubled shear stress behind a matching prediction}
+The appendix of the NASA peening report derives the maximum shear stress under a line contact for two rollers of
+equal radius $R$, then evaluates it with $R = 7.62$\,mm \src{Townsend and Zaretsky 1982}{eqs.~A9--A11a, pp.8--9}. That
+is the reduced radius of the gear pair, not each roller's radius: the report's own 1.71\,GPa follows from Hertz with a
+reduced radius of 7.62\,mm and the normal load (1.71\unit{GPa}\,\rc{II-7.23c}), which pins the reading. The evaluation
+also uses the tangential load where the derivation needs the normal one. The first term comes out as 0.965\,GPa; Hertz
+theory for the stated 1.71\,GPa gives $0.30\,p_H = 0.513\unit{GPa}\,\rc{II-7.23}$, so the printed term is
+1.88\,\rc{II-7.23b} times too large, which is $2\cos 20^\circ$. With the residual stresses the report gives,
+its shear stresses of 0.872 and 0.835\,GPa become about 0.420 and 0.383\,GPa, and the predicted life ratio
+$(\tau_{\mathrm{std}}/\tau_{\mathrm{peened}})^9$ becomes 2.29\,\rc{II-7.24} instead of the printed 1.5. The measured
+ratio was 1.6.
+
+The report's agreement between theory and test therefore rests on the inflated stress, through a ninth-power law
+that turns a small error into a large one. The measured lives stand; the explanation does not, as printed. On page~4
+of the same report the run-in Hertz stress at 700\,lb/in is printed as 0.756\,GPa (111\,000\,psi), which is
+inconsistent within the line (111\,000\,psi is 0.765\,GPa) and with the report's own square-root scaling from
+1.71\,GPa at 3305\,lb/in, which gives 0.787\unit{GPa}\,\rc{II-7.25}.
+\end{erratum}
+
+\section{Accuracy grade and surface finish}
+
+The micro-geometry of Chapter~\ref{ch:gearrating} and the film parameter of Chapter~\ref{ch:friction} both need the
+roughness and accuracy each finishing process delivers. The held evidence is patchy. Ground flanks run at $R_a$ about
+0.32\,\textmu m, honed at 0.18 and isotropic superfinished at 0.08, and grind-finishing reaches $R_a$ 0.05 to $R_z$ 0.5
+to 1\,\textmu m \src{Krajnik 2021}{p.604}; honing holds profile to DIN grade 4 to 5 and hard skiving to 6 to 7
+\src{Artz 2023}{p.2}; ground FZG test gears reach grade 4 to 6 \src{Tobie 2007}{p.42}. These are DIN~3962 grades;
+ISO~1328-1:2013, whose grades \sheet{S24} hands to \sheet{S04} and \sheet{S23}, is cited, not held, and the sheet's
+grades by process are calibration values (\calib{S24}{CAL_S24_capability}) until a plant's measurement data replaces
+them.
+
+\section{Shaft steels}
+
+Shafts are either case-hardened like gears, at their bearing seats and splines, or quenched and tempered through.
+For the second, the steel maker's data sheets give the strength by section, and the fall with diameter is the number
+a designer forgets (Table~\ref{tab:qt}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Quenched-and-tempered shaft steels, minimum yield and tensile strength by diameter
+\srcs{\one{Ovako 42CrMo4}{p.3}; \one{Ovako 18CrNiMo7-6}{p.2}}.}
+\label{tab:qt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Steel & Diameter (mm) & $R_{p0.2}$ (MPa) & $R_m$ (MPa)\\
+\midrule
+42CrMo4 +QT & 25--40 & $\ge 750$ & 1000--1200\\
+ & 40--100 & $\ge 650$ & 900--1100\\
+ & 100--160 & $\ge 550$ & 800--950\\
+18CrNiMo7-6 +QT & 30 & $\ge 780$ & 1080--1320\\
+ & 63 & $\ge 690$ & 980--1270\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What the library does not hold is the shaft fatigue data \sheet{S06} needs: the bending and torsional fatigue limits
+of case-hardened and through-hardened shafts and the surface-treatment factor $K_V$. They stay calibration marks
+(Chapter~\ref{ch:shafts}).
+
+\section{Cost and the material card}
+
+\sheet{S24} hands \sheet{S26} a relative process-cost table (\calib{S24}{CAL_S24_cost_index}), and no open source in the
+library supplies one; the cost studies held for whole transmissions contain no gear process costs. The qualitative
+evidence is consistent: low-pressure carburising cuts cost per part when it removes hard machining
+\src{Heuer 2011}{p.92}, and root grinding and peening add it \src{Loethman 2026}{p.37}. Until a plant's quotes fill the
+table, process cost enters a trade-off as a ranking, not a number.
+
+What leaves this chapter is a material card per part: steel, route, surface and core hardness, case depth at 550\,HV
+with its minimum and maximum, the retained-austenite and oxidation limits the plant can hold, surface finish,
+accuracy grade and peening specification. The NASA card above is a complete public example, down to the peening
+intensity, shot size and coverage \src{Townsend and Zaretsky 1982}{Table~I}. A card without the hardness criterion
+for its case depth is incomplete, and most published cards are.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item $\sigma_{FE} = 2\,\sigma_{F\lim}$ in ISO~6336. Name every bending allowable by its symbol; entering the wrong one
+doubles the strength on paper.
+\item The ISO~6336-5 class table (ML, MQ, ME) is cited, not held; the sheets' MQ defaults are unconfirmed calibration
+values.
+\item Case depth \sheq{S24.1} has six rules in the open literature. The NASA 9310 gear clears every minimum, sits on
+MAAG's middle curve and is 2\,\% over the top of the sheet's band. The minimum below the shear peak is ISO's 2.1 or
+3.2 times its depth; the time law gives total depth, and the NASA gear's effective depth is 0.635 of it.
+\item Retained austenite of 5 to 20\,\% had no measurable effect in the FZG tests; oxidation depth grows with case depth
+and is the reason for low-pressure carburising, which also cuts ring-gear distortion tenfold.
+\item Peening buys 26 to 66\,\% root strength in tests; claim the ISO credit (about 1.1) without testing and more only
+with a pulsator comparison. Superfinishing buys flank life through the film parameter.
+\item A widely cited NASA life model for peened gears matches its test only through a shear stress 1.88 times too
+large.
+\item Shaft steels lose a quarter of their yield strength between 25 and 160\,mm; shaft fatigue data are not in the
+library.
+\end{enumerate}

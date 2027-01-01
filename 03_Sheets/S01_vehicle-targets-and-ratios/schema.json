@@ -1,0 +1,622 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S01_vehicle-targets-and-ratios/schema.json",
+ "title": "S01 Vehicle targets and ratios — transmission design calculation sheet",
+ "version": "0.4.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "vehicle": {
+     "type": "object",
+     "required": [
+      "m_kerb",
+      "m_gvw"
+     ],
+     "properties": {
+      "m_kerb": {
+       "type": "number",
+       "description": "kerb mass [kg]",
+       "x-symbol": "m_k"
+      },
+      "m_gvw": {
+       "type": "number",
+       "description": "gross vehicle mass [kg]",
+       "x-symbol": "m_GVW"
+      },
+      "m_tow": {
+       "type": "number",
+       "description": "trailer mass [kg]",
+       "x-symbol": "m_tow"
+      },
+      "tyre": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "tyre designation, e.g. 305/30ZR20",
+       "x-symbol": "r_tyre"
+      },
+      "r_dyn_mm": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "dynamic radius override [mm]"
+      },
+      "rev_per_km": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "ETRTO rev/km [1/km]"
+      },
+      "k_dyn": {
+       "type": "number",
+       "description": "r_dyn/r_0 [-], CALIBRATE CAL_S01_kdyn",
+       "x-symbol": "k_dyn"
+      },
+      "f0": {
+       "type": "number",
+       "description": "rolling resistance [-], CAL_S01_f0_f1",
+       "x-symbol": "f_0"
+      },
+      "f1": {
+       "type": "number",
+       "description": "rolling resistance speed term [s/m], CAL_S01_f0_f1",
+       "x-symbol": "f_1"
+      },
+      "CdA": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "drag area [m^2]",
+       "x-symbol": "C_d A"
+      },
+      "ABC_rl": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "items": {
+        "type": "number"
+       },
+       "description": "road-load coefficients A_rl [N], B_rl [N s/m], C_rl [N s^2/m^2]",
+       "x-symbol": "A_rl, B_rl, C_rl"
+      },
+      "road_load_includes_driveline": {
+       "type": "boolean"
+      },
+      "xi": {
+       "type": "number",
+       "description": "driven-axle static load share [-]",
+       "x-symbol": "ξ (CAL_S01_xi)"
+      },
+      "mu_max": {
+       "type": "number",
+       "description": "adhesion [-], CAL_S01_mu_max",
+       "x-symbol": "μ_max"
+      },
+      "J_wheels": {
+       "type": "number",
+       "description": "wheel inertia, total [kg m^2]",
+       "x-symbol": "ΣJ_w"
+      },
+      "m_test": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "mass for acceleration [kg]"
+      },
+      "vehicle_class": {
+       "enum": [
+        "passenger",
+        "commercial",
+        "performance"
+       ],
+       "description": "decides which first-gear candidate governs (SPEC v0.2 step 5)"
+      },
+      "drive": {
+       "enum": [
+        "RWD",
+        "FWD",
+        "AWD",
+        null
+       ],
+       "description": "driven axle for S01.5a"
+      },
+      "wheelbase_mm": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "wheelbase L [mm]",
+       "x-symbol": "L"
+      },
+      "h_cg": {
+       "type": "number",
+       "description": "CG height h [m], CAL_S01_h_cg",
+       "x-symbol": "h"
+      },
+      "lf_L": {
+       "type": "number",
+       "description": "l_f/L, front axle to CG over wheelbase [-], CAL_S01_lf_L",
+       "x-symbol": "l_f/L"
+      },
+      "v1_target_kmh": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "v_1,target, road speed at n_max in 1st [km/h], CAL_S01_v1_target",
+       "x-symbol": "v_1,target"
+      },
+      "performance_subclass": {
+       "enum": [
+        "hot-hatch/sports",
+        "muscle/GT",
+        "supercar",
+        null
+       ],
+       "description": "SPEC v0.3 v_1 sub-class",
+       "x-symbol": "-"
+      }
+     }
+    },
+    "engine": {
+     "type": "object",
+     "required": [
+      "n_rpm",
+      "T_Nm"
+     ],
+     "properties": {
+      "n_rpm": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "description": "full-load curve speeds [rpm]",
+       "x-symbol": "n"
+      },
+      "T_Nm": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "description": "full-load torque [Nm]",
+       "x-symbol": "T_e(n)"
+      },
+      "n_idle": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "idle [rpm]",
+       "x-symbol": "n_idle"
+      },
+      "n_max": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "max speed [rpm]",
+       "x-symbol": "n_max (engine)"
+      },
+      "n_launch": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "launch speed [rpm]",
+       "x-symbol": "n_launch (CAL_S01_n_launch, 1,500 rpm)"
+      },
+      "J_e": {
+       "type": "number",
+       "description": "engine + flywheel inertia [kg m^2]",
+       "x-symbol": "J_e"
+      },
+      "kind": {
+       "enum": [
+        "ICE",
+        "EV"
+       ]
+      },
+      "n_eco_up": {
+       "type": "number",
+       "description": "part-load upshift speed [rpm], CAL_S01_n_eco_up"
+      }
+     }
+    },
+    "targets": {
+     "type": "object",
+     "properties": {
+      "v_max_kmh": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "[km/h]"
+      },
+      "grade_pct": {
+       "type": "number",
+       "description": "[%] at GVW",
+       "x-symbol": "grade_target (θ_g = atan(grade/100))"
+      },
+      "grade_tow_pct": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "[%] GVW + trailer"
+      },
+      "t0100_s": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "[s]"
+      },
+      "n_cruise_rpm": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "top gear at v_cruise [rpm]"
+      },
+      "v_cruise_kmh": {
+       "type": "number",
+       "description": "[km/h]"
+      },
+      "n_gears": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 10
+      },
+      "phi2": {
+       "type": "number",
+       "description": "progression factor [-]",
+       "x-symbol": "φ_2"
+      },
+      "i_fd": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "final drive for synthesis [-]"
+      }
+     }
+    },
+    "ratio_set": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "ratios": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "description": "gear ratios 1..n [-]"
+      },
+      "i_fd": {
+       "description": "final drive, one value or per gear"
+      },
+      "i_R": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "reverse [-]"
+      }
+     }
+    },
+    "arch": {
+     "enum": [
+      "manual",
+      "DCT",
+      "AT",
+      "EV"
+     ]
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "r_dyn_mm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "dynamic tyre radius [mm]",
+     "x-source": "S01.1; ETRTO via C06-052",
+     "x-confidence": "Medium-high",
+     "x-symbol": "r_dyn"
+    },
+    "i_n_i_fd": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "top gear overall, overdrive convention [-]",
+     "x-source": "S01.4; C06-052 §5.2, RevA-I ch.1",
+     "x-confidence": "High",
+     "x-symbol": "i_n i_fd"
+    },
+    "i_n_i_fd_power_matched": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "top gear overall, power-matched [-]",
+     "x-source": "SPEC §5 step 4",
+     "x-confidence": "High",
+     "x-symbol": "i_n i_fd"
+    },
+    "first": {
+     "type": "object",
+     "description": "S01.5/5a/5b candidates (overall i_1 i_fd): gradeability, startability, static traction, dynamic traction (F_z,drive), first-gear speed, ceiling used, governing rule, chosen",
+     "x-source": "S01.5, S01.5a, S01.5b; C06-052 §5.2, L13-004, C11-014; SPEC v0.2",
+     "x-confidence": "High",
+     "x-symbol": "i_1 i_fd"
+    },
+    "ratios": {
+     "type": "array",
+     "description": "synthesised gear ratios [-]",
+     "x-source": "S01.6; C06-052 §5.3",
+     "x-confidence": "High",
+     "x-symbol": "i_1 … i_n"
+    },
+    "overall": {
+     "type": "array",
+     "description": "overall ratios of the evaluated set [-]",
+     "x-source": "S01.3",
+     "x-confidence": "High",
+     "x-symbol": "i_k i_fd"
+    },
+    "steps": {
+     "type": "array",
+     "description": "phi_k = i_k/i_k+1 [-]",
+     "x-source": "SPEC §5 step 7",
+     "x-confidence": "High",
+     "x-symbol": "φ_k,k+1"
+    },
+    "spread": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "i_1/i_n [-]",
+     "x-source": "SPEC §5 step 6",
+     "x-confidence": "High",
+     "x-symbol": "i_1/i_n"
+    },
+    "n_at_v_cruise_rpm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "engine speed at v_cruise in top gear [rpm]",
+     "x-source": "S01.3",
+     "x-confidence": "High",
+     "x-symbol": "n_cruise"
+    },
+    "v_max_kmh": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "top speed, 0.5 km/h grid [km/h]",
+     "x-source": "S01.2, S01.3",
+     "x-confidence": "High",
+     "x-symbol": "v_max"
+    },
+    "gear_vmax": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "gear carrying v_max",
+     "x-source": "S01.3",
+     "x-confidence": "High",
+     "x-symbol": "k(v_max)"
+    },
+    "grade_launch": {
+     "type": "object",
+     "description": "1st-gear launch gradeability [%], engine- and traction-limited, GVW and GVW+trailer",
+     "x-source": "S01.5 inverted",
+     "x-confidence": "High",
+     "x-symbol": "grade_k"
+    },
+    "grade_max_by_gear_GVW_pct": {
+     "type": "array",
+     "description": "max grade per gear at GVW [%]",
+     "x-source": "S01.2, S01.3",
+     "x-confidence": "High",
+     "x-symbol": "grade_k"
+    },
+    "t_0_100_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "0-100 km/h, ideal shifts [s]",
+     "x-source": "S01.7, SPEC §5 step 9",
+     "x-confidence": "High",
+     "x-symbol": "t_0-100"
+    },
+    "t_80_120_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "80-120 km/h [s]",
+     "x-source": "S01.7",
+     "x-confidence": "High",
+     "x-symbol": "t_80-120"
+    },
+    "shift_map": {
+     "type": "array",
+     "description": "per upshift: full-load and economy lines, pedal 0-100 % up/down speeds [km/h]",
+     "x-source": "SPEC §5 step 8; C06-052 §5.4",
+     "x-confidence": "Medium-high",
+     "x-symbol": "shift map"
+    },
+    "T_in_max_Nm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "input torque rating [Nm]",
+     "x-source": "SPEC §5 step 10",
+     "x-confidence": "High",
+     "x-symbol": "T_in,max"
+    },
+    "n_in_max_rpm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "input speed rating [rpm]",
+     "x-source": "SPEC §5 step 10, CAL_S01_overrun",
+     "x-confidence": "Medium",
+     "x-symbol": "n_in,max"
+    },
+    "step_kinds": {
+     "type": "array",
+     "description": "per step: 'progression' or 'overdrive' (SPEC v0.2 §7)",
+     "x-source": "SPEC v0.2 §7",
+     "x-confidence": "High",
+     "x-symbol": "φ_k,k+1"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S01_kdyn",
+   "default": 0.97,
+   "unit": "-",
+   "basis": "ETRTO tables for common radial passenger sizes (SPEC §6)",
+   "fills_with": "rev/km from the tyre maker's data sheet: r_dyn = 1e6/(2 pi rev/km)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_f0_f1",
+   "default": [
+    0.01,
+    0.0
+   ],
+   "unit": "-, s/m",
+   "basis": "open coast-down data; use EPA test-car A, B, C per vehicle when available (SPEC §6)",
+   "fills_with": "coast-down test (SAE J2263) or EPA coefficients",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_mu_max",
+   "default": 0.9,
+   "unit": "-",
+   "basis": "tyre literature, dry road (SPEC §6)",
+   "fills_with": "tyre data at the programme's fitment",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_eta_dl",
+   "default": {
+    "manual": 0.95,
+    "DCT": 0.95,
+    "AT": 0.9,
+    "EV": 0.96
+   },
+   "unit": "-",
+   "basis": "S18 defaults; AT value excludes an unlocked converter (SPEC §6)",
+   "fills_with": "S18 once built",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_shift_hyst",
+   "default": 6.0,
+   "unit": "km/h",
+   "basis": "L04-042 pp. 7, 12 (held 5-8 km/h); SPEC v0.4 §6",
+   "fills_with": "calibration vehicle data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_n_launch",
+   "default": 1500.0,
+   "unit": "rpm",
+   "basis": "SPEC v0.4 §6: band 1,200-1,800 rpm (practice); not n_idle",
+   "fills_with": "launch measurements",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_xi",
+   "default": 0.5,
+   "unit": "-",
+   "basis": "SPEC v0.4 §6: from the pack's axle-load split, else 0.5",
+   "fills_with": "weighbridge",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_n_eco_up",
+   "default": 2000.0,
+   "unit": "rpm",
+   "basis": "placeholder for the part-load (economy) upshift speed, SPEC §5 step 8 'n at best BSFC band'; no open value read",
+   "fills_with": "engine BSFC map of the programme",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S01_overrun",
+   "default": 0.05,
+   "unit": "-",
+   "basis": "SPEC §5 step 10: overrun margin 5-10 %, lower bound taken",
+   "fills_with": "engine overrun / limiter data",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S01_h_cg",
+   "default": 0.5,
+   "unit": "m",
+   "basis": "SPEC v0.2 step 5: centre-of-gravity height when the pack has none",
+   "fills_with": "vehicle CG measurement (tilt table)",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_lf_L",
+   "default": 0.5,
+   "unit": "-",
+   "basis": "SPEC v0.2 step 5: l_f/L (front axle to CG over wheelbase) when the pack has none",
+   "fills_with": "axle-load weighing",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_v1_target",
+   "default": {
+    "hot-hatch/sports": 65.0,
+    "muscle/GT": 95.0,
+    "supercar": 105.0
+   },
+   "unit": "km/h",
+   "basis": "SPEC v0.3 S01.5b: road speed at n_max in 1st by performance sub-class (muscle/GT: T_max >= 600 Nm, rear-driven)",
+   "fills_with": "production v_1 from the pack",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S01_t_shift",
+   "default": {
+    "manual": 0.4,
+    "DCT": 0.0,
+    "AT": 0.2,
+    "EV": 0.0
+   },
+   "unit": "s",
+   "basis": "SPEC §5 step 9 mid-range values (manual 0.3-0.5, DCT ~0, AT 0.1-0.3)",
+   "fills_with": "vehicle shift-time measurement",
+   "added_by_builder": true
+  }
+ ]
+}

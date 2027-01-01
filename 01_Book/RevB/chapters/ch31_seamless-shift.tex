@@ -1,0 +1,133 @@
+% Chapter 31 -- Seamless shift
+% New in Revision B (Part IX has no Revision A text). Lane B, 2026-11-07, round 9 stage 3.
+% Evidence: 05_Evidence/PartIX/ch31_notes.md; rows in tools/partIX_checks/ch31_bookrows.py (IX-31.01 upward).
+% S10 step 7 per SPEC v0.3.0 (fable-2 s237, round 10): T_dog = T_e + T_peak sin(w_n t) on lane B's single-mass reading; E = integral of T_dog dw with T_dog carrying the engine share; 1544 N m on the s7 case replaces 944.
+% The single-mass reading of the overlap in sec:seamload is lane B's and is labelled so (BACKLOG 237, ruled fable-2 s237: adopted by S10 step 7).
+\chapter{Seamless shift}
+\label{ch:seamless}
+
+Take the torque cut out of Chapter~\ref{ch:dogs}'s 3--4 upshift and the dog's peak goes from \pend{S10}{944\,N\,m} to \rc{IX-31.07} 1544\,N\,m, past twice the gearbox's rating. That
+is the price of a seamless shift. The engine still has to fall from 7000 to \rc{IX-31.17} 5809\,rpm in a few hundredths of a second, and now it does so while pushing. The designs in this
+chapter solve a kinematic problem, how to engage the next gear before the last one lets go. They leave the load problem to the controller and the rulebook, and two major rulebooks have
+answered by forbidding the shift.
+
+Sheet \sheet{S10} treats the subject as an advanced option in step~7: a kinematic check and an energy. No held source measures a seamless gearbox. Everything here rests on patents, product statements and
+rules, so the chapter separates what they claim from what the sheet can check. Chapter~\ref{ch:dogs}'s notation and worked example carry over; $T_e$ is the engine torque kept on during the shift and
+$T_{\mathrm{dog}}$ the torque through the engaging dogs. The sheet's numbers are pending as in that chapter.
+
+\section{What the interruption costs}
+\label{sec:seamcost}
+
+Xtrac's patent gives the motive in one line: a cut in engine torque for the time needed to disengage reduces the vehicle's acceleration, and in motor sport that is not wanted during a gear change
+\src{Xtrac 2013}{pdf p.9}. Zeroshift puts the conventional interruption at tenths of a second \src{Zeroshift 2010}{col.~1} and the time for a car with a conventional gearbox to select a new ratio at 0.5 to 1\,s
+\src{Zeroshift 2016}{col.~1}, neither with a measurement behind it. A dual-clutch box solves the same problem by handing over between two friction clutches (Chapter~\ref{ch:dctarch}), and Zeroshift lists what that costs: two clutches
+that are heavy and expensive, control complexity and parasitic loss \src{Zeroshift 2016}{col.~1}. The dog-based routes keep a single clutch, used only to launch, and look for a mechanical handover.
+
+\section{The instantaneous selector}
+\label{sec:seamzero}
+
+Zeroshift's selector replaces the dog ring with two sets of bars sliding in keyways in the shaft, between two gears \src{Zeroshift 2010}{cols~5--6}. Each bar has a near-vertical engagement face at each end for the gear's dogs, and a ramp behind it so that it can ride off them \src{Zeroshift 2010}{col.~5}. One set drives on acceleration, the other
+on deceleration. With both sets in a gear there is drive either way and little backlash. Disc springs couple the fork to each set, so the fork can bias a set that is loaded and cannot move yet. An upshift then runs:
+
+\begin{enumerate}
+\item Accelerating in the old gear, one set carries the load and the other is unloaded.
+\item The fork moves. The unloaded set slides out of the old gear towards the new one. The fork also biases the loaded set, which stays where it is because the load holds it.
+\item The moved set meets the dogs of the new gear and begins to drive it.
+\item The loaded set ceases to be loaded, because the new gear has taken the drive. Its spring slides it across, completing disengagement of the old gear, and it comes to rest in the new gear.
+\end{enumerate}
+
+Nothing has to wait for the torque to fall, so up-shifts and braking down-shifts run ``substantially without torque interruption'' \src{Zeroshift 2010}{cols~1--2, 6--7}.
+
+\begin{keyidea}{The old gear lets go because the new gear has taken over}
+An ordinary dog is withdrawn by the actuator, which needs a torque cut. An instantaneous selector never pulls a loaded dog. It engages the unloaded set and lets the transfer of load release the other. Everything hard about the device follows from that one idea, because the load transfer happens at the full speed difference and at whatever torque the engine is making.
+\end{keyidea}
+
+The numbers the patent gives concern backlash, which was the fault of the earlier dog-ring version \src{Zeroshift 2010}{col.~1}: under four degrees between acceleration and deceleration for a typical car, from a clearance between dog and following bar of 0.03--0.5\,mm, typically under 0.2\,mm, and a retention angle ``typically between 2.5 and 15 degrees, and preferably is 15 degrees'' \src{Zeroshift 2010}{cols~6--7}. Two to eight dogs are found suitable, and
+the axial space between gears for the selector can come down to around 20\,mm for typical road cars \src{Zeroshift 2010}{col.~7}. A smaller angle gives less backlash; Chapter~\ref{ch:dogs} showed what a smaller angle does to retention.
+
+\section{Hubs and pawls}
+\label{sec:seampawl}
+
+Xtrac reaches the same result with a different handover. Each gear sits on a hub through an ordinary dog ring, and the hub reaches the mainshaft through a one-way connection, sprung pawls in \src{Xtrac 2013}{pdf pp.9, 11} and cage and rollers in \src{Xtrac 2008}{abstract}. With both dog rings engaged, the connection links one hub to the mainshaft when torque comes in through the hub and the other when torque comes through the mainshaft. On a 3--4 upchange the barrel engages the even-speed dog ring while third still drives. The fourth-gear hub takes the drive, the pawls under the odd-speed hub are forced down into the mainshaft grooves against their springs, and that hub then runs slower and carries nothing \src{Xtrac 2013}{pdf p.11}. The dog ring of third then withdraws, unloaded.
+
+The difference matters for the barrel. Zeroshift's bars need a dedicated selector. Xtrac's dog rings and barrel are conventional, and the one-way element sits under them, which costs a hub and a set of pawls per gear pair on a shaft that has little room. The held patents do not rate the pawls, and the pawls' contact stress under the impact below is an open question. QinetiQ's gearbox patent \src{QinetiQ 2020}{}, Honda's multi-stage transmission \src{Honda 2013}{} and Ferrari's gear-shifting method \src{Ferrari 2011}{} have no text layer, so they are cited by title and carry no numbers here.
+
+\section{What the overlap does to the driveline}
+\label{sec:seamload}
+
+\sheet{S10} step~7 checks the kinematics, that the second set engages before the first set's dogs unload, and reports the shift energy
+\begin{equation}
+E = \int T_{\mathrm{dog}}\,\Delta\omega\,\mathrm{d}t
+\end{equation}
+over the overlap (RULINGS round 7, \S165). \sheq{S10.2} was built for a shift with the torque cut, and a seamless shift keeps the engine's torque on. Since the spec owner's ruling of 7 November (fable-2 \S237) the step therefore carries the engine share, $T_{\mathrm{dog}} = T_e + T_{\mathrm{peak}}\sin\omega_n t$, with the \sheq{S10.2} impact on top of $T_e$ as the bound. The form is the single-mass reading of the worked example below; the specification labels it so and rates the step's confidence medium.
+
+\begin{workedexample}{the 3--4 upshift with no cut}
+\emph{Data.} Chapter~\ref{ch:dogs}'s shift and stand-ins: $J = 0.15$\,kg\,m$^2$, $k_t =$ \pend{S10}{382\,N\,m/rad}, $\Delta\omega =$ \pend{S10}{124.7\,rad/s}, $T_{\mathrm{peak}} =$ \pend{S10}{944\,N\,m}, $E_{\mathrm{imp}} =$ \pend{S10}{1167\,J}.
+
+\emph{Model.} This step began as our reading and is now the form of \sheet{S10} step~7 (fable-2 \S237), labelled there as this single-mass reading. Put one undamped inertia on one stiffness, downstream of both dogs. The free inertia then falls to the new speed in a quarter period. $\omega_n = \sqrt{k_t/J} =$ \rc{IX-31.03} 50.5\,rad/s, \rc{IX-31.04} 8.0\,Hz, so the quarter period is \rc{IX-31.05} 31\,ms, about as long as a whole cut.
+
+\emph{With the torque cut.} $T_{\mathrm{dog}} = T_{\mathrm{peak}}\sin\omega_n t$ and $\Delta\omega(t) = \Delta\omega\cos\omega_n t$, so the integral is $T_{\mathrm{peak}}\Delta\omega/2\omega_n =$ \rc{IX-31.06} 1167\,J, the same as $E_{\mathrm{imp}}$. The bound is exact for an undamped path.
+
+\emph{With no cut.} The engine's torque is already wound into the path, and the step sits on top of it: $T_{\mathrm{dog}} = T_e + T_{\mathrm{peak}}\sin\omega_n t$. At $T_e = 600$\,N\,m the peak is \rc{IX-31.07} \pend{S10}{1544\,N\,m} against twice the rating, \rc{IX-31.12} 1220\,N\,m. The energy gains $T_e\Delta\omega/\omega_n =$ \rc{IX-31.08} 1482\,J, a total of \rc{IX-31.09} \pend{S10}{2649\,J}, \rc{IX-31.11} 2.3 times the bound. The rise in strain energy, $[(T_e + T_{\mathrm{peak}})^2 - T_e^2]/2k_t$, gives the same \rc{IX-31.10} 2649\,J.
+
+\emph{What keeps it inside the check.} Holding the peak at 1220\,N\,m needs $T_e$ down to \rc{IX-31.13} 276\,N\,m during the overlap, \rc{IX-31.14} 46\,\% of the engine torque. That is a partial cut, and the shift is then seamless only in the sense that the torque does not reach zero.
+\end{workedexample}
+
+Three things follow. The handover does not remove the impact; on the stand-in inertia the engine still gives up \rc{IX-31.15} 12.5\,kJ of kinetic energy going from 7000 to 5809\,rpm, most of it into the road as a push, and it does so in about 31\,ms. Zeroshift names the result, ``engagement noise/torque spikes'', as the first of its design issues and points to a control solution \src{Zeroshift 2016}{col.~1}. And the dog, or the bar, or the pawl has to be rated for the sum and not for the \sheq{S10.2} peak alone: Until round 10, \sheet{S10}'s check of $T_{\mathrm{peak}}$ against $2T_{\mathrm{rating}}$ passed this shift at 944\,N\,m and would have passed it with no cut, because the sheet did not add $T_e$. The specification now adds it (BACKLOG~237, fable-2 \S237): on this shift step~7's peak is \pend{S10}{1544\,N\,m} against the 1220\,N\,m limit, and the no-cut shift fails the check. The spec owner has ruled that the sheet reports it that way: the peak is gated against \texttt{CAL\_S10\_overload\_factor} $\times\,T_{\mathrm{rating}}$, default 2.0, and on the B13 inputs it is a FAIL and a design finding, not a number to tune away (fable-3 \S268). An engine-on seamless shift exceeds the dog's overload rating. The lever is the engine-torque share during the overlap, the \rc{IX-31.14} 46\,\% of the worked example above; the stiffness and the rating are the other two, and neither is free on a racing gearbox.
+
+\section{Power-on downshifts and lock-up}
+\label{sec:seamkick}
+
+The handover works one way round. On an upshift under power the new gear is the slower, so engaging it unloads the old. A kick-down is the opposite: the old gear is holding the engine back and the new, lower gear would have to overtake it, and the loaded set cannot be released by the set that is moving. Zeroshift says so plainly. Kick-down shifts ``have a brief torque interruption to allow disengagement prior to the shift'' \src{Zeroshift 2010}{col.~7}. Its later patent lists power-on downshifts as a named difficulty and notes that the earlier strategies all need a torque interrupt to release the driven set \src{Zeroshift 2016}{col.~1}. Xtrac's downchange starts in the same way, with engine torque reduced until it imposes a drag and the direction of torque through the gearbox reverses \src{Xtrac 2013}{pdf p.11}.
+
+The second named risk is lock-up, possible in layouts with more than one instantaneous selector \src{Zeroshift 2016}{col.~1}. Two gears held at once are a closed loop of different ratios, and the ramp on each bar exists ``to prevent the transmission from locking up'' \src{Zeroshift 2010}{col.~5}. It is a failure the controller must exclude and the rig must try to provoke, and \sheet{S10} does not model it.
+
+\section{The rules}
+\label{sec:seamrules}
+
+Whether any of this may race is written down, and differently for each series.
+
+\begin{conflict}{is a seamless shift allowed, and what does the word mean?}
+\begin{center}\small
+\begin{tabular}{@{}p{0.24\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Source & What it says \\
+\midrule
+WEC Hypercar & ``Instantaneous gearshifts are forbidden''; shifts ``must be distinct sequential actions where the extraction of the actual gear engagement is subsequently followed by an insertion of the target gear engagement''; one barrel or one H-pattern; an engine cut of at least 30\,ms on upshifts, with the 30\,ms average of the summed rear driveshaft torques below 50\,\% of the value just before the shift \src{FIA WEC D0041}{} \\
+LMGT3 & ``Instantaneous gearshifts are forbidden'' \src{FIA LMGT3 2024}{Art.~10} \\
+Formula~1 2026 & Eight forward ratios, no CVT; a barrel axis above the secondary shaft; up changes at most 200\,ms, with at most 80\,ms from request to the original gear being disengaged; down changes at most 300\,ms. The duration runs from the request until all gear-change processes end \src{FIA F1 2026}{Arts~C9.5--C9.8, pp.C103--C104} \\
+Xtrac P1276 & A GT range with an ``overlapping gearchange barrel enabling near seamless gear shifting'' \src{Xtrac P1276}{} \\
+Xtrac patent & A gearbox that ``allows a driver to make a gear change without the requirement to remove drive torque'' \src{Xtrac 2013}{pdf p.9} \\
+Zeroshift patent & Up-shifts and braking down-shifts ``substantially without torque interruption''; kick-downs with a brief one \src{Zeroshift 2010}{cols~1--2, 7} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two rows define a seamless shift by what they forbid: engagement of the new gear before extraction of the old. The 30\,ms cut and its 50\,\% test go further and require a measured torque hole at the driveshafts. The worked example's 46\,\% sits close to the rule's 50\,\%. That is a coincidence of one stand-in shift and says nothing about why the rule exists.
+
+The Formula~1 articles read here set maximum times and no minimum, so a very fast shift is not excluded by C9.8. We have not read every article of that document on this point.
+
+``Near seamless'' in Xtrac's page has no number behind it. An overlapping barrel may mean that the next dog starts moving before the last has cleared, which shortens a conventional shift without a one-way element, or something else; the page does not say, and the pack holds no drawing. Do not take it as a claim of zero interruption. Decide the word's meaning in the programme's specification, in terms of the driveshaft torque trace: the minimum torque during the shift, and for how long.
+\end{conflict}
+
+\section{What the sheet covers}
+\label{sec:seamopen}
+
+Step~7 gives one kinematic check and one energy, and the specification calls it an advanced option. It has no pawl or bar stress, no kick-down logic, no lock-up check and no measured benchmark. The SAE paper that describes Zeroshift's gearbox, 2007-01-1307, is cited and not held (C08-001), and the two open theses on the subject, Jasný's on a dog clutch without backlash, now held \src{Jasny 2023}{}, and a Zeroshift-type sequential design from La Laguna, still to be retried (C08-006), are where a next pass should start. Until a rig trace of driveshaft torque exists, treat any figure for a seamless shift's time or peak as a claim. Before committing a programme to one, read the series' rules, then run the worked example above on your own stiffness and inertia with $T_e$ in the sum.
+
+\begin{erratum}{two places where the held record is out of date}
+\emph{Pack B13.} Its open items say that Xtrac and Hewland seamless-shift patents were not found, and source row B13-S11 reads ``not retrieved'' (pack B13, open item 1). Two Xtrac patents, US~7,428,854 and US~8,424,405, are in the library as L08-026 and L08-025, along with Zeroshift's family. Read the pack's remark as the state of the first sweep. The patents give no shift time, so the pack's other finding, that no public shift time exists, stands (BACKLOG~238).
+
+\emph{Sheet wording.} \sheet{S10} step~7 calls the Zeroshift device ``two sets of dogs with opposite back angles''. In the patents the dogs are on the gear wheels and do not change; the two sets are bars, with an engagement face at each end and a ramp behind it. The retention angle is on the engagement face and the matching undercut of the dog \src{Zeroshift 2010}{cols~5--7}. The kinematics of the step do not depend on the name.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A seamless shift engages the next gear while the last still drives, and lets the transfer of load release the old gear.
+\item Zeroshift does it with two sets of sliding bars, Xtrac with hubs on one-way pawls or rollers under ordinary dog rings. No held source measures either.
+\item With no cut, the torque step of \sheq{S10.2} sits on top of the engine torque. On Chapter~\ref{ch:dogs}'s shift the peak rises from 944 to 1544\,N\,m and the energy from 1167 to 2649\,J, on the single-mass reading that \sheet{S10} step~7 now carries (fable-2 \S237). Against twice the rating, 1220\,N\,m, that is a FAIL and a design finding (fable-3 \S268); the engine-torque share is the lever.
+\item Kick-downs still need a brief interruption, and two gears held at once can lock the gearbox.
+\item WEC Hypercar and LMGT3 forbid instantaneous shifts, and Hypercar requires a 30\,ms cut measured at the driveshafts. Formula~1's C9.8 sets maximum shift times. ``Near seamless'' has no held number.
+\end{enumerate}

@@ -1,0 +1,399 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S13_torque-converter-matching/schema.json",
+ "title": "S13 Torque converter matching — transmission design calculation sheet",
+ "version": "0.1.3",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "characteristic": {
+     "type": "array",
+     "description": "[SR, TR, K_T Nm/(rad/s)^2] (user or CAL_S13_family_curve)",
+     "x-symbol": "TR(SR), K_T(SR)"
+    },
+    "engine_curve": {
+     "type": "array",
+     "description": "full-load [(rpm, Nm)] (S01)",
+     "x-symbol": "T_e(n)"
+    },
+    "D": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "torus outer diameter [mm]",
+     "x-symbol": "D"
+    },
+    "rho": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fluid density [kg/m3] (S20)",
+     "x-symbol": "ρ"
+    },
+    "n_idle": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "idle speed [rpm]",
+     "x-symbol": "n_idle"
+    },
+    "i_1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "1st ratio (S01)",
+     "x-symbol": "i_1"
+    },
+    "i_fd": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "final drive (S01)",
+     "x-symbol": "i_fd"
+    },
+    "vehicle": {
+     "type": "object",
+     "description": "m, r_dyn, eta, A_rl, B_rl, C_rl (S01)"
+    },
+    "lockup": {
+     "type": "object",
+     "description": "faces, mu, piston area, apply pressure, facing radii, chamber radii (S12 form)"
+    },
+    "damper": {
+     "type": "object",
+     "description": "T(theta) operating point, J1, J2, lowest lock-up speed, cylinders"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "n_stall": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "stall speed [rpm]",
+     "x-symbol": "n_stall",
+     "x-source": "S13.2",
+     "x-confidence": "High"
+    },
+    "T_pump_stall": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "pump torque at stall [Nm]",
+     "x-symbol": "T_pump,stall",
+     "x-source": "S13.2",
+     "x-confidence": "High"
+    },
+    "T_turbine_stall": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "turbine torque at stall [Nm] (to S01/S14)",
+     "x-symbol": "T_t,stall",
+     "x-source": "S13.2",
+     "x-confidence": "High"
+    },
+    "K_stall": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "capacity factor [rpm/sqrt(Nm)]",
+     "x-symbol": "K",
+     "x-source": "S13.1",
+     "x-confidence": "High"
+    },
+    "KT_stall": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "whole-converter coefficient T_pump/omega_pump^2 [Nm/(rad/s)^2], band 3.3-4.3e-3",
+     "x-symbol": "K_T,stall",
+     "x-source": "S13.1; RULINGS round 6 §140",
+     "x-confidence": "High"
+    },
+    "lambda_stall": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "dimensionless pump coefficient",
+     "x-symbol": "λ",
+     "x-source": "S13.1; RULINGS §99b",
+     "x-confidence": "High"
+    },
+    "SR_coupling": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "coupling point",
+     "x-symbol": "SR_c",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "eta_peak": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "converter-phase peak efficiency",
+     "x-symbol": "η",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "operating": {
+     "type": "array",
+     "description": "load line: n_turbine, n_pump, SR, TR, eta, T_turbine, P_loss",
+     "x-source": "step 3",
+     "x-confidence": "High"
+    },
+    "D_req": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "diameter for a target stall [mm]",
+     "x-symbol": "D_req",
+     "x-source": "S13.3",
+     "x-confidence": "High"
+    },
+    "idle": {
+     "type": "object",
+     "description": "T_pump,idle, P_idle, creep force",
+     "x-source": "step 7",
+     "x-confidence": "High"
+    },
+    "launch_t": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "0-v_end time [s]",
+     "x-symbol": "t",
+     "x-source": "step 6",
+     "x-confidence": "Medium"
+    },
+    "F_bias": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "rotation-bias force on the lock-up piston [N], an upper bound (through-flow brings the piston towards zero thrust); (pi rho/4)(omega_bar^2 - omega_t^2)(r_o^2 - r_i^2)^2, omega_bar = (omega_e + omega_t)/2",
+     "x-symbol": "F_bias",
+     "x-source": "S13.6 (Fable 216(a)); L01-021 p. 9",
+     "x-confidence": "Medium-high"
+    },
+    "T_lockup": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "lock-up capacity [Nm]",
+     "x-symbol": "T_c",
+     "x-source": "step 8 via S12.1",
+     "x-confidence": "High"
+    },
+    "k_eff": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "damper secant stiffness [Nm/rad]",
+     "x-symbol": "k_eff",
+     "x-source": "S13.4",
+     "x-confidence": "High"
+    },
+    "f_res": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "damper resonance [Hz]",
+     "x-symbol": "f_res",
+     "x-source": "step 8",
+     "x-confidence": "High"
+    },
+    "lockup_schedule": {
+     "type": "object",
+     "description": "locked (bool) at v and gear from CAL_S13_lockup_schedule",
+     "x-source": "step 4",
+     "x-confidence": "Medium"
+    },
+    "efficiency_map": {
+     "type": "array",
+     "description": "SR, TR, K_T, K, eta table",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "launch_multiplication": {
+     "type": "object",
+     "description": "TR at SR 0.1, 0.2, 0.3 beside the stall value",
+     "x-source": "SPEC §9",
+     "x-confidence": "High"
+    },
+    "stall_in_gear": {
+     "type": "object",
+     "description": "F_wheel = T_t,stall i_1 i_fd eta/r_dyn against the traction limit (S01)",
+     "x-source": "step 2",
+     "x-confidence": "High"
+    },
+    "slip_energy": {
+     "type": "object",
+     "description": "controlled-slip P, E, q, e to S12",
+     "x-source": "step 4",
+     "x-confidence": "High"
+    },
+    "R_over_r": {
+     "type": [
+      "number",
+      "null",
+      "boolean"
+     ],
+     "description": "pendulum path ratio",
+     "x-symbol": "R/r",
+     "x-source": "S13.5",
+     "x-confidence": "High"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S13_family_curve",
+   "default": [
+    [
+     0.0,
+     2.14,
+     1.0
+    ],
+    [
+     0.1,
+     1.99,
+     0.9954156479217605
+    ],
+    [
+     0.2,
+     1.84,
+     0.9865525672371639
+    ],
+    [
+     0.3,
+     1.7,
+     0.9721882640586798
+    ],
+    [
+     0.4,
+     1.56,
+     0.9511002444987776
+    ],
+    [
+     0.5,
+     1.43,
+     0.9220660146699267
+    ],
+    [
+     0.6,
+     1.3,
+     0.8823349633251835
+    ],
+    [
+     0.7,
+     1.18,
+     0.8291564792176039
+    ],
+    [
+     0.8,
+     1.06,
+     0.7582518337408313
+    ],
+    [
+     0.85,
+     1.0,
+     0.7243276283618583
+    ],
+    [
+     0.9,
+     1.0,
+     0.5629584352078241
+    ],
+    [
+     0.95,
+     1.0,
+     0.37805623471882643
+    ],
+    [
+     1.0,
+     1.0,
+     0.057151589242053796
+    ]
+   ],
+   "unit": "SR, TR, K_T/K_T,stall",
+   "basis": "normalised Chalmers thesis curve (SPEC §6): L01-006 Table 2.1 (TR_stall 2.14, coupling SR 0.85); the real curve must replace it",
+   "fills_with": "converter dynamometer test (SAE J643-type) of the actual unit",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S13_KT_stall",
+   "default": 0.004,
+   "unit": "Nm/(rad/s)^2",
+   "basis": "whole-converter K_T = T_pump/omega_pump^2 at stall (RULINGS round 6 §140): default 4.0e-3, band 3.3-4.3e-3 (L01-006 3.27e-3; L01-054 4.29e-3 = lambda rho D^5 with lambda 3.1e-3, D 276.2 mm, rho 860); K_stall = 9.549/sqrt(K_T) -> 146-166 rpm/sqrt(Nm); L01-003 (400 mm, ~4.5e-2) dropped from the car band",
+   "fills_with": "measured",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S13_lockup_slip",
+   "default": 30.0,
+   "unit": "rpm",
+   "basis": "ZF practice as described (SPEC §6)",
+   "fills_with": "NVH calibration",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S13_lockup_schedule",
+   "default": {
+    "v_min_kmh": 20.0,
+    "gear_min": 2
+   },
+   "unit": "km/h, -",
+   "basis": "typical (SPEC §6): lock above 20 km/h in 2nd+",
+   "fills_with": "calibration",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S13_rho",
+   "default": 850.0,
+   "unit": "kg/m3",
+   "basis": "SPEC §3 typical 820-850 hot ATF; from S20 when built",
+   "fills_with": "S20 fluid data",
+   "added_by_builder": true
+  }
+ ]
+}

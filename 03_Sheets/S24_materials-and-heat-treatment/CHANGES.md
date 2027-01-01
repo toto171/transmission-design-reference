@@ -1,0 +1,22 @@
+# S24 Materials and heat treatment — changes
+
+| Date | Version | Change |
+| --- | --- | --- |
+| 2026-11-08 | 0.1.0 | [A] First build from SPEC v0.4.3 (header lines v0.2–v0.4.3; RULINGS round 5 §104, §93; round 7 §166 and round 9 §194(c) local use T → T_carb; SPEC_CONVENTIONS 'Built means' and fable-3 §B on Imports). Module `s24_materials.py` with the §10 functions and `material_table.json`; `benchmark_cases.py`, `run_benchmark.py`, `export_workbook.py`, `make_schema.py`, `schema.json` (x-calibrations via 09_Tools/schema_calibrations.py), `tests/test_s24.py` (41 tests, 0 skips, 0 expected failures). Workbook tabs: Cover, Inputs, Classes, Cards, CaseDepth, Profiles (chart), Steels, Finishing, Peening, CostIndex, Benchmark, Calibrations; no Imports tab. 375 live formulas; LibreOffice agreement passes on every formula cell. |
+
+## Readings and departures (BACKLOG row of 2026-11-08, lane A, S24)
+
+- **§7(a) NOT_RUN.** The spec says the held KISSsoft table carries the class stress values. L07-014 (KISSsoft 2026 manual v2602, the held copy) prints none: it describes the ISO 6336-5 conversion σ = A x + B without the A, B table, and the Y_T table 15.21 (p. 295). The class values stay the spec's transcriptions under CAL_S24_iso6336_5_table, source 'ISO 6336-5 as transcribed in open sources'. ERRATA 2026-11-08.
+- **§7(b)** is run on the spec's numbers: 0.15 m_n and 0.3 m_n against the printed 0.48/0.95 mm (PASS within 1 %), 0.76 mm inside the band (PASS), 1.0 mm over 0.3 m_n by 5.0 % (INFO). The held L07-022 value 0.97 mm is an extra INFO row (+1.8 %). No held collection-07 report prints '0.76–1.0 mm' (L07-022 p. 2 0.97 mm; L07-019 1 mm effective; 0.762 cm is L07-022 Table IV's whole depth).
+- **b_H for the NASA gear** is derived on the Inputs tab from L07-022's printed contact (S_max 1.71 GPa, R 7.62 mm, E 207 GPa, ν 0.30; appendix eqs. A5–A11): b_H = 4 R (1 − ν²) S_max/E = 0.2291 mm, 0.78 b_H = 178.7 µm against the printed 178 µm (INFO, +0.4 %). This is a benchmark-input derivation from the source, not S24 method; S04 owns b_H (§4) and exposes no half-width function, so no engine is called and the workbook has no Imports tab.
+- **MQ σ_FE band** 850–920 MPa 'depending on core hardness ≥ 25–30 HRC' is read with its ends: 920 at core ≥ 30 HRC, 850 at 25 ≤ core < 30 HRC (flag below 25), 920 when the core is not given (S04's CAL_S04_sigmaFE_Eh; a test checks the two sheets agree).
+- **Hardness profile (step 3).** The ISO/TS 6336-4 Annex shape (Lang 1979 / Thomas 1998, named in L05-017 §5) is not held. Built structure: HV(y) = HV_core + (HV_surf − HV_core) exp[−c (y/CHD)^n] with c = ln[(HV_surf − HV_core)/(550 − HV_core)], so the §8 points hold for any n; n = CAL_S24_hv_shape 2.0 is a builder mark, not a sourced value.
+- **Residual stress** 'decaying over CHD' (CAL_S24_residual_stress −300 MPa) is read as linear to 0 at y = CHD.
+- **S24.1 'tip rule'** is undefined in S24: built as an input tip_reduction [mm], default 0, so the cap is min(0.3 m_n, 0.4 m_n − tip_reduction).
+- **Cost index (§5.8)**: every increment keeps its low and high end (grinding 0.3–0.5, ME steel 0.2–0.4); no midpoint default. 'LPC vs gas ±' has no number and enters as 0.
+- **Grinding stock** 0.1–0.2 mm (§5.5, 'a plant CALIBRATE' with no §6 name) is the builder mark CAL_S24_grind_stock.
+- **Peening**: CAL_S24_peen_factor stays 1.0 (§6). The held Y_T 1.0/1.1/1.05 for ML/MQ/ME (L07-014 Table 15.21, ME below MQ) and AGMA 2004's 25 % (L07-014 p. 578) are reported on the Peening tab, not applied.
+- **No values in the spec**: shaft R_m, R_p0.2, σ_bW, τ_tW, K_V (to S06), the IF/NT/NV/V class values, RA/IGO limits (CAL_S24_class_limits, blank), housing alloy (S22 holds CAL_S22_alloy), friction-material ranges (pointers to S09/S11/S12 per §5.9). Cards show them as NOT_RUN or blank.
+- **§7(c)**: the card's band at m_n 2.0 is 0.30–0.60 mm and at m_n 2.5 0.375–0.75 mm, against the spec's '0.4–0.7 mm' (INFO); the literature comparison is NOT_RUN (B1/B2 packs carry no material data).
+- **Tabs without formulas by design**: Cover, Finishing (transcribed capability table, read by Cards through INDEX/MATCH) and Calibrations. Classes, Steels and Peening carry transcribed tables and live formulas.
+- **Illustrative parts**: P1 is L05-017 Table 1's gear (18CrNiMo7-6, 700/440 HV, CHD 0.50 mm, m_n 3.0); P2 the NASA gear; P3 (20MnCr5, m_n 2.25, 710/400 HV, CHD 0.5 mm, core 35 HRC, 925 °C) and P4 (shaft seat) are user values, labelled.

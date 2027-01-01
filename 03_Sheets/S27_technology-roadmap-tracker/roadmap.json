@@ -1,0 +1,3616 @@
+{
+ "register": "S27",
+ "gaps": {
+  "GAP-01": "US DCT market share after 2016 (EPA cannot identify DCTs)",
+  "GAP-02": "CVT share by region (Japan) and segment (US compact)",
+  "GAP-03": "source tying 800 V / SiC to a motor-speed or ratio change in a transmission",
+  "GAP-04": "India manual / AMT / CVT / DCT shares (SIAM profile C13-013 not held)",
+  "GAP-05": "BS-VI legal basis and dates (GSR 889(E), C13-014)",
+  "GAP-06": "CAFE 2027 final notification text (C13-003, C13-015); coefficients are the July 2026 draft",
+  "GAP-07": "values of the India fuel consumption standards in force before FY2027-28",
+  "GAP-08": "India exterior pass-by noise limit (CMVR Rule 120, IS 3028:1998) and category scope of the AIS-020 limit",
+  "GAP-09": "text of Regulation (EU) 2023/851 (figures are ICCT's summary)",
+  "GAP-10": "status of the US CAFE and GHG programmes after the held texts",
+  "GAP-11": "China NEV credit targets after 2023",
+  "GAP-12": "UN GTR 15 text and WLTC class 3 cycle definition",
+  "GAP-13": "EU gradeability, noise and EV test-standard texts",
+  "GAP-14": "US gradeability, noise and EV test-standard texts",
+  "GAP-15": "China gradeability, noise and EV test-standard texts",
+  "GAP-16": "no target row covers the requested market and year"
+ },
+ "version": "0.1.0",
+ "spec_version": "0.1",
+ "built": "2026-11-08",
+ "note": "Rows are never overwritten: a status change adds to history (regulation) or a new row.",
+ "rows": [
+  {
+   "id": "TRD-001",
+   "register": "trends",
+   "architecture": "all (US light-duty fleet)",
+   "metric": "speed count and CVT share, MY2024",
+   "date": "2025",
+   "market": "US",
+   "direction": "6-speed transmissions fell from a 60 % peak (MY2013) to 8 % (MY2024); 8-speed is the largest single category (33 % of MY2024 vehicles); non-hybrid CVTs and transmissions of nine or more speeds each exceed 20 %",
+   "leaders": "8-speed automatics (most popular since MY2019); 10-speed lock-up with diesels (MY2024)",
+   "confidence": "High",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 82 (printed p. 76)"
+    }
+   ],
+   "note": "Replaces the SPEC example 'speed counts plateaued (8-10 AT, 7-8 DCT)' (BACKLOG 265): the source gives shares, not a plateau; no 'plateau' figure is stated here.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-002",
+   "register": "trends",
+   "architecture": "all (US light-duty fleet)",
+   "metric": "transmission type by powertrain, MY2024",
+   "date": "2025",
+   "market": "US",
+   "direction": "diesel: ten-speed lock-up with some 8-speed; mild hybrid: 8- or 9-speed; strong hybrid: hybrid CVT; PHEV: automatics, CVTs and single-speed; BEV: single speed",
+   "leaders": "",
+   "confidence": "High",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 84 (printed p. 78)"
+    }
+   ],
+   "note": "The fleet pairing the book (ch36) prints; out of date at the next EPA report.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-003",
+   "register": "trends",
+   "architecture": "manual (US light-duty fleet)",
+   "metric": "manual share and average gear count",
+   "date": "2025",
+   "market": "US",
+   "direction": "manuals almost 35 % of MY1980 vehicles and below 1 % since MY2021; the average gear count of automatics passed that of manuals in MY2012",
+   "leaders": "",
+   "confidence": "High",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 85 (printed p. 79)"
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-004",
+   "register": "trends",
+   "architecture": "dual-clutch (DCT)",
+   "metric": "DCT adoption and speed count",
+   "date": "2016",
+   "market": "US",
+   "direction": "DCT use has been less widespread than the 2012 rulemaking projected (56 % of the fleet by 2025) because of early consumer-acceptance problems; held DCT designs are 6- to 8-speed",
+   "leaders": "Porsche PDK (ZF 7DT, 7-speed from 2008/2009; 8DT 8-speed); VW DQ381/DQ500 (7-speed; DQ250 6-speed)",
+   "confidence": "Medium",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-030",
+     "loc": "pdf p. 1"
+    },
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 84 (printed p. 78)"
+    },
+    {
+     "id": "B5",
+     "loc": "datasheet"
+    },
+    {
+     "id": "B6",
+     "loc": "datasheet"
+    }
+   ],
+   "gap": "GAP-01: no US DCT market share after 2016; the EPA report cannot give it (automaker submissions do not identify DCTs; EPA: 'likely DCTs').",
+   "note": "Not a figure for the DCT share. The speed counts come from the B5/B6 packs; their production years are not established in B6.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-005",
+   "register": "trends",
+   "architecture": "CVT",
+   "metric": "CVT share",
+   "date": "2025",
+   "market": "US",
+   "direction": "US CVT share rose from 9 % (2012) to 18 % (2015); non-hybrid CVTs exceed 20 % of MY2024 vehicles; strong hybrids use hybrid CVTs",
+   "leaders": "Toyota Direct Shift-CVT (K120, announced 2018-02-26, launch gear); Jatco CVT8 (JF016E/JF017E)",
+   "confidence": "Medium",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-030",
+     "loc": "pdf p. 1"
+    },
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 82 (printed p. 76)"
+    },
+    {
+     "id": "B7-S01",
+     "loc": ""
+    },
+    {
+     "id": "B7-S02",
+     "loc": ""
+    },
+    {
+     "id": "B7-S03",
+     "loc": ""
+    }
+   ],
+   "gap": "GAP-02: concentration in Japan and in the US compact segment is not shown by a held source (no per-region or per-segment CVT share); the leaders are Japanese designs only.",
+   "note": "SPEC example 'CVT share concentrated in Japan/US compact (B7)': the US share is sourced, the concentration is a gap.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-006",
+   "register": "trends",
+   "architecture": "BEV single-speed and two-speed",
+   "metric": "ratios per BEV drive",
+   "date": "2025",
+   "market": "US",
+   "direction": "BEVs are generally single speed; a limited number of high-performance EVs have a 2-speed transmission",
+   "leaders": "Porsche Taycan rear axle, two-speed, announced 2019 (about 15:1 and about 8:1 per Porsche); Tesla Model 3 rear drive unit, single reduction, ratio 9.04 (pack B9, EPA test-car axle-ratio field)",
+   "confidence": "Medium",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 81 (printed p. 75) and pdf p. 84"
+    },
+    {
+     "id": "B10-S01",
+     "loc": ""
+    },
+    {
+     "id": "B9",
+     "loc": "data.json, Model 3 ratio 9.04 (EPA test-car axle-ratio field)"
+    }
+   ],
+   "note": "The Model 3 ratio held is 9.04, from the EPA test-car axle-ratio field in pack B9 (government source, High); the trade-press 9:1 (B9-S01, Low) is not used. Two-speed limited to performance (B10) and single-speed for volume (B9) as the SPEC example says, now with the EPA source.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-007",
+   "register": "trends",
+   "architecture": "BEV (all)",
+   "metric": "electric car sales share, 2025",
+   "date": "2026",
+   "market": "global",
+   "direction": "electric car sales exceeded 20 million in 2025, about one quarter of new cars; Europe 28 %, China nearly 55 %, US just under 10 %",
+   "leaders": "",
+   "confidence": "High",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-074",
+     "loc": "pdf p. 10"
+    }
+   ],
+   "note": "Context for the single-speed volume case; not a transmission metric.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-008",
+   "register": "trends",
+   "architecture": "BEV, e-axle",
+   "metric": "800 V and SiC inverters (where they change the transmission)",
+   "date": "2019",
+   "market": "global",
+   "direction": "800 V first used on a series car by the Porsche Taycan (2019); SiC inverter development in the US DRIVE/AAM work; the link to the gearbox is the higher motor speed an 800 V SiC inverter allows",
+   "leaders": "Porsche Taycan (800 V, two-speed rear axle)",
+   "confidence": "Low",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L12-074",
+     "loc": "pdf p. 175"
+    },
+    {
+     "id": "L12-019",
+     "loc": "pdf p. 5"
+    },
+    {
+     "id": "B10-S01",
+     "loc": ""
+    }
+   ],
+   "gap": "GAP-03: no held source ties 800 V or SiC to a motor-speed or ratio change in a transmission; the 'link' sentence is a reading, hence Low.",
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-009",
+   "register": "trends",
+   "architecture": "dedicated hybrid (DHT)",
+   "metric": "installed electric-machine power by DHT concept, C segment",
+   "date": "2020",
+   "market": "global",
+   "direction": "a power-split DHT needs 190 kW of installed machine power; with a 4-speed transmission added it needs 80 kW, comparable to a P2 hybrid",
+   "leaders": "",
+   "confidence": "Medium",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L04-050",
+     "loc": "pdf p. 14 and p. 20 (printed pp. 112-113)"
+    }
+   ],
+   "note": "Simulation study under its stated requirements and machine maps, not a market trend. Feeds OQ-001 (no multi-speed DHT in the benchmark set).",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "TRD-010",
+   "register": "trends",
+   "architecture": "India: manual, AMT, CVT, DCT",
+   "metric": "transmission mix in new passenger cars",
+   "date": "2026",
+   "market": "India",
+   "direction": "the CAFE 2027 draft lists a 6-speed-or-higher transmission as an eligible technology (1.0 g CO2/km each, 5 % fuel-efficiency improvement criterion); ICCT names automated manual and continuously variable transmissions among the near-term efficiency measures",
+   "leaders": "",
+   "confidence": "Medium",
+   "status": "current",
+   "sources": [
+    {
+     "id": "L13-020",
+     "loc": "pdf p. 6 (Table 1.3, row 4)"
+    },
+    {
+     "id": "L13-029",
+     "loc": "pdf p. 9"
+    },
+    {
+     "id": "C13-013",
+     "loc": "cited, not held"
+    }
+   ],
+   "gap": "GAP-04: no held source gives the India manual / AMT / CVT / DCT share; SIAM's statistical profile is cited-not-held (C13-013) and the SIAM annual report L13-027 holds no transmission table. The SPEC example 'manual share still dominant in entry segments' is not stated here.",
+   "note": "BACKLOG 293.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-001",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "BS-VI emission test method, AIS-137 Part 3 (M and N, GVW <= 3500 kg), Amendments 1 to 9",
+   "date": "2024-08",
+   "effective": "edition 2019; Amendment 9 08/2024 (BS-VI start date not held)",
+   "cycle": "MIDC (including cold start)",
+   "metric": "mass emissions Type I, II, III; evaporative; OBD-II; RDE; fuel consumption per Rule 115G",
+   "status": "final",
+   "impact": "S01, S02 (cycle definition)",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L13-001",
+     "loc": "pdf p. 92"
+    },
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 2"
+    }
+   ],
+   "gap": "GAP-05: GSR 889(E) (BS-VI legal basis and dates) is cited-not-held (C13-014).",
+   "history": [
+    {
+     "date": "2024-08",
+     "status": "final",
+     "source": "L13-001"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-002",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "CAFE 2027 (CAFE III), M1 category, Energy Conservation Act 2001",
+   "date": "2026-07-16",
+   "effective": "2027-04-01 (FY2027-28 to FY2031-32)",
+   "cycle": "MIDC for the standard; MIDC and WLTP both declared; MIDC-to-WLTP conversion factor to be notified separately",
+   "metric": "annual average fuel consumption standard, petrol-equivalent l/100 km = a x (W - b) + c, W the weighted unladen mass; table 1.1 coefficients per FY",
+   "status": "draft",
+   "impact": "S01 (targets), S17, S26",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L13-020",
+     "loc": "pdf p. 3 (definitions), p. 4 (Table 1.1), p. 8 (conversion factor)"
+    },
+    {
+     "id": "C13-003",
+     "loc": "final announced, PIB Oct 2026, not held"
+    },
+    {
+     "id": "C13-015",
+     "loc": "final text, not held"
+    }
+   ],
+   "gap": "GAP-06: the final notification (announced October 2026) is cited-not-held; the coefficients below are the July 2026 draft and may differ.",
+   "history": [
+    {
+     "date": "2026-07-16",
+     "status": "draft",
+     "source": "L13-020"
+    },
+    {
+     "date": "2026-10",
+     "status": "final announced; text not held; draft values retained, not overwritten",
+     "source": "C13-003"
+    }
+   ],
+   "table_1_1": {
+    "FY2027-28": {
+     "a": 0.00158,
+     "b": 1229,
+     "c": 3.996
+    },
+    "FY2028-29": {
+     "a": 0.00152,
+     "b": 1229,
+     "c": 3.86
+    },
+    "FY2029-30": {
+     "a": 0.00148,
+     "b": 1229,
+     "c": 3.7585
+    },
+    "FY2030-31": {
+     "a": 0.00139,
+     "b": 1229,
+     "c": 3.5313
+    },
+    "FY2031-32": {
+     "a": 0.00131,
+     "b": 1229,
+     "c": 3.3273
+    },
+    "units": "a in l/100 km per kg, b in kg, c in l/100 km"
+   },
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-003",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "Fuel consumption standards before CAFE 2027 (Rule 115G; S.O. 1072(E) of 2015)",
+   "date": "2022-07-01",
+   "effective": "not held",
+   "cycle": "MIDC",
+   "metric": "not held",
+   "status": "draft (Rule 115-G insertion, GSR 503(E)); earlier notifications cited",
+   "impact": "S01",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L13-021",
+     "loc": "draft rule 115-G"
+    },
+    {
+     "id": "C13-007",
+     "loc": "cited, not held"
+    }
+   ],
+   "gap": "GAP-07: values of the standards in force before FY2027-28 are not held.",
+   "history": [
+    {
+     "date": "2022-07-01",
+     "status": "draft",
+     "source": "L13-021"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-004",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "AIS-003/1999 starting gradeability (CMVR Rule 124(1)(38))",
+   "date": "2002-05",
+   "effective": "edition AIS-003/1999 with Amendments 1 to 3",
+   "cycle": "",
+   "metric": "vehicle in rated GVW condition starts and negotiates the gradient: all other vehicles 7 degrees; two-wheelers with fixed ratio up to 85 cc (Amendment 3, was 70 cc) 1 in 15 (3.81 degrees)",
+   "status": "final",
+   "impact": "S01 (gradeability), S02",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L13-004",
+     "loc": "pdf p. 7"
+    },
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 3"
+    }
+   ],
+   "history": [
+    {
+     "date": "2002-05",
+     "status": "final (Amendment 3)",
+     "source": "L13-004"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-005",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "Noise: AIS-020 interior noise; CMVR Rule 120 pass-by (IS 3028:1998)",
+   "date": "2004-12",
+   "effective": "AIS-020 Dec 2004",
+   "cycle": "",
+   "metric": "interior sound pressure level not above 90 dB(A) for type approval and conformity of production (clause 10, test per clause 7.4.3); pass-by limit not held",
+   "status": "final",
+   "impact": "S21",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L13-016",
+     "loc": "pdf p. 11"
+    },
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 2"
+    },
+    {
+     "id": "C13-011",
+     "loc": "IS 3028:1998, cited, not held"
+    }
+   ],
+   "gap": "GAP-08: the exterior pass-by limit (Rule 120) is not held; the category scope of the 90 dB(A) interior limit was not read.",
+   "history": [
+    {
+     "date": "2004-12",
+     "status": "final",
+     "source": "L13-016"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-006",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "EV and hybrid test standards: AIS-038 Rev 2, AIS-039 Rev 1, AIS-040 Rev 1, AIS-041 Rev 1, AIS-049, AIS-102 Part 1",
+   "date": "2024-08",
+   "effective": "editions per the L13 manifest",
+   "cycle": "",
+   "metric": "electrical energy consumption (AIS-039), range (AIS-040), net power and 30-minute power (AIS-041), electric power train requirements (AIS-038), battery-operated vehicle type approval (AIS-049), hybrid type approval (AIS-102)",
+   "status": "final",
+   "impact": "S01, S02, S17",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L13-007",
+     "loc": ""
+    },
+    {
+     "id": "L13-008",
+     "loc": ""
+    },
+    {
+     "id": "L13-009",
+     "loc": ""
+    },
+    {
+     "id": "L13-010",
+     "loc": ""
+    },
+    {
+     "id": "L13-011",
+     "loc": ""
+    },
+    {
+     "id": "L13-012",
+     "loc": ""
+    }
+   ],
+   "history": [
+    {
+     "date": "2024-08",
+     "status": "final",
+     "source": "L13-009"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-IN-007",
+   "register": "regulation",
+   "jurisdiction": "India",
+   "instrument": "AIS-053:2005 vehicle types and terminology (Amendment 7, 08/2018)",
+   "date": "2018-08",
+   "effective": "edition 2005 with Amendment 7",
+   "cycle": "",
+   "metric": "vehicle category definitions",
+   "status": "final",
+   "impact": "S01 (category)",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L13-005",
+     "loc": ""
+    }
+   ],
+   "history": [
+    {
+     "date": "2018-08",
+     "status": "final",
+     "source": "L13-005"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-EU-001",
+   "register": "regulation",
+   "jurisdiction": "EU",
+   "instrument": "Regulation (EU) 2019/631, CO2 standards for new cars and vans",
+   "date": "2019-04-17",
+   "effective": "2020-01-01; fleet targets from 2025-01-01 and 2030-01-01",
+   "cycle": "WLTP (Regulation (EU) 2017/1151)",
+   "metric": "fleet-wide target: 15 % below the 2021 target from 2025; 37.5 % (cars) and 31 % (vans) below from 2030",
+   "status": "amended (the 2030 car target superseded by Regulation (EU) 2023/851)",
+   "impact": "S01, S02",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L12-069",
+     "loc": "pdf p. 9 (Article 1(4)-(5)); recitals pdf p. 3"
+    }
+   ],
+   "history": [
+    {
+     "date": "2019-04-17",
+     "status": "final",
+     "source": "L12-069"
+    },
+    {
+     "date": "2023-05-15",
+     "status": "2030 car target changed by 2023/851; row kept",
+     "source": "L12-053"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-EU-002",
+   "register": "regulation",
+   "jurisdiction": "EU",
+   "instrument": "Regulation (EU) 2023/851 amending 2019/631",
+   "date": "2023-05-15",
+   "effective": "2023-05-15 in force; targets 2030 and 2035",
+   "cycle": "WLTP",
+   "metric": "cars: 55 % below the 2021 baseline in 2030 and 100 % in 2035 (vans 50 % in 2030, 100 % in 2035); ICCT's absolute translation: 2021 baseline about 110 g/km, about 93 g/km in 2025 and 49 g/km in 2030 (pending final verification)",
+   "status": "final",
+   "impact": "S01, S17, S26",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L12-053",
+     "loc": "pdf p. 3 and p. 9"
+    }
+   ],
+   "gap": "GAP-09: the regulation text itself is not held (EUR-Lex blocked); figures are ICCT's summary of May 2023; the e-fuel carve-out was unresolved when it was written.",
+   "history": [
+    {
+     "date": "2023-05-15",
+     "status": "final",
+     "source": "L12-053"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-US-001",
+   "register": "regulation",
+   "jurisdiction": "US",
+   "instrument": "NHTSA CAFE standards for model years 2024-2026 (87 FR 25710)",
+   "date": "2022-05-02",
+   "effective": "2022-07-01 (MY2024-2026)",
+   "cycle": "EPA 2-cycle city and highway tests, weighted 55 % / 45 % for CAFE",
+   "metric": "passenger car and light truck fuel economy standards rising 8 % per year for MY2024-2025 and 10 % for MY2026 (about 49 mpg fleet in MY2026)",
+   "status": "final",
+   "impact": "S01, S26",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L12-015",
+     "loc": "pdf p. 1"
+    },
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 9"
+    }
+   ],
+   "gap": "GAP-10: later changes to the CAFE and GHG programmes are not held; check on the user's machine (nhtsa.gov blocked for the agents).",
+   "history": [
+    {
+     "date": "2022-05-02",
+     "status": "final",
+     "source": "L12-015"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-US-002",
+   "register": "regulation",
+   "jurisdiction": "US",
+   "instrument": "EPA multi-pollutant standards, model years 2027 and later (89 FR 27842)",
+   "date": "2024-04-18",
+   "effective": "2024-06-17; phase-in MY2027 to MY2032",
+   "cycle": "EPA 2-cycle tests (CAFE); 5-cycle for the label",
+   "metric": "criteria pollutant and GHG standards for light- and medium-duty vehicles, phase-in MY2027-2032",
+   "status": "final (as of the held text; later status not held)",
+   "impact": "S01, S26",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L12-014",
+     "loc": "pdf p. 2"
+    },
+    {
+     "id": "L12-012",
+     "loc": "pdf p. 9"
+    }
+   ],
+   "gap": "GAP-10 (see REG-US-001).",
+   "history": [
+    {
+     "date": "2024-04-18",
+     "status": "final",
+     "source": "L12-014"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-CN-001",
+   "register": "regulation",
+   "jurisdiction": "China",
+   "instrument": "NEV mandate, phase 1 (MIIT, finalised 2017-09-27)",
+   "date": "2017-09-27",
+   "effective": "2018-04-01; credit targets 10 % (2019) and 12 % (2020)",
+   "cycle": "NEDC (fuel consumption in L/100 km NEDC in the phase-1 note)",
+   "metric": "NEV credit targets as a percentage of the conventional passenger-car market",
+   "status": "superseded by phase 2",
+   "impact": "S26 context",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L12-051",
+     "loc": "pdf p. 1"
+    }
+   ],
+   "history": [
+    {
+     "date": "2017-09-27",
+     "status": "final",
+     "source": "L12-051"
+    },
+    {
+     "date": "2021-01-01",
+     "status": "phase 2 in force; row kept",
+     "source": "L12-052"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-CN-002",
+   "register": "regulation",
+   "jurisdiction": "China",
+   "instrument": "Parallel Management Regulation for CAFC and NEV credits, phase 2",
+   "date": "2021-01-01",
+   "effective": "2021-01-01",
+   "cycle": "WLTC (fuel consumption in WLTC L/100 km)",
+   "metric": "NEV credit percentage targets rising from 14 % to 18 % between 2021 and 2023",
+   "status": "final",
+   "impact": "S26 context",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "L12-052",
+     "loc": "pdf p. 1 and p. 5"
+    }
+   ],
+   "gap": "GAP-11: targets after 2023 are not held.",
+   "history": [
+    {
+     "date": "2021-01-01",
+     "status": "final",
+     "source": "L12-052"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "REG-GL-001",
+   "register": "regulation",
+   "jurisdiction": "global",
+   "instrument": "UN GTR 15 (WLTP)",
+   "date": "2019-04-17",
+   "effective": "",
+   "cycle": "WLTP / WLTC",
+   "metric": "named by S02; the EU texts apply WLTP through Regulation (EU) 2017/1151",
+   "status": "cited, not held",
+   "impact": "S02 (cycle versions)",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "L12-069",
+     "loc": "pdf p. 3, recital on WLTP"
+    }
+   ],
+   "gap": "GAP-12: the GTR 15 text is not in the library; the cycle definitions S02 needs (WLTC class 3) are not extracted here.",
+   "history": [],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "PAT-001",
+   "register": "patents",
+   "date": "2026-11-08",
+   "status": "watch-list defined, not yet checked",
+   "cpc_classes": [
+    "F16H 3/00",
+    "F16H 3/08",
+    "F16H 3/44-3/66 (planetary)",
+    "F16H 57/04 (lubrication)",
+    "F16H 57/02 (housings)",
+    "F16D 13/ (clutches)",
+    "F16D 23/ (synchronisers)",
+    "B60K 6/ (hybrids)",
+    "F16H 48/ (differentials)"
+   ],
+   "assignees": [
+    "ZF",
+    "Aisin",
+    "Jatco",
+    "BorgWarner",
+    "Schaeffler",
+    "GKN",
+    "Magna",
+    "Tesla",
+    "BYD",
+    "Toyota",
+    "Hyundai"
+   ],
+   "queries": [
+    "CPC=F16H3/08 AND assignee=ZF",
+    "CPC=F16H3/44 OR CPC=F16H3/66 AND assignee=Aisin",
+    "CPC=F16H57/04 AND assignee=Tesla",
+    "CPC=B60K6 AND (two-speed OR multi-speed) AND assignee=BYD"
+   ],
+   "last_checked": null,
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 3, patents"
+    }
+   ],
+   "note": "Classes and assignees are the SPEC's list; the query strings are the builder's construction from them (not run). Automated access was rate-limited; checks are manual (Google Patents, Espacenet), design-awareness only, not legal advice.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "PAT-002",
+   "register": "patents",
+   "date": "2017-06-27",
+   "status": "noted",
+   "assignee": "Toyota",
+   "cpc_classes": [
+    "B60K 6/",
+    "F16H 3/"
+   ],
+   "filing": "US 9,688,132 B2, Hybrid vehicle (Nishimine et al., filed 2015-11-19): power split on the engine axis, parallel countershaft, MG2 reduction gear on a further parallel axis",
+   "relevance": "layout of the 4th-generation THS II transaxle",
+   "sheet_affected": "S08 context, B8",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "B8-S07",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "PAT-003",
+   "register": "patents",
+   "date": "2026",
+   "status": "noted",
+   "assignee": "various",
+   "cpc_classes": [
+    "B60K 6/",
+    "F16H 3/"
+   ],
+   "filing": "Ebner and Wenisch, patent analysis of electric-drive topologies (Wilhelm Buechner Hochschule, Band 16/2026), including topologies with a shift gearbox between machine and wheels",
+   "relevance": "source for topology candidates in S17 (multi-speed e-drive); the pages on shift-gearbox topologies are pdf pp. 71 and 73",
+   "sheet_affected": "S17",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L12-057",
+     "loc": "pdf pp. 71, 73"
+    }
+   ],
+   "note": "Read only by keyword search for this entry; not reviewed in full.",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-001",
+   "register": "open_questions",
+   "date": "2027-11-08",
+   "question": "Add a multi-speed DHT benchmark (a B-code at v1.1)?",
+   "why": "L04-050 finds that the P2 hybrid ties the multi-speed DHT on installed machine power in the C and D segments and is lower in E (p. 114); the benchmark set (B1-B13) holds no multi-speed DHT, so ch36 cannot test the equal-machine versus resized-machine question",
+   "affects": "S17, S26, ch24, ch36",
+   "owner": "reasoning",
+   "review_date": "2027-11-08",
+   "status": "open",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "BACKLOG 265",
+     "loc": "part (b)"
+    },
+    {
+     "id": "L04-050",
+     "loc": "pdf p. 20"
+    }
+   ],
+   "resolution": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-002",
+   "register": "open_questions",
+   "date": "2026-10-31",
+   "question": "India collection scope.",
+   "why": "decides how much of the Indian regulation the book carries",
+   "affects": "Part XI appendix G",
+   "owner": "reasoning",
+   "review_date": "",
+   "status": "resolved",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "DECISION_LOG 2026-10-31",
+     "loc": "row: Collection 13 kept small"
+    }
+   ],
+   "resolution": "2026-10-31",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-003",
+   "register": "open_questions",
+   "date": "2026-10-31",
+   "question": "Standalone guides: keep published or fold into Revision B?",
+   "why": "avoids two versions of one statement",
+   "affects": "06_Guides",
+   "owner": "reasoning",
+   "review_date": "",
+   "status": "resolved",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "DECISION_LOG 2026-10-31",
+     "loc": "row: Standalone guides"
+    }
+   ],
+   "resolution": "2026-10-31",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-004",
+   "register": "open_questions",
+   "date": "2026-10-31",
+   "question": "Benchmark label corrections: THS P-codes, AZ6 layout, K120 spread.",
+   "why": "B8 reference generation is the P410 Prius; the Aisin AZ6 is withdrawn (longitudinal RWD, no public ratings); Toyota states 7.5 for the K120 spread, not 7.68",
+   "affects": "B2, B7, B8",
+   "owner": "lane-c",
+   "review_date": "",
+   "status": "resolved",
+   "confidence": "High",
+   "sources": [
+    {
+     "id": "DECISION_LOG 2026-10-31",
+     "loc": "rows: B2/AZ6; B8 label; Taycan and K120 figures withdrawn"
+    }
+   ],
+   "resolution": "2026-10-31",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-005",
+   "register": "open_questions",
+   "date": "2027-11-08",
+   "question": "Edition currency of every standard in the matrix is unchecked.",
+   "why": "the catalogues (ISO, DIN, AGMA, SAE) are not reachable from the agents; the matrix shows the edition implemented only",
+   "affects": "all sheets",
+   "owner": "user",
+   "review_date": "2027-11-08",
+   "status": "open",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    },
+    {
+     "id": "BACKLOG 294",
+     "loc": ""
+    }
+   ],
+   "resolution": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-006",
+   "register": "open_questions",
+   "date": "2027-11-08",
+   "question": "India transmission-mix data (manual, AMT, CVT, DCT shares).",
+   "why": "the India trend row (TRD-010) cannot state a share until a source is held",
+   "affects": "S26, ch36",
+   "owner": "lane-c",
+   "review_date": "2027-11-08",
+   "status": "open",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "C13-013",
+     "loc": "SIAM statistical profile, not found"
+    }
+   ],
+   "resolution": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-007",
+   "register": "open_questions",
+   "date": "2027-11-08",
+   "question": "Status of the US CAFE and GHG programmes after the held texts.",
+   "why": "REG-US-001 and -002 are final as held; later action is not held",
+   "affects": "S01, S26",
+   "owner": "user",
+   "review_date": "2027-11-08",
+   "status": "open",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L12-014",
+     "loc": "pdf p. 2"
+    },
+    {
+     "id": "L12-015",
+     "loc": "pdf p. 1"
+    }
+   ],
+   "resolution": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "OQ-008",
+   "register": "open_questions",
+   "date": "2027-11-08",
+   "question": "Weibull shapes for S25 and cost bases for S26 are calibration marks; S27 holds none.",
+   "why": "kept here only so the annual review lists them",
+   "affects": "S25, S26",
+   "owner": "reasoning",
+   "review_date": "2027-11-08",
+   "status": "open",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "BACKLOG 259",
+     "loc": ""
+    }
+   ],
+   "resolution": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-IN-001",
+   "market": "India",
+   "effective_from": 2019,
+   "effective_to": 2026,
+   "date": "2024-08",
+   "confidence": "Medium",
+   "cycle": {
+    "value": "MIDC",
+    "sources": [
+     {
+      "id": "L13-001",
+      "loc": "pdf p. 92"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": null,
+    "gap": "GAP-07: standards in force before FY2027-28 not held"
+   },
+   "gradeability_rule": {
+    "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+    "sources": [
+     {
+      "id": "L13-004",
+      "loc": "pdf p. 7"
+     }
+    ],
+    "status": "final"
+   },
+   "noise_rule": {
+    "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+    "sources": [
+     {
+      "id": "L13-016",
+      "loc": "pdf p. 11"
+     },
+     {
+      "id": "L13-019",
+      "loc": "pdf p. 2"
+     }
+    ],
+    "status": "final",
+    "note": "GAP-08"
+   },
+   "ev_test_standards": {
+    "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+    "sources": [
+     {
+      "id": "L13-007",
+      "loc": ""
+     },
+     {
+      "id": "L13-008",
+      "loc": ""
+     },
+     {
+      "id": "L13-009",
+      "loc": ""
+     },
+     {
+      "id": "L13-010",
+      "loc": ""
+     }
+    ],
+    "status": "final"
+   },
+   "sources": [
+    {
+     "id": "L13-001",
+     "loc": ""
+    },
+    {
+     "id": "L13-019",
+     "loc": ""
+    }
+   ],
+   "note": "Year means the fiscal year starting in that calendar year (FY2026 = April 2026 to March 2027). effective_from 2019 is the AIS-137(P3):2019 edition year, not the BS-VI start date (GAP-05).",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-IN-002",
+   "regulation_row": "REG-IN-002",
+   "market": "India",
+   "effective_from": 2027,
+   "effective_to": 2031,
+   "date": "2026-07-16",
+   "confidence": "High",
+   "cycle": {
+    "value": "MIDC for the standard; WLTP declared alongside; conversion factor to be notified",
+    "sources": [
+     {
+      "id": "L13-020",
+      "loc": "pdf p. 3, p. 8"
+     }
+    ],
+    "status": "draft"
+   },
+   "fuel_co2_metric": {
+    "value": "petrol-equivalent l/100 km = a x (W - b) + c, per FY (REG-IN-002 table_1_1); fuel-consumption-reducing technology credit capped at 9.0 g CO2/km",
+    "sources": [
+     {
+      "id": "L13-020",
+      "loc": "pdf p. 4"
+     }
+    ],
+    "status": "draft",
+    "note": "GAP-06: final notified Oct 2026, text not held"
+   },
+   "gradeability_rule": {
+    "value": "starting gradeability 7 degrees in rated GVW condition (all vehicles other than small two-wheelers)",
+    "sources": [
+     {
+      "id": "L13-004",
+      "loc": "pdf p. 7"
+     }
+    ],
+    "status": "final"
+   },
+   "noise_rule": {
+    "value": "interior noise not above 90 dB(A) (AIS-020 cl. 10); pass-by limit (Rule 120, IS 3028:1998) not held",
+    "sources": [
+     {
+      "id": "L13-016",
+      "loc": "pdf p. 11"
+     },
+     {
+      "id": "L13-019",
+      "loc": "pdf p. 2"
+     }
+    ],
+    "status": "final",
+    "note": "GAP-08"
+   },
+   "ev_test_standards": {
+    "value": "AIS-038 Rev 2, AIS-039 Rev 1 (energy), AIS-040 Rev 1 (range), AIS-041 Rev 1 (net power), AIS-049, AIS-102 Part 1",
+    "sources": [
+     {
+      "id": "L13-007",
+      "loc": ""
+     },
+     {
+      "id": "L13-008",
+      "loc": ""
+     },
+     {
+      "id": "L13-009",
+      "loc": ""
+     },
+     {
+      "id": "L13-010",
+      "loc": ""
+     }
+    ],
+    "status": "final"
+   },
+   "sources": [
+    {
+     "id": "L13-020",
+     "loc": ""
+    },
+    {
+     "id": "C13-003",
+     "loc": ""
+    }
+   ],
+   "note": "Draft values; do not use as final without the notification (C13-015).",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-EU-001",
+   "market": "EU",
+   "effective_from": 2021,
+   "effective_to": 2024,
+   "date": "2019-04-17",
+   "confidence": "Medium",
+   "cycle": {
+    "value": "WLTP",
+    "sources": [
+     {
+      "id": "L12-069",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "2021 fleet target, about 110 g CO2/km WLTP baseline (ICCT, pending final verification)",
+    "sources": [
+     {
+      "id": "L12-053",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-13: no EU gradeability rule held"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-13: UN R51 / Regulation (EU) 540/2014 not held"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-13: UN R101 / R85 not held"
+   },
+   "sources": [
+    {
+     "id": "L12-069",
+     "loc": ""
+    },
+    {
+     "id": "L12-053",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-EU-002",
+   "market": "EU",
+   "effective_from": 2025,
+   "effective_to": 2029,
+   "date": "2019-04-17",
+   "confidence": "High",
+   "cycle": {
+    "value": "WLTP",
+    "sources": [
+     {
+      "id": "L12-069",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "15 % below the 2021 target (about 93 g/km per ICCT)",
+    "sources": [
+     {
+      "id": "L12-069",
+      "loc": "pdf p. 9"
+     },
+     {
+      "id": "L12-053",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "sources": [
+    {
+     "id": "L12-069",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-EU-003",
+   "market": "EU",
+   "effective_from": 2030,
+   "effective_to": 2034,
+   "date": "2023-05-15",
+   "confidence": "Medium",
+   "cycle": {
+    "value": "WLTP",
+    "sources": [
+     {
+      "id": "L12-069",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "55 % below the 2021 baseline (about 49 g/km per ICCT); supersedes the 37.5 % of Regulation 2019/631",
+    "sources": [
+     {
+      "id": "L12-053",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final",
+    "note": "GAP-09: regulation text not held"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "sources": [
+    {
+     "id": "L12-053",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-EU-004",
+   "market": "EU",
+   "effective_from": 2035,
+   "effective_to": null,
+   "date": "2023-05-15",
+   "confidence": "Medium",
+   "cycle": {
+    "value": "WLTP",
+    "sources": [
+     {
+      "id": "L12-069",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "100 % reduction (zero tailpipe CO2) for new cars and vans; e-fuel exception unresolved at the date of the source",
+    "sources": [
+     {
+      "id": "L12-053",
+      "loc": "pdf p. 3"
+     }
+    ],
+    "status": "final",
+    "note": "GAP-09"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-13"
+   },
+   "sources": [
+    {
+     "id": "L12-053",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-US-001",
+   "market": "US",
+   "effective_from": 2024,
+   "effective_to": 2026,
+   "date": "2022-05-02",
+   "confidence": "High",
+   "cycle": {
+    "value": "EPA 2-cycle city and highway (CAFE weights 55 % / 45 %); 5-cycle for the label",
+    "sources": [
+     {
+      "id": "L12-012",
+      "loc": "pdf p. 9"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "NHTSA CAFE: standards rising 8 % per year MY2024-2025, 10 % for MY2026 (about 49 mpg fleet in MY2026)",
+    "sources": [
+     {
+      "id": "L12-015",
+      "loc": "pdf p. 1"
+     }
+    ],
+    "status": "final",
+    "note": "GAP-10"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-14: no US gradeability rule held"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-14: no US noise rule held"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-14: no US EV test standard held"
+   },
+   "sources": [
+    {
+     "id": "L12-015",
+     "loc": ""
+    },
+    {
+     "id": "L12-012",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-US-002",
+   "market": "US",
+   "effective_from": 2027,
+   "effective_to": 2032,
+   "date": "2024-04-18",
+   "confidence": "High",
+   "cycle": {
+    "value": "EPA 2-cycle city and highway; 5-cycle for the label",
+    "sources": [
+     {
+      "id": "L12-012",
+      "loc": "pdf p. 9"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "EPA multi-pollutant standards, phase-in MY2027 to MY2032 (final rule 2024-04-18, effective 2024-06-17)",
+    "sources": [
+     {
+      "id": "L12-014",
+      "loc": "pdf p. 2"
+     }
+    ],
+    "status": "final",
+    "note": "GAP-10: later status not held"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-14: no US gradeability rule held"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-14: no US noise rule held"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-14: no US EV test standard held"
+   },
+   "sources": [
+    {
+     "id": "L12-014",
+     "loc": ""
+    }
+   ],
+   "note": "",
+   "as_of": "2026-11-08"
+  },
+  {
+   "register": "target",
+   "id": "TGT-CN-001",
+   "market": "China",
+   "effective_from": 2021,
+   "effective_to": 2023,
+   "date": "2021-01-01",
+   "confidence": "High",
+   "cycle": {
+    "value": "WLTC (fuel consumption in L/100 km WLTC)",
+    "sources": [
+     {
+      "id": "L12-052",
+      "loc": "pdf p. 5"
+     }
+    ],
+    "status": "final"
+   },
+   "fuel_co2_metric": {
+    "value": "CAFC with NEV credit targets 14 % to 18 % between 2021 and 2023",
+    "sources": [
+     {
+      "id": "L12-052",
+      "loc": "pdf p. 1"
+     }
+    ],
+    "status": "final"
+   },
+   "gradeability_rule": {
+    "value": null,
+    "gap": "GAP-15: no China gradeability rule held"
+   },
+   "noise_rule": {
+    "value": null,
+    "gap": "GAP-15"
+   },
+   "ev_test_standards": {
+    "value": null,
+    "gap": "GAP-15: no China EV test standard held"
+   },
+   "sources": [
+    {
+     "id": "L12-052",
+     "loc": ""
+    }
+   ],
+   "note": "Phase 1 (2018-2020) used NEDC in the note L12-051 (REG-CN-001).",
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-001-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AGMA 2003",
+   "sheet": "S08",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S08 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-002-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AGMA 2003-C10",
+   "sheet": "S08",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S08 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-003-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AGMA 2005",
+   "sheet": "S08",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S08 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-004-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AGMA 2101",
+   "sheet": "S04",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-005-S24",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AGMA 923",
+   "sheet": "S24",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S24",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S24 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-006-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AGMA 925",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-007-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ASTM D130",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-008-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ASTM D341",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-009-S02",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ASTM E1049",
+   "sheet": "S02",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S02",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S02 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-010-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 3960",
+   "sheet": "S03",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S03 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-011-S23",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 3967",
+   "sheet": "S23",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S23",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S23 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-012-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 3990",
+   "sheet": "S04",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-013-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 3992",
+   "sheet": "S03",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S03 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-014-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 5466",
+   "sheet": "S06",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-015-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 5480",
+   "sheet": "S06",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-016-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 6892",
+   "sheet": "S06",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-017-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 7190",
+   "sheet": "S06",
+   "edition_implemented": "2017",
+   "edition_source": "S06 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-018-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 743",
+   "sheet": "S06",
+   "edition_implemented": "2012",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-019-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 743-1",
+   "sheet": "S06",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-020-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 743-2",
+   "sheet": "S06",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-021-S06",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "DIN 743-3",
+   "sheet": "S06",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S06",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S06 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-022-S17",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "FMVSS 114",
+   "sheet": "S17",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S17",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S17 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-023-S02",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "GTR 15",
+   "sheet": "S02",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S02",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S02 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-024-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 10300",
+   "sheet": "S08",
+   "edition_implemented": "2023",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-025-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 10300-1",
+   "sheet": "S08",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S08 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-026-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 1328",
+   "sheet": "S03",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S03 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-026-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 1328",
+   "sheet": "S04",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-026-S05",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 1328",
+   "sheet": "S05",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S05",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S05 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-026-S23",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 1328",
+   "sheet": "S23",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S23",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S23 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-026-S24",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 1328",
+   "sheet": "S24",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S24",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S24 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-027-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 14179-2",
+   "sheet": "S04",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-028-S01",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 21771",
+   "sheet": "S01",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S01",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S01 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-028-S02",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 21771",
+   "sheet": "S02",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S02",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S02 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-028-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 21771",
+   "sheet": "S03",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S03 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-029-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 23509",
+   "sheet": "S08",
+   "edition_implemented": "2016",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-030-S02",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 281",
+   "sheet": "S02",
+   "edition_implemented": "2007",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S02",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-030-S07",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 281",
+   "sheet": "S07",
+   "edition_implemented": "2007",
+   "edition_source": "S07 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S07",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S07 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-031-S23",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 286",
+   "sheet": "S23",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S23",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S23 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-032-S23",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 286-1",
+   "sheet": "S23",
+   "edition_implemented": "2010",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S23",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-033-S07",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 4406",
+   "sheet": "S07",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S07",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S07 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-033-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 4406",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-034-S23",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 492",
+   "sheet": "S23",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S23",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S23 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-035-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 54",
+   "sheet": "S03",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S03 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-036-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336",
+   "sheet": "S04",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-037-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-1",
+   "sheet": "S04",
+   "edition_implemented": "2019 (default) / 2006 (iso_edition switch, benchmark L07-009)",
+   "edition_source": "S04 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-037-S05",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-1",
+   "sheet": "S05",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S05",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-037-S14",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-1",
+   "sheet": "S14",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S14",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-038-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-2",
+   "sheet": "S03",
+   "edition_implemented": "2019",
+   "edition_source": "S03 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S03 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-038-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-2",
+   "sheet": "S04",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-039-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-3",
+   "sheet": "S04",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-040-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-5",
+   "sheet": "S04",
+   "edition_implemented": "2016",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-040-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-5",
+   "sheet": "S08",
+   "edition_implemented": "2016",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-040-S24",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-5",
+   "sheet": "S24",
+   "edition_implemented": "2016",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S24",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-041-S02",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-6",
+   "sheet": "S02",
+   "edition_implemented": "2019",
+   "edition_source": "S02 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S02",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S02 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-041-S03",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-6",
+   "sheet": "S03",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S03",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-041-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-6",
+   "sheet": "S04",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-041-S17",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-6",
+   "sheet": "S17",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S17",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-041-S25",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 6336-6",
+   "sheet": "S25",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S25",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-042-S18",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TR 14179-1",
+   "sheet": "S18",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S18",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S18 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-043-S18",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TR 14179-2",
+   "sheet": "S18",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S18",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S18 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-044-S07",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 16281",
+   "sheet": "S07",
+   "edition_implemented": "2008",
+   "edition_source": "S07 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S07",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S07 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-045-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-20",
+   "sheet": "S04",
+   "edition_implemented": "2022",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-045-S19",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-20",
+   "sheet": "S19",
+   "edition_implemented": "2022",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S19",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-046-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-22",
+   "sheet": "S04",
+   "edition_implemented": "2018",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-046-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-22",
+   "sheet": "S20",
+   "edition_implemented": "2018",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-047-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-4",
+   "sheet": "S04",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-047-S24",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-4",
+   "sheet": "S24",
+   "edition_implemented": "2019",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S24",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-048-S25",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "SAE J1739",
+   "sheet": "S25",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S25",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S25 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-049-S01",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "SAE J2263",
+   "sheet": "S01",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S01",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S01 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-050-S11",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "SAE J2487",
+   "sheet": "S11",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S11",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S11 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-051-S01",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "SAE J2807",
+   "sheet": "S01",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S01",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S01 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-052-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "SAE J306",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-053-S13",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "SAE J643",
+   "sheet": "S13",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S13",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S13 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-054-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "VDI 2230",
+   "sheet": "S08",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S08 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-054-S22",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "VDI 2230",
+   "sheet": "S22",
+   "edition_implemented": "2015",
+   "edition_source": "S22 SPEC",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S22",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S22 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-X-ISOTS6336-21",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO/TS 6336-21",
+   "sheet": "(S27 list)",
+   "edition_implemented": "2022",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "not cited in S01-S26 SPEC text",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-X-VDI2230-1",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "VDI 2230-1",
+   "sheet": "(S27 list)",
+   "edition_implemented": "2015",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "not cited in S01-S26 SPEC text",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-X-ISO1328-1",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 1328-1",
+   "sheet": "(S27 list)",
+   "edition_implemented": "2013",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "not cited in S01-S26 SPEC text",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-X-ISO286-2",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "ISO 286-2",
+   "sheet": "(S27 list)",
+   "edition_implemented": "2010",
+   "edition_source": "S27 SPEC section 5 step 2",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "not cited in S01-S26 SPEC text",
+   "action": "check the catalogue for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S27 SPEC",
+     "loc": "section 5 step 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-R-AIS-137",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AIS-137",
+   "sheet": "(S27 list)",
+   "edition_implemented": "see REG-IN-001",
+   "edition_source": "S27 SPEC section 5 step 2; L13 manifest",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S01, S02",
+   "action": "check ARAI/iCAT for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-R-AIS-003",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AIS-003",
+   "sheet": "(S27 list)",
+   "edition_implemented": "see REG-IN-004",
+   "edition_source": "S27 SPEC section 5 step 2; L13 manifest",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S01, S02",
+   "action": "check ARAI/iCAT for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-R-AIS-053",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AIS-053",
+   "sheet": "(S27 list)",
+   "edition_implemented": "see REG-IN-007",
+   "edition_source": "S27 SPEC section 5 step 2; L13 manifest",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S01, S02",
+   "action": "check ARAI/iCAT for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-R-AIS-039",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AIS-039",
+   "sheet": "(S27 list)",
+   "edition_implemented": "see REG-IN-006",
+   "edition_source": "S27 SPEC section 5 step 2; L13 manifest",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S01, S02",
+   "action": "check ARAI/iCAT for a newer edition",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "L13-019",
+     "loc": "pdf p. 2"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-055-S12",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "JASO M349",
+   "sheet": "S12",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S12",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S12 SPEC",
+     "loc": "designation cited (JASO M349 scope)"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-056-S25",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "MIL-HDBK-338B",
+   "sheet": "S25",
+   "edition_implemented": "B",
+   "edition_source": "S25 SPEC designation (revision letter); L11-003 manifest 1998",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S25",
+   "action": "check the catalogue for a newer revision",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S25 SPEC",
+     "loc": "designation cited"
+    },
+    {
+     "id": "L11-003",
+     "loc": "held copy (EverySpec mirror)"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-057-S25",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "MIL-STD-1629A",
+   "sheet": "S25",
+   "edition_implemented": "A",
+   "edition_source": "S25 SPEC designation (revision letter); L11-026 manifest 1980",
+   "edition_current": null,
+   "status": "catalogue_not_checked",
+   "change_summary": "",
+   "impact": "S25",
+   "action": "check the catalogue (cancelled standard, still the FMECA reference per L11-026)",
+   "confidence": "Medium",
+   "sources": [
+    {
+     "id": "S25 SPEC",
+     "loc": "designation cited"
+    },
+    {
+     "id": "L11-026",
+     "loc": "held copy (EverySpec mirror)"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-058-S25",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "AIAG-VDA FMEA handbook",
+   "sheet": "S25",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC; C11-002 lists the 1st edition, 2019 (cited, not held)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S25",
+   "action": "state the edition in the SPEC (lane E); handbook text not held (C11-002), open substitutes L11-060, L11-061, L11-062",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S25 SPEC",
+     "loc": "designation cited"
+    },
+    {
+     "id": "C11-002",
+     "loc": "cited, not held"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-059-S04",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "API GL-4",
+   "sheet": "S04",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC (service category, not an edition)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S04",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the API 1560 edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S04 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-059-S18",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "API GL-4",
+   "sheet": "S18",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC (service category, not an edition)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S18",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the API 1560 edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S18 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-059-S19",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "API GL-4",
+   "sheet": "S19",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC (service category, not an edition)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S19",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the API 1560 edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S19 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-059-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "API GL-4",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC (service category, not an edition)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the API 1560 edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-060-S08",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "API GL-5",
+   "sheet": "S08",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC (service category, not an edition)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S08",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the API 1560 edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S08 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  },
+  {
+   "id": "STD-060-S20",
+   "register": "standards",
+   "date": "2026-11-08",
+   "standard": "API GL-5",
+   "sheet": "S20",
+   "edition_implemented": "",
+   "edition_source": "edition not stated in the SPEC (service category, not an edition)",
+   "edition_current": null,
+   "status": "edition_unstated",
+   "change_summary": "",
+   "impact": "S20",
+   "action": "no held text; C-row requested from lane C (BACKLOG 315); state the API 1560 edition in the SPEC (lane E) and check the catalogue",
+   "confidence": "Low",
+   "sources": [
+    {
+     "id": "S20 SPEC",
+     "loc": "designation cited"
+    }
+   ],
+   "as_of": "2026-11-08"
+  }
+ ]
+}

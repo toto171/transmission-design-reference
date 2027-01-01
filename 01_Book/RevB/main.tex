@@ -1,0 +1,33 @@
+% Automotive Transmissions -- Revision B
+% A transmission design reference. LaTeX source, lane B.
+% Build the whole book:   latexmk -pdf main.tex
+% Build one part:          latexmk -pdf -jobname=PartI  -pretex='\def\revbonly{p01}' -usepretex main.tex
+% Strict markers only:     add \revbstricttrue to the pretex
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{revb}
+\input{citations}
+
+% One-part builds use \includeonly, so cross-references to other parts come from the .aux files of
+% the last full build (build the whole book first, into the same -outdir).
+\ifdefined\revbonly\includeonly{front/title,front/howto,front/release_notes,parts/\revbonly}\fi
+\newcommand{\revbpart}[1]{\include{parts/#1}}
+
+\begin{document}
+\frontmatter
+\include{front/title}
+\include{front/howto}
+\include{front/release_notes}
+\tableofcontents
+\mainmatter
+\revbpart{p01}
+\revbpart{p02}
+\revbpart{p03}
+\revbpart{p04}
+\revbpart{p05}
+\revbpart{p06}
+\revbpart{p07}
+\revbpart{p08}
+\revbpart{p09}
+\revbpart{p10}
+\revbpart{p11}
+\end{document}

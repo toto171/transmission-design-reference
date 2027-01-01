@@ -1,0 +1,240 @@
+{
+ "sheet": "S19",
+ "runs": [
+  {
+   "benchmark": "B7/B8/B9",
+   "application": "Argonne D3 HWFET steady oil temperature within 10 K (SPEC §7(a))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Argonne D3 HWFET steady oil temperature within 10 K (SPEC §7(a))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "the D3 site was blocked for agents; a hand download on the user's machine is queued; no D3 record is held"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S19",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "B7/B8/B9",
+   "application": "Argonne D3 cold-start UDDS time to 60 °C within 20 % (SPEC §7(b))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "Argonne D3 cold-start UDDS time to 60 °C within 20 % (SPEC §7(b))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "same: no D3 record held"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S19",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "missions",
+   "application": "mission figures of the illustrative case",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "cold start -7 °C, 50 N m 2,000 rpm: time to 60 °C [s] (upper bound)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "not reached in the 3,600 s run; T_oil at 3,600 s 33.1 °C; extra loss energy over the run window 81.3 kJ; upper bound: engine and coolant held at ambient (no T_engine(t), T_coolant(t) series given) (RULINGS round 12 §278(e))"
+    },
+    {
+     "name": "cold start -30 °C, 50 N m 2,000 rpm: time to 60 °C [s] (upper bound)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "not reached in the 3,600 s run; T_oil at 3,600 s 11.8 °C; extra loss energy over the run window 252.9 kJ; upper bound: engine and coolant held at ambient (no T_engine(t), T_coolant(t) series given) (RULINGS round 12 §278(e))"
+    },
+    {
+     "name": "repeated launches: peak clutch-node T [°C] (30 kJ x 10, 2 s each, every 30 s)",
+     "ours": 132.0855684758016,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "E_event is a labelled input (illustrative); S12's per-event energy through Imports is v1.1 (§278(g))"
+    },
+    {
+     "name": "towing: UA required to hold 130 °C [W/K]",
+     "ours": 124.1697526999936,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "Q_cooler,req 8604 W; no-cooler steady T_oil 390 °C"
+    },
+    {
+     "name": "hot soak: oil rise after shut-down [K]",
+     "ours": 0.0,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "engine held at 90 °C; the oil starts hotter than the housing, so there is no rise"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S19",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "sanity (d)",
+   "application": "plausibility bands (SPEC §7(d))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "manual gearbox at 100 km/h steady, 25 °C ambient: T_oil [°C] in the 70-90 °C band (SPEC §7(d))",
+     "ours": 68.07413951892663,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[70.0, 90.0]",
+     "status": "FAIL",
+     "note": "S18 illustrative two-gear stand-in at 100 N m, 3,000 rpm, P_loss 0.293 kW, A_h 0.5 m², 15 W/K engine conduction, ATF 30/6 mm²/s; a low-loss stand-in, not a measured manual box (ERRATA row)"
+    },
+    {
+     "name": "AT without a cooler at towing (10 kW, 40 °C, 4 m/s) exceeds 140 °C (SPEC §7(d)) [°C]",
+     "ours": 390.3066333753586,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[140.0, None]",
+     "status": "PASS",
+     "note": "steady state with the cooler absent"
+    }
+   ],
+   "status": "FAIL",
+   "sheet": "S19",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "thesis rig",
+   "application": "published warm-up curve reproduced within 20 % with fitted conductances (SPEC §7(c))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "published warm-up curve reproduced within 20 % with fitted conductances (SPEC §7(c))",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no thesis warm-up curve with its mass, area and loss data was located in this run; fitted conductances would also be tuning"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S19",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S19.1-S19.3 hand values and SPEC §8 acceptance checks",
+   "inputs": {
+    "case": {
+     "value": "illustrative e-drive reducer, 100 N m, 3000 rpm, 25 °C, 100 km/h",
+     "unit": "–",
+     "source": "SPEC §3 typicals, §6 defaults",
+     "confidence": "—"
+    }
+   },
+   "checks": [
+    {
+     "name": "steady linear solve equals the transient long-time limit (36,000 s) [max |ΔT| K]",
+     "ours": 5.4724168307984655e-08,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 0.001]",
+     "status": "PASS",
+     "note": "SPEC §8; the long-time limit of the backward-Euler march"
+    },
+    {
+     "name": "energy conservation: (E_in − E_out − ΣCΔT)/E_in over the 3,600 s towing transient",
+     "ours": 2.010537913406337e-15,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1e-09]",
+     "status": "PASS",
+     "note": "SPEC §8; closes to rounding because the sink flows use the same conductances as the step"
+    },
+    {
+     "name": "cooler UA → 0 gives Q → 0 [W] (UA = 1e-9 W/K)",
+     "ours": 1.000008964524568e-07,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1e-06]",
+     "status": "PASS",
+     "note": "SPEC §8"
+    },
+    {
+     "name": "cooler UA → ∞ gives Q → m_dot c_p ΔT (ratio, UA = 1e9 W/K)",
+     "ours": 1.0,
+     "public": 1.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "SPEC §8"
+    },
+    {
+     "name": "radiation: the converged balance radiates ε σ A (T_h⁴ − T_amb⁴) within the solver tolerance [worst |q_net/q_T⁴ − 1|; base, towing with and without cooler]",
+     "ours": 8.881784197001252e-16,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1e-09]",
+     "status": "PASS",
+     "note": "SPEC v0.2.0 §8 (RULINGS round 12 §278(b)); the network relinearises the secant coefficient each iteration and stops at |ΔT_h| < 1e-12 K; the withdrawn '2 % at ±20 K' line is not tested"
+    },
+    {
+     "name": "radiation: fixed linear flux about T_op = 85 °C (T_amb 25) against T⁴ at T_op ± 20 K [worst relative deviation]",
+     "ours": 0.10210579296098676,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "SPEC v0.2.0 §8: the deviation of a fixed linearisation over ±20 K, reported as INFO (§278(b)); not used by the solver"
+    },
+    {
+     "name": "hand reduction of the topology equals the matrix solve [K]",
+     "ours": 2.4158453015843406e-13,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 1e-08]",
+     "status": "PASS",
+     "note": "module closed_form_oil against ThermalNetwork.steady"
+    },
+    {
+     "name": "cooler UA round trip: UA = −m_dot c_p ln(1 − Q/(m_dot c_p ΔT)) recovers 180 W/K",
+     "ours": 180.0,
+     "public": 180.0,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": "S19.3 inverted"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S19",
+   "sheet_version": "0.1.1",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

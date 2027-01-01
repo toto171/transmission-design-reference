@@ -1,0 +1,4998 @@
+{
+ "meta": {
+  "set": "Transmission design reference: knowledge index",
+  "version": "0.3",
+  "date": "2026-11-08",
+  "sources": [
+   "03_Sheets/sheets_catalogue.json",
+   "00_Charter/CHARTER.md (sections 5 and 6)",
+   "02_Library/manifest_all.csv",
+   "02_Library/*/cited_not_held.csv",
+   "01_Book/RevB/chapters/",
+   "01_Book/RevB/README.md (status table)",
+   "00_Charter/reviews/"
+  ],
+  "note": "Parts I-V are reviewed; the review of Parts VI-XI is deferred to v1.1 (RULINGS fable 219(b)). Chapter fields are filled as lane B delivers. Library IDs are keyword matches, not curated reading lists.",
+  "parts": {
+   "I": "Foundations",
+   "II": "Component design for life",
+   "III": "Manual and automated manual gearboxes",
+   "IV": "Torque-converter automatics",
+   "V": "Dual-clutch transmissions",
+   "VI": "Continuously variable transmissions",
+   "VII": "Electrified drives",
+   "VIII": "Driveline",
+   "IX": "Racing and drag transmissions",
+   "X": "Development and synthesis",
+   "XI": "Reference"
+  },
+  "parts_review": [
+   {
+    "part": "I",
+    "title": "Foundations",
+    "chapters": [
+     1,
+     2,
+     3
+    ],
+    "topics": [
+     "T01",
+     "T03",
+     "T11"
+    ],
+    "book_state": "Done 2026-11-01 (re-check closed; BACKLOG 74 follow-ups applied 2026-11-02, CHANGES_PartI.md Round 4): lane D's review (00_Charter/reviews/2026-10-31_book-partI.md) applied, all 25 findings, see CHANGES_PartI.md Round 2. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 111 N1–N3 applied 2026-11-02 (CHANGES_PartI.md Round 6).",
+    "review_state": "reviewed, filed 2026-10-31, 2026-11-02, 2026-11-03",
+    "reviews": [
+     "2026-10-31_book-partI.md",
+     "2026-11-02_book-partI-recheck.md",
+     "2026-11-03_partI-III-recheck.md"
+    ]
+   },
+   {
+    "part": "II",
+    "title": "Component design for life",
+    "chapters": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "topics": [
+     "T04",
+     "T05",
+     "T06",
+     "T07",
+     "T08",
+     "T09",
+     "T10",
+     "T26"
+    ],
+    "book_state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+    "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+    "reviews": [
+     "2026-11-01_book-partII.md",
+     "2026-11-02_book-partII-recheck.md"
+    ]
+   },
+   {
+    "part": "III",
+    "title": "Manual and automated manual gearboxes",
+    "chapters": [
+     8,
+     9,
+     10
+    ],
+    "topics": [
+     "T12",
+     "T13"
+    ],
+    "book_state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIII.md; BACKLOG 71) applied against S09 v0.4 / S11 v0.3, with L06-080 for cone pressures, see CHANGES_PartIII.md Round 4. Lane D re-reads the changed passages.",
+    "review_state": "reviewed, filed 2026-11-02",
+    "reviews": [
+     "2026-11-02_book-partIII.md"
+    ]
+   },
+   {
+    "part": "IV",
+    "title": "Torque-converter automatics",
+    "chapters": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "topics": [
+     "T14",
+     "T15",
+     "T16"
+    ],
+    "book_state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIV.md; BACKLOG 86) applied against S12 v0.4, S13 v0.3, S14 v0.3, S15 v0.3, S21 v0.4, see CHANGES_PartIV.md Round 5 (76 pp). Lane D re-reads the changed passages; any finding from that pass is applied on top.",
+    "review_state": "reviewed, filed 2026-11-02",
+    "reviews": [
+     "2026-11-02_book-partIV.md"
+    ]
+   },
+   {
+    "part": "V",
+    "title": "Dual-clutch transmissions",
+    "chapters": [
+     15,
+     16,
+     17
+    ],
+    "topics": [
+     "T17"
+    ],
+    "book_state": "Review applied 2026-11-02 (00_Charter/reviews/2026-11-03_book-partV.md; BACKLOG 110) against S01 v0.5, S02 v0.4, S09 v0.5, S12 v0.4, S15 v0.3, S21 v0.4 and RULINGS round 5, see CHANGES_PartV.md Round 6 (58 pp). Done after lane D's re-read of the changed passages.",
+    "review_state": "reviewed, filed 2026-11-03",
+    "reviews": [
+     "2026-11-03_book-partV.md"
+    ]
+   },
+   {
+    "part": "VI",
+    "title": "Continuously variable transmissions",
+    "chapters": [
+     18,
+     19,
+     20,
+     21
+    ],
+    "topics": [
+     "T18"
+    ],
+    "book_state": "Drafted 2026-11-02 (Revision A Part IV chapters 11–14; writer agents, checked by lane B), 93 pp. Lane D's review is filed (00_Charter/reviews/2026-11-03_book-partVI.md, findings in BACKLOG 175); applying it is deferred to v1.1 with Parts VII–XI (RULINGS_2026-11-07_fable.md §219, DECISION_LOG 2026-11-07). Not done.",
+    "review_state": "review deferred to v1.1 (first review filed 2026-11-03)",
+    "reviews": [
+     "2026-11-03_book-partVI.md"
+    ]
+   },
+   {
+    "part": "VII",
+    "title": "Electrified drives",
+    "chapters": [
+     22,
+     23,
+     24,
+     25
+    ],
+    "topics": [
+     "T19"
+    ],
+    "book_state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+    "review_state": "review deferred to v1.1 (no part review filed)",
+    "reviews": []
+   },
+   {
+    "part": "VIII",
+    "title": "Driveline",
+    "chapters": [
+     26,
+     27,
+     28,
+     29
+    ],
+    "topics": [
+     "T20",
+     "T21"
+    ],
+    "book_state": "Drafted 2026-11-07 (new; AWD guide merged in ch. 28), about 32 pp; review deferred to v1.1 (REVIEW_REQUEST_PartVIII.md). S08 numbers pending; BACKLOG 188(d) left open in ch. 27. Not done.",
+    "review_state": "review deferred to v1.1 (no part review filed)",
+    "reviews": []
+   },
+   {
+    "part": "IX",
+    "title": "Racing and drag transmissions",
+    "chapters": [
+     30,
+     31,
+     32,
+     33
+    ],
+    "topics": [
+     "T22",
+     "T23"
+    ],
+    "book_state": "Drafted 2026-11-07 round 9 (new; four chapters for the charter's five topics, map in CHANGES_PartIX.md), 26 pp in the whole book; S10/S14 numbers from the SPEC forms, pending; review deferred to v1.1 (REVIEW_REQUEST_PartIX.md). Not done.",
+    "review_state": "review deferred to v1.1 (no part review filed)",
+    "reviews": []
+   },
+   {
+    "part": "X",
+    "title": "Development and synthesis",
+    "chapters": [
+     34,
+     35,
+     36
+    ],
+    "topics": [
+     "T02",
+     "T24",
+     "T25",
+     "T27",
+     "T28",
+     "T29",
+     "T30"
+    ],
+    "book_state": "Drafted 2026-11-07 round 10 (new; three chapters for the charter's topics, map in CHANGES_PartX.md), 14 pp (pp. 413–426 of 453); S25/S26 numbers from the SPEC forms, pending; S02 from its module v0.3.0. Review deferred to v1.1 (REVIEW_REQUEST_PartX.md). Not done.",
+    "review_state": "review deferred to v1.1 (no part review filed; a round 12 synthesis pass on ch35 and ch36 only, 2026-11-08_synthesis.md (12 pass, 5 fail; BACKLOG 318, 319))",
+    "reviews": []
+   },
+   {
+    "part": "XI",
+    "title": "Reference",
+    "chapters": [],
+    "topics": [],
+    "book_state": "Drafted 2026-11-07 round 11: A notation (generated from NOTATION.md v0.8), B–F generated indexes (formulas, errata and conflicts, library, verified numbers, sheets), G Indian regulation (collection 13), about 118 pp (pp. 427–544 of 544); map in CHANGES_PartXI.md. Review deferred to v1.1 (REVIEW_REQUEST_PartXI.md). Not done.",
+    "review_state": "review deferred to v1.1 (no part review filed)",
+    "reviews": []
+   }
+  ],
+  "part_viii_topic_map": [
+   {
+    "charter_topic": "Final drives",
+    "chapter": 26,
+    "chapter_title": "Final drives",
+    "file": "01_Book/RevB/chapters/ch26_final-drives.tex",
+    "sections": [
+     {
+      "no": "26.1",
+      "title": "What the stage has to do"
+     },
+     {
+      "no": "26.2",
+      "title": "The offset decision"
+     },
+     {
+      "no": "26.3",
+      "title": "From axle torque to ring-gear size"
+     },
+     {
+      "no": "26.4",
+      "title": "Pitch cones"
+     },
+     {
+      "no": "26.5",
+      "title": "Mesh forces"
+     },
+     {
+      "no": "26.6",
+      "title": "Rating"
+     },
+     {
+      "no": "26.7",
+      "title": "Assembly settings"
+     },
+     {
+      "no": "26.8",
+      "title": "Efficiency and oil"
+     },
+     {
+      "no": "26.9",
+      "title": "What the sheet does not yet cover"
+     }
+    ],
+    "topic_row": "T20",
+    "sheets": [
+     "S08"
+    ]
+   },
+   {
+    "charter_topic": "Differentials and limited-slip devices",
+    "chapter": 27,
+    "chapter_title": "Differentials and limited-slip devices",
+    "file": "01_Book/RevB/chapters/ch27_differentials-and-limited-slip-devices.tex",
+    "sections": [
+     {
+      "no": "27.1",
+      "title": "The open differential"
+     },
+     {
+      "no": "27.2",
+      "title": "Sizing the open differential"
+     },
+     {
+      "no": "27.3",
+      "title": "Describing limited slip"
+     },
+     {
+      "no": "27.4",
+      "title": "The ramp clutch LSD"
+     },
+     {
+      "no": "27.5",
+      "title": "Preload"
+     },
+     {
+      "no": "27.6",
+      "title": "Speed-sensitive and helical devices"
+     },
+     {
+      "no": "27.7",
+      "title": "Lockers and electronic LSDs"
+     },
+     {
+      "no": "27.8",
+      "title": "Choosing and what remains open"
+     }
+    ],
+    "topic_row": "T20",
+    "sheets": [
+     "S08"
+    ]
+   },
+   {
+    "charter_topic": "Transfer cases",
+    "chapter": 29,
+    "chapter_title": "Transfer cases and portal axles",
+    "file": "01_Book/RevB/chapters/ch29_transfer-cases-and-portal-axles.tex",
+    "sections": [
+     {
+      "no": "29.1",
+      "title": "What a transfer case does"
+     },
+     {
+      "no": "29.2",
+      "title": "The low range"
+     },
+     {
+      "no": "29.4",
+      "title": "What to do without a sheet"
+     }
+    ],
+    "topic_row": "T21",
+    "sheets": [
+     "S14",
+     "S08"
+    ]
+   },
+   {
+    "charter_topic": "AWD couplings",
+    "chapter": 28,
+    "chapter_title": "AWD couplings",
+    "file": "01_Book/RevB/chapters/ch28_awd-couplings.tex",
+    "sections": [
+     {
+      "no": "28.1",
+      "title": "Why the axles need a clutch"
+     },
+     {
+      "no": "28.2",
+      "title": "Where the clutch sits"
+     },
+     {
+      "no": "28.3",
+      "title": "Anatomy of an electronically controlled coupling"
+     },
+     {
+      "no": "28.4",
+      "title": "Actuation families"
+     },
+     {
+      "no": "28.5",
+      "title": "The physics"
+     },
+     {
+      "no": "28.6",
+      "title": "Control"
+     },
+     {
+      "no": "28.7",
+      "title": "Friction pair and fluid"
+     },
+     {
+      "no": "28.8",
+      "title": "Sizing a coupling"
+     },
+     {
+      "no": "28.9",
+      "title": "Failure modes"
+     },
+     {
+      "no": "28.10",
+      "title": "Testing"
+     },
+     {
+      "no": "28.11",
+      "title": "Disconnect, torque vectoring and electrification"
+     }
+    ],
+    "topic_row": "T21",
+    "sheets": [
+     "S12",
+     "S08"
+    ]
+   },
+   {
+    "charter_topic": "Portal axles",
+    "chapter": 29,
+    "chapter_title": "Transfer cases and portal axles",
+    "file": "01_Book/RevB/chapters/ch29_transfer-cases-and-portal-axles.tex",
+    "sections": [
+     {
+      "no": "29.3",
+      "title": "Portal axles and hub reduction"
+     },
+     {
+      "no": "29.4",
+      "title": "What to do without a sheet"
+     }
+    ],
+    "topic_row": "T21",
+    "sheets": [
+     "S03",
+     "S04",
+     "S08"
+    ]
+   }
+  ],
+  "counts": {
+   "topics": 30,
+   "sheets_covered": 27,
+   "library_entries": 1122
+  },
+  "sheets_built": 27
+ },
+ "sheets": [
+  {
+   "id": "S01",
+   "name": "Vehicle targets and ratios",
+   "built": "built v0.4.0",
+   "lane_d_review": "reviewed (2026-11-01_sheets-S01-S02.md)",
+   "catalogue_status": "built (SPEC v0.4); benchmark 15 pass / 0 fail / 17 not run / 13 INFO"
+  },
+  {
+   "id": "S02",
+   "name": "Duty cycle and load spectrum",
+   "built": "built v0.4.6 (SPEC v0.4.6; repair of the batch 12a findings, b2cfde8)",
+   "lane_d_review": "reviewed: batch 12a (2026-11-08_batch12a.md) FAILED v0.4.5 on SPEC v0.4.6 step 7 and a typed Benchmark tab (BACKLOG 306); v0.4.6 repair not yet re-reviewed",
+   "catalogue_status": "built (SPEC v0.3); benchmark (customer + WOT) 14 pass / 0 fail; shape (BACKLOG 24) and B9 not run"
+  },
+  {
+   "id": "S03",
+   "name": "Gear macro-geometry",
+   "built": "built v0.3.1",
+   "lane_d_review": "reviewed (2026-11-03_sheets-S03-S07.md, 2026-11-03_sheet-S03-v030.md)",
+   "catalogue_status": "built v0.3.1 (SPEC v0.3.1 + ruling §106); worked example 14/14 to 0.01 mm; TR-6060 85 mm check PASS 6/6 on the peak-rating basis with the log-log Z_NT (-6.2 to +2.4 %); tooth-count and tip-envelope checks NOT_RUN"
+  },
+  {
+   "id": "S04",
+   "name": "Gear rating",
+   "built": "built v0.2.2",
+   "lane_d_review": "reviewed (2026-11-03_sheets-S03-S07.md)",
+   "catalogue_status": "built v0.2.2 (SPEC v0.2.2, rulings round 6); L07-009 set 1 (iso_edition 2006) every factor within 1 % PASS; printed-factor chain PASS; B1 NOT_RUN; mu_m at C; K_tau,per 0.45 (L05-017); theta_S no default"
+  },
+  {
+   "id": "S05",
+   "name": "Micro-geometry and misalignment",
+   "built": "built v0.3.1",
+   "lane_d_review": "reviewed (2026-11-03_sheets-S03-S07.md)",
+   "catalogue_status": "built v0.3.1 (SPEC v0.3.2, rulings §95/§120); TE vs L07-036 GATES prediction FAIL (+51 %, -44 to -68 %; computed reference, cause eps_beta ~ 1, ruling §120); measured-TE and published-K_Hb checks NOT_RUN; ISO vs strip K_Hb within 15 % PASS"
+  },
+  {
+   "id": "S06",
+   "name": "Shafts and splines",
+   "built": "built v0.1.0",
+   "lane_d_review": "reviewed (2026-11-03_sheets-S03-S07.md)",
+   "catalogue_status": "built (SPEC v0.4.1); C07-028 DIN 743 example 23/23 within 2 %; NTN ex. 4 reactions PASS; B1/B2 plausibility and DIN 7190 example NOT_RUN"
+  },
+  {
+   "id": "S07",
+   "name": "Bearings",
+   "built": "built v0.1.2 (SPEC v0.3.4)",
+   "lane_d_review": "reviewed (2026-11-03_sheets-S03-S07.md)",
+   "catalogue_status": "built v0.1.1 (SPEC v0.3.1 + ruling §116); NTN catalogue examples 13/13 within 1 %; a_ISO acceptance point: ball 2.43 PASS, roller 0.399 (L07-057 printed form) vs NTN chart 0.406 PASS at 5 %; Timken spin-right PASS; 8HP45 support bearings NOT_RUN"
+  },
+  {
+   "id": "S08",
+   "name": "Final drive and differential",
+   "built": "built v0.1.3",
+   "lane_d_review": "reviewed: batch 8a built, one fix (BACKLOG 206, applied in v0.1.3) (2026-11-07_batch8a.md)",
+   "catalogue_status": "built v0.1.3 (SPEC v0.1.3, Fable 188(d), round 9 §196/§198); G31.75 hypoid geometry, L09-034 bias and L07-097 backlash PASS; B1/B6, LSD pack and published stress example NOT_RUN; spectrum path not wired (BACKLOG 226)"
+  },
+  {
+   "id": "S09",
+   "name": "Synchronisers and shift effort",
+   "built": "built v0.1.4 (SPEC v0.5.4)",
+   "lane_d_review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+   "catalogue_status": "built v0.1.1 (SPEC v0.5.3, rulings round 6 §123/§137g/§149); guide §8 worked example 25/25; per-cone energy share; B2 NOT_RUN"
+  },
+  {
+   "id": "S10",
+   "name": "Dog clutches and sequential shift",
+   "built": "built (SPEC v0.3.0)",
+   "lane_d_review": "reviewed: batch 10a PASS (2026-11-07_batch10a.md)",
+   "catalogue_status": "built (SPEC v0.1, read with BACKLOG 164/165); B13 LLS-200 plausibility PASS on stand-ins; measured-impact paper and B12 NOT_RUN"
+  },
+  {
+   "id": "S11",
+   "name": "Dry clutch and dual-mass flywheel",
+   "built": "built v0.2.1 (SPEC v0.4.1)",
+   "lane_d_review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+   "catalogue_status": "built v0.1.0 (SPEC v0.3.3 + round 7 §163/§178); benchmarks 6 PASS, 1 FAIL (S11.2 curve as printed reads 2.7x high, ERRATA 2026-11-07, BACKLOG 199), 6 NOT_RUN"
+  },
+  {
+   "id": "S12",
+   "name": "Wet clutches and brakes",
+   "built": "built v0.2.1 (SPEC v0.6.1)",
+   "lane_d_review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+   "catalogue_status": "built v0.1.1 (SPEC v0.4.3, rulings round 6 §124/§129/§130/§137f); guide, B5, friction, parked PASS; L02-052 drag peak FAIL (+68 %, awaiting digitisation); B3 NOT_RUN"
+  },
+  {
+   "id": "S13",
+   "name": "Torque converter matching",
+   "built": "built v0.1.3",
+   "lane_d_review": "reviewed: batch 8b PASS (2026-11-07_batch8b.md)",
+   "catalogue_status": "built v0.1.1 (SPEC v0.3.3); L01-054/L01-013/family/K_T band PASS; launch, step-8 held cases, B3/B4 NOT_RUN"
+  },
+  {
+   "id": "S14",
+   "name": "Planetary synthesis",
+   "built": "built v0.5.2 (SPEC v0.5.2)",
+   "lane_d_review": "reviewed: batch 12a PASS, record lag fixed by BACKLOG 305 (2026-11-08_batch12a.md)",
+   "catalogue_status": "built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN"
+  },
+  {
+   "id": "S15",
+   "name": "Hydraulic system",
+   "built": "built v0.1.3 (SPEC v0.3.5)",
+   "lane_d_review": "reviewed: batch 10b PASS (2026-11-07_batch10b.md)",
+   "catalogue_status": "built v0.1.1 (SPEC v0.3.3); β_eff checks PASS; L02-024 fill case structural; B3/B4 NOT_RUN"
+  },
+  {
+   "id": "S16",
+   "name": "CVT variator",
+   "built": "built v0.1.2 (SPEC v0.2.5)",
+   "lane_d_review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+   "catalogue_status": "built v0.1.0 (SPEC v0.2.2); B7 ch18 example 67.2 bar, coverage 6.92 vs 7.0, P811 centrifugal 6.3/1.7 bar, L03-011 f_1st and the Tanaka cavity PASS; kappa map, T_loss/efficiency map (BACKLOG 176(b), 191), ring S_min, Hertz a*, b* NOT_RUN"
+  },
+  {
+   "id": "S17",
+   "name": "EV reducer and two-speed",
+   "built": "built v0.1.1 (SPEC v0.2.3)",
+   "lane_d_review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S18",
+   "name": "Losses and efficiency map",
+   "built": "built v0.1.1 (SPEC v0.3.4)",
+   "lane_d_review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S19",
+   "name": "Thermal balance",
+   "built": "built v0.1.1",
+   "lane_d_review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S20",
+   "name": "Lubrication",
+   "built": "built v0.1.1 (SPEC v0.4.6)",
+   "lane_d_review": "reviewed: batch 12b PASS, tab test not anchored to the section 10 line (BACKLOG 312) (2026-11-08_batch12b.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S21",
+   "name": "NVH screening",
+   "built": "built v0.2.0 (SPEC v0.5.0)",
+   "lane_d_review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S22",
+   "name": "Housing and joints",
+   "built": "built v0.2.0 (SPEC v0.5.0)",
+   "lane_d_review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S23",
+   "name": "Tolerance stacks and fits",
+   "built": "built v0.2.0",
+   "lane_d_review": "reviewed: batch 12b PASS, four module marks lack a section 6 row (BACKLOG 314) (2026-11-08_batch12b.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S24",
+   "name": "Materials and heat treatment",
+   "built": "built v0.1.0 (SPEC v0.4.3)",
+   "lane_d_review": "reviewed: batch 12c PASS (2026-11-08_batch12c.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S25",
+   "name": "Reliability and DVP",
+   "built": "built v0.1.0 (SPEC v0.1)",
+   "lane_d_review": "reviewed: batch 12c PASS (2026-11-08_batch12c.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S26",
+   "name": "Weight, cost and benchmark comparator",
+   "built": "built v0.1.0 (SPEC v0.2)",
+   "lane_d_review": "reviewed: batch 12c PASS (2026-11-08_batch12c.md)",
+   "catalogue_status": "specified"
+  },
+  {
+   "id": "S27",
+   "name": "Technology roadmap tracker",
+   "built": "built v0.1.0 (register sheet: JSON/CSV outputs and schema validation)",
+   "lane_d_review": "reviewed: batch 12c PASS (register), standards matrix completeness fixed by BACKLOG 309 (2026-11-08_batch12c.md)",
+   "catalogue_status": "specified"
+  }
+ ],
+ "topics": [
+  {
+   "id": "T01",
+   "topic": "Vehicle targets, road load and ratio selection",
+   "part": "I",
+   "part_name": "Foundations",
+   "chapters": [
+    {
+     "chapter": 1,
+     "title": "What a transmission is for",
+     "file": "01_Book/RevB/chapters/ch01_what-a-transmission-is-for.tex",
+     "sections": [],
+     "part": "I",
+     "state": "Done 2026-11-01 (re-check closed; BACKLOG 74 follow-ups applied 2026-11-02, CHANGES_PartI.md Round 4): lane D's review (00_Charter/reviews/2026-10-31_book-partI.md) applied, all 25 findings, see CHANGES_PartI.md Round 2. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 111 N1–N3 applied 2026-11-02 (CHANGES_PartI.md Round 6).",
+     "reviews": [
+      "2026-10-31_book-partI.md",
+      "2026-11-02_book-partI-recheck.md",
+      "2026-11-03_partI-III-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-10-31, 2026-11-02, 2026-11-03",
+     "backlog69": "lane D re-read of changed passages pending (BACKLOG 92)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S01",
+     "name": "Vehicle targets and ratios",
+     "version": "0.4.0",
+     "status": "built (SPEC v0.4); benchmark 15 pass / 0 fail / 17 not run / 13 INFO",
+     "spec": "03_Sheets/S01_vehicle-targets-and-ratios/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B3",
+      "B6",
+      "B9"
+     ],
+     "calibrations": [
+      "CAL_S01_eta_dl",
+      "CAL_S01_f0_f1",
+      "CAL_S01_h_cg",
+      "CAL_S01_kdyn",
+      "CAL_S01_lf_L",
+      "CAL_S01_mu_max",
+      "CAL_S01_n_eco_up",
+      "CAL_S01_n_launch",
+      "CAL_S01_overrun",
+      "CAL_S01_shift_hyst",
+      "CAL_S01_t_shift",
+      "CAL_S01_v1_target",
+      "CAL_S01_xi"
+     ],
+     "equations": [
+      "S01.1",
+      "S01.2",
+      "S01.3",
+      "S01.4",
+      "S01.5",
+      "S01.5a",
+      "S01.5b",
+      "S01.6",
+      "S01.7"
+     ],
+     "inputs_from": [
+      "S27"
+     ],
+     "outputs_to": [
+      "S02",
+      "S03",
+      "S13",
+      "S14",
+      "S16",
+      "S17",
+      "S18",
+      "S26"
+     ],
+     "built": "built v0.4.0",
+     "review": "reviewed (2026-11-01_sheets-S01-S02.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B3",
+    "B6",
+    "B9"
+   ],
+   "library_collections": [
+    "04"
+   ],
+   "library_ids": [
+    "L04-005",
+    "L04-026",
+    "L04-030",
+    "L04-033",
+    "L04-038",
+    "L04-042"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 0,
+   "to_source": 0,
+   "open_gaps": [
+    "S01: built (SPEC v0.4); benchmark 15 pass / 0 fail / 17 not run / 13 INFO",
+    "13 calibration marks to fill (CAL_S01_eta_dl, CAL_S01_f0_f1, CAL_S01_h_cg, ...)"
+   ]
+  },
+  {
+   "id": "T02",
+   "topic": "Duty cycles and load spectra",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [
+    {
+     "chapter": 34,
+     "title": "From duty cycle to validation plan",
+     "file": "01_Book/RevB/chapters/ch34_duty-cycle-to-validation-plan.tex",
+     "sections": [],
+     "part": "X",
+     "state": "Drafted 2026-11-07 round 10 (new; three chapters for the charter's topics, map in CHANGES_PartX.md), 14 pp (pp. 413–426 of 453); S25/S26 numbers from the SPEC forms, pending; S02 from its module v0.3.0. Review deferred to v1.1 (REVIEW_REQUEST_PartX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed; a round 12 synthesis pass on ch35 and ch36 only, 2026-11-08_synthesis.md (12 pass, 5 fail; BACKLOG 318, 319))",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S02",
+     "name": "Duty cycle and load spectrum",
+     "version": "0.3.0",
+     "status": "built (SPEC v0.3); benchmark (customer + WOT) 14 pass / 0 fail; shape (BACKLOG 24) and B9 not run",
+     "spec": "03_Sheets/S02_duty-cycle-and-load-spectrum/SPEC.md",
+     "benchmarks": [
+      "B9"
+     ],
+     "calibrations": [
+      "CAL_S02_exponents",
+      "CAL_S02_impact_factor",
+      "CAL_S02_mountain_grade",
+      "CAL_S02_overrun_torque",
+      "CAL_S02_p_misuse",
+      "CAL_S02_payload",
+      "CAL_S02_shift_counts",
+      "CAL_S02_usage_mix",
+      "CAL_S02_wot_share"
+     ],
+     "equations": [
+      "S02.1",
+      "S02.2"
+     ],
+     "inputs_from": [
+      "S01",
+      "S27"
+     ],
+     "outputs_to": [
+      "S04",
+      "S06",
+      "S07",
+      "S09",
+      "S11",
+      "S12",
+      "S18",
+      "S19",
+      "S25"
+     ],
+     "built": "built v0.4.6 (SPEC v0.4.6; repair of the batch 12a findings, b2cfde8)",
+     "review": "reviewed: batch 12a (2026-11-08_batch12a.md) FAILED v0.4.5 on SPEC v0.4.6 step 7 and a typed Benchmark tab (BACKLOG 306); v0.4.6 repair not yet re-reviewed"
+    }
+   ],
+   "benchmarks": [
+    "B9"
+   ],
+   "library_collections": [
+    "04",
+    "11",
+    "13"
+   ],
+   "library_ids": [
+    "L11-008",
+    "L11-009",
+    "L11-010",
+    "L11-016",
+    "L11-017",
+    "L11-018",
+    "L11-019",
+    "L11-020",
+    "L11-021",
+    "L11-022",
+    "L11-023",
+    "L11-025",
+    "L11-038",
+    "L11-089",
+    "L11-091",
+    "L11-109",
+    "L13-001",
+    "L13-002",
+    "L13-007",
+    "L13-008",
+    "L13-012",
+    "L13-013",
+    "L13-020",
+    "L13-025",
+    "L13-028",
+    "L13-030",
+    "L13-037"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 71,
+   "to_source": 68,
+   "open_gaps": [
+    "S02: built (SPEC v0.3); benchmark (customer + WOT) 14 pass / 0 fail; shape (BACKLOG 24) and B9 not run",
+    "9 calibration marks to fill (CAL_S02_exponents, CAL_S02_impact_factor, CAL_S02_mountain_grade, ...)",
+    "71 documents cited but not held in collections 04, 11, 13"
+   ]
+  },
+  {
+   "id": "T03",
+   "topic": "Friction, film and traction",
+   "part": "I",
+   "part_name": "Foundations",
+   "chapters": [
+    {
+     "chapter": 2,
+     "title": "Friction, film and traction",
+     "file": "01_Book/RevB/chapters/ch02_friction-film-and-traction.tex",
+     "sections": [],
+     "part": "I",
+     "state": "Done 2026-11-01 (re-check closed; BACKLOG 74 follow-ups applied 2026-11-02, CHANGES_PartI.md Round 4): lane D's review (00_Charter/reviews/2026-10-31_book-partI.md) applied, all 25 findings, see CHANGES_PartI.md Round 2. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 111 N1–N3 applied 2026-11-02 (CHANGES_PartI.md Round 6).",
+     "reviews": [
+      "2026-10-31_book-partI.md",
+      "2026-11-02_book-partI-recheck.md",
+      "2026-11-03_partI-III-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-10-31, 2026-11-02, 2026-11-03",
+     "backlog69": "lane D re-read of changed passages pending (BACKLOG 92)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S20",
+     "name": "Lubrication",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S20_lubrication/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2",
+      "B6"
+     ],
+     "calibrations": [
+      "CAL_S20_FZG_stage",
+      "CAL_S20_GFT",
+      "CAL_S20_Lambda_target",
+      "CAL_S20_XL",
+      "CAL_S20_alpha_p",
+      "CAL_S20_immersion",
+      "CAL_S20_thermal_corr"
+     ],
+     "equations": [
+      "S19.7",
+      "S20.1",
+      "S20.2"
+     ],
+     "inputs_from": [
+      "S03",
+      "S07",
+      "S09",
+      "S12",
+      "S16",
+      "S18",
+      "S19"
+     ],
+     "outputs_to": [
+      "S04",
+      "S07",
+      "S09",
+      "S12",
+      "S15",
+      "S16",
+      "S18",
+      "S19",
+      "S23",
+      "S25"
+     ],
+     "built": "built v0.1.1 (SPEC v0.4.6)",
+     "review": "reviewed: batch 12b PASS, tab test not anchored to the section 10 line (BACKLOG 312) (2026-11-08_batch12b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2",
+    "B6"
+   ],
+   "library_collections": [
+    "05"
+   ],
+   "library_ids": [
+    "L05-007",
+    "L05-009",
+    "L05-011",
+    "L05-012",
+    "L05-013",
+    "L05-014",
+    "L05-015",
+    "L05-019",
+    "L05-020",
+    "L05-021",
+    "L05-026",
+    "L05-027",
+    "L05-033",
+    "L05-037",
+    "L05-038",
+    "L05-040",
+    "L05-041",
+    "L05-042",
+    "L05-043",
+    "L05-045",
+    "L05-069",
+    "L05-070",
+    "L05-074",
+    "L05-080",
+    "L05-092",
+    "L05-095",
+    "L05-097",
+    "L05-098",
+    "L05-101"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 0,
+   "to_source": 0,
+   "open_gaps": [
+    "S20: built v0.1.1 (SPEC v0.4.6); reviewed: batch 12b PASS, tab test not anchored to the section 10 line (BACKLOG 312) (2026-11-08_batch12b.md)",
+    "7 calibration marks to fill (CAL_S20_FZG_stage, CAL_S20_GFT, CAL_S20_Lambda_target, ...)"
+   ]
+  },
+  {
+   "id": "T04",
+   "topic": "Gear macro-geometry",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 4,
+     "title": "Gear rating and micro-geometry",
+     "file": "01_Book/RevB/chapters/ch04_gear-rating-and-micro-geometry.tex",
+     "sections": [
+      {
+       "no": "4.2",
+       "title": "Size the pair first"
+      }
+     ],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages; follow-ups F-II-1 to F-II-4 for lane B (BACKLOG 88)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S03",
+     "name": "Gear macro-geometry",
+     "version": "0.3.1",
+     "status": "built v0.3.1 (SPEC v0.3.1 + ruling §106); worked example 14/14 to 0.01 mm; TR-6060 85 mm check PASS 6/6 on the peak-rating basis with the log-log Z_NT (-6.2 to +2.4 %); tooth-count and tip-envelope checks NOT_RUN",
+     "spec": "03_Sheets/S03_gear-macro-geometry/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S03_K_prelim",
+      "CAL_S03_bands",
+      "CAL_S03_beta_prelim",
+      "CAL_S03_eps_prelim",
+      "CAL_S03_peak_cycles",
+      "CAL_S03_psi_d",
+      "CAL_S03_sigma_HP_prelim",
+      "CAL_S03_tip_thickness_min"
+     ],
+     "equations": [
+      "S03.1",
+      "S03.2",
+      "S03.3",
+      "S03.4",
+      "S03.5",
+      "S03.9"
+     ],
+     "inputs_from": [
+      "S01",
+      "S14",
+      "S24"
+     ],
+     "outputs_to": [
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S18",
+      "S20",
+      "S21",
+      "S22"
+     ],
+     "built": "built v0.3.1",
+     "review": "reviewed (2026-11-03_sheets-S03-S07.md, 2026-11-03_sheet-S03-v030.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "library_collections": [
+    "05",
+    "07"
+   ],
+   "library_ids": [
+    "L05-006",
+    "L05-021",
+    "L05-027",
+    "L05-044",
+    "L05-062",
+    "L05-064",
+    "L05-067",
+    "L05-072",
+    "L07-001",
+    "L07-002",
+    "L07-003",
+    "L07-004",
+    "L07-005",
+    "L07-006",
+    "L07-007",
+    "L07-019",
+    "L07-020",
+    "L07-027",
+    "L07-031",
+    "L07-033",
+    "L07-034",
+    "L07-036",
+    "L07-040",
+    "L07-047",
+    "L07-063",
+    "L07-064",
+    "L07-065",
+    "L07-073",
+    "L07-078",
+    "L07-084",
+    "L07-085"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 38,
+   "to_source": 26,
+   "open_gaps": [
+    "S03: built v0.3.1 (SPEC v0.3.1 + ruling §106); worked example 14/14 to 0.01 mm; TR-6060 85 mm check PASS 6/6 on the peak-rating basis with the log-log Z_NT (-6.2 to +2.4 %); tooth-count and tip-envelope checks NOT_RUN",
+    "8 calibration marks to fill (CAL_S03_K_prelim, CAL_S03_bands, CAL_S03_beta_prelim, ...)",
+    "38 documents cited but not held in collections 05, 07"
+   ]
+  },
+  {
+   "id": "T05",
+   "topic": "Gear rating (ISO 6336, scuffing, life)",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 4,
+     "title": "Gear rating and micro-geometry",
+     "file": "01_Book/RevB/chapters/ch04_gear-rating-and-micro-geometry.tex",
+     "sections": [
+      {
+       "no": "4.1",
+       "title": "Which torque do you rate?"
+      },
+      {
+       "no": "4.3",
+       "title": "From force to stress: the factor chain"
+      },
+      {
+       "no": "4.6",
+       "title": "Life under a spectrum"
+      },
+      {
+       "no": "4.7",
+       "title": "The other failure modes"
+      },
+      {
+       "no": "4.8",
+       "title": "Cross-checks that catch errors"
+      }
+     ],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages; follow-ups F-II-1 to F-II-4 for lane B (BACKLOG 88)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S04",
+     "name": "Gear rating",
+     "version": "0.2.2",
+     "status": "built v0.2.2 (SPEC v0.2.2, rulings round 6); L07-009 set 1 (iso_edition 2006) every factor within 1 % PASS; printed-factor chain PASS; B1 NOT_RUN; mu_m at C; K_tau,per 0.45 (L05-017); theta_S no default",
+     "spec": "03_Sheets/S04_gear-rating/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S04_AFF_perm",
+      "CAL_S04_D_max",
+      "CAL_S04_FZG_stage",
+      "CAL_S04_Kmaterial",
+      "CAL_S04_Ktau_per",
+      "CAL_S04_SS_min",
+      "CAL_S04_Slambda_min",
+      "CAL_S04_Smin",
+      "CAL_S04_lambda_GFT",
+      "CAL_S04_peen_factor",
+      "CAL_S04_sigmaFE_Eh",
+      "CAL_S04_sigmaHlim_Eh",
+      "CAL_S04_theta_S"
+     ],
+     "equations": [
+      "S04.1",
+      "S04.2",
+      "S04.3",
+      "S04.4",
+      "S04.5"
+     ],
+     "inputs_from": [
+      "S02",
+      "S03",
+      "S05",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S05",
+      "S24",
+      "S25",
+      "S26"
+     ],
+     "built": "built v0.2.2",
+     "review": "reviewed (2026-11-03_sheets-S03-S07.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "library_collections": [
+    "05",
+    "07"
+   ],
+   "library_ids": [
+    "L05-008",
+    "L05-027",
+    "L05-052",
+    "L05-074",
+    "L05-086",
+    "L05-097",
+    "L05-098",
+    "L05-099",
+    "L05-100",
+    "L07-003",
+    "L07-005",
+    "L07-007",
+    "L07-008",
+    "L07-009",
+    "L07-010",
+    "L07-011",
+    "L07-012",
+    "L07-013",
+    "L07-014",
+    "L07-015",
+    "L07-016",
+    "L07-017",
+    "L07-018",
+    "L07-019",
+    "L07-020",
+    "L07-021",
+    "L07-022",
+    "L07-023",
+    "L07-026",
+    "L07-027",
+    "L07-028",
+    "L07-029",
+    "L07-030",
+    "L07-036",
+    "L07-039",
+    "L07-040",
+    "L07-041",
+    "L07-042",
+    "L07-043",
+    "L07-044",
+    "L07-062",
+    "L07-063",
+    "L07-064",
+    "L07-067",
+    "L07-078",
+    "L07-084",
+    "L07-091",
+    "L07-092"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 38,
+   "to_source": 26,
+   "open_gaps": [
+    "S04: built v0.2.2 (SPEC v0.2.2, rulings round 6); L07-009 set 1 (iso_edition 2006) every factor within 1 % PASS; printed-factor chain PASS; B1 NOT_RUN; mu_m at C; K_tau,per 0.45 (L05-017); theta_S no default",
+    "13 calibration marks to fill (CAL_S04_AFF_perm, CAL_S04_D_max, CAL_S04_FZG_stage, ...)",
+    "38 documents cited but not held in collections 05, 07",
+    "method: a portal hub pair is rated here as an S03/S04 pair (RULINGS fable 204; see T21)"
+   ]
+  },
+  {
+   "id": "T06",
+   "topic": "Micro-geometry, misalignment and mesh stiffness",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 4,
+     "title": "Gear rating and micro-geometry",
+     "file": "01_Book/RevB/chapters/ch04_gear-rating-and-micro-geometry.tex",
+     "sections": [
+      {
+       "no": "4.4",
+       "title": "Where the load goes across the face"
+      },
+      {
+       "no": "4.5",
+       "title": "Tip relief, transmission error and the dynamic factor"
+      }
+     ],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages; follow-ups F-II-1 to F-II-4 for lane B (BACKLOG 88)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S05",
+     "name": "Micro-geometry and misalignment",
+     "version": "0.3.1",
+     "status": "built v0.3.1 (SPEC v0.3.2, rulings §95/§120); TE vs L07-036 GATES prediction FAIL (+51 %, -44 to -68 %; computed reference, cause eps_beta ~ 1, ruling §120); measured-TE and published-K_Hb checks NOT_RUN; ISO vs strip K_Hb within 15 % PASS",
+     "spec": "03_Sheets/S05_micro-geometry-and-misalignment/SPEC.md",
+     "benchmarks": [],
+     "calibrations": [
+      "CAL_S05_T_design",
+      "CAL_S05_cprime",
+      "CAL_S05_end_effect",
+      "CAL_S05_f_housing",
+      "CAL_S05_thermal_parallel"
+     ],
+     "equations": [
+      "S05.1",
+      "S05.2",
+      "S05.3",
+      "S05.4",
+      "S05.5"
+     ],
+     "inputs_from": [
+      "S02",
+      "S03",
+      "S06",
+      "S07",
+      "S22",
+      "S23",
+      "S24"
+     ],
+     "outputs_to": [
+      "S04",
+      "S21",
+      "S23"
+     ],
+     "built": "built v0.3.1",
+     "review": "reviewed (2026-11-03_sheets-S03-S07.md)"
+    }
+   ],
+   "benchmarks": [],
+   "library_collections": [
+    "05",
+    "07"
+   ],
+   "library_ids": [
+    "L05-010",
+    "L05-025",
+    "L05-028",
+    "L05-049",
+    "L05-050",
+    "L05-054",
+    "L05-072",
+    "L05-077",
+    "L05-096",
+    "L07-010",
+    "L07-030",
+    "L07-031",
+    "L07-032",
+    "L07-033",
+    "L07-034",
+    "L07-035",
+    "L07-036",
+    "L07-037",
+    "L07-038",
+    "L07-045",
+    "L07-046",
+    "L07-058",
+    "L07-064",
+    "L07-067",
+    "L07-077",
+    "L07-078",
+    "L07-084",
+    "L07-085",
+    "L07-086",
+    "L07-087",
+    "L07-089",
+    "L07-092"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 38,
+   "to_source": 26,
+   "open_gaps": [
+    "S05: built v0.3.1 (SPEC v0.3.2, rulings §95/§120); TE vs L07-036 GATES prediction FAIL (+51 %, -44 to -68 %; computed reference, cause eps_beta ~ 1, ruling §120); measured-TE and published-K_Hb checks NOT_RUN; ISO vs strip K_Hb within 15 % PASS",
+    "5 calibration marks to fill (CAL_S05_T_design, CAL_S05_cprime, CAL_S05_end_effect, ...)",
+    "38 documents cited but not held in collections 05, 07"
+   ]
+  },
+  {
+   "id": "T07",
+   "topic": "Shafts and splines",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 5,
+     "title": "Shafts, splines and bearings",
+     "file": "01_Book/RevB/chapters/ch05_shafts-splines-and-bearings.tex",
+     "sections": [
+      {
+       "no": "5.1",
+       "title": "First-pass diameters"
+      },
+      {
+       "no": "5.2",
+       "title": "Reactions, deflection and slope at the mesh"
+      },
+      {
+       "no": "5.3",
+       "title": "Fatigue and static safety"
+      },
+      {
+       "no": "5.4",
+       "title": "Press fits and splines"
+      },
+      {
+       "no": "5.5",
+       "title": "Critical speed"
+      }
+     ],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages (BACKLOG 88)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S06",
+     "name": "Shafts and splines",
+     "version": "0.1.0",
+     "status": "built (SPEC v0.4.1); C07-028 DIN 743 example 23/23 within 2 %; NTN ex. 4 reactions PASS; B1/B2 plausibility and DIN 7190 example NOT_RUN",
+     "spec": "03_Sheets/S06_shafts-and-splines/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S06_KV",
+      "CAL_S06_beta_pressfit",
+      "CAL_S06_beta_spline_runout",
+      "CAL_S06_hub_stiffening",
+      "CAL_S06_k_slope",
+      "CAL_S06_k_slope_tau",
+      "CAL_S06_mu_pressfit",
+      "CAL_S06_ncrit_margin",
+      "CAL_S06_p_spline",
+      "CAL_S06_pressfit_smoothing",
+      "CAL_S06_slip_safety",
+      "CAL_S06_spline_hw",
+      "CAL_S06_spline_phi",
+      "CAL_S06_static_K2F_gammaF",
+      "CAL_S06_tau_allow"
+     ],
+     "equations": [
+      "S06.1",
+      "S06.2",
+      "S06.3",
+      "S06.4",
+      "S06.5"
+     ],
+     "inputs_from": [
+      "S02",
+      "S03",
+      "S07",
+      "S24"
+     ],
+     "outputs_to": [
+      "S05",
+      "S07",
+      "S21",
+      "S22",
+      "S23"
+     ],
+     "built": "built v0.1.0",
+     "review": "reviewed (2026-11-03_sheets-S03-S07.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "library_collections": [
+    "07"
+   ],
+   "library_ids": [
+    "L07-012",
+    "L07-013",
+    "L07-014",
+    "L07-018",
+    "L07-019",
+    "L07-022",
+    "L07-023",
+    "L07-024",
+    "L07-025",
+    "L07-029",
+    "L07-030",
+    "L07-033",
+    "L07-047",
+    "L07-048",
+    "L07-053",
+    "L07-062",
+    "L07-065",
+    "L07-066",
+    "L07-067",
+    "L07-068",
+    "L07-069",
+    "L07-071",
+    "L07-072",
+    "L07-074",
+    "L07-075",
+    "L07-076",
+    "L07-078",
+    "L07-083",
+    "L07-087",
+    "L07-090",
+    "L07-091",
+    "L07-092",
+    "L07-098",
+    "L07-099"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 38,
+   "to_source": 26,
+   "open_gaps": [
+    "S06: built (SPEC v0.4.1); C07-028 DIN 743 example 23/23 within 2 %; NTN ex. 4 reactions PASS; B1/B2 plausibility and DIN 7190 example NOT_RUN",
+    "15 calibration marks to fill (CAL_S06_KV, CAL_S06_beta_pressfit, CAL_S06_beta_spline_runout, ...)",
+    "38 documents cited but not held in collections 07"
+   ]
+  },
+  {
+   "id": "T08",
+   "topic": "Bearings",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 5,
+     "title": "Shafts, splines and bearings",
+     "file": "01_Book/RevB/chapters/ch05_shafts-splines-and-bearings.tex",
+     "sections": [
+      {
+       "no": "5.6",
+       "title": "Bearing life from the load spectrum"
+      },
+      {
+       "no": "5.7",
+       "title": "Modified life: what a gearbox can honestly claim"
+      },
+      {
+       "no": "5.8",
+       "title": "Clearance, preload and speed"
+      }
+     ],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages (BACKLOG 88)"
+    },
+    {
+     "chapter": 25,
+     "title": "High-speed bearings, lubrication and NVH of electric drives",
+     "file": "01_Book/RevB/chapters/ch25_high-speed-bearings-and-nvh.tex",
+     "sections": [
+      {
+       "no": "25.2",
+       "title": "The speed index and how its limits are set"
+      },
+      {
+       "no": "25.3",
+       "title": "Electrical damage to bearings"
+      },
+      {
+       "no": "25.8",
+       "title": "Bearings as noise sources"
+      }
+     ],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S07",
+     "name": "Bearings",
+     "version": "0.1.2",
+     "status": "built v0.1.1 (SPEC v0.3.1 + ruling §116); NTN catalogue examples 13/13 within 1 %; a_ISO acceptance point: ball 2.43 PASS, roller 0.399 (L07-057 printed form) vs NTN chart 0.406 PASS at 5 %; Timken spin-right PASS; 8HP45 support bearings NOT_RUN",
+     "spec": "03_Sheets/S07_bearings/SPEC.md",
+     "benchmarks": [
+      "B3"
+     ],
+     "calibrations": [
+      "CAL_S07_BVR",
+      "CAL_S07_S0_min",
+      "CAL_S07_a1",
+      "CAL_S07_aiso_claim_cap",
+      "CAL_S07_dT_bearing",
+      "CAL_S07_eC",
+      "CAL_S07_fit_reduction",
+      "CAL_S07_ndm_hybrid",
+      "CAL_S07_preload_target",
+      "CAL_S07_qc_ratio"
+     ],
+     "equations": [
+      "S07.1",
+      "S07.2",
+      "S07.3",
+      "S07.4",
+      "S07.5",
+      "S07.11"
+     ],
+     "inputs_from": [
+      "S02",
+      "S06",
+      "S14",
+      "S19",
+      "S20",
+      "S23"
+     ],
+     "outputs_to": [
+      "S05",
+      "S06",
+      "S18",
+      "S22",
+      "S23"
+     ],
+     "built": "built v0.1.2 (SPEC v0.3.4)",
+     "review": "reviewed (2026-11-03_sheets-S03-S07.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3"
+   ],
+   "library_collections": [
+    "05",
+    "07",
+    "10"
+   ],
+   "library_ids": [
+    "L05-007",
+    "L05-039",
+    "L05-045",
+    "L05-046",
+    "L05-048",
+    "L05-054",
+    "L05-061",
+    "L05-065",
+    "L05-071",
+    "L05-075",
+    "L05-077",
+    "L05-083",
+    "L05-085",
+    "L05-090",
+    "L07-012",
+    "L07-013",
+    "L07-014",
+    "L07-025",
+    "L07-049",
+    "L07-050",
+    "L07-051",
+    "L07-052",
+    "L07-053",
+    "L07-054",
+    "L07-055",
+    "L07-056",
+    "L07-057",
+    "L07-058",
+    "L07-059",
+    "L07-060",
+    "L07-061",
+    "L07-062",
+    "L07-066",
+    "L07-068",
+    "L07-076",
+    "L07-077",
+    "L07-080",
+    "L07-081",
+    "L07-083",
+    "L07-097",
+    "L07-099",
+    "L07-100",
+    "L07-101",
+    "L10-019",
+    "L10-020",
+    "L10-027",
+    "L10-028",
+    "L10-029",
+    "L10-051",
+    "L10-052",
+    "L10-056",
+    "L10-062",
+    "L10-070",
+    "L10-074",
+    "L10-075",
+    "L10-076",
+    "L10-084",
+    "L10-085",
+    "L10-097",
+    "L10-098"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 62,
+   "to_source": 51,
+   "open_gaps": [
+    "S07: built v0.1.1 (SPEC v0.3.1 + ruling §116); NTN catalogue examples 13/13 within 1 %; a_ISO acceptance point: ball 2.43 PASS, roller 0.399 (L07-057 printed form) vs NTN chart 0.406 PASS at 5 %; Timken spin-right PASS; 8HP45 support bearings NOT_RUN",
+    "10 calibration marks to fill (CAL_S07_BVR, CAL_S07_S0_min, CAL_S07_a1, ...)",
+    "62 documents cited but not held in collections 05, 07, 10"
+   ]
+  },
+  {
+   "id": "T09",
+   "topic": "Housings, joints, tolerance stacks and fits",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 6,
+     "title": "Housings, joints, fits and tolerance stacks",
+     "file": "01_Book/RevB/chapters/ch06_housings-fits-and-tolerance-stacks.tex",
+     "sections": [],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages (BACKLOG 88)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S22",
+     "name": "Housing and joints",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S22_housing-and-joints/SPEC.md",
+     "benchmarks": [
+      "B2",
+      "B6"
+     ],
+     "calibrations": [
+      "CAL_S22_C_bore",
+      "CAL_S22_alloy",
+      "CAL_S22_alpha_A",
+      "CAL_S22_burst_factor",
+      "CAL_S22_fZ",
+      "CAL_S22_mu_G_K",
+      "CAL_S22_mu_T",
+      "CAL_S22_p_seal"
+     ],
+     "equations": [
+      "S22.1",
+      "S22.2",
+      "S22.3",
+      "S22.4"
+     ],
+     "inputs_from": [
+      "S02",
+      "S03",
+      "S06",
+      "S07",
+      "S08",
+      "S14",
+      "S19",
+      "S24"
+     ],
+     "outputs_to": [
+      "S05",
+      "S21",
+      "S23",
+      "S25",
+      "S26"
+     ],
+     "built": "built v0.2.0 (SPEC v0.5.0)",
+     "review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)"
+    },
+    {
+     "id": "S23",
+     "name": "Tolerance stacks and fits",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S23_tolerance-stacks-and-fits/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B3",
+      "B4",
+      "B5",
+      "B6"
+     ],
+     "calibrations": [
+      "CAL_S23_Cp_process",
+      "CAL_S23_bore_position",
+      "CAL_S23_fit_reduction",
+      "CAL_S23_meas_error",
+      "CAL_S23_shim_step"
+     ],
+     "equations": [
+      "S07.4",
+      "S22.4",
+      "S23.1",
+      "S23.2",
+      "S23.3"
+     ],
+     "inputs_from": [
+      "S03",
+      "S07",
+      "S09",
+      "S12",
+      "S19",
+      "S22",
+      "S24"
+     ],
+     "outputs_to": [
+      "S03",
+      "S05",
+      "S07",
+      "S12",
+      "S24",
+      "S25",
+      "S26"
+     ],
+     "built": "built v0.2.0",
+     "review": "reviewed: batch 12b PASS, four module marks lack a section 6 row (BACKLOG 314) (2026-11-08_batch12b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "library_collections": [
+    "07"
+   ],
+   "library_ids": [
+    "L07-013",
+    "L07-014",
+    "L07-047",
+    "L07-049",
+    "L07-050",
+    "L07-051",
+    "L07-053",
+    "L07-054",
+    "L07-055",
+    "L07-066",
+    "L07-068",
+    "L07-080",
+    "L07-081",
+    "L07-082",
+    "L07-088",
+    "L07-093",
+    "L07-094"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 38,
+   "to_source": 26,
+   "open_gaps": [
+    "S22: built v0.2.0 (SPEC v0.5.0); reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+    "S23: built v0.2.0; reviewed: batch 12b PASS, four module marks lack a section 6 row (BACKLOG 314) (2026-11-08_batch12b.md)",
+    "13 calibration marks to fill (CAL_S22_C_bore, CAL_S22_alloy, CAL_S22_alpha_A, ...)",
+    "38 documents cited but not held in collections 07"
+   ]
+  },
+  {
+   "id": "T10",
+   "topic": "Materials and heat treatment",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 7,
+     "title": "Materials and heat treatment",
+     "file": "01_Book/RevB/chapters/ch07_materials-and-heat-treatment.tex",
+     "sections": [],
+     "part": "II",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-01_book-partII.md; BACKLOG 55) and lane C's BACKLOG 62 items 3–7 applied, see CHANGES_PartII.md Round 3. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 88 follow-ups (S03 v0.3, S06 v0.4, S22 v0.4, S24 v0.4) applied 2026-11-02, CHANGES_PartII.md Round 5.",
+     "reviews": [
+      "2026-11-01_book-partII.md",
+      "2026-11-02_book-partII-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-01, 2026-11-02",
+     "backlog69": "done 2026-11-02; lane D re-reads the changed passages (BACKLOG 88)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S24",
+     "name": "Materials and heat treatment",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S24_materials-and-heat-treatment/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S24_capability",
+      "CAL_S24_cost_index",
+      "CAL_S24_iso6336_5_table",
+      "CAL_S24_k_carb",
+      "CAL_S24_peen_factor",
+      "CAL_S24_residual_stress"
+     ],
+     "equations": [
+      "S24.1"
+     ],
+     "inputs_from": [
+      "S03",
+      "S04",
+      "S06",
+      "S07",
+      "S09",
+      "S11",
+      "S12",
+      "S18",
+      "S20",
+      "S26"
+     ],
+     "outputs_to": [
+      "S04",
+      "S05",
+      "S06",
+      "S22",
+      "S23",
+      "S25",
+      "S26"
+     ],
+     "built": "built v0.1.0 (SPEC v0.4.3)",
+     "review": "reviewed: batch 12c PASS (2026-11-08_batch12c.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "library_collections": [
+    "05",
+    "12"
+   ],
+   "library_ids": [
+    "L05-019",
+    "L05-020",
+    "L05-054",
+    "L05-084",
+    "L12-001",
+    "L12-002",
+    "L12-008",
+    "L12-022",
+    "L12-023",
+    "L12-037",
+    "L12-038",
+    "L12-039",
+    "L12-040",
+    "L12-048",
+    "L12-061"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 24,
+   "to_source": 22,
+   "open_gaps": [
+    "S24: built v0.1.0 (SPEC v0.4.3); reviewed: batch 12c PASS (2026-11-08_batch12c.md)",
+    "6 calibration marks to fill (CAL_S24_capability, CAL_S24_cost_index, CAL_S24_iso6336_5_table, ...)",
+    "24 documents cited but not held in collections 05, 12"
+   ]
+  },
+  {
+   "id": "T11",
+   "topic": "Gears, bearings, synchronisers and noise (overview)",
+   "part": "I",
+   "part_name": "Foundations",
+   "chapters": [
+    {
+     "chapter": 3,
+     "title": "Gears, bearings, synchronisers and noise",
+     "file": "01_Book/RevB/chapters/ch03_gears-bearings-synchronisers-noise.tex",
+     "sections": [],
+     "part": "I",
+     "state": "Done 2026-11-01 (re-check closed; BACKLOG 74 follow-ups applied 2026-11-02, CHANGES_PartI.md Round 4): lane D's review (00_Charter/reviews/2026-10-31_book-partI.md) applied, all 25 findings, see CHANGES_PartI.md Round 2. Lane D re-reads the changed passages; any finding from that pass is applied on top. BACKLOG 111 N1–N3 applied 2026-11-02 (CHANGES_PartI.md Round 6).",
+     "reviews": [
+      "2026-10-31_book-partI.md",
+      "2026-11-02_book-partI-recheck.md",
+      "2026-11-03_partI-III-recheck.md"
+     ],
+     "review_state": "reviewed, filed 2026-10-31, 2026-11-02, 2026-11-03",
+     "backlog69": "lane D re-read of changed passages pending (BACKLOG 92)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S09",
+     "name": "Synchronisers and shift effort",
+     "version": "0.1.2",
+     "status": "built v0.1.1 (SPEC v0.5.3, rulings round 6 §123/§137g/§149); guide §8 worked example 25/25; per-cone energy share; B2 NOT_RUN",
+     "spec": "03_Sheets/S09_synchronisers-and-shift-effort/SPEC.md",
+     "benchmarks": [
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S09_F_fric",
+      "CAL_S09_Sb_min",
+      "CAL_S09_T_drag",
+      "CAL_S09_e_perm",
+      "CAL_S09_eta_link",
+      "CAL_S09_idle_shaft_speed",
+      "CAL_S09_mu_c",
+      "CAL_S09_mu_z",
+      "CAL_S09_p_perm",
+      "CAL_S09_q_perm",
+      "CAL_S09_targets",
+      "CAL_S09_wear_rate"
+     ],
+     "equations": [
+      "S09.1",
+      "S09.2",
+      "S09.3",
+      "S09.4",
+      "S09.5",
+      "S09.6"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S06",
+      "S07",
+      "S11",
+      "S18",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S02",
+      "S21",
+      "S25"
+     ],
+     "built": "built v0.1.4 (SPEC v0.5.4)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    },
+    {
+     "id": "S21",
+     "name": "NVH screening",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S21_nvh-screening/SPEC.md",
+     "benchmarks": [
+      "B3"
+     ],
+     "calibrations": [
+      "CAL_S21_TE_target",
+      "CAL_S21_coinc_band",
+      "CAL_S21_engine_irreg",
+      "CAL_S21_housing_modes",
+      "CAL_S21_rattle_margin"
+     ],
+     "equations": [
+      "S17.4",
+      "S21.1",
+      "S21.2",
+      "S21.3"
+     ],
+     "inputs_from": [
+      "S01",
+      "S03",
+      "S05",
+      "S06",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S17",
+      "S22"
+     ],
+     "outputs_to": [
+      "S03",
+      "S05",
+      "S22",
+      "S25"
+     ],
+     "built": "built v0.2.0 (SPEC v0.5.0)",
+     "review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B2",
+    "B3"
+   ],
+   "library_collections": [
+    "05",
+    "06",
+    "11"
+   ],
+   "library_ids": [
+    "L05-005",
+    "L05-031",
+    "L05-049",
+    "L05-053",
+    "L05-072",
+    "L05-076",
+    "L06-046",
+    "L06-047",
+    "L06-049",
+    "L06-054",
+    "L06-055",
+    "L06-072",
+    "L06-075",
+    "L06-082",
+    "L06-087",
+    "L11-037",
+    "L11-042",
+    "L11-043",
+    "L11-044",
+    "L11-045",
+    "L11-046",
+    "L11-047",
+    "L11-048",
+    "L11-049",
+    "L11-050",
+    "L11-051",
+    "L11-052",
+    "L11-053",
+    "L11-054",
+    "L11-055",
+    "L11-056",
+    "L11-057",
+    "L11-058",
+    "L11-059",
+    "L11-071",
+    "L11-072",
+    "L11-083",
+    "L11-085",
+    "L11-086",
+    "L11-087",
+    "L11-088",
+    "L11-092",
+    "L11-102",
+    "L11-104",
+    "L11-105",
+    "L11-106",
+    "L11-110",
+    "L11-112",
+    "L11-114"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 114,
+   "to_source": 106,
+   "open_gaps": [
+    "S09: built v0.1.1 (SPEC v0.5.3, rulings round 6 §123/§137g/§149); guide §8 worked example 25/25; per-cone energy share; B2 NOT_RUN",
+    "S21: built v0.2.0 (SPEC v0.5.0); reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+    "17 calibration marks to fill (CAL_S09_F_fric, CAL_S09_Sb_min, CAL_S09_T_drag, ...)",
+    "114 documents cited but not held in collections 05, 06, 11"
+   ]
+  },
+  {
+   "id": "T12",
+   "topic": "Synchronisers and shift effort",
+   "part": "III",
+   "part_name": "Manual and automated manual gearboxes",
+   "chapters": [
+    {
+     "chapter": 8,
+     "title": "Layouts and the shift system",
+     "file": "01_Book/RevB/chapters/ch08_layouts-and-the-shift-system.tex",
+     "sections": [],
+     "part": "III",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIII.md; BACKLOG 71) applied against S09 v0.4 / S11 v0.3, with L06-080 for cone pressures, see CHANGES_PartIII.md Round 4. Lane D re-reads the changed passages.",
+     "reviews": [
+      "2026-11-02_book-partIII.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 71 applied); lane D re-reads the changed passages (BACKLOG 92)"
+    },
+    {
+     "chapter": 9,
+     "title": "Synchronisers",
+     "file": "01_Book/RevB/chapters/ch09_synchronisers.tex",
+     "sections": [],
+     "part": "III",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIII.md; BACKLOG 71) applied against S09 v0.4 / S11 v0.3, with L06-080 for cone pressures, see CHANGES_PartIII.md Round 4. Lane D re-reads the changed passages.",
+     "reviews": [
+      "2026-11-02_book-partIII.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 71 applied); lane D re-reads the changed passages (BACKLOG 92)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S09",
+     "name": "Synchronisers and shift effort",
+     "version": "0.1.2",
+     "status": "built v0.1.1 (SPEC v0.5.3, rulings round 6 §123/§137g/§149); guide §8 worked example 25/25; per-cone energy share; B2 NOT_RUN",
+     "spec": "03_Sheets/S09_synchronisers-and-shift-effort/SPEC.md",
+     "benchmarks": [
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S09_F_fric",
+      "CAL_S09_Sb_min",
+      "CAL_S09_T_drag",
+      "CAL_S09_e_perm",
+      "CAL_S09_eta_link",
+      "CAL_S09_idle_shaft_speed",
+      "CAL_S09_mu_c",
+      "CAL_S09_mu_z",
+      "CAL_S09_p_perm",
+      "CAL_S09_q_perm",
+      "CAL_S09_targets",
+      "CAL_S09_wear_rate"
+     ],
+     "equations": [
+      "S09.1",
+      "S09.2",
+      "S09.3",
+      "S09.4",
+      "S09.5",
+      "S09.6"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S06",
+      "S07",
+      "S11",
+      "S18",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S02",
+      "S21",
+      "S25"
+     ],
+     "built": "built v0.1.4 (SPEC v0.5.4)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B2"
+   ],
+   "library_collections": [
+    "06"
+   ],
+   "library_ids": [
+    "L06-001",
+    "L06-002",
+    "L06-003",
+    "L06-004",
+    "L06-022",
+    "L06-023",
+    "L06-026",
+    "L06-027",
+    "L06-028",
+    "L06-029",
+    "L06-030",
+    "L06-031",
+    "L06-032",
+    "L06-033",
+    "L06-034",
+    "L06-035",
+    "L06-061",
+    "L06-062",
+    "L06-063",
+    "L06-064",
+    "L06-065",
+    "L06-067",
+    "L06-069",
+    "L06-070",
+    "L06-080",
+    "L06-092",
+    "L06-095",
+    "L06-098"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 64,
+   "to_source": 59,
+   "open_gaps": [
+    "S09: built v0.1.1 (SPEC v0.5.3, rulings round 6 §123/§137g/§149); guide §8 worked example 25/25; per-cone energy share; B2 NOT_RUN",
+    "12 calibration marks to fill (CAL_S09_F_fric, CAL_S09_Sb_min, CAL_S09_T_drag, ...)",
+    "64 documents cited but not held in collections 06"
+   ]
+  },
+  {
+   "id": "T13",
+   "topic": "Dry clutch, dual-mass flywheel and AMT",
+   "part": "III",
+   "part_name": "Manual and automated manual gearboxes",
+   "chapters": [
+    {
+     "chapter": 10,
+     "title": "Dry clutch, dual-mass flywheel and AMT",
+     "file": "01_Book/RevB/chapters/ch10_dry-clutch-dmf-and-amt.tex",
+     "sections": [],
+     "part": "III",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIII.md; BACKLOG 71) applied against S09 v0.4 / S11 v0.3, with L06-080 for cone pressures, see CHANGES_PartIII.md Round 4. Lane D re-reads the changed passages.",
+     "reviews": [
+      "2026-11-02_book-partIII.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 71 applied); lane D re-reads the changed passages (BACKLOG 92)"
+    },
+    {
+     "chapter": 32,
+     "title": "Racing clutches",
+     "file": "01_Book/RevB/chapters/ch32_racing-clutches.tex",
+     "sections": [],
+     "part": "IX",
+     "state": "Drafted 2026-11-07 round 9 (new; four chapters for the charter's five topics, map in CHANGES_PartIX.md), 26 pp in the whole book; S10/S14 numbers from the SPEC forms, pending; review deferred to v1.1 (REVIEW_REQUEST_PartIX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S11",
+     "name": "Dry clutch and dual-mass flywheel",
+     "version": "0.1.0",
+     "status": "built v0.1.0 (SPEC v0.3.3 + round 7 §163/§178); benchmarks 6 PASS, 1 FAIL (S11.2 curve as printed reads 2.7x high, ERRATA 2026-11-07, BACKLOG 199), 6 NOT_RUN",
+     "spec": "03_Sheets/S11_dry-clutch-and-dual-mass-flywheel/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2"
+     ],
+     "calibrations": [
+      "CAL_S11_F_assist",
+      "CAL_S11_Jdisc_factor",
+      "CAL_S11_S_T_worn_min",
+      "CAL_S11_T_drag_rel",
+      "CAL_S11_T_fade",
+      "CAL_S11_T_limit",
+      "CAL_S11_cushion",
+      "CAL_S11_energy_split",
+      "CAL_S11_engage_travel",
+      "CAL_S11_free_play",
+      "CAL_S11_h_conv",
+      "CAL_S11_mu",
+      "CAL_S11_pedal_compliance",
+      "CAL_S11_pf_max",
+      "CAL_S11_ramp_time",
+      "CAL_S11_zeta_DMF"
+     ],
+     "equations": [
+      "S11.1",
+      "S11.2",
+      "S11.3",
+      "S11.4",
+      "S11.5"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S09",
+      "S21",
+      "S24"
+     ],
+     "outputs_to": [
+      "S02",
+      "S06",
+      "S09",
+      "S21",
+      "S25"
+     ],
+     "built": "built v0.2.1 (SPEC v0.4.1)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2"
+   ],
+   "library_collections": [
+    "06"
+   ],
+   "library_ids": [
+    "L06-006",
+    "L06-007",
+    "L06-008",
+    "L06-009",
+    "L06-010",
+    "L06-011",
+    "L06-012",
+    "L06-013",
+    "L06-014",
+    "L06-015",
+    "L06-016",
+    "L06-017",
+    "L06-019",
+    "L06-020",
+    "L06-022",
+    "L06-023",
+    "L06-036",
+    "L06-037",
+    "L06-038",
+    "L06-039",
+    "L06-040",
+    "L06-041",
+    "L06-048",
+    "L06-050",
+    "L06-051",
+    "L06-052",
+    "L06-054",
+    "L06-055",
+    "L06-059",
+    "L06-060",
+    "L06-066",
+    "L06-068",
+    "L06-069",
+    "L06-071",
+    "L06-072",
+    "L06-073",
+    "L06-076",
+    "L06-082",
+    "L06-085",
+    "L06-088",
+    "L06-090",
+    "L06-094",
+    "L06-096",
+    "L06-097"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 64,
+   "to_source": 59,
+   "open_gaps": [
+    "S11: built v0.1.0 (SPEC v0.3.3 + round 7 §163/§178); benchmarks 6 PASS, 1 FAIL (S11.2 curve as printed reads 2.7x high, ERRATA 2026-11-07, BACKLOG 199), 6 NOT_RUN",
+    "16 calibration marks to fill (CAL_S11_F_assist, CAL_S11_Jdisc_factor, CAL_S11_S_T_worn_min, ...)",
+    "64 documents cited but not held in collections 06"
+   ]
+  },
+  {
+   "id": "T14",
+   "topic": "Torque converter and lock-up",
+   "part": "IV",
+   "part_name": "Torque-converter automatics",
+   "chapters": [
+    {
+     "chapter": 11,
+     "title": "The torque converter",
+     "file": "01_Book/RevB/chapters/ch11_the-torque-converter.tex",
+     "sections": [],
+     "part": "IV",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIV.md; BACKLOG 86) applied against S12 v0.4, S13 v0.3, S14 v0.3, S15 v0.3, S21 v0.4, see CHANGES_PartIV.md Round 5 (76 pp). Lane D re-reads the changed passages; any finding from that pass is applied on top.",
+     "reviews": [
+      "2026-11-02_book-partIV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 86 applied); lane D re-reads the changed passages (BACKLOG 135)"
+    },
+    {
+     "chapter": 12,
+     "title": "Lock-up, dampers and shudder",
+     "file": "01_Book/RevB/chapters/ch12_lock-up-dampers-and-shudder.tex",
+     "sections": [],
+     "part": "IV",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIV.md; BACKLOG 86) applied against S12 v0.4, S13 v0.3, S14 v0.3, S15 v0.3, S21 v0.4, see CHANGES_PartIV.md Round 5 (76 pp). Lane D re-reads the changed passages; any finding from that pass is applied on top.",
+     "reviews": [
+      "2026-11-02_book-partIV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 86 applied); lane D re-reads the changed passages (BACKLOG 135)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S13",
+     "name": "Torque converter matching",
+     "version": "0.1.3",
+     "status": "built v0.1.1 (SPEC v0.3.3); L01-054/L01-013/family/K_T band PASS; launch, step-8 held cases, B3/B4 NOT_RUN",
+     "spec": "03_Sheets/S13_torque-converter-matching/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B4"
+     ],
+     "calibrations": [
+      "CAL_S13_KT_stall",
+      "CAL_S13_family_curve",
+      "CAL_S13_lockup_schedule",
+      "CAL_S13_lockup_slip",
+      "CAL_S13_rho"
+     ],
+     "equations": [
+      "S13.1",
+      "S13.2",
+      "S13.3",
+      "S13.4",
+      "S13.5",
+      "S13.6"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S14",
+      "S15",
+      "S19"
+     ],
+     "outputs_to": [
+      "S01",
+      "S12",
+      "S14",
+      "S18",
+      "S19",
+      "S21"
+     ],
+     "built": "built v0.1.3",
+     "review": "reviewed: batch 8b PASS (2026-11-07_batch8b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3",
+    "B4"
+   ],
+   "library_collections": [
+    "01"
+   ],
+   "library_ids": [
+    "L01-003",
+    "L01-004",
+    "L01-006",
+    "L01-017",
+    "L01-019",
+    "L01-020",
+    "L01-021",
+    "L01-022",
+    "L01-023",
+    "L01-024",
+    "L01-027",
+    "L01-028",
+    "L01-030",
+    "L01-033",
+    "L01-034",
+    "L01-039",
+    "L01-048",
+    "L01-051",
+    "L01-052",
+    "L01-053",
+    "L01-054",
+    "L01-057",
+    "L01-059"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 0,
+   "to_source": 0,
+   "open_gaps": [
+    "S13: built v0.1.1 (SPEC v0.3.3); L01-054/L01-013/family/K_T band PASS; launch, step-8 held cases, B3/B4 NOT_RUN",
+    "5 calibration marks to fill (CAL_S13_KT_stall, CAL_S13_family_curve, CAL_S13_lockup_schedule, ...)"
+   ]
+  },
+  {
+   "id": "T15",
+   "topic": "Planetary gearsets and synthesis",
+   "part": "IV",
+   "part_name": "Torque-converter automatics",
+   "chapters": [
+    {
+     "chapter": 13,
+     "title": "Planetary gearsets",
+     "file": "01_Book/RevB/chapters/ch13_planetary-gearsets.tex",
+     "sections": [],
+     "part": "IV",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIV.md; BACKLOG 86) applied against S12 v0.4, S13 v0.3, S14 v0.3, S15 v0.3, S21 v0.4, see CHANGES_PartIV.md Round 5 (76 pp). Lane D re-reads the changed passages; any finding from that pass is applied on top.",
+     "reviews": [
+      "2026-11-02_book-partIV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 86 applied); lane D re-reads the changed passages (BACKLOG 135)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S14",
+     "name": "Planetary synthesis",
+     "version": "0.3.1",
+     "status": "built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN",
+     "spec": "03_Sheets/S14_planetary-synthesis/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B4",
+      "B8",
+      "B12"
+     ],
+     "calibrations": [
+      "CAL_S14_Kgamma",
+      "CAL_S14_eta_mesh",
+      "CAL_S14_ratio_tol"
+     ],
+     "equations": [
+      "S14.1",
+      "S14.2",
+      "S14.3",
+      "S14.4",
+      "S14.5"
+     ],
+     "inputs_from": [
+      "S01",
+      "S13"
+     ],
+     "outputs_to": [
+      "S03",
+      "S04",
+      "S06",
+      "S07",
+      "S12",
+      "S15",
+      "S18",
+      "S21",
+      "S26"
+     ],
+     "built": "built v0.5.2 (SPEC v0.5.2)",
+     "review": "reviewed: batch 12a PASS, record lag fixed by BACKLOG 305 (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3",
+    "B4",
+    "B8",
+    "B12"
+   ],
+   "library_collections": [
+    "01",
+    "08"
+   ],
+   "library_ids": [
+    "L01-002",
+    "L01-035",
+    "L01-037",
+    "L01-038",
+    "L01-042",
+    "L01-046",
+    "L08-014",
+    "L08-033",
+    "L08-034",
+    "L08-035",
+    "L08-036",
+    "L08-037",
+    "L08-042",
+    "L08-046",
+    "L08-048"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 22,
+   "to_source": 19,
+   "open_gaps": [
+    "S14: built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN",
+    "3 calibration marks to fill (CAL_S14_Kgamma, CAL_S14_eta_mesh, CAL_S14_ratio_tol)",
+    "22 documents cited but not held in collections 01, 08",
+    "method: a transfer-case range set is run here as a simple planetary with its own case (RULINGS fable 204; see T21)"
+   ]
+  },
+  {
+   "id": "T16",
+   "topic": "Hydraulic control system and shift control",
+   "part": "IV",
+   "part_name": "Torque-converter automatics",
+   "chapters": [
+    {
+     "chapter": 14,
+     "title": "Hydraulic control and the clutch-to-clutch shift",
+     "file": "01_Book/RevB/chapters/ch14_hydraulic-control-and-the-shift.tex",
+     "sections": [],
+     "part": "IV",
+     "state": "Done 2026-11-02: lane D's review (00_Charter/reviews/2026-11-02_book-partIV.md; BACKLOG 86) applied against S12 v0.4, S13 v0.3, S14 v0.3, S15 v0.3, S21 v0.4, see CHANGES_PartIV.md Round 5 (76 pp). Lane D re-reads the changed passages; any finding from that pass is applied on top.",
+     "reviews": [
+      "2026-11-02_book-partIV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-02",
+     "backlog69": "done 2026-11-02 (BACKLOG 86 applied); lane D re-reads the changed passages (BACKLOG 135)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S15",
+     "name": "Hydraulic system",
+     "version": "0.1.1",
+     "status": "built v0.1.1 (SPEC v0.3.3); β_eff checks PASS; L02-024 fill case structural; B3/B4 NOT_RUN",
+     "spec": "03_Sheets/S15_hydraulic-system/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B4"
+     ],
+     "calibrations": [
+      "CAL_S15_Cd",
+      "CAL_S15_beta_eff",
+      "CAL_S15_dT_pack",
+      "CAL_S15_dp_control",
+      "CAL_S15_dp_lube_min",
+      "CAL_S15_eta_epump",
+      "CAL_S15_eta_mech",
+      "CAL_S15_eta_vol",
+      "CAL_S15_fluid",
+      "CAL_S15_leak_clutch",
+      "CAL_S15_leak_valve",
+      "CAL_S15_p_min",
+      "CAL_S15_t_solenoid",
+      "CAL_S15_x_air"
+     ],
+     "equations": [
+      "S15.1",
+      "S15.2",
+      "S15.3",
+      "S15.4"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S12",
+      "S13",
+      "S14",
+      "S16",
+      "S18",
+      "S19",
+      "S20"
+     ],
+     "outputs_to": [
+      "S12",
+      "S18",
+      "S19",
+      "S22"
+     ],
+     "built": "built v0.1.3 (SPEC v0.3.5)",
+     "review": "reviewed: batch 10b PASS (2026-11-07_batch10b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3",
+    "B4"
+   ],
+   "library_collections": [
+    "01",
+    "02"
+   ],
+   "library_ids": [
+    "L01-031",
+    "L01-041",
+    "L01-043",
+    "L01-044",
+    "L01-048",
+    "L01-051",
+    "L01-056",
+    "L01-061",
+    "L02-005",
+    "L02-015",
+    "L02-046",
+    "L02-058",
+    "L02-059"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L02-015",
+    "L02-046"
+   ],
+   "cited_not_held": 0,
+   "to_source": 16,
+   "open_gaps": [
+    "S15: built v0.1.1 (SPEC v0.3.3); β_eff checks PASS; L02-024 fill case structural; B3/B4 NOT_RUN",
+    "14 calibration marks to fill (CAL_S15_Cd, CAL_S15_beta_eff, CAL_S15_dT_pack, ...)",
+    "2 matched library entries not on disk"
+   ]
+  },
+  {
+   "id": "T17",
+   "topic": "Wet clutches, brakes and dual-clutch transmissions",
+   "part": "V",
+   "part_name": "Dual-clutch transmissions",
+   "chapters": [
+    {
+     "chapter": 15,
+     "title": "The dual-clutch architecture",
+     "file": "01_Book/RevB/chapters/ch15_the-dual-clutch-architecture.tex",
+     "sections": [],
+     "part": "V",
+     "state": "Review applied 2026-11-02 (00_Charter/reviews/2026-11-03_book-partV.md; BACKLOG 110) against S01 v0.5, S02 v0.4, S09 v0.5, S12 v0.4, S15 v0.3, S21 v0.4 and RULINGS round 5, see CHANGES_PartV.md Round 6 (58 pp). Done after lane D's re-read of the changed passages.",
+     "reviews": [
+      "2026-11-03_book-partV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-03",
+     "backlog69": "review applied 2026-11-02 (BACKLOG 110); lane D re-reads the changed passages (BACKLOG 135)"
+    },
+    {
+     "chapter": 16,
+     "title": "The wet clutch",
+     "file": "01_Book/RevB/chapters/ch16_the-wet-clutch.tex",
+     "sections": [],
+     "part": "V",
+     "state": "Review applied 2026-11-02 (00_Charter/reviews/2026-11-03_book-partV.md; BACKLOG 110) against S01 v0.5, S02 v0.4, S09 v0.5, S12 v0.4, S15 v0.3, S21 v0.4 and RULINGS round 5, see CHANGES_PartV.md Round 6 (58 pp). Done after lane D's re-read of the changed passages.",
+     "reviews": [
+      "2026-11-03_book-partV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-03",
+     "backlog69": "review applied 2026-11-02 (BACKLOG 110); lane D re-reads the changed passages (BACKLOG 135)"
+    },
+    {
+     "chapter": 17,
+     "title": "Controlling the dual-clutch shift",
+     "file": "01_Book/RevB/chapters/ch17_controlling-the-dual-clutch-shift.tex",
+     "sections": [],
+     "part": "V",
+     "state": "Review applied 2026-11-02 (00_Charter/reviews/2026-11-03_book-partV.md; BACKLOG 110) against S01 v0.5, S02 v0.4, S09 v0.5, S12 v0.4, S15 v0.3, S21 v0.4 and RULINGS round 5, see CHANGES_PartV.md Round 6 (58 pp). Done after lane D's re-read of the changed passages.",
+     "reviews": [
+      "2026-11-03_book-partV.md"
+     ],
+     "review_state": "reviewed, filed 2026-11-03",
+     "backlog69": "review applied 2026-11-02 (BACKLOG 110); lane D re-reads the changed passages (BACKLOG 135)"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S12",
+     "name": "Wet clutches and brakes",
+     "version": "0.1.1",
+     "status": "built v0.1.1 (SPEC v0.4.3, rulings round 6 §124/§129/§130/§137f); guide, B5, friction, parked PASS; L02-052 drag peak FAIL (+68 %, awaiting digitisation); B3 NOT_RUN",
+     "spec": "03_Sheets/S12_wet-clutches-and-brakes/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B5",
+      "B6",
+      "B11"
+     ],
+     "calibrations": [
+      "CAL_S12_F_seal",
+      "CAL_S12_S_T_rule",
+      "CAL_S12_T_steel_max",
+      "CAL_S12_buckling",
+      "CAL_S12_dmu_dv_min",
+      "CAL_S12_drag_coeffs",
+      "CAL_S12_e_q_limits",
+      "CAL_S12_eta_steel",
+      "CAL_S12_h_oil",
+      "CAL_S12_jerk_max",
+      "CAL_S12_launches_life",
+      "CAL_S12_mu_d",
+      "CAL_S12_mu_v_table",
+      "CAL_S12_pf_max",
+      "CAL_S12_rho_oil",
+      "CAL_S12_steel_props",
+      "CAL_S12_t_shift"
+     ],
+     "equations": [
+      "S12.1",
+      "S12.2",
+      "S12.3",
+      "S12.4",
+      "S12.5",
+      "S12.6",
+      "S12.7",
+      "S12.8",
+      "S12.9",
+      "S12.10"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S08",
+      "S14",
+      "S15",
+      "S19",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S11",
+      "S15",
+      "S18",
+      "S19",
+      "S25"
+     ],
+     "built": "built v0.2.1 (SPEC v0.6.1)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3",
+    "B5",
+    "B6",
+    "B11"
+   ],
+   "library_collections": [
+    "02"
+   ],
+   "library_ids": [
+    "L02-001",
+    "L02-002",
+    "L02-003",
+    "L02-006",
+    "L02-007",
+    "L02-010",
+    "L02-012",
+    "L02-013",
+    "L02-016",
+    "L02-017",
+    "L02-018",
+    "L02-019",
+    "L02-020",
+    "L02-021",
+    "L02-024",
+    "L02-028",
+    "L02-029",
+    "L02-030",
+    "L02-031",
+    "L02-032",
+    "L02-033",
+    "L02-034",
+    "L02-035",
+    "L02-037",
+    "L02-040",
+    "L02-042",
+    "L02-046",
+    "L02-047",
+    "L02-052",
+    "L02-053",
+    "L02-055",
+    "L02-056",
+    "L02-057",
+    "L02-058"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L02-002",
+    "L02-003",
+    "L02-013",
+    "L02-016",
+    "L02-017",
+    "L02-020",
+    "L02-021",
+    "L02-028",
+    "L02-042",
+    "L02-046",
+    "L02-047",
+    "L02-053",
+    "L02-056"
+   ],
+   "cited_not_held": 0,
+   "to_source": 16,
+   "open_gaps": [
+    "S12: built v0.1.1 (SPEC v0.4.3, rulings round 6 §124/§129/§130/§137f); guide, B5, friction, parked PASS; L02-052 drag peak FAIL (+68 %, awaiting digitisation); B3 NOT_RUN",
+    "17 calibration marks to fill (CAL_S12_F_seal, CAL_S12_S_T_rule, CAL_S12_T_steel_max, ...)",
+    "13 matched library entries not on disk"
+   ]
+  },
+  {
+   "id": "T18",
+   "topic": "CVT variator (belt, chain, toroidal, power split)",
+   "part": "VI",
+   "part_name": "Continuously variable transmissions",
+   "chapters": [
+    {
+     "chapter": 18,
+     "title": "The pushbelt and chain variator",
+     "file": "01_Book/RevB/chapters/ch18_the-pushbelt-and-chain-variator.tex",
+     "sections": [],
+     "part": "VI",
+     "state": "Drafted 2026-11-02 (Revision A Part IV chapters 11–14; writer agents, checked by lane B), 93 pp. Lane D's review is filed (00_Charter/reviews/2026-11-03_book-partVI.md, findings in BACKLOG 175); applying it is deferred to v1.1 with Parts VII–XI (RULINGS_2026-11-07_fable.md §219, DECISION_LOG 2026-11-07). Not done.",
+     "reviews": [
+      "2026-11-03_book-partVI.md"
+     ],
+     "review_state": "review deferred to v1.1 (first review filed 2026-11-03)",
+     "backlog69": "drafted 2026-11-02 by writer agents; the first lane D review is filed (reviews/2026-11-03_book-partVI.md, BACKLOG 150), its findings are BACKLOG 175 for lane B; the part review is deferred to v1.1 (RULINGS fable 219(b))"
+    },
+    {
+     "chapter": 19,
+     "title": "Controlling the variator",
+     "file": "01_Book/RevB/chapters/ch19_controlling-the-variator.tex",
+     "sections": [],
+     "part": "VI",
+     "state": "Drafted 2026-11-02 (Revision A Part IV chapters 11–14; writer agents, checked by lane B), 93 pp. Lane D's review is filed (00_Charter/reviews/2026-11-03_book-partVI.md, findings in BACKLOG 175); applying it is deferred to v1.1 with Parts VII–XI (RULINGS_2026-11-07_fable.md §219, DECISION_LOG 2026-11-07). Not done.",
+     "reviews": [
+      "2026-11-03_book-partVI.md"
+     ],
+     "review_state": "review deferred to v1.1 (first review filed 2026-11-03)",
+     "backlog69": "drafted 2026-11-02 by writer agents; the first lane D review is filed (reviews/2026-11-03_book-partVI.md, BACKLOG 150), its findings are BACKLOG 175 for lane B; the part review is deferred to v1.1 (RULINGS fable 219(b))"
+    },
+    {
+     "chapter": 20,
+     "title": "The traction drive and the toroidal variator",
+     "file": "01_Book/RevB/chapters/ch20_the-traction-drive-and-toroidal-variator.tex",
+     "sections": [],
+     "part": "VI",
+     "state": "Drafted 2026-11-02 (Revision A Part IV chapters 11–14; writer agents, checked by lane B), 93 pp. Lane D's review is filed (00_Charter/reviews/2026-11-03_book-partVI.md, findings in BACKLOG 175); applying it is deferred to v1.1 with Parts VII–XI (RULINGS_2026-11-07_fable.md §219, DECISION_LOG 2026-11-07). Not done.",
+     "reviews": [
+      "2026-11-03_book-partVI.md"
+     ],
+     "review_state": "review deferred to v1.1 (first review filed 2026-11-03)",
+     "backlog69": "drafted 2026-11-02 by writer agents; the first lane D review is filed (reviews/2026-11-03_book-partVI.md, BACKLOG 150), its findings are BACKLOG 175 for lane B; the part review is deferred to v1.1 (RULINGS fable 219(b))"
+    },
+    {
+     "chapter": 21,
+     "title": "The power-split eCVT",
+     "file": "01_Book/RevB/chapters/ch21_the-power-split-ecvt.tex",
+     "sections": [],
+     "part": "VI",
+     "state": "Drafted 2026-11-02 (Revision A Part IV chapters 11–14; writer agents, checked by lane B), 93 pp. Lane D's review is filed (00_Charter/reviews/2026-11-03_book-partVI.md, findings in BACKLOG 175); applying it is deferred to v1.1 with Parts VII–XI (RULINGS_2026-11-07_fable.md §219, DECISION_LOG 2026-11-07). Not done.",
+     "reviews": [
+      "2026-11-03_book-partVI.md"
+     ],
+     "review_state": "review deferred to v1.1 (first review filed 2026-11-03)",
+     "backlog69": "drafted 2026-11-02 by writer agents; the first lane D review is filed (reviews/2026-11-03_book-partVI.md, BACKLOG 150), its findings are BACKLOG 175 for lane B; the part review is deferred to v1.1 (RULINGS fable 219(b))"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S16",
+     "name": "CVT variator",
+     "version": "0.1.0",
+     "status": "built v0.1.0 (SPEC v0.2.2); B7 ch18 example 67.2 bar, coverage 6.92 vs 7.0, P811 centrifugal 6.3/1.7 bar, L03-011 f_1st and the Tanaka cavity PASS; kappa map, T_loss/efficiency map (BACKLOG 176(b), 191), ring S_min, Hertz a*, b* NOT_RUN",
+     "spec": "03_Sheets/S16_cvt-variator/SPEC.md",
+     "benchmarks": [
+      "B7"
+     ],
+     "calibrations": [
+      "CAL_S16_F_spring",
+      "CAL_S16_Fv_line",
+      "CAL_S16_K4",
+      "CAL_S16_S_clamp",
+      "CAL_S16_T_s_max",
+      "CAL_S16_alpha_abs",
+      "CAL_S16_applied_fraction",
+      "CAL_S16_belt_SN",
+      "CAL_S16_c_cf",
+      "CAL_S16_dr_dF",
+      "CAL_S16_eta_map",
+      "CAL_S16_k_ratio",
+      "CAL_S16_kappa_map",
+      "CAL_S16_mu_eff",
+      "CAL_S16_mu_max",
+      "CAL_S16_p_min",
+      "CAL_S16_p_range",
+      "CAL_S16_psi_min",
+      "CAL_S16_r_p,min",
+      "CAL_S16_ratio_ends",
+      "CAL_S16_ratio_points",
+      "CAL_S16_traction_peak"
+     ],
+     "equations": [
+      "S16.1",
+      "S16.1a",
+      "S16.1b",
+      "S16.2",
+      "S16.2a",
+      "S16.2b",
+      "S16.2c",
+      "S16.2d",
+      "S16.3",
+      "S16.3a",
+      "S16.4a",
+      "S16.4b",
+      "S16.4c",
+      "S16.4d",
+      "S16.5",
+      "S16.6",
+      "S16.9a",
+      "S16.9b",
+      "S16.9c",
+      "S16.9d",
+      "S16.9e",
+      "S16.9f"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S13",
+      "S15",
+      "S20"
+     ],
+     "outputs_to": [
+      "S07",
+      "S15",
+      "S18",
+      "S19",
+      "S21"
+     ],
+     "built": "built v0.1.2 (SPEC v0.2.5)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B7"
+   ],
+   "library_collections": [
+    "03"
+   ],
+   "library_ids": [
+    "L03-002",
+    "L03-003",
+    "L03-004",
+    "L03-005",
+    "L03-006",
+    "L03-007",
+    "L03-008",
+    "L03-009",
+    "L03-010",
+    "L03-011",
+    "L03-013",
+    "L03-015",
+    "L03-016",
+    "L03-017",
+    "L03-018",
+    "L03-019",
+    "L03-020",
+    "L03-022",
+    "L03-023",
+    "L03-025",
+    "L03-026",
+    "L03-027",
+    "L03-028",
+    "L03-029",
+    "L03-030",
+    "L03-034",
+    "L03-037",
+    "L03-038",
+    "L03-039",
+    "L03-040",
+    "L03-041",
+    "L03-042",
+    "L03-047",
+    "L03-048",
+    "L03-051",
+    "L03-053",
+    "L03-054",
+    "L03-059",
+    "L03-061",
+    "L03-062",
+    "L03-063",
+    "L03-064",
+    "L03-066",
+    "L03-067",
+    "L03-070",
+    "L03-075",
+    "L03-077",
+    "L03-079",
+    "L03-081",
+    "L03-082",
+    "L03-084",
+    "L03-085",
+    "L03-089",
+    "L03-090",
+    "L03-091",
+    "L03-093",
+    "L03-094",
+    "L03-095",
+    "L03-096",
+    "L03-097",
+    "L03-098",
+    "L03-103",
+    "L03-104",
+    "L03-107",
+    "L03-110",
+    "L03-111",
+    "L03-112",
+    "L03-113",
+    "L03-114",
+    "L03-115",
+    "L03-116",
+    "L03-118",
+    "L03-119"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L03-063",
+    "L03-084",
+    "L03-085",
+    "L03-093",
+    "L03-094",
+    "L03-095"
+   ],
+   "cited_not_held": 1,
+   "to_source": 7,
+   "open_gaps": [
+    "S16: built v0.1.0 (SPEC v0.2.2); B7 ch18 example 67.2 bar, coverage 6.92 vs 7.0, P811 centrifugal 6.3/1.7 bar, L03-011 f_1st and the Tanaka cavity PASS; kappa map, T_loss/efficiency map (BACKLOG 176(b), 191), ring S_min, Hertz a*, b* NOT_RUN",
+    "22 calibration marks to fill (CAL_S16_F_spring, CAL_S16_Fv_line, CAL_S16_K4, ...)",
+    "6 matched library entries not on disk",
+    "1 documents cited but not held in collections 03"
+   ]
+  },
+  {
+   "id": "T19",
+   "topic": "EV reducers, two-speeds, e-axles and hybrid transmissions",
+   "part": "VII",
+   "part_name": "Electrified drives",
+   "chapters": [
+    {
+     "chapter": 22,
+     "title": "The EV reducer and the e-axle",
+     "file": "01_Book/RevB/chapters/ch22_the-ev-reducer-and-e-axle.tex",
+     "sections": [],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    },
+    {
+     "chapter": 23,
+     "title": "Two-speed EV transmissions",
+     "file": "01_Book/RevB/chapters/ch23_two-speed-ev-transmissions.tex",
+     "sections": [],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    },
+    {
+     "chapter": 24,
+     "title": "Dedicated hybrid transmissions",
+     "file": "01_Book/RevB/chapters/ch24_dedicated-hybrid-transmissions.tex",
+     "sections": [],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    },
+    {
+     "chapter": 25,
+     "title": "High-speed bearings, lubrication and NVH of electric drives",
+     "file": "01_Book/RevB/chapters/ch25_high-speed-bearings-and-nvh.tex",
+     "sections": [
+      {
+       "no": "25.1",
+       "title": "Where the speed comes from"
+      }
+     ],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S17",
+     "name": "EV reducer and two-speed",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S17_ev-reducer-and-two-speed/SPEC.md",
+     "benchmarks": [
+      "B8",
+      "B9",
+      "B10"
+     ],
+     "calibrations": [
+      "CAL_S17_T_design_NVH",
+      "CAL_S17_motor_loss_map",
+      "CAL_S17_ndm_limit",
+      "CAL_S17_overload",
+      "CAL_S17_vt_limit"
+     ],
+     "equations": [
+      "S06.6",
+      "S17.1",
+      "S17.2"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S07",
+      "S14",
+      "S18",
+      "S20",
+      "S21"
+     ],
+     "outputs_to": [
+      "S01",
+      "S02",
+      "S03",
+      "S07",
+      "S18",
+      "S19",
+      "S21",
+      "S26"
+     ],
+     "built": "built v0.1.1 (SPEC v0.2.3)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B8",
+    "B9",
+    "B10"
+   ],
+   "library_collections": [
+    "10"
+   ],
+   "library_ids": [
+    "L10-001",
+    "L10-002",
+    "L10-003",
+    "L10-004",
+    "L10-005",
+    "L10-006",
+    "L10-007",
+    "L10-008",
+    "L10-009",
+    "L10-010",
+    "L10-011",
+    "L10-012",
+    "L10-013",
+    "L10-014",
+    "L10-015",
+    "L10-016",
+    "L10-017",
+    "L10-018",
+    "L10-019",
+    "L10-020",
+    "L10-021",
+    "L10-022",
+    "L10-023",
+    "L10-025",
+    "L10-026",
+    "L10-027",
+    "L10-028",
+    "L10-029",
+    "L10-030",
+    "L10-031",
+    "L10-032",
+    "L10-033",
+    "L10-034",
+    "L10-035",
+    "L10-036",
+    "L10-037",
+    "L10-038",
+    "L10-039",
+    "L10-040",
+    "L10-041",
+    "L10-042",
+    "L10-043",
+    "L10-044",
+    "L10-045",
+    "L10-046",
+    "L10-047",
+    "L10-049",
+    "L10-050",
+    "L10-052",
+    "L10-053",
+    "L10-054",
+    "L10-057",
+    "L10-058",
+    "L10-059",
+    "L10-060",
+    "L10-061",
+    "L10-062",
+    "L10-063",
+    "L10-064",
+    "L10-065",
+    "L10-066",
+    "L10-067",
+    "L10-068",
+    "L10-069",
+    "L10-070",
+    "L10-071",
+    "L10-072",
+    "L10-073",
+    "L10-074",
+    "L10-075",
+    "L10-076",
+    "L10-077",
+    "L10-078",
+    "L10-079",
+    "L10-081",
+    "L10-082",
+    "L10-083",
+    "L10-084",
+    "L10-085",
+    "L10-086",
+    "L10-087",
+    "L10-088",
+    "L10-089",
+    "L10-090",
+    "L10-091",
+    "L10-092",
+    "L10-093",
+    "L10-095",
+    "L10-098"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L10-007",
+    "L10-072"
+   ],
+   "cited_not_held": 24,
+   "to_source": 25,
+   "open_gaps": [
+    "S17: built v0.1.1 (SPEC v0.2.3); reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+    "5 calibration marks to fill (CAL_S17_T_design_NVH, CAL_S17_motor_loss_map, CAL_S17_ndm_limit, ...)",
+    "2 matched library entries not on disk",
+    "24 documents cited but not held in collections 10"
+   ]
+  },
+  {
+   "id": "T20",
+   "topic": "Final drives, differentials and limited-slip devices",
+   "part": "VIII",
+   "part_name": "Driveline",
+   "chapters": [
+    {
+     "chapter": 26,
+     "title": "Final drives",
+     "file": "01_Book/RevB/chapters/ch26_final-drives.tex",
+     "sections": [],
+     "part": "VIII",
+     "state": "Drafted 2026-11-07 (new; AWD guide merged in ch. 28), about 32 pp; review deferred to v1.1 (REVIEW_REQUEST_PartVIII.md). S08 numbers pending; BACKLOG 188(d) left open in ch. 27. Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-07 (BACKLOG 205 is the brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b)); S08 numbers in the book are spec-formula values until the S08 rebuild"
+    },
+    {
+     "chapter": 27,
+     "title": "Differentials and limited-slip devices",
+     "file": "01_Book/RevB/chapters/ch27_differentials-and-limited-slip-devices.tex",
+     "sections": [],
+     "part": "VIII",
+     "state": "Drafted 2026-11-07 (new; AWD guide merged in ch. 28), about 32 pp; review deferred to v1.1 (REVIEW_REQUEST_PartVIII.md). S08 numbers pending; BACKLOG 188(d) left open in ch. 27. Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-07 (BACKLOG 205 is the brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b)); S08 numbers in the book are spec-formula values until the S08 rebuild"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S08",
+     "name": "Final drive and differential",
+     "version": "0.1.3",
+     "status": "built v0.1.3 (SPEC v0.1.3, Fable 188(d), round 9 §196/§198); G31.75 hypoid geometry, L09-034 bias and L07-097 backlash PASS; B1/B6, LSD pack and published stress example NOT_RUN; spectrum path not wired (BACKLOG 226)",
+     "spec": "03_Sheets/S08_final-drive-and-differential/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B6"
+     ],
+     "calibrations": [
+      "CAL_S08_J_fit",
+      "CAL_S08_KHbe",
+      "CAL_S08_K_presize",
+      "CAL_S08_SF_static",
+      "CAL_S08_YNT_static",
+      "CAL_S08_ZI_fit",
+      "CAL_S08_backlash",
+      "CAL_S08_beta_v",
+      "CAL_S08_coast_frac",
+      "CAL_S08_corner_frac",
+      "CAL_S08_diff_spectrum",
+      "CAL_S08_hypoid_derate",
+      "CAL_S08_life_h",
+      "CAL_S08_mu_LSD",
+      "CAL_S08_presize_factors",
+      "CAL_S08_rate_frac"
+     ],
+     "equations": [
+      "S08.1",
+      "S08.1a",
+      "S08.1b",
+      "S08.2",
+      "S08.3",
+      "S08.4"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S04",
+      "S07",
+      "S21",
+      "S22",
+      "S23",
+      "S26"
+     ],
+     "built": "built v0.1.3",
+     "review": "reviewed: batch 8a built, one fix (BACKLOG 206, applied in v0.1.3) (2026-11-07_batch8a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B6"
+   ],
+   "library_collections": [
+    "09"
+   ],
+   "library_ids": [
+    "L09-001",
+    "L09-002",
+    "L09-003",
+    "L09-004",
+    "L09-005",
+    "L09-006",
+    "L09-007",
+    "L09-008",
+    "L09-009",
+    "L09-010",
+    "L09-011",
+    "L09-012",
+    "L09-013",
+    "L09-014",
+    "L09-015",
+    "L09-016",
+    "L09-017",
+    "L09-018",
+    "L09-019",
+    "L09-020",
+    "L09-021",
+    "L09-022",
+    "L09-023",
+    "L09-024",
+    "L09-025",
+    "L09-027",
+    "L09-028",
+    "L09-029",
+    "L09-030",
+    "L09-031",
+    "L09-032",
+    "L09-033",
+    "L09-034",
+    "L09-035",
+    "L09-036",
+    "L09-037",
+    "L09-038",
+    "L09-044",
+    "L09-045",
+    "L09-046",
+    "L09-047",
+    "L09-048",
+    "L09-049",
+    "L09-051",
+    "L09-053",
+    "L09-054",
+    "L09-056",
+    "L09-064",
+    "L09-065",
+    "L09-068",
+    "L09-069",
+    "L09-071",
+    "L09-089",
+    "L09-095",
+    "L09-096",
+    "L09-098",
+    "L09-100",
+    "L09-102",
+    "L09-103",
+    "L09-104",
+    "L09-105",
+    "L09-106"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 37,
+   "to_source": 37,
+   "open_gaps": [
+    "S08: built v0.1.3 (SPEC v0.1.3, Fable 188(d), round 9 §196/§198); G31.75 hypoid geometry, L09-034 bias and L07-097 backlash PASS; B1/B6, LSD pack and published stress example NOT_RUN; spectrum path not wired (BACKLOG 226)",
+    "16 calibration marks to fill (CAL_S08_J_fit, CAL_S08_KHbe, CAL_S08_K_presize, ...)",
+    "37 documents cited but not held in collections 09"
+   ]
+  },
+  {
+   "id": "T21",
+   "topic": "Transfer cases, AWD couplings and portal axles",
+   "part": "VIII",
+   "part_name": "Driveline",
+   "chapters": [
+    {
+     "chapter": 28,
+     "title": "AWD couplings",
+     "file": "01_Book/RevB/chapters/ch28_awd-couplings.tex",
+     "sections": [],
+     "part": "VIII",
+     "state": "Drafted 2026-11-07 (new; AWD guide merged in ch. 28), about 32 pp; review deferred to v1.1 (REVIEW_REQUEST_PartVIII.md). S08 numbers pending; BACKLOG 188(d) left open in ch. 27. Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-07 (BACKLOG 205 is the brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b)); S08 numbers in the book are spec-formula values until the S08 rebuild"
+    },
+    {
+     "chapter": 29,
+     "title": "Transfer cases and portal axles",
+     "file": "01_Book/RevB/chapters/ch29_transfer-cases-and-portal-axles.tex",
+     "sections": [],
+     "part": "VIII",
+     "state": "Drafted 2026-11-07 (new; AWD guide merged in ch. 28), about 32 pp; review deferred to v1.1 (REVIEW_REQUEST_PartVIII.md). S08 numbers pending; BACKLOG 188(d) left open in ch. 27. Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-07 (BACKLOG 205 is the brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b)); S08 numbers in the book are spec-formula values until the S08 rebuild"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S08",
+     "name": "Final drive and differential",
+     "version": "0.1.3",
+     "status": "built v0.1.3 (SPEC v0.1.3, Fable 188(d), round 9 §196/§198); G31.75 hypoid geometry, L09-034 bias and L07-097 backlash PASS; B1/B6, LSD pack and published stress example NOT_RUN; spectrum path not wired (BACKLOG 226)",
+     "spec": "03_Sheets/S08_final-drive-and-differential/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B6"
+     ],
+     "calibrations": [
+      "CAL_S08_J_fit",
+      "CAL_S08_KHbe",
+      "CAL_S08_K_presize",
+      "CAL_S08_SF_static",
+      "CAL_S08_YNT_static",
+      "CAL_S08_ZI_fit",
+      "CAL_S08_backlash",
+      "CAL_S08_beta_v",
+      "CAL_S08_coast_frac",
+      "CAL_S08_corner_frac",
+      "CAL_S08_diff_spectrum",
+      "CAL_S08_hypoid_derate",
+      "CAL_S08_life_h",
+      "CAL_S08_mu_LSD",
+      "CAL_S08_presize_factors",
+      "CAL_S08_rate_frac"
+     ],
+     "equations": [
+      "S08.1",
+      "S08.1a",
+      "S08.1b",
+      "S08.2",
+      "S08.3",
+      "S08.4"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S04",
+      "S07",
+      "S21",
+      "S22",
+      "S23",
+      "S26"
+     ],
+     "built": "built v0.1.3",
+     "review": "reviewed: batch 8a built, one fix (BACKLOG 206, applied in v0.1.3) (2026-11-07_batch8a.md)"
+    },
+    {
+     "id": "S12",
+     "name": "Wet clutches and brakes",
+     "version": "0.1.1",
+     "status": "built v0.1.1 (SPEC v0.4.3, rulings round 6 §124/§129/§130/§137f); guide, B5, friction, parked PASS; L02-052 drag peak FAIL (+68 %, awaiting digitisation); B3 NOT_RUN",
+     "spec": "03_Sheets/S12_wet-clutches-and-brakes/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B5",
+      "B6",
+      "B11"
+     ],
+     "calibrations": [
+      "CAL_S12_F_seal",
+      "CAL_S12_S_T_rule",
+      "CAL_S12_T_steel_max",
+      "CAL_S12_buckling",
+      "CAL_S12_dmu_dv_min",
+      "CAL_S12_drag_coeffs",
+      "CAL_S12_e_q_limits",
+      "CAL_S12_eta_steel",
+      "CAL_S12_h_oil",
+      "CAL_S12_jerk_max",
+      "CAL_S12_launches_life",
+      "CAL_S12_mu_d",
+      "CAL_S12_mu_v_table",
+      "CAL_S12_pf_max",
+      "CAL_S12_rho_oil",
+      "CAL_S12_steel_props",
+      "CAL_S12_t_shift"
+     ],
+     "equations": [
+      "S12.1",
+      "S12.2",
+      "S12.3",
+      "S12.4",
+      "S12.5",
+      "S12.6",
+      "S12.7",
+      "S12.8",
+      "S12.9",
+      "S12.10"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S08",
+      "S14",
+      "S15",
+      "S19",
+      "S20",
+      "S24"
+     ],
+     "outputs_to": [
+      "S11",
+      "S15",
+      "S18",
+      "S19",
+      "S25"
+     ],
+     "built": "built v0.2.1 (SPEC v0.6.1)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    },
+    {
+     "id": "S14",
+     "name": "Planetary synthesis",
+     "version": "0.3.1",
+     "status": "built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN",
+     "spec": "03_Sheets/S14_planetary-synthesis/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B4",
+      "B8",
+      "B12"
+     ],
+     "calibrations": [
+      "CAL_S14_Kgamma",
+      "CAL_S14_eta_mesh",
+      "CAL_S14_ratio_tol"
+     ],
+     "equations": [
+      "S14.1",
+      "S14.2",
+      "S14.3",
+      "S14.4",
+      "S14.5"
+     ],
+     "inputs_from": [
+      "S01",
+      "S13"
+     ],
+     "outputs_to": [
+      "S03",
+      "S04",
+      "S06",
+      "S07",
+      "S12",
+      "S15",
+      "S18",
+      "S21",
+      "S26"
+     ],
+     "built": "built v0.5.2 (SPEC v0.5.2)",
+     "review": "reviewed: batch 12a PASS, record lag fixed by BACKLOG 305 (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B8",
+    "B11",
+    "B12"
+   ],
+   "library_collections": [
+    "09"
+   ],
+   "library_ids": [
+    "L09-028",
+    "L09-037",
+    "L09-039",
+    "L09-040",
+    "L09-050",
+    "L09-055",
+    "L09-056",
+    "L09-057",
+    "L09-058",
+    "L09-059",
+    "L09-060",
+    "L09-061",
+    "L09-062",
+    "L09-064",
+    "L09-065",
+    "L09-066",
+    "L09-067",
+    "L09-070",
+    "L09-071",
+    "L09-072",
+    "L09-073",
+    "L09-074",
+    "L09-076",
+    "L09-077",
+    "L09-078",
+    "L09-079",
+    "L09-080",
+    "L09-081",
+    "L09-082",
+    "L09-083",
+    "L09-084",
+    "L09-085",
+    "L09-086",
+    "L09-087",
+    "L09-088",
+    "L09-089",
+    "L09-090",
+    "L09-091",
+    "L09-092",
+    "L09-094",
+    "L09-099",
+    "L09-100",
+    "L09-107"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 37,
+   "to_source": 37,
+   "open_gaps": [
+    "S08: built v0.1.3 (SPEC v0.1.3, Fable 188(d), round 9 §196/§198); G31.75 hypoid geometry, L09-034 bias and L07-097 backlash PASS; B1/B6, LSD pack and published stress example NOT_RUN; spectrum path not wired (BACKLOG 226)",
+    "S12: built v0.1.1 (SPEC v0.4.3, rulings round 6 §124/§129/§130/§137f); guide, B5, friction, parked PASS; L02-052 drag peak FAIL (+68 %, awaiting digitisation); B3 NOT_RUN",
+    "S14: built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN",
+    "36 calibration marks to fill (CAL_S08_J_fit, CAL_S08_KHbe, CAL_S08_K_presize, ...)",
+    "37 documents cited but not held in collections 09",
+    "method: no sheet for a transfer case or portal hub: v1.0 method is assembly by parts (S14 range set as a simple planetary with its own case; hub pair as an S03/S04 pair; S08 for the clutch; RULINGS fable 204); a dedicated range-set/hub-pair step is a v1.1 candidate"
+   ]
+  },
+  {
+   "id": "T22",
+   "topic": "Dog clutches, sequentials and seamless shift",
+   "part": "IX",
+   "part_name": "Racing and drag transmissions",
+   "chapters": [
+    {
+     "chapter": 30,
+     "title": "Dog clutches and sequential gearboxes",
+     "file": "01_Book/RevB/chapters/ch30_dog-clutches-and-sequentials.tex",
+     "sections": [],
+     "part": "IX",
+     "state": "Drafted 2026-11-07 round 9 (new; four chapters for the charter's five topics, map in CHANGES_PartIX.md), 26 pp in the whole book; S10/S14 numbers from the SPEC forms, pending; review deferred to v1.1 (REVIEW_REQUEST_PartIX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": null
+    },
+    {
+     "chapter": 31,
+     "title": "Seamless shift",
+     "file": "01_Book/RevB/chapters/ch31_seamless-shift.tex",
+     "sections": [],
+     "part": "IX",
+     "state": "Drafted 2026-11-07 round 9 (new; four chapters for the charter's five topics, map in CHANGES_PartIX.md), 26 pp in the whole book; S10/S14 numbers from the SPEC forms, pending; review deferred to v1.1 (REVIEW_REQUEST_PartIX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": null
+    },
+    {
+     "chapter": 32,
+     "title": "Racing clutches",
+     "file": "01_Book/RevB/chapters/ch32_racing-clutches.tex",
+     "sections": [],
+     "part": "IX",
+     "state": "Drafted 2026-11-07 round 9 (new; four chapters for the charter's five topics, map in CHANGES_PartIX.md), 26 pp in the whole book; S10/S14 numbers from the SPEC forms, pending; review deferred to v1.1 (REVIEW_REQUEST_PartIX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S10",
+     "name": "Dog clutches and sequential shift",
+     "version": "0.1.1",
+     "status": "built (SPEC v0.1, read with BACKLOG 164/165); B13 LLS-200 plausibility PASS on stand-ins; measured-impact paper and B12 NOT_RUN",
+     "spec": "03_Sheets/S10_dog-clutches-and-sequential-shift/SPEC.md",
+     "benchmarks": [
+      "B12",
+      "B13"
+     ],
+     "calibrations": [
+      "CAL_S10_cut_profile",
+      "CAL_S10_eta_cam",
+      "CAL_S10_kt_driveline",
+      "CAL_S10_mu_dog",
+      "CAL_S10_sigma_impact",
+      "CAL_S10_t_apply",
+      "CAL_S10_t_p_rise",
+      "CAL_S10_wear_law",
+      "CAL_S10_zd_eff"
+     ],
+     "equations": [
+      "S10.1",
+      "S10.2",
+      "S10.3",
+      "S10.4"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S09",
+      "S11",
+      "S24"
+     ],
+     "outputs_to": [
+      "S14",
+      "S21",
+      "S25"
+     ],
+     "built": "built (SPEC v0.3.0)",
+     "review": "reviewed: batch 10a PASS (2026-11-07_batch10a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B12",
+    "B13"
+   ],
+   "library_collections": [
+    "08"
+   ],
+   "library_ids": [
+    "L08-001",
+    "L08-002",
+    "L08-003",
+    "L08-004",
+    "L08-005",
+    "L08-006",
+    "L08-007",
+    "L08-008",
+    "L08-009",
+    "L08-010",
+    "L08-011",
+    "L08-012",
+    "L08-013",
+    "L08-014",
+    "L08-015",
+    "L08-017",
+    "L08-019",
+    "L08-020",
+    "L08-021",
+    "L08-022",
+    "L08-023",
+    "L08-025",
+    "L08-026",
+    "L08-027",
+    "L08-028",
+    "L08-033",
+    "L08-034",
+    "L08-035",
+    "L08-044",
+    "L08-047",
+    "L08-048",
+    "L08-049",
+    "L08-050",
+    "L08-051",
+    "L08-052",
+    "L08-053",
+    "L08-054",
+    "L08-055",
+    "L08-056",
+    "L08-057",
+    "L08-058",
+    "L08-059",
+    "L08-061",
+    "L08-062",
+    "L08-063",
+    "L08-064",
+    "L08-065",
+    "L08-066",
+    "L08-067",
+    "L08-068",
+    "L08-069",
+    "L08-070",
+    "L08-071",
+    "L08-072",
+    "L08-073",
+    "L08-074",
+    "L08-075",
+    "L08-076",
+    "L08-077",
+    "L08-078",
+    "L08-079"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 22,
+   "to_source": 19,
+   "open_gaps": [
+    "S10: built (SPEC v0.1, read with BACKLOG 164/165); B13 LLS-200 plausibility PASS on stand-ins; measured-impact paper and B12 NOT_RUN",
+    "9 calibration marks to fill (CAL_S10_cut_profile, CAL_S10_eta_cam, CAL_S10_kt_driveline, ...)",
+    "22 documents cited but not held in collections 08"
+   ]
+  },
+  {
+   "id": "T23",
+   "topic": "Drag and racing automatics, stackable planetaries",
+   "part": "IX",
+   "part_name": "Racing and drag transmissions",
+   "chapters": [
+    {
+     "chapter": 33,
+     "title": "Drag automatics and stackable planetaries",
+     "file": "01_Book/RevB/chapters/ch33_drag-automatics-and-stackable-planetaries.tex",
+     "sections": [],
+     "part": "IX",
+     "state": "Drafted 2026-11-07 round 9 (new; four chapters for the charter's five topics, map in CHANGES_PartIX.md), 26 pp in the whole book; S10/S14 numbers from the SPEC forms, pending; review deferred to v1.1 (REVIEW_REQUEST_PartIX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S14",
+     "name": "Planetary synthesis",
+     "version": "0.3.1",
+     "status": "built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN",
+     "spec": "03_Sheets/S14_planetary-synthesis/SPEC.md",
+     "benchmarks": [
+      "B3",
+      "B4",
+      "B8",
+      "B12"
+     ],
+     "calibrations": [
+      "CAL_S14_Kgamma",
+      "CAL_S14_eta_mesh",
+      "CAL_S14_ratio_tol"
+     ],
+     "equations": [
+      "S14.1",
+      "S14.2",
+      "S14.3",
+      "S14.4",
+      "S14.5"
+     ],
+     "inputs_from": [
+      "S01",
+      "S13"
+     ],
+     "outputs_to": [
+      "S03",
+      "S04",
+      "S06",
+      "S07",
+      "S12",
+      "S15",
+      "S18",
+      "S21",
+      "S26"
+     ],
+     "built": "built v0.5.2 (SPEC v0.5.2)",
+     "review": "reviewed: batch 12a PASS, record lag fixed by BACKLOG 305 (2026-11-08_batch12a.md)"
+    },
+    {
+     "id": "S10",
+     "name": "Dog clutches and sequential shift",
+     "version": "0.1.1",
+     "status": "built (SPEC v0.1, read with BACKLOG 164/165); B13 LLS-200 plausibility PASS on stand-ins; measured-impact paper and B12 NOT_RUN",
+     "spec": "03_Sheets/S10_dog-clutches-and-sequential-shift/SPEC.md",
+     "benchmarks": [
+      "B12",
+      "B13"
+     ],
+     "calibrations": [
+      "CAL_S10_cut_profile",
+      "CAL_S10_eta_cam",
+      "CAL_S10_kt_driveline",
+      "CAL_S10_mu_dog",
+      "CAL_S10_sigma_impact",
+      "CAL_S10_t_apply",
+      "CAL_S10_t_p_rise",
+      "CAL_S10_wear_law",
+      "CAL_S10_zd_eff"
+     ],
+     "equations": [
+      "S10.1",
+      "S10.2",
+      "S10.3",
+      "S10.4"
+     ],
+     "inputs_from": [
+      "S01",
+      "S02",
+      "S03",
+      "S09",
+      "S11",
+      "S24"
+     ],
+     "outputs_to": [
+      "S14",
+      "S21",
+      "S25"
+     ],
+     "built": "built (SPEC v0.3.0)",
+     "review": "reviewed: batch 10a PASS (2026-11-07_batch10a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3",
+    "B4",
+    "B8",
+    "B12",
+    "B13"
+   ],
+   "library_collections": [
+    "08"
+   ],
+   "library_ids": [
+    "L08-020",
+    "L08-033",
+    "L08-034",
+    "L08-035",
+    "L08-041",
+    "L08-048",
+    "L08-062",
+    "L08-063",
+    "L08-064",
+    "L08-065",
+    "L08-066",
+    "L08-067",
+    "L08-068",
+    "L08-069",
+    "L08-070",
+    "L08-071",
+    "L08-072"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 22,
+   "to_source": 19,
+   "open_gaps": [
+    "S14: built v0.3.1 (SPEC v0.3.3, rulings round 6); 6HP26 42/42, Lepelletier 7/10, 8HP 13/13 incl. synthesis 0.135 %, Lenco 23/23, THS 4/4 + Camry INFO (profile-shift closure, P_el recirculation flag), 10R80 NOT_RUN",
+    "S10: built (SPEC v0.1, read with BACKLOG 164/165); B13 LLS-200 plausibility PASS on stand-ins; measured-impact paper and B12 NOT_RUN",
+    "12 calibration marks to fill (CAL_S10_cut_profile, CAL_S10_eta_cam, CAL_S10_kt_driveline, ...)",
+    "22 documents cited but not held in collections 08"
+   ]
+  },
+  {
+   "id": "T24",
+   "topic": "Losses and efficiency map",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [],
+   "sheets": [
+    {
+     "id": "S18",
+     "name": "Losses and efficiency map",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S18_losses-and-efficiency-map/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2",
+      "B7",
+      "B8",
+      "B9"
+     ],
+     "calibrations": [
+      "CAL_S18_XL",
+      "CAL_S18_churn_geometry",
+      "CAL_S18_fuel_sens",
+      "CAL_S18_seal",
+      "CAL_S18_windage"
+     ],
+     "equations": [
+      "S18.1",
+      "S18.2",
+      "S18.3",
+      "S18.4",
+      "S18.5"
+     ],
+     "inputs_from": [
+      "S02",
+      "S03",
+      "S07",
+      "S12",
+      "S13",
+      "S15",
+      "S16",
+      "S17",
+      "S19",
+      "S20"
+     ],
+     "outputs_to": [
+      "S01",
+      "S17",
+      "S19",
+      "S26"
+     ],
+     "built": "built v0.1.1 (SPEC v0.3.4)",
+     "review": "reviewed: batch 12a PASS (2026-11-08_batch12a.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "library_collections": [
+    "05",
+    "10",
+    "04"
+   ],
+   "library_ids": [
+    "L04-008",
+    "L04-012",
+    "L04-013",
+    "L04-017",
+    "L04-036",
+    "L04-041",
+    "L04-054",
+    "L05-032",
+    "L05-066",
+    "L05-087",
+    "L05-088",
+    "L05-089",
+    "L10-001",
+    "L10-008",
+    "L10-012",
+    "L10-013",
+    "L10-015",
+    "L10-026",
+    "L10-038",
+    "L10-040",
+    "L10-049",
+    "L10-054",
+    "L10-055",
+    "L10-062",
+    "L10-066",
+    "L10-071",
+    "L10-072",
+    "L10-077",
+    "L10-097"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L10-072"
+   ],
+   "cited_not_held": 24,
+   "to_source": 25,
+   "open_gaps": [
+    "S18: built v0.1.1 (SPEC v0.3.4); reviewed: batch 12a PASS (2026-11-08_batch12a.md)",
+    "5 calibration marks to fill (CAL_S18_XL, CAL_S18_churn_geometry, CAL_S18_fuel_sens, ...)",
+    "1 matched library entries not on disk",
+    "24 documents cited but not held in collections 05, 10, 04"
+   ]
+  },
+  {
+   "id": "T25",
+   "topic": "Thermal balance and cooling",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [],
+   "sheets": [
+    {
+     "id": "S19",
+     "name": "Thermal balance",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S19_thermal-balance/SPEC.md",
+     "benchmarks": [
+      "B7",
+      "B8",
+      "B9"
+     ],
+     "calibrations": [
+      "CAL_S19_G_cond",
+      "CAL_S19_G_int",
+      "CAL_S19_T_bay",
+      "CAL_S19_T_oil_max",
+      "CAL_S19_ageing",
+      "CAL_S19_h_ext"
+     ],
+     "equations": [
+      "S19.1",
+      "S19.2",
+      "S19.3"
+     ],
+     "inputs_from": [
+      "S02",
+      "S12",
+      "S13",
+      "S15",
+      "S18",
+      "S20",
+      "S22"
+     ],
+     "outputs_to": [
+      "S07",
+      "S12",
+      "S18",
+      "S20",
+      "S23",
+      "S25"
+     ],
+     "built": "built v0.1.1",
+     "review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "library_collections": [
+    "02",
+    "05",
+    "10"
+   ],
+   "library_ids": [
+    "L02-044",
+    "L02-045",
+    "L02-056",
+    "L05-021",
+    "L05-029",
+    "L05-061",
+    "L05-095",
+    "L10-013",
+    "L10-031",
+    "L10-041",
+    "L10-043",
+    "L10-056",
+    "L10-071",
+    "L10-072",
+    "L10-081"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L02-056",
+    "L10-072"
+   ],
+   "cited_not_held": 24,
+   "to_source": 41,
+   "open_gaps": [
+    "S19: built v0.1.1; reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+    "6 calibration marks to fill (CAL_S19_G_cond, CAL_S19_G_int, CAL_S19_T_bay, ...)",
+    "2 matched library entries not on disk",
+    "24 documents cited but not held in collections 02, 05, 10"
+   ]
+  },
+  {
+   "id": "T26",
+   "topic": "Lubrication system and oil",
+   "part": "II",
+   "part_name": "Component design for life",
+   "chapters": [
+    {
+     "chapter": 25,
+     "title": "High-speed bearings, lubrication and NVH of electric drives",
+     "file": "01_Book/RevB/chapters/ch25_high-speed-bearings-and-nvh.tex",
+     "sections": [
+      {
+       "no": "25.4",
+       "title": "The fluid of an electric drive"
+      },
+      {
+       "no": "25.5",
+       "title": "Oil supply, churning and windage"
+      }
+     ],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S20",
+     "name": "Lubrication",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S20_lubrication/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B2",
+      "B6"
+     ],
+     "calibrations": [
+      "CAL_S20_FZG_stage",
+      "CAL_S20_GFT",
+      "CAL_S20_Lambda_target",
+      "CAL_S20_XL",
+      "CAL_S20_alpha_p",
+      "CAL_S20_immersion",
+      "CAL_S20_thermal_corr"
+     ],
+     "equations": [
+      "S19.7",
+      "S20.1",
+      "S20.2"
+     ],
+     "inputs_from": [
+      "S03",
+      "S07",
+      "S09",
+      "S12",
+      "S16",
+      "S18",
+      "S19"
+     ],
+     "outputs_to": [
+      "S04",
+      "S07",
+      "S09",
+      "S12",
+      "S15",
+      "S16",
+      "S18",
+      "S19",
+      "S23",
+      "S25"
+     ],
+     "built": "built v0.1.1 (SPEC v0.4.6)",
+     "review": "reviewed: batch 12b PASS, tab test not anchored to the section 10 line (BACKLOG 312) (2026-11-08_batch12b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B2",
+    "B6"
+   ],
+   "library_collections": [
+    "05"
+   ],
+   "library_ids": [
+    "L05-011",
+    "L05-012",
+    "L05-015",
+    "L05-020",
+    "L05-035",
+    "L05-036",
+    "L05-038",
+    "L05-040",
+    "L05-043",
+    "L05-045",
+    "L05-070",
+    "L05-080",
+    "L05-099"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 0,
+   "to_source": 0,
+   "open_gaps": [
+    "S20: built v0.1.1 (SPEC v0.4.6); reviewed: batch 12b PASS, tab test not anchored to the section 10 line (BACKLOG 312) (2026-11-08_batch12b.md)",
+    "7 calibration marks to fill (CAL_S20_FZG_stage, CAL_S20_GFT, CAL_S20_Lambda_target, ...)"
+   ]
+  },
+  {
+   "id": "T27",
+   "topic": "NVH screening",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [
+    {
+     "chapter": 25,
+     "title": "High-speed bearings, lubrication and NVH of electric drives",
+     "file": "01_Book/RevB/chapters/ch25_high-speed-bearings-and-nvh.tex",
+     "sections": [
+      {
+       "no": "25.6",
+       "title": "Gear whine without an engine"
+      },
+      {
+       "no": "25.7",
+       "title": "Order maps: gear orders against motor orders"
+      },
+      {
+       "no": "25.8",
+       "title": "Bearings as noise sources"
+      }
+     ],
+     "part": "VII",
+     "state": "Drafted 2026-11-02 (new; writer agents, checked by lane B), 83 pp; review deferred to v1.1 (RULINGS_2026-11-07_fable.md §219; REVIEW_REQUEST_PartVII.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed)",
+     "backlog69": "drafted 2026-11-02 by writer agents (BACKLOG 181 is the Part VII brief for lane D); no review filed, deferred to v1.1 (RULINGS fable 219(b))"
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S21",
+     "name": "NVH screening",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S21_nvh-screening/SPEC.md",
+     "benchmarks": [
+      "B3"
+     ],
+     "calibrations": [
+      "CAL_S21_TE_target",
+      "CAL_S21_coinc_band",
+      "CAL_S21_engine_irreg",
+      "CAL_S21_housing_modes",
+      "CAL_S21_rattle_margin"
+     ],
+     "equations": [
+      "S17.4",
+      "S21.1",
+      "S21.2",
+      "S21.3"
+     ],
+     "inputs_from": [
+      "S01",
+      "S03",
+      "S05",
+      "S06",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S17",
+      "S22"
+     ],
+     "outputs_to": [
+      "S03",
+      "S05",
+      "S22",
+      "S25"
+     ],
+     "built": "built v0.2.0 (SPEC v0.5.0)",
+     "review": "reviewed: batch 12b PASS (2026-11-08_batch12b.md)"
+    }
+   ],
+   "benchmarks": [
+    "B3"
+   ],
+   "library_collections": [
+    "11",
+    "10"
+   ],
+   "library_ids": [
+    "L10-014",
+    "L10-015",
+    "L10-016",
+    "L10-019",
+    "L10-020",
+    "L10-021",
+    "L10-024",
+    "L10-025",
+    "L10-032",
+    "L10-033",
+    "L10-048",
+    "L10-065",
+    "L10-068",
+    "L10-069",
+    "L10-079",
+    "L10-093",
+    "L11-037",
+    "L11-042",
+    "L11-043",
+    "L11-044",
+    "L11-045",
+    "L11-046",
+    "L11-047",
+    "L11-048",
+    "L11-049",
+    "L11-050",
+    "L11-051",
+    "L11-052",
+    "L11-053",
+    "L11-054",
+    "L11-055",
+    "L11-056",
+    "L11-057",
+    "L11-058",
+    "L11-059",
+    "L11-071",
+    "L11-072",
+    "L11-075",
+    "L11-076",
+    "L11-082",
+    "L11-083",
+    "L11-085",
+    "L11-086",
+    "L11-087",
+    "L11-088",
+    "L11-089",
+    "L11-092",
+    "L11-095",
+    "L11-099",
+    "L11-100",
+    "L11-102",
+    "L11-104",
+    "L11-105",
+    "L11-106",
+    "L11-110",
+    "L11-112",
+    "L11-114"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 74,
+   "to_source": 72,
+   "open_gaps": [
+    "S21: built v0.2.0 (SPEC v0.5.0); reviewed: batch 12b PASS (2026-11-08_batch12b.md)",
+    "5 calibration marks to fill (CAL_S21_TE_target, CAL_S21_coinc_band, CAL_S21_engine_irreg, ...)",
+    "74 documents cited but not held in collections 11, 10"
+   ]
+  },
+  {
+   "id": "T28",
+   "topic": "Reliability, testing and the DVP",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [
+    {
+     "chapter": 34,
+     "title": "From duty cycle to validation plan",
+     "file": "01_Book/RevB/chapters/ch34_duty-cycle-to-validation-plan.tex",
+     "sections": [],
+     "part": "X",
+     "state": "Drafted 2026-11-07 round 10 (new; three chapters for the charter's topics, map in CHANGES_PartX.md), 14 pp (pp. 413–426 of 453); S25/S26 numbers from the SPEC forms, pending; S02 from its module v0.3.0. Review deferred to v1.1 (REVIEW_REQUEST_PartX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed; a round 12 synthesis pass on ch35 and ch36 only, 2026-11-08_synthesis.md (12 pass, 5 fail; BACKLOG 318, 319))",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S25",
+     "name": "Reliability and DVP",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S25_reliability-and-dvp/SPEC.md",
+     "benchmarks": [],
+     "calibrations": [
+      "CAL_S25_AF_limits",
+      "CAL_S25_R_C",
+      "CAL_S25_beta",
+      "CAL_S25_omission",
+      "CAL_S25_t0"
+     ],
+     "equations": [
+      "S09.8",
+      "S25.1",
+      "S25.2",
+      "S25.3"
+     ],
+     "inputs_from": [
+      "S02",
+      "S04",
+      "S06",
+      "S07",
+      "S09",
+      "S11",
+      "S12",
+      "S19",
+      "S21",
+      "S22",
+      "S23",
+      "S24"
+     ],
+     "outputs_to": [
+      "S27"
+     ],
+     "built": "built v0.1.0 (SPEC v0.1)",
+     "review": "reviewed: batch 12c PASS (2026-11-08_batch12c.md)"
+    }
+   ],
+   "benchmarks": [],
+   "library_collections": [
+    "11"
+   ],
+   "library_ids": [
+    "L11-001",
+    "L11-002",
+    "L11-003",
+    "L11-004",
+    "L11-005",
+    "L11-006",
+    "L11-007",
+    "L11-008",
+    "L11-009",
+    "L11-010",
+    "L11-011",
+    "L11-012",
+    "L11-013",
+    "L11-014",
+    "L11-015",
+    "L11-021",
+    "L11-064",
+    "L11-065",
+    "L11-066",
+    "L11-067",
+    "L11-068",
+    "L11-069",
+    "L11-070",
+    "L11-073",
+    "L11-074",
+    "L11-078",
+    "L11-079",
+    "L11-080",
+    "L11-089",
+    "L11-093",
+    "L11-096",
+    "L11-097",
+    "L11-100",
+    "L11-111",
+    "L11-113"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [
+    "L11-097"
+   ],
+   "cited_not_held": 50,
+   "to_source": 47,
+   "open_gaps": [
+    "S25: built v0.1.0 (SPEC v0.1); reviewed: batch 12c PASS (2026-11-08_batch12c.md)",
+    "5 calibration marks to fill (CAL_S25_AF_limits, CAL_S25_R_C, CAL_S25_beta, ...)",
+    "1 matched library entries not on disk",
+    "50 documents cited but not held in collections 11"
+   ]
+  },
+  {
+   "id": "T29",
+   "topic": "Weight, cost, manufacturing and benchmarking",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [
+    {
+     "chapter": 35,
+     "title": "Weight, cost and the benchmark band",
+     "file": "01_Book/RevB/chapters/ch35_weight-cost-and-the-benchmark-band.tex",
+     "sections": [],
+     "part": "X",
+     "state": "Drafted 2026-11-07 round 10 (new; three chapters for the charter's topics, map in CHANGES_PartX.md), 14 pp (pp. 413–426 of 453); S25/S26 numbers from the SPEC forms, pending; S02 from its module v0.3.0. Review deferred to v1.1 (REVIEW_REQUEST_PartX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed; a round 12 synthesis pass on ch35 and ch36 only, 2026-11-08_synthesis.md (12 pass, 5 fail; BACKLOG 318, 319))",
+     "backlog69": null
+    },
+    {
+     "chapter": 36,
+     "title": "The architectures compared, and what electrification does to each",
+     "file": "01_Book/RevB/chapters/ch36_the-architectures-compared.tex",
+     "sections": [],
+     "part": "X",
+     "state": "Drafted 2026-11-07 round 10 (new; three chapters for the charter's topics, map in CHANGES_PartX.md), 14 pp (pp. 413–426 of 453); S25/S26 numbers from the SPEC forms, pending; S02 from its module v0.3.0. Review deferred to v1.1 (REVIEW_REQUEST_PartX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed; a round 12 synthesis pass on ch35 and ch36 only, 2026-11-08_synthesis.md (12 pass, 5 fail; BACKLOG 318, 319))",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S26",
+     "name": "Weight, cost and benchmark comparator",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S26_weight-cost-and-benchmark-comparator/SPEC.md",
+     "benchmarks": [
+      "B1",
+      "B3",
+      "B5",
+      "B6",
+      "B7",
+      "B13"
+     ],
+     "calibrations": [
+      "CAL_S26_inflation",
+      "CAL_S26_markups",
+      "CAL_S26_mass_misc",
+      "CAL_S26_rates",
+      "CAL_S26_region_factors",
+      "CAL_S26_tolerances"
+     ],
+     "equations": [
+      "S26.1",
+      "S26.2"
+     ],
+     "inputs_from": [
+      "S03",
+      "S06",
+      "S07",
+      "S18",
+      "S22",
+      "S24",
+      "S27"
+     ],
+     "outputs_to": [
+      "S27"
+     ],
+     "built": "built v0.1.0 (SPEC v0.2)",
+     "review": "reviewed: batch 12c PASS (2026-11-08_batch12c.md)"
+    }
+   ],
+   "benchmarks": [
+    "B1",
+    "B3",
+    "B5",
+    "B6",
+    "B7",
+    "B13"
+   ],
+   "library_collections": [
+    "12",
+    "04"
+   ],
+   "library_ids": [
+    "L04-032",
+    "L04-047",
+    "L04-050",
+    "L04-051",
+    "L04-055",
+    "L12-001",
+    "L12-002",
+    "L12-003",
+    "L12-004",
+    "L12-005",
+    "L12-006",
+    "L12-007",
+    "L12-008",
+    "L12-009",
+    "L12-010",
+    "L12-011",
+    "L12-013",
+    "L12-016",
+    "L12-017",
+    "L12-018",
+    "L12-019",
+    "L12-020",
+    "L12-021",
+    "L12-023",
+    "L12-025",
+    "L12-026",
+    "L12-027",
+    "L12-028",
+    "L12-029",
+    "L12-030",
+    "L12-031",
+    "L12-033",
+    "L12-034",
+    "L12-035",
+    "L12-037",
+    "L12-039",
+    "L12-040",
+    "L12-043",
+    "L12-044",
+    "L12-045",
+    "L12-047",
+    "L12-048",
+    "L12-050",
+    "L12-051",
+    "L12-054",
+    "L12-055",
+    "L12-056",
+    "L12-058",
+    "L12-059",
+    "L12-060",
+    "L12-061",
+    "L12-062",
+    "L12-063",
+    "L12-064",
+    "L12-066",
+    "L12-067",
+    "L12-068",
+    "L12-070",
+    "L12-071",
+    "L12-073"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 24,
+   "to_source": 22,
+   "open_gaps": [
+    "S26: built v0.1.0 (SPEC v0.2); reviewed: batch 12c PASS (2026-11-08_batch12c.md)",
+    "6 calibration marks to fill (CAL_S26_inflation, CAL_S26_markups, CAL_S26_mass_misc, ...)",
+    "24 documents cited but not held in collections 12, 04"
+   ]
+  },
+  {
+   "id": "T30",
+   "topic": "Technology roadmaps, regulation and the Indian market",
+   "part": "X",
+   "part_name": "Development and synthesis",
+   "chapters": [
+    {
+     "chapter": 36,
+     "title": "The architectures compared, and what electrification does to each",
+     "file": "01_Book/RevB/chapters/ch36_the-architectures-compared.tex",
+     "sections": [],
+     "part": "X",
+     "state": "Drafted 2026-11-07 round 10 (new; three chapters for the charter's topics, map in CHANGES_PartX.md), 14 pp (pp. 413–426 of 453); S25/S26 numbers from the SPEC forms, pending; S02 from its module v0.3.0. Review deferred to v1.1 (REVIEW_REQUEST_PartX.md). Not done.",
+     "reviews": [],
+     "review_state": "review deferred to v1.1 (no part review filed; a round 12 synthesis pass on ch35 and ch36 only, 2026-11-08_synthesis.md (12 pass, 5 fail; BACKLOG 318, 319))",
+     "backlog69": null
+    }
+   ],
+   "sheets": [
+    {
+     "id": "S27",
+     "name": "Technology roadmap tracker",
+     "version": "0.1",
+     "status": "specified",
+     "spec": "03_Sheets/S27_technology-roadmap-tracker/SPEC.md",
+     "benchmarks": [],
+     "calibrations": [],
+     "equations": [],
+     "inputs_from": [
+      "S26"
+     ],
+     "outputs_to": [
+      "S01",
+      "S02",
+      "S04",
+      "S07",
+      "S26"
+     ],
+     "built": "built v0.1.0 (register sheet: JSON/CSV outputs and schema validation)",
+     "review": "reviewed: batch 12c PASS (register), standards matrix completeness fixed by BACKLOG 309 (2026-11-08_batch12c.md)"
+    }
+   ],
+   "benchmarks": [],
+   "library_collections": [
+    "12",
+    "13"
+   ],
+   "library_ids": [
+    "L12-006",
+    "L12-010",
+    "L12-011",
+    "L12-012",
+    "L12-013",
+    "L12-014",
+    "L12-015",
+    "L12-016",
+    "L12-017",
+    "L12-024",
+    "L12-029",
+    "L12-030",
+    "L12-031",
+    "L12-032",
+    "L12-034",
+    "L12-035",
+    "L12-050",
+    "L12-052",
+    "L12-053",
+    "L12-054",
+    "L12-057",
+    "L12-069",
+    "L12-071",
+    "L12-073",
+    "L12-074",
+    "L13-001",
+    "L13-002",
+    "L13-003",
+    "L13-004",
+    "L13-005",
+    "L13-006",
+    "L13-007",
+    "L13-008",
+    "L13-009",
+    "L13-010",
+    "L13-011",
+    "L13-012",
+    "L13-013",
+    "L13-014",
+    "L13-015",
+    "L13-016",
+    "L13-017",
+    "L13-018",
+    "L13-019",
+    "L13-020",
+    "L13-021",
+    "L13-022",
+    "L13-023",
+    "L13-024",
+    "L13-025",
+    "L13-026",
+    "L13-027",
+    "L13-028",
+    "L13-029",
+    "L13-030",
+    "L13-031",
+    "L13-032",
+    "L13-033",
+    "L13-034",
+    "L13-035",
+    "L13-036",
+    "L13-037",
+    "L13-038",
+    "L13-039",
+    "L13-040",
+    "L13-041",
+    "L13-042",
+    "L13-043",
+    "L13-044"
+   ],
+   "library_ids_note": "keyword match on title, topics and relevance within the collections; to be curated",
+   "library_not_on_disk": [],
+   "cited_not_held": 45,
+   "to_source": 43,
+   "open_gaps": [
+    "S27: built v0.1.0 (register sheet: JSON/CSV outputs and schema validation); reviewed: batch 12c PASS (register), standards matrix completeness fixed by BACKLOG 309 (2026-11-08_batch12c.md)",
+    "45 documents cited but not held in collections 12, 13"
+   ]
+  }
+ ]
+}

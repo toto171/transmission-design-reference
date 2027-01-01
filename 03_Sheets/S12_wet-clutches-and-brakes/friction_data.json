@@ -1,0 +1,51 @@
+{
+ "_note": "Friction tables per pair (SPEC §10). Programme pairs enter here from the LVFA test (CAL_S12_mu_v_table).",
+ "pairs": {
+  "02E_T5.3_new_fluid": {
+   "mu_C": 0.1558,
+   "mu_s": 0.1192,
+   "c_v": -0.000196,
+   "c_s": 0.8669,
+   "delta": 0.503,
+   "omega_rel": 0.0513,
+   "source": "L02-024 Table 5.3 p. 119; eq. 3.72 p. 53; omega_rel p. 209",
+   "units": "c_v, c_s in s/rad; omega_rel in rad/s"
+  },
+  "02E_T5.7_ideal": {
+   "mu_C": 0.1558,
+   "mu_s": 0.1192,
+   "slope_positive": true,
+   "source": "L02-024 Table 5.7, pp. 133-134 (column order per ERRATA 2026-11-02: Coulomb first)"
+  },
+  "02E_T5.7_case1": {
+   "mu_C": 0.1416,
+   "mu_s": 0.1311,
+   "slope_positive": true,
+   "source": "L02-024 Table 5.7, pp. 133-134 (column order per ERRATA 2026-11-02: Coulomb first)"
+  },
+  "02E_T5.7_case2": {
+   "mu_C": 0.1298,
+   "mu_s": 0.143,
+   "slope_positive": false,
+   "source": "L02-024 Table 5.7, pp. 133-134 (column order per ERRATA 2026-11-02: Coulomb first)"
+  },
+  "02E_T5.7_case3": {
+   "mu_C": 0.1198,
+   "mu_s": 0.155,
+   "slope_positive": false,
+   "source": "L02-024 Table 5.7, pp. 133-134 (column order per ERRATA 2026-11-02: Coulomb first)"
+  },
+  "02E_T5.7_case4": {
+   "mu_C": 0.1113,
+   "mu_s": 0.1669,
+   "slope_positive": false,
+   "source": "L02-024 Table 5.7, pp. 133-134 (column order per ERRATA 2026-11-02: Coulomb first)"
+  },
+  "02E_T5.7_case5": {
+   "mu_C": 0.1039,
+   "mu_s": 0.1788,
+   "slope_positive": false,
+   "source": "L02-024 Table 5.7, pp. 133-134 (column order per ERRATA 2026-11-02: Coulomb first)"
+  }
+ }
+}

@@ -1,0 +1,767 @@
+% Chapter 1 -- What a transmission is for
+% Rebuilt from Revision A Part I chapter 1 (05_Evidence/RevA/text). Changes: CHANGES_PartI.md.
+\chapter{What a transmission is for}
+\label{ch:purpose}
+
+\section{The problem, in one picture}
+
+A road vehicle needs a lot of torque at low speed and very little at high speed. That is not a design
+choice; it falls out of physics. To accelerate hard from rest you need force at the contact patch, and
+force at the contact patch at low speed is torque. To hold 120\,km/h on a level road you need almost no
+torque at all, just enough to beat aerodynamic drag and rolling resistance, but you need it at a wheel
+speed five or ten times higher.
+
+If you had a prime mover that could deliver constant power from zero speed upwards, you would need no
+transmission. The tractive effort available would be $F = P/v$, a hyperbola in the force--speed plane,
+and that hyperbola is exactly the shape the vehicle wants. The literature states this most cleanly as a
+contrast between the two prime movers we actually have:
+
+\begin{quote}\small
+``an attempt is made to achieve a mechanical characteristic as close as possible to the ideal hyperbolic
+one, with constant power as speed increases and with a constant torque initial region. While for internal
+combustion engines this requires the installation of a gearbox, in the case of the electric motor this is
+not necessary.'' \src{PoliTorino MSc, BEV target setting}{p.22}
+\end{quote}
+
+That sentence is the whole of Part~I in miniature, and it is also the reason this book has a
+\partref{VII} on electrified drives and a synthesis chapter in \partref{X}. The internal-combustion engine
+runs from idle to its rated speed and delivers its best torque over a narrower band inside that. The wheels
+need every speed from rest to top speed. Something has to reconcile the two, and that something is the
+transmission. The ratio spread, first gear divided by top, measures how much reconciling it takes: 6.1 for
+GM's six-speed 6T40 and 7.8 for Aisin's eight-speed UB80E (Table~\ref{tab:ratiosets}).
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig1-1_p009.pdf}{0.92}
+\caption{The transmission's job stated geometrically. The vehicle wants the smooth hyperbola; a stepped
+gearbox delivers a staircase of scallops, each one the engine's torque curve scaled by a ratio. The area
+between the staircase and the hyperbola is performance the driver paid for and did not get. The flat
+ceiling is the tyre: below about 25\,km/h the first-gear scallop would exceed what the contact patch can
+transmit, so first gear is limited by adhesion, not by the engine. Curves are illustrative of a 110\,kW,
+1500\,kg car; the ratio set is GM's 6T40, Table~\ref{tab:ratiosets}. Figure carried from Revision A; to be
+regenerated from \sheet{S01}.}
+\label{fig:hyperbola}
+\end{figure}
+
+\begin{keyidea}{The one-sentence version}
+A transmission exists to convert a prime mover with a narrow, awkwardly shaped speed--torque
+characteristic into a vehicle characteristic that is as close as possible to constant power, without
+spending more in losses, mass, cost and lost driver comfort than the conversion is worth.
+\end{keyidea}
+
+The word \emph{approximate} in that statement is doing real work. Nothing in the open literature says how
+many gears are needed to approximate the ideal hyperbola to a stated tolerance; the phrase ``traction
+hyperbola'' does not even appear in the library behind Revision A. The reason is that the answer is not set
+by the hyperbola at all.
+It is set by the engine's fuel map, which we come to in \S\ref{sec:primemover}, and the answer turns out
+to be a surprisingly small number.
+
+\section{Road load: what the transmission is fighting}
+\label{sec:roadload}
+
+Before you can size anything you need the load. The cleanest four-term statement in the literature, with
+the mass factor applied only to the acceleration term, is \src{VUB HIL HEV EVT}{p.7, Eqs.~1--3}. Written in
+the notation of the vehicle-targets sheet \sheet{S01}, with $\theta_g$ the road gradient angle,
+\begin{equation}
+F_t = \tfrac12 \rho\, C_d A\, v^2 + (f_0 + f_1 v)\, m g \cos\theta_g + m g \sin\theta_g + \delta\, m \frac{\mathrm{d}v}{\mathrm{d}t}
+\sheq{S01.2 + S01.7}
+\label{eq:roadload}
+\end{equation}
+with wheel torque $T_w = F_t\, r_{\mathrm{dyn}}$ and wheel speed $\omega_w = v/r_{\mathrm{dyn}}$. The four
+terms are aerodynamic drag, rolling resistance, grade and inertia. The first three are the steady road load
+of \sheq{S01.2}; the inertia term enters the sheet through its per-gear mass factor \sheq{S01.7}. The source
+uses a constant rolling coefficient and quotes its rotational-inertia coefficient as $\delta = 1.075$.
+Sheet \sheet{S01} writes the rolling term as $f_0 + f_1 v$ so that the speed-dependent coefficients of
+\S\ref{sec:coeffs} can be used directly, and computes $\delta$ per gear rather than taking one value.
+
+Three things about Equation~\eqref{eq:roadload} will bite you if you take it at face value.
+
+\subsection{The rotational-inertia coefficient is not a constant}
+
+Writing the inertia term as $\delta m \dot v$ with a single $\delta$ hides the fact that the rotating parts
+upstream of the final drive are geared, so their apparent mass at the wheel scales with the square of the
+ratio. The physically honest form treats it as an equivalent mass \src{Ngo PhD}{p.30 (pdf p.41)}:
+\begin{equation}
+m_{\mathrm{eq}} = \frac{\bigl[(J_e + J_c + J_p)\, i_k^2 + J_s\bigr]\, i_{\mathrm{fd}}^2}{r_{\mathrm{dyn}}^2} + m
+\label{eq:meq}
+\end{equation}
+where $J_e$, $J_c$, $J_p$ are engine, clutch and primary-shaft inertias, which turn at wheel speed times
+$i_k i_{\mathrm{fd}}$ and so enter with $(i_k i_{\mathrm{fd}})^2$, and $J_s$ is the secondary-shaft inertia, seen
+through the final drive $i_{\mathrm{fd}}$ alone. Sheet \sheet{S01} carries the same physics as a per-gear mass factor
+$\delta_k$, adding the wheel inertias \sheq{S01.7}; the driveline efficiency acts on the transmitted torque, not on
+the inertia. The $i_k^2$ is exactly why the effective mass factor is much
+larger in first gear than in top. A vehicle that feels heavy off the line and light at motorway speed is
+not imagining it.
+
+Reported single-value mass factors across the sources span 1.015 (two-wheel-drive dynamometer, one axle
+rotating) \src{EPA SAE 2016-01-0910}{p.5}; 1.026 (implied for a 1600\,kg plug-in hybrid)
+\src{Wei PhD}{pp.75, 152}; 1.04 \src{MDPI Actuators, in-wheel two-speed}{p.8}; 1.05 direct drive and 1.10
+in low gear \src{NASA, Levi, trade-offs}{p.20}; 1.075 \src{VUB HIL HEV EVT}{p.7}; and 1.08
+\src{MDPI Actuators, hierarchical two-speed}{p.8}. The 1.05/1.10 pair is the one to remember, because it
+is the only one that reports the gear dependence explicitly.
+
+\subsection{The coefficients are not universal, and \texorpdfstring{$\rho$}{rho} moves too}
+\label{sec:coeffs}
+
+\begin{conflict}{Air density, drag and rolling coefficients}
+Air density $\rho$ appears as 1.18 \src{Wei PhD}{p.152}, 1.2 \src{VUB HIL HEV EVT}{p.7}, 1.225
+\src{Diachuk and Easa 2022}{p.20} and 1.27 \src{GRO 2020}{p.3}, a 7.6\,\% spread \rc{I-1.02}, which propagates
+directly into the aerodynamic term. Use the standard-atmosphere sea-level value 1.225 unless you have a
+reason not to, and say which you used.
+\end{conflict}
+
+Drag coefficient and frontal area, by vehicle class: $C_d = 0.28$ for a 1780\,kg battery-electric car
+\src{GRO 2020}{p.3}; 0.55 for a 9\,t truck \src{MDPI Machines, adaptive shift AMT EV 2023}{p.5}; 0.565
+with $A = 6.681\unit{m^2}$ for a transit bus \src{Eaton/DOE final report}{p.49}; 0.7 with $A = 6\unit{m^2}$
+for an 11.7\,t bus \src{MDPI Energies, shift schedule HEV AMT 2016}{p.9}.
+
+Rolling coefficient $f_0$, constant form: 0.010 \src{EPA SAE 2016-01-0910}{p.4}; 0.016 \src{GRO 2020}{p.3}; a
+speed-dependent table running 0.0093 below 50\,km/h up to 0.0170 at 240\,km/h
+\src{Chalmers DCT PHEV}{p.46, Table~6.1}; the linear fit $f = 0.0076 + 0.000\,056\,v_b$
+\src{MDPI Machines, clutch nonlinear}{p.7}; and a surface table giving 0.015 on concrete, 0.08 on
+medium-hard soil and 0.30 on sand \src{J-Stage, driving load estimation}{p.7}. The last is a reminder that
+off-road gradeability calculations are a different problem. The linear fit is exactly the $f_0 + f_1 v$
+form that \sheet{S01} uses; the rolling and drag coefficients per vehicle class are a calibration mark in
+that sheet (\texttt{CAL\_S01\_f0\_f1}), not a constant.
+
+You will also meet the Chinese-textbook convention, which writes the aerodynamic term as
+$C_d A v^2/21.15$ with $v$ in km/h \src{MDPI Actuators, hierarchical two-speed}{p.8}. The 21.15 is not a
+fudge factor: it embeds the air density, since
+$1/21.15 = 0.047\,281 = \tfrac12\rho\,(1/3.6)^2$ for $\rho = 1.2255$. If you use that form you have silently
+committed to $\rho = 1.2255$.
+
+\begin{caution}{Symbol clash: read the nomenclature every time}
+$F_i$ denotes the inertia term in \src{MDPI Actuators, hierarchical two-speed}{} and the grade term in
+\src{Sci. Rep., shifting process control AT}{p.7}, which uses $F_j$ for inertia. Two papers on the same
+subject, opposite meanings for the same symbol. Never copy a road-load equation without reading the
+nomenclature list. This book follows the sheets' notation (Appendix~A).
+\end{caution}
+
+\subsection{Coastdown coefficients are not the four terms}
+
+In practice you rarely get $C_d$, $A$ and $f_0$ handed to you. You get coastdown coefficients from a
+certification test, fitted as $F = A_{rl} + B_{rl}v + C_{rl}v^2$ (EPA writes them $A$, $B$, $C$; the
+subscript keeps $C$ free for the bearing load rating). It is tempting to map these one-to-one onto the
+physical terms. Do not. The source that defines them is explicit that $A_{rl}$ is ``tyre rolling resistance
+related to vehicle mass'', $B_{rl}$ is ``higher order rolling resistance and gearing loss factors'', and
+$C_{rl}$ ``mostly represents aerodynamic air drag'' \src{EPA SAE 2016-01-0910}{pp.4--5}; and a later paper
+from the same group warns directly against the common shortcut of assigning $F_0 \to$ rolling,
+$F_1 \to$ rotational, $F_2 \to$ aerodynamic \src{EPA SAE 2020-01-1064}{p.2}. The word ``mostly'' in the
+definition of $C_{rl}$ is doing the work: driveline spin losses that happen to scale with $v^2$ land in
+$C_{rl}$ too.
+
+For calibration, the EPA ALPHA standard car (a 2008 Camry at 3625\,lb equivalent test weight) has
+$A_{rl} = 29.81$\,lb, $B_{rl} = 0.171$\,lb/mph, $C_{rl} = 0.018\,64$\,lb/mph$^2$ \src{EPA SAE 2016-01-0910}{}.
+
+\section{The prime mover: why the engine cannot do this alone}
+\label{sec:primemover}
+
+The engine has two characteristics that matter here, and they are not the same characteristic. The first
+is the full-load torque curve, which sets what the vehicle can do. The second is the brake specific fuel
+consumption map, which sets what the vehicle costs to run. Performance sizing uses the first; economy
+sizing, and therefore almost all of the sizing, uses the second.
+
+BSFC ``varies substantially along and between the power hyperbolas. The operating point with the lowest
+BSFC \ldots{} is termed the sweet spot'' \src{van Druten, Zero Inertia}{p.24}. The map is a set of nested
+closed contours in the speed--torque plane, and the transmission's economy job is to keep the operating
+point inside the innermost contour it can reach while still delivering the power the driver asked for.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig1-2_p012.pdf}{0.85}
+\caption{Steady-state road load for a 1500\,kg car with $f_0 = 0.011$, $f_1 = 0$, $C_d = 0.30$, $A = 2.25\unit{m^2}$,
+$\rho = 1.225$. Figure carried from Revision A; to be regenerated from \sheet{S01}.}
+\label{fig:roadload}
+\end{figure}
+
+In Figure~\ref{fig:roadload} aerodynamic drag overtakes rolling resistance near 71\,km/h\,\rc{I-1.03}.
+Below that crossover, mass and tyres dominate; above it, shape does. Top-gear ratio
+selection is an argument about the right-hand end of this plot; first-gear selection is an argument about
+a plot with a grade term added.
+
+\begin{caution}{A sourcing caution worth internalising}
+No engine-attributed BSFC minimum with both a stated speed and a stated torque appears in printed body
+text anywhere in the open-access library behind Revision A. Every usable value had to be read off a
+rendered contour plot. Treat published BSFC minima as approximate, and treat any BSFC map you are
+handed as idealised until you have seen the test data behind it.
+\end{caution}
+
+With that caveat, three calibration points:
+\begin{itemize}
+\item 2014 Mazda Skyactiv 2.0\,L, 13:1 compression, naturally aspirated, 93\,AKI fuel: 222\,g/kWh at
+approximately 2350\,rpm and 135\,N\,m, with the $\le 235$\,g/kWh region spanning roughly 1800\,rpm to
+2600\,rpm and 110\,N\,m to 150\,N\,m \src{EPA SAE 2016-01-1143}{p.5, Fig.~7}.
+\item 2013 Chevrolet Malibu 2.5\,L GDI, 87\,AKI E10: 240\,g/kWh, in two closed islands at about
+2050\,rpm/155\,N\,m and 2880\,rpm/172\,N\,m \src{EPA SAE 2015-01-1140}{p.5, Fig.~10}.
+\item A generic spark-ignition map used for optimisation studies bottoms at 260\,g/kWh
+\src{Ngo PhD}{p.36}.
+\end{itemize}
+
+Two closed islands on the Malibu map, rather than one, is not a measurement artefact. It is what variable
+valve timing and cam-phasing switchover do to a fuel map, and it is a warning that ``drive toward the sweet
+spot'' can be an ill-posed instruction when there is more than one.
+
+\begin{keyidea}{The economy mechanism, precisely stated}
+For a given road power demand, the transmission chooses where on the constant-power hyperbola the engine
+sits. Taller gearing moves the point to lower speed and higher torque, which almost always improves BSFC
+because pumping losses fall faster than friction rises. Everything else in economy calibration (gear
+count, progression, shift schedule, lock-up strategy) is machinery for exploiting that one degree of
+freedom without making the car unpleasant.
+\end{keyidea}
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig1-3_p013.pdf}{0.85}
+\caption{An engine map with the three things a transmission engineer reads off it: the wide-open-throttle
+curve (what you can have), the BSFC islands (what it costs), and the constant-power hyperbolas (the locus
+along which the transmission is free to move the operating point without changing what the driver gets).
+Contour values are the Skyactiv numbers cited in the text; the shapes are schematic. The transmission's
+economy lever is to slide the operating point down and right along a power hyperbola until it lands in the
+innermost island it can reach. That is what downspeeding means, \S\ref{sec:downspeed}. Figure carried from
+Revision A.}
+\label{fig:enginemap}
+\end{figure}
+
+\section{Sizing the two end ratios}
+\label{sec:endratios}
+
+Every ratio set is bracketed by two ratios chosen for opposite reasons, and everything in between is
+interpolation. Get the ends right and the middle is comparatively forgiving.
+
+\subsection{Top gear: two inequalities, in opposite directions}
+
+The only two-sided sizing inequality printed anywhere in the Revision A library is
+\src{MDPI Appl. Sci., two-speed planetary AT}{p.5, Eq.~3}, here in the sheet notation with $n$ the number
+of gears:
+\begin{equation}
+\underbrace{\frac{r_{\mathrm{dyn}}\,\bigl(m g f_0 + C_d A\, v_{\max}^2/21.15\bigr)}{T_{e,\max}\, \eta_{\mathrm{dl}}}}_{\text{must overcome road load at } v_{\max}}
+\;\le\; i_{\mathrm{fd}}\, i_n \;\le\;
+\underbrace{\frac{0.377\, r_{\mathrm{dyn}}\, n_{e,\max}}{v_{\max}}}_{\text{must reach } v_{\max} \text{ within } n_{e,\max}}
+\label{eq:topgear}
+\end{equation}
+
+Read it as two separate statements that happen to bracket the same number. The left inequality says the
+overall top-gear ratio must be short enough that the prime mover, at its maximum torque and through the
+driveline efficiency, still produces more tractive effort than the road load at target top speed;
+otherwise the vehicle simply cannot reach $v_{\max}$ in top. The right inequality says it must be tall
+enough that $v_{\max}$ is achieved at or below the prime mover's maximum speed. The constant 0.377 is the
+unit-conversion factor in $v = 0.377\, r\, n/i$ with $v$ in km/h, $r$ in m and $n$ in rpm.
+
+The left bound uses the peak torque, but at $v_{\max}$ the engine runs near its rated power, where the
+torque is lower. The bound is therefore necessary and not sufficient: a ratio can pass it and still fall
+short of $v_{\max}$. Sheet \sheet{S01} avoids the shortcut by intersecting each gear's full tractive-force
+curve with the road load \sheq{S01.3}.
+
+In modern practice, neither inequality binds for a passenger car. Top gear is set by fuel economy at
+cruise, which is how sheet \sheet{S01} sets it: from a target engine speed at a target cruise speed
+\sheq{S01.4}. It is set taller than performance requires, which is exactly why a modern car will not pull
+top gear up a gradient and downshifts instead. The performance constraint has migrated to the
+second-tallest gear, and \sheet{S01} reports which gear carries $v_{\max}$ and leaves the overdrive steps
+out of its progression check.
+
+\subsection{Bottom gear: gradeability at one end, adhesion at the other}
+
+First gear is bracketed too, and both bounds are physical.
+
+The lower bound is gradeability and launch. Write it out from Equation~\eqref{eq:roadload} at
+$\mathrm{d}v/\mathrm{d}t = 0$ on a gradient $\theta_g$:
+\begin{equation}
+i_1\, i_{\mathrm{fd}} \;\ge\; \frac{r_{\mathrm{dyn}}\, m g\,(\sin\theta_g + f_0 \cos\theta_g)}{T_{e}(n_{\mathrm{launch}})\, \eta_{\mathrm{dl}}}
+\sheq{S01.5}
+\label{eq:firstgear}
+\end{equation}
+The torque is the engine's torque at the launch speed, not its peak.
+
+The sources give this numerically rather than symbolically, and the numbers are worth having. A 4.3:1 first
+gear launches a medium-duty truck on a 22.5\,\% grade against a baseline of 9.8\,\%, with the design rule
+stated as ``Gear 1 $>$ 3.5 acceptable'' \src{Eaton/DOE final report}{p.70}. Requirements for that programme
+were 15\,\% rising to 20\,\% at 10\,mph and 7\,\% rising to 10\,\% at 20\,mph at a gross weight of
+37\,530\,lb; the delivered design achieved 22.7\,\% at 10\,mph \src{Eaton/DOE final report}{pp.10, 17}.
+
+The upper bound is the tyre. You cannot use torque the contact patch will not transmit. The
+traction-limited tractive force, in the only form the Revision A library prints \src{Ngo PhD}{p.29,
+Eq.~2.21}, is
+\begin{equation}
+a_{\max} = \frac{\min\bigl(F_{w,\max},\, F_{\mathrm{fr},\max}\bigr) - F_{\mathrm{load}}}{m_{\mathrm{eq}}},
+\qquad
+F_{\mathrm{fr}} = \frac{\mu\, m g\, \bigl(l_b + c_r (h_g - r_{\mathrm{dyn}})\bigr)}{l + \mu h_g}
+\label{eq:adhesion}
+\end{equation}
+with $l$ the wheelbase, $l_b$ the horizontal distance from the centre of gravity to the rear tyre
+\src{Ngo PhD}{p.30}, $c_r$ the rolling-resistance coefficient in Ngo's notation, and $h_g$ the
+centre-of-gravity height. This is the front-drive form: $l_b$ is the distance to the \emph{non-driven}
+axle, and the $+\mu h_g$ in the denominator is the longitudinal load transfer that unloads the front axle
+as the car accelerates. A rear-drive car gains load on its driven axle instead, which is why it can use a
+shorter first gear than a front-drive car of the same mass. Sheet \sheet{S01} writes the driven-axle load
+for both layouts and turns it into the first-gear ceiling,
+\begin{equation}
+\begin{gathered}
+F_{z,\mathrm{drive}} = \frac{m g\, l_r/L}{1 + \mu_{\max} h/L}\ \text{(FWD)}, \qquad
+F_{z,\mathrm{drive}} = \frac{m g\, l_f/L}{1 - \mu_{\max} h/L}\ \text{(RWD)},\\
+i_1\, i_{\mathrm{fd}} \le \frac{r_{\mathrm{dyn}}\, \mu_{\max} F_{z,\mathrm{drive}}}{T_e(n_{\mathrm{launch}})\, \eta_{\mathrm{dl}}}
+\end{gathered}
+\sheq{S01.5a}
+\label{eq:tractionceiling}
+\end{equation}
+with $l_f$ and $l_r$ the distances from the centre of gravity to the front and rear axles, $L$ the
+wheelbase and $h$ the centre-of-gravity height (the sheet's defaults are $h = 0.5$\,m \calib{S01}{CAL_S01_h_cg} and
+$l_f/L = 0.5$ \calib{S01}{CAL_S01_lf_L} when the vehicle data give none). The peak adhesion coefficient is a calibration input,
+0.9 for a dry road \calib{S01}{CAL_S01_mu_max}.
+
+For performance cars \sheet{S01} changes which bound sizes the gear. First gear is set by the road speed
+reached at maximum engine speed,
+$i_1\, i_{\mathrm{fd}} = 2\pi r_{\mathrm{dyn}} n_{\max}/(60\, v_{1,\mathrm{target}})$ \sheq{S01.5b}, with a
+target of 65\,km/h for a hot hatch or sports car, 95\,km/h for a muscle car or GT and 105\,km/h for a
+supercar \calib{S01}{CAL_S01_v1_target}. Gradeability is reported, and the traction ceiling becomes a flag
+rather than a cap, because production performance cars launch above it with clutch slip and torque
+management.
+
+This bound is not academic. In the Eaton programme a four-speed option with a 6.8 spread was rejected in
+favour of a 4.8-spread option specifically because ``Option~5 launch torque approaches the wheel-spin
+limit'' \src{Eaton/DOE final report}{p.115}. A first gear you cannot use is worse than useless: it costs
+mass and a synchroniser and buys nothing.
+
+\begin{conflict}{Passenger-car gradeability targets}
+Maximum-gradeability targets for battery-electric passenger cars are quoted as 12\,\%
+\src{MDPI Vehicles, EM+TRM 2023}{p.5}, 35\,\% \src{MDPI Appl. Sci., two-speed planetary AT}{p.5}, and
+23\textdegree, that is 42.4\,\% \rc{I-1.12b} \src{GRO 2020}{p.6}. Sheet \sheet{S01} treats the target as a
+programme input and gives 30\,\% to 35\,\% laden for a passenger car, 40\,\% to 50\,\% for an SUV or
+pick-up, and 12\,\% at gross mass with a trailer, after Naunheimer \sheq{S01.5}. Against those bands the
+first figure is a towing target, the second sits at the top of the passenger band, and the third is an SUV
+target. Whichever you use, say whether it is laden and state the $\mu$ of the traction check that goes
+with it \calib{S01}{CAL_S01_mu_max}.
+\end{conflict}
+
+\begin{workedexample}{Bracketing first and top gear for a mid-size car (\sheet{S01})}
+\textbf{Given.} $m = 1500$\,kg, $r_{\mathrm{dyn}} = 0.32$\,m, $C_d A = 0.675\unit{m^2}$, $f_0 = 0.011$,
+$T_{e,\max} = 200$\,N\,m at 3200\,rpm, $n_{e,\max} = 6200$\,rpm, $\eta_{\mathrm{dl}} = 0.93$, target
+$v_{\max} = 200$\,km/h, final drive $i_{\mathrm{fd}} = 3.23$.
+
+\textbf{Top-gear upper bound (reach $v_{\max}$).}
+$i_{\mathrm{fd}}\, i_n \le 0.377 \times 0.32 \times 6200/200 = 3.74\,\rc{I-1.04}$, so
+$i_n \le 1.16\,\rc{I-1.05}$.
+
+\textbf{Top-gear lower bound (beat road load at $v_{\max}$).} Road load at 200\,km/h $= 55.6$\,m/s:
+aerodynamic $\tfrac12(1.225)(0.675)(55.6^2) = 1278\unit{N}\,\rc{I-1.06}$; rolling
+$0.011 \times 1500 \times 9.81 = 162\unit{N}\,\rc{I-1.07}$; total 1440\unit{N}\,\rc{I-1.08}, hence
+$T_w = 1440 \times 0.32 = 461\unit{N\,m}\,\rc{I-1.09}$. Required $i_{\mathrm{fd}}\, i_n \ge 461/(200 \times 0.93)
+= 2.48\,\rc{I-1.10}$, so $i_n \ge 0.77\,\rc{I-1.11}$.
+
+\textbf{Result.} Top gear must lie between 0.77 and 1.16. The GM 6T40's 0.668 violates the lower
+bound, deliberately. That transmission cannot hold 200\,km/h in sixth; it will downshift to fifth
+(0.895, comfortably inside the bracket) and use sixth purely as a cruise overdrive. This is the normal
+modern arrangement and it is the single most useful thing to understand about top-gear selection.
+
+The example gives no torque curve, so both first-gear bounds below use the peak 200\,N\,m where
+Equations~\eqref{eq:firstgear} and \eqref{eq:tractionceiling} ask for the torque at the launch speed. The
+launch torque is lower, which raises both bounds by the ratio $T_{e,\max}/T_e(n_{\mathrm{launch}})$; their
+ratio to each other does not change. \sheet{S01} takes the launch speed as 1500\,rpm unless the programme gives one
+(\calib{S01}{CAL_S01_n_launch}).
+
+\textbf{First gear, gradeability side.} On a 30\,\% gradient, the bottom of \sheet{S01}'s passenger band
+($\theta_g = 16.70^\circ\,\rc{I-1.12}$):
+$F = 1500 \times 9.81\,(0.2873 + 0.011 \times 0.9578) = 4383\unit{N}\,\rc{I-1.13}$;
+$T_w = 1403\unit{N\,m}\,\rc{I-1.14}$; $i_{\mathrm{fd}}\, i_1 \ge 1403/(200 \times 0.93) = 7.54\,\rc{I-1.15}$,
+so $i_1 \ge 2.33\,\rc{I-1.16}$.
+
+\textbf{First gear, adhesion side.} Take a front-drive car with 62\,\% static front weight
+($l_r/L = 0.62$) and $\mu_{\max} = 0.9$, and first ignore load transfer:
+$F_{\mathrm{fr}} \approx 0.9 \times 0.62 \times 1500 \times 9.81 = 8210\unit{N}\,\rc{I-1.17}$,
+$T_w = 2627\unit{N\,m}\,\rc{I-1.18}$, giving $i_{\mathrm{fd}}\, i_1 \le 2627/(200 \times 0.93) =
+14.1\,\rc{I-1.19}$ and $i_1 \le 4.37\,\rc{I-1.20}$. Load transfer divides the front-axle load by
+$1 + \mu_{\max} h/L$ \sheq{S01.5a}, so each 0.1 of $h/L$ lowers the ceiling by about 8\,\% \rc{I-1.20b}.
+
+\textbf{Result.} First gear must lie between about 2.3 and 4.4 before load transfer. The 6T40's 4.101 sits
+just inside the static adhesion bound, and with load transfer it is outside it for any $h/L$ above 0.07
+\rc{I-1.20c}. That is where front-drive first gears are placed, and it is why front-drive cars launch
+under torque management and spin their wheels on wet roads.
+\end{workedexample}
+
+\section{Filling in between: progression}
+\label{sec:progression}
+
+With the ends fixed, the intermediate ratios are chosen to control the size of each speed step. The
+classical choice is geometric: constant ratio between consecutive gears, so that every shift drops the
+engine by the same fraction of its speed. The classical objection is that geometric spacing is wrong at
+both ends. You want big steps low down, where the engine is climbing onto its torque curve, and small steps
+high up, where the engine is near its sweet spot and you want to keep it there.
+
+The generating law that spans both, as sheet \sheet{S01} implements it, is
+\begin{equation}
+i_k = i_n\, \varphi_1^{\,(n-k)}\, \varphi_2^{\,\frac12 (n-k)(n-k-1)}, \qquad k = 1 \ldots n
+\sheq{S01.6}
+\label{eq:progression}
+\end{equation}
+with $n$ the number of gears, $k$ the gear index, $\varphi_1$ the base step and $\varphi_2$ the progression
+factor: $\varphi_2 = 1$ gives a purely geometric set, and $\varphi_2 > 1$ gives a progressive set whose steps
+taper toward top gear. The step between gears $k$ and $k{+}1$ is written
+$\varphi_{k,k+1} = i_k/i_{k+1}$, so that $\varphi_{1,2}$, the first step, is not confused with the parameter
+$\varphi_1$. EPA writes the same law in terms of the spread $i_1/i_n$ \src{EPA SAE 2016-01-1143}{p.2},
+\begin{equation*}
+i_k = i_n \left[\frac{i_1/i_n}{\varphi_2^{\,\frac12 (n-1)(k-1)}}\right]^{\frac{n-k}{n-1}},
+\end{equation*}
+which Revision A recovered from an image-only equation in that paper; the two forms are algebraically
+identical. Verification: a six-speed with $\varphi_2 = 1.041$ and spread 6.139 returns
+$i_2 = 2.632\,\rc{I-1.21}$ and $i_3 = 1.759\,\rc{I-1.22}$ from either form, matching the source's Table~2.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Production ratio sets, with the step $\varphi_{k,k+1}$ between consecutive gears underneath. Only the heavy-duty
+baseline is genuinely geometric, and two of the three passenger sets are not even monotonic in step
+size. Ratios as cited; steps and spreads recomputed (\sheet{S01}).}
+\label{tab:ratiosets}
+\begin{tabular}{@{}ll*{8}{r}r@{}}
+\toprule
+ & & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & Spread\\
+\midrule
+GM 6T40 & ratio & 4.101 & 2.653 & 1.711 & 1.294 & 0.895 & 0.668 & -- & -- & 6.139\\
+ & step & & 1.546 & 1.551 & 1.322 & 1.446 & 1.340 & & & \\
+FCA NAG1 & ratio & 3.59 & 2.19 & 1.41 & 1.00 & 0.83 & -- & -- & -- & 4.325\\
+ & step & & 1.639 & 1.553 & 1.410 & 1.205 & & & & \\
+Aisin UB80E & ratio & 5.250 & 3.028 & 1.950 & 1.456 & 1.220 & 1.000 & 0.808 & 0.673 & 7.801\\
+ & step & & 1.734 & 1.553 & 1.339 & 1.193 & 1.220 & 1.238 & 1.201 & \\
+HD baseline & ratio & 7.55 & 5.40 & 3.86 & 2.76 & 1.97 & 1.41 & 1.01 & 0.72 & 10.486\\
+ & step & & 1.398 & 1.399 & 1.399 & 1.401 & 1.397 & 1.396 & 1.403 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ratiosets} rewards a careful look. The GM 6T40 set \src{EPA SAE 2016-01-1143}{p.3} is
+irregular: the step sequence 1.546 / 1.551 / 1.322 / 1.446 / 1.340 goes down, then up, then down again. The
+FCA NAG1 five-speed \src{EPA SAE 2016-01-1142}{p.2} is the textbook case, genuinely progressive: each step
+is 1.055, 1.101 and 1.170 times the next \rc{I-1.24b}. The Aisin UB80E eight-speed
+\src{EPA SAE 2020-01-1286}{p.2} is non-monotonic: the 4--5 step of 1.193 is smaller than the 5--6 step of
+1.220. Only the heavy-duty baseline \src{MDPI Machines, HMCVT 2022}{p.6} is truly geometric, with every
+$\varphi_{k,k+1}$ between 1.397 and 1.403.
+
+\begin{keyidea}{What real ratio sets tell you}
+Production passenger-car ratio sets are not generated by a progression law. They are the output of a
+packaging exercise (which planetary members can be coupled, what tooth counts the centre distance allows,
+which clutches can be applied together), with the progression law used afterwards as a diagnostic, not as
+a generator. If you are ever handed a ratio set that is perfectly geometric, it is a study, not a gearbox.
+\end{keyidea}
+
+The optimisation result is worth having as well: the optimal progression factor is $\varphi_2 \approx 1.06$
+at a final drive of 3.23 and $\varphi_2 \approx 1.04$ at 2.95, with the useful design region being ``about
+1.0 to 1.07 for $\varphi_2$ and 2.75 to 3.30 for final drive'' \src{EPA SAE 2016-01-1143}{p.9}. Two
+conclusions from the same paper deserve to be quoted directly, because they are the opposite of what
+intuition suggests:
+
+\begin{quote}\small
+``There is no single value of $\varphi_2$ that optimizes carbon emissions across multiple engine and
+transmission types.''\\
+``Final drive ratio can have a larger impact on carbon emissions than progression.''
+\src{EPA SAE 2016-01-1143}{p.13}
+\end{quote}
+
+If you have one afternoon to spend improving a ratio set, spend it on the final drive.
+
+\section{How many gears? The diminishing-returns calculation}
+\label{sec:gearcount}
+
+This is the question every transmission programme actually turns on. The library holds no complete answer
+to it, but it holds the ingredients of one.
+
+EPA's method takes an engine map and a drive cycle, finds for each operating point the overall ratio that
+would put the engine at its lowest BSFC for the power demanded there, and weights the answers by the energy
+involved \src{EPA SAE 2016-01-1143}{p.7}. To show how the weighting works, the paper plots one example
+operating point: its best ratio is 2.758:1, and ratios of 2.553:1 and 3.161:1 bring it within 1\,\% of
+that point's best BSFC. That window is a ratio factor of $3.161/2.553 = 1.238$ \rc{I-1.25}. It is one
+point's tolerance. The paper quotes no window for the cycle as a whole, and the window will differ
+elsewhere on the map.
+
+\begin{keyidea}{Why gear counts stop paying: an indicative number}
+If the example point's tolerance held across the map, an engine would not notice a ratio error of less than
+about 24\,\%: inside that band its fuel consumption moves by under 1\,\%. Once step ratios fall to about
+1.24, each added gear would buy little fuel while costing mass, a clutch pack, drag and one more shift the
+driver can feel. The 1.24 comes from a single operating point, so the gear count it implies is a first
+estimate to be checked against the programme's own map and cycle, not a limit.
+\end{keyidea}
+
+Measured against that indicative 1.24, a spread of 6.139 over six gears gives a mean step of
+$6.139^{1/5} = 1.438$; over eight gears, $6.139^{1/7} = 1.296$; over nine, $6.139^{1/8} = 1.255$; over
+ten, $6.139^{1/9} = 1.223$ \rc{I-1.26 to I-1.28b}. On this measure ten gears is where a spread of about
+6 crosses 1.24. Widen the spread to 10 and ten gears gives $10^{1/9} = 1.292$ \rc{I-1.29}, still above
+it, which is consistent with wide-spread heavy-duty boxes carrying more gears than passenger cars do. The
+vehicle-level evidence that follows does not depend on the 1.24 and points the same way.
+
+Two further findings from the same analysis sharpen the picture. First, top gear in the studied vehicles
+was limited to about 0.67:1 while the energy-weighted histogram preferred nearer 0.5:1, the clearest
+statement in the library that production hardware does not have enough overdrive to downspeed as far as
+the fuel map wants \src{EPA SAE 2016-01-1143}{p.8}. Second, the vehicle-level effectiveness numbers
+\src{ICCT working paper 2016-17}{pp.4--5}:
+\begin{itemize}
+\item Eight-speed versus six-speed automatic: 4.8\,\% to 5.7\,\% CO$_2$ reduction, at \$47 direct
+manufacturing cost.
+\item Six-speed versus four-speed: 1.7\,\% to 2.3\,\%, at minus \$11; the six-speed is cheaper to build.
+\item Eight-speed plus aggressive shift logic: $\ge 11$\,\% for \$58 over a four-speed.
+\end{itemize}
+and the accompanying warning: ``Increased numbers of gears also increase the transmission friction, costs,
+and weight. Thus, increasing the number of gears may see diminishing returns''
+\src{ICCT working paper 2016-17}{p.5}. A simulation study for NHTSA puts the step from six to eight speeds lower: a
+fuel-consumption gain of 1.9\,\% (range 0.2 to 3.5\,\%) for an automatic and 2.1\,\% (1.0 to 3.3\,\%) for a DCT
+\src{Moawad and Rousseau 2012}{Tables~24--25, p.88}. The two do not measure the same thing: ICCT's figure is CO$_2$ from
+a technology package, the simulation's is fuel consumption from the gear count with the shift logic held to its method.
+
+The hardest statements come from the commercial-vehicle side, where the calculus is different because the
+electric motor's torque curve is already close to the ideal hyperbola:
+
+\begin{quote}\small
+Light-duty: 9\,\% improvement with a two-speed, and ``three or more gears cannot be justified''.
+Medium-duty: 8\,\% with a three-speed. Bus and heavy-duty: up to 14\,\%. A four-speed gains $\le 3$\,\% over a
+three-speed, and ``a five-speed transmission for these applications cannot be justified over a four-speed
+by the efficiency gains alone.'' \src{Eaton/DOE final report}{p.98}
+\end{quote}
+
+\begin{erratum}{an arithmetic slip in ratio-spread reporting}
+\src{Eaton/DOE final report}{p.84} states the spread of a geometric four-speed with a 2.1 step as 9.2;
+$2.1^3 = 9.261$ \rc{I-1.30}. It changes no conclusion, but it is the kind of rounding that propagates into
+a requirements document and then into an argument.
+\end{erratum}
+
+\begin{erratum}[Revision A]{mean steps, a crossover speed, the gear-count window and a withdrawn erratum}
+Revision A printed the mean step of a 6.139 spread as 1.435 over six gears, 1.311 over eight and 1.229 over
+ten. Recomputed, they are 1.438, 1.296 and 1.223; the eight-speed figure was 1.2\,\% high. Revision A also
+placed the drag--rolling crossover of Figure~\ref{fig:roadload} at 75\,km/h; for the stated inputs it is
+71\,km/h. Both recomputations are rows I-1.27 and I-1.03 in \texttt{tools/PartI\_recompute.csv}.
+
+Revision A read EPA's 2.553--3.161 window as the energy-weighted optimum of the whole cycle and built a
+``1.24 wall'' on it; the source gives it for one example operating point, and the gear count above is now
+stated as indicative.
+
+Revision A also listed as a slip the ``overall ratio range 10.4:1'' of \src{OSTI 5529813}{p.23}, taking it
+for a four-gear set with a 1.8 step. The source's arrangement is a four-speed gearbox in series with a
+power-split CVT of range 1.8: three gear steps and the CVT's range give $1.8^4$, and the source takes 1.8 as
+the rounded fourth root of 10.4 \src{OSTI 5529813}{pp.14--15}. There is no slip, and that erratum is
+withdrawn.
+\end{erratum}
+
+\section{Choosing when to shift}
+\label{sec:shift}
+
+Having chosen the ratios, you must choose when to use them. This is a constrained optimal-control problem,
+and the honest way to see the size of the prize is to solve it exactly and then throw the solution away.
+
+\subsection{The dynamic-programming benchmark}
+
+Formulate the vehicle as $x(k{+}1) = f\bigl(x(k), u(k)\bigr)$ subject to equality and inequality
+constraints, with state $x(k) = [\,n_g(k),\ \omega_v(k)\,]^{\mathsf T}$ (gear index and wheel speed) and
+control $u(k) = [\,u_g(k),\ T_w(k)\,]^{\mathsf T}$ \src{Ngo PhD}{pp.34--37}. Here $k$ is the time step, not a
+gear index. For a six-speed automated manual, $u_g$ could in principle live in $\{-5, \ldots, +5\}$; it is
+deliberately restricted to $u_g \in \{-1, 0, +1\}$ with $\Delta t = 1$\,s because ``the average shifting time
+for an AMT is typically less than one second''. Minimise fuel:
+\begin{equation}
+J = \sum_{k=0}^{N-1} \dot m_f(k)\, \Delta t, \qquad
+J_k^*\bigl(x(k)\bigr) = \min_u \Bigl[\dot m_f(k)\, \Delta t + J_{k+1}^*\bigl(x(k{+}1)\bigr)\Bigr], \qquad J_N^* = 0
+\label{eq:dp}
+\end{equation}
+solved backwards from $k = N$. The result is a 14.2\,\% fuel improvement on NEDC and 25.4\,\% on FTP75 over
+the production schedule \src{Ngo PhD}{p.24 printed}.
+
+And it is completely undrivable. The optimal policy shifts constantly, holds the engine at wide-open
+throttle in tall gears, and leaves nothing in reserve when the driver asks for more.
+
+\subsection{Buying drivability back}
+
+The fix is to price drivability into the cost function. Define the power reserve as the power the driver
+could still have if they asked:
+\begin{equation}
+\Delta P_e = \bigl(T_{e,\max} - T_e\bigr)\, \omega_e
+\label{eq:reserve}
+\end{equation}
+
+Three ways of using it were tested \src{Ngo PhD}{ch.~2}:
+\begin{enumerate}
+\item Soft penalty. $J = \sum \bigl[\dot m_f + \nu\, \Delta P_e^{-1}\bigr] \Delta t$ with
+$\nu \in \{0, 1, \ldots, 14\} \times 500$\,g/(W\,s).
+\item Hard floor. $\Delta P_e \ge \Delta P_{e,\mathrm{lim}}$ with $\Delta P_{e,\mathrm{lim}} \in
+\{0, 3, 9, \ldots, 27\}$\,kW.
+\item Variable power reserve. Require only as much reserve as a driver actually uses at that speed:
+$\Delta P_{e,\mathrm{var}}(v) = m_{\mathrm{eq}}\, a_{\mathrm{req,fit}}(v)\, v$, where $a_{\mathrm{req,fit}}(v)$ is
+a polynomial fit to real demanded acceleration, extracted by fitting a generalised extreme value
+distribution to acceleration data clustered by speed across ARB02, CADC, FTP75, HWFET, JN1015, LA92, NEDC,
+NYCC and US06, and taking the $p_a = 0.9$ quantile. At 30\,km/h the most probable demanded acceleration is
+0.3\,m/s$^2$ to 0.9\,m/s$^2$ against a maximum of 3.1\,m/s$^2$. The constraint becomes
+$\Delta P_e(k) \ge \max\{0,\ \Delta P_{e,\mathrm{var}}(v(k)) - P_{e,\mathrm{req}}(k)\}$.
+\end{enumerate}
+
+Method 3 is the interesting one, and its results are the best argument in this book for statistical
+requirements engineering. It costs $-6.8$\,\% / $-8.2$\,\% / $-3.3$\,\% / $-7.0$\,\% / $-3.6$\,\% /
+$-0.3$\,\% of fuel benefit on NEDC / FTP75 / LA92 / CADC-urban / CADC-road / CADC-highway respectively,
+while buying 47.6\,\% / 58.2\,\% / 28.0\,\% / 51.3\,\% / 26.4\,\% / 3.7\,\% of accumulated power reserve. At
+matched fuel consumption it beats the soft penalty by 4.5\,\% and the hard floor by 11.2\,\% in accumulated
+power reserve \src{Ngo PhD}{Tables~2.2--2.3}.
+
+\begin{keyidea}{Requirements should be distributions, not limits}
+The hard-floor method reserves the same power at every speed, which is wasteful at 110\,km/h where nobody
+floors it and insufficient at 30\,km/h where everybody does. Fitting the demanded-acceleration
+distribution and reserving the ninetieth percentile turns a guess into a specification. The same trick
+generalises to clutch thermal sizing, shift-quality targets and lock-up scheduling, and it is how the
+duty-cycle sheet \sheet{S02} builds its load spectra.
+\end{keyidea}
+
+\subsection{The implementable shift map}
+
+What ships is not a dynamic program. It is a two-dimensional lookup, usually vehicle speed against
+accelerator pedal position, with an upshift surface and a downshift surface separated by hysteresis.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-I_fig1-4_p018.pdf}{0.8}
+\caption{A two-parameter shift map. Upshift lines move right and downshift lines move left as pedal
+position rises, which is how the calibration delivers ``economy when cruising, performance when asked''.
+The horizontal gap between an upshift line and the corresponding downshift line is the hysteresis,
+without which the transmission would hunt at any steady speed sitting on a shift line. Figure carried from
+Revision A; to be regenerated from \sheet{S01}.}
+\label{fig:shiftmap}
+\end{figure}
+
+The design rules, as the sources state them:
+\begin{itemize}
+\item \emph{Hysteresis.} ``A velocity difference of about 5\,km/h to 8\,km/h is always set between the
+upshift and downshift points'' \src{MDPI Machines, adaptive shift AMT EV 2023}{pp.7, 12}. The calibration
+is a fixed speed gap, not a fixed fraction of the shift speed, so as a percentage it is far larger between
+the low gears than between the top pair. Sheet \sheet{S01} carries the hysteresis as a calibration input
+with a default of 6\,km/h \calib{S01}{CAL_S01_shift_hyst}, inside the band this source sets; the programme's own
+calibration data should replace it.
+\item \emph{Dwell time.} A 3\,s minimum between shifts is typically enforced, with a realised minimum
+interval of 10\,s over a C-WTVC cycle \src{MDPI Energies, dual-motor bus AMT 2018}{pp.5, 9}. The price:
+``increasing shift interval time from 1 to 4\,s costs 1\,\% to 1.5\,\% additional energy consumption''
+\src{GRO 2020}{p.10}. That is the cleanest comfort-versus-economy exchange rate in this book; remember it,
+because you will be asked for it.
+\item \emph{Shift penalty.} Adding a per-shift energy penalty of 20\,kJ to the cost function, chosen at the
+knee of a swept Pareto front over 0 to 200\,kJ, cut the shift count from about 120 to 21 over C-WTVC, an
+82.5\,\% reduction \rc{I-1.32} \src{MDPI Energies, dual-motor bus AMT 2018}{p.9}.
+\item \emph{How much of the optimum survives implementation.} A support vector machine trained on the DP
+solution and reduced to a two-parameter map retains 20.13\,\% of the DP's 25.91\,\%, that is 78\,\% of
+the available gain \rc{I-1.33} \src{MDPI Energies, dual-motor bus AMT 2018}{Table~2, p.14}; in a hybrid
+bus the extracted map captured 20.0\,\% of DP's 23.3\,\%, that is 86\,\% \rc{I-1.34}
+\src{MDPI Energies, shift schedule HEV AMT 2016}{Table~1, p.9}.
+\item \emph{What economy costs in feel.} An economy-biased schedule costs 3.8\,s, or 17.9\,\%, on a 0 to
+80\,km/h acceleration \src{MDPI Machines, adaptive shift AMT EV 2023}{Table~3}.
+\end{itemize}
+
+\begin{erratum}{a percentage that does not match its own table}
+\src{MDPI Machines, adaptive shift AMT EV 2023}{p.20} states that 0 to 80\,km/h time ``improved by
+10.83\,\%''; recomputing from that paper's own Table~3 gives 8.86\,\%. Always recompute a headline
+percentage from the table it claims to summarise.
+\end{erratum}
+
+\begin{keyidea}{The 78\,\% rule}
+A well-extracted two-parameter shift map retains roughly 78\,\% to 86\,\% of what a full dynamic program
+could achieve. That number should calibrate your expectations for any ``AI-optimised shift strategy''
+proposal: the remaining headroom above a competent conventional map is a seventh to a fifth of the DP gain,
+which on these two cycles is 3.3 and 5.8 points of fuel \rc{I-1.34b}. That is real, but not
+transformative, and it has to survive calibration, robustness and drivability review.
+\end{keyidea}
+
+\section{Downspeeding and where it stops}
+\label{sec:downspeed}
+
+Everything above points the same direction: taller gearing, lower engine speed, higher engine load, better
+BSFC. So why not go much further?
+
+Three things stop you, and only one of them is in the open literature in quantitative form.
+
+\emph{Torsional vibration.} Running the engine slower means running it closer to the powertrain's first
+torsional resonance, with each firing event a larger fraction of mean torque. The only hard figure
+available: ``downspeeding with 100\,rpm is feasible, without a significant increase in torsional vibrations
+into the gearbox'' \src{Wramner PhD}{p.30}. The mechanism is stated plainly in the same work: ``Higher
+cylinder pressure, higher torque levels and more frequent gear-shifting all lead to an increase in
+torsional vibrations \ldots{} Lower engine speeds also result in higher torsional vibrations, due to a
+resonance in the powertrain that can be excited at low speeds'' \src{Wramner PhD}{p.14}. And the
+mitigation: ``a proper choice of dual-mass flywheel and clutch properties can enable down-speeding and
+increased engine torque without severe impact on the torsional vibrations'' \src{Wramner PhD}{p.26}.
+
+\emph{Lock-up shudder.} If you downspeed while locking the converter clutch you remove the hydrodynamic
+damping that was hiding the problem: ``at lower vehicle speeds, torsional energy is harder to dampen, and
+it can create shaking or shuddering'' \src{ICCT working paper 2016-17}{p.5}. This is the subject of the
+lock-up and damper chapter in \partref{IV}, and it is the practical limit on lock-up scheduling in most
+calibrations.
+
+\emph{Combustion limits.} Downspeeding at constant power means higher BMEP, which for a boosted
+spark-ignition engine runs into knock and, at low speed and high load specifically, into low-speed
+pre-ignition \std. Revision A swept its 412-document library for ``LSPI'', ``pre-ignition'' and any
+numeric knock limit and found nothing, so nothing here is traceable; the Revision B collections 06 to 13
+have not yet been searched for it. The one proxy available is a hypothetical 24\,bar BMEP lug line,
+cropped back from Ricardo's 27\,bar turbocharged GDI concept \src{EPA SAE 2016-01-0910}{p.6}. That is a
+study's assumption, not a limit, so take the low-speed BMEP ceiling from the engine programme's combustion
+data.
+
+\begin{keyidea}{Downspeeding is an NVH programme wearing a fuel-economy badge}
+The thermodynamic case for tall gearing is easy and everyone agrees on it. The whole difficulty is that
+the same change moves the powertrain toward resonance, removes converter damping, and pushes combustion
+toward its low-speed limit. Which is why the interesting engineering in a modern automatic is in the
+damper, the lock-up clutch and the shift schedule, not in the gear ratios.
+\end{keyidea}
+
+\section{Where this leaves the architectures}
+\label{sec:architectures}
+
+Everything in this chapter has been architecture-neutral: any device that can produce the right ratio at
+the right moment satisfies it. The architectures in this book differ in how they produce the ratio, and
+each buys a different set of the compromises above.
+
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}X@{}}
+\toprule
+Manual and AMT & Constant-mesh gears on parallel shafts, one ratio locked at a time by a dog clutch that a
+synchroniser brings to speed. Highest mesh efficiency and lowest cost, at the price of a torque
+interruption at every shift and a dry clutch that must absorb the launch. \partref{III}.\\
+Planetary automatic & Ratio changes by re-grounding planetary members with wet clutches that can slip
+continuously through the change. No speed-matching device is needed, torque is never interrupted, and a
+hydrodynamic converter handles launch. Pays in pump work, converter slip and a great deal of hydraulic
+complexity. \partref{IV}.\\
+Wet-clutch DCT & Two constant-mesh gearboxes on concentric input shafts, each with its own wet clutch; the
+next ratio is pre-selected in the idle half and the shift is a torque handover between clutches. Manual
+mesh efficiency with automatic convenience, at the price of a genuinely hard control problem and a launch
+clutch that must absorb the launch energy as heat. \partref{V}.\\
+Belt or chain CVT & Ratio is continuous, so the engine can in principle sit on its sweet spot at all
+times. Pays with a friction-limited variator that needs high clamping force, a pump to provide it, and a
+torque-dependent efficiency that is worst exactly where the cycle spends most of its time.
+\partref{VI}.\\
+Toroidal and electrical CVT & Ratio is continuous through a traction contact or through an electrical path
+in parallel with a mechanical one. The electrical version has displaced almost everything else, for
+reasons that are about system cost and machine sizing rather than transmission efficiency.
+\partref{VI} and \partref{VII}.\\
+Electric drive & A motor whose torque curve is already close to the hyperbola needs one fixed ratio or
+two; the transmission's job shifts from ratio coverage to efficiency, speed and noise. \partref{VII}.\\
+Racing sequential and drag planetary & Dog engagement without synchronisers, shift times set by the
+actuator and the ignition cut, and life measured in races. \partref{IX}.\\
+\bottomrule
+\end{tabularx}
+
+Every one of them ends in a final drive and, for most vehicles, a differential; that shared hardware is
+\partref{VIII}. Before any of them can be discussed properly, two more foundations are needed: how a
+lubricated contact carries load and transmits force (Chapter~\ref{ch:friction}), and how gears, bearings
+and synchronisers turn those contacts into hardware with finite life and audible noise
+(Chapter~\ref{ch:hardware}).
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item The vehicle wants constant power; the engine delivers a narrow torque band. The transmission
+reconciles them, and how well it does so is measured against a hyperbola, an adhesion ceiling and a
+road-load curve.
+\item Road load is four terms \sheq{S01.2}, but the rotational-inertia term is gear-dependent
+($m_{\mathrm{eq}}$, Equation~\eqref{eq:meq}; $\delta_k$ in \sheet{S01}), the coefficients vary widely between
+credible sources, and the coastdown coefficients $A_{rl}$, $B_{rl}$, $C_{rl}$ do not map onto the physical
+terms.
+\item Top gear is bracketed by ``reach $v_{\max}$'' and ``beat road load at $v_{\max}$''
+(Equation~\eqref{eq:topgear}); in modern cars it is set by the cruise target \sheq{S01.4}, taller than
+the second bound allows, and the performance duty moves to the next gear down.
+\item First gear is bracketed by gradeability below \sheq{S01.5} and adhesion above \sheq{S01.5a}, with the
+torque taken at the launch speed. Real programmes have rejected wider ratio spreads for exactly this reason.
+For performance cars \sheet{S01} sizes first gear from its road speed at maximum engine speed instead
+\sheq{S01.5b}.
+\item Intermediate ratios follow Equation~\eqref{eq:progression} in theory and packaging in practice; no
+production passenger set in Table~\ref{tab:ratiosets} is geometric, and two are not monotonic.
+\item At one example operating point, a ratio factor of 1.24 keeps BSFC within 1\,\% of its best. Read
+across the map, that suggests step ratios below about 1.24 buy little fuel, which is consistent with gear
+counts plateauing; the vehicle-level studies show the plateau directly.
+\item An exact dynamic program is worth 14\,\% to 25\,\% fuel and is undrivable; pricing in a
+speed-dependent power reserve recovers most of the gain at a small cost, and an extracted two-parameter
+map keeps 78\,\% to 86\,\% of the benefit.
+\item Downspeeding is limited by torsional resonance (100\,rpm is the only published feasible step), by
+lock-up shudder, and by low-speed combustion limits that the library does not yet quantify.
+\end{enumerate}

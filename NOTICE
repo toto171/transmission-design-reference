@@ -1,0 +1,26 @@
+Transmission design reference
+Copyright 2026-2027 toto171 and contributors
+
+Code, calculation sheets (03_Sheets), tools (09_Tools), the scripts in
+01_Book/RevB/tools and the data tables compiled for this project are licensed
+under the Apache License 2.0 (LICENSE).
+
+The book (01_Book), guides (06_Guides), evidence notes (05_Evidence) and other
+prose are licensed under Creative Commons Attribution 4.0 International
+(LICENSE-CC-BY-4.0.txt).
+
+Third-party material is NOT covered by either licence:
+
+- Short quotations in the book, notes and specifications belong to their
+  authors. Each is attributed where it appears.
+- The methods in ISO, DIN, AGMA, VDI, SAE and AIS documents are cited. Some
+  coefficients and a few small tables of values from them, taken from open
+  secondary sources, are used in the calculations. The standards themselves
+  are not reproduced; obtain them from their publishers.
+- Bearing and tyre values quoted from maker catalogues belong to their makers.
+- The WLTC trace comes from a UN regulation, the MIDC trace from AIS-137, and
+  the EPA cycles and test-car data from the US EPA.
+- Product and company names are trademarks of their owners and are used only
+  to identify the products described.
+
+If you hold rights in something here and object to its use, open an issue.

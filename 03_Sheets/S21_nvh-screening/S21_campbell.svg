@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400">
+<text x="10" y="15" font-size="12">S21 Campbell diagram: f [Hz] vs n [rpm] 700–6000, f max 27831 Hz</text>
+<line class="order" x1="50.0" y1="357.8" x2="620.0" y2="341.5" stroke="blue"><title>G1 RS2 h1</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.1" stroke="blue"><title>G1 RS2 h2</title></line>
+<line class="order" x1="50.0" y1="353.5" x2="620.0" y2="304.6" stroke="blue"><title>G1 RS2 h3</title></line>
+<line class="order" x1="50.0" y1="356.7" x2="620.0" y2="332.1" stroke="blue"><title>G1 RS3 h1</title></line>
+<line class="order" x1="50.0" y1="353.5" x2="620.0" y2="304.3" stroke="blue"><title>G1 RS3 h2</title></line>
+<line class="order" x1="50.0" y1="350.2" x2="620.0" y2="276.4" stroke="blue"><title>G1 RS3 h3</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.4" stroke="blue"><title>G1 RS4 h1</title></line>
+<line class="order" x1="50.0" y1="351.4" x2="620.0" y2="286.7" stroke="blue"><title>G1 RS4 h2</title></line>
+<line class="order" x1="50.0" y1="347.2" x2="620.0" y2="250.1" stroke="blue"><title>G1 RS4 h3</title></line>
+<line class="order" x1="50.0" y1="355.1" x2="620.0" y2="318.2" stroke="blue"><title>G2 RS3 h1</title></line>
+<line class="order" x1="50.0" y1="350.2" x2="620.0" y2="276.4" stroke="blue"><title>G2 RS3 h2</title></line>
+<line class="order" x1="50.0" y1="345.4" x2="620.0" y2="234.6" stroke="blue"><title>G2 RS3 h3</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.4" stroke="blue"><title>G2 RS4 h1</title></line>
+<line class="order" x1="50.0" y1="351.4" x2="620.0" y2="286.7" stroke="blue"><title>G2 RS4 h2</title></line>
+<line class="order" x1="50.0" y1="347.2" x2="620.0" y2="250.1" stroke="blue"><title>G2 RS4 h3</title></line>
+<line class="order" x1="50.0" y1="357.1" x2="620.0" y2="335.6" stroke="blue"><title>G3 RS1 h1</title></line>
+<line class="order" x1="50.0" y1="354.3" x2="620.0" y2="311.1" stroke="blue"><title>G3 RS1 h2</title></line>
+<line class="order" x1="50.0" y1="351.4" x2="620.0" y2="286.7" stroke="blue"><title>G3 RS1 h3</title></line>
+<line class="order" x1="50.0" y1="357.8" x2="620.0" y2="341.4" stroke="blue"><title>G3 RS3 h1</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="322.8" stroke="blue"><title>G3 RS3 h2</title></line>
+<line class="order" x1="50.0" y1="353.5" x2="620.0" y2="304.3" stroke="blue"><title>G3 RS3 h3</title></line>
+<line class="order" x1="50.0" y1="354.9" x2="620.0" y2="316.0" stroke="blue"><title>G4 RS1 h1</title></line>
+<line class="order" x1="50.0" y1="349.7" x2="620.0" y2="272.0" stroke="blue"><title>G4 RS1 h2</title></line>
+<line class="order" x1="50.0" y1="344.6" x2="620.0" y2="228.1" stroke="blue"><title>G4 RS1 h3</title></line>
+<line class="order" x1="50.0" y1="356.6" x2="620.0" y2="330.7" stroke="blue"><title>G4 RS4 h1</title></line>
+<line class="order" x1="50.0" y1="353.2" x2="620.0" y2="301.4" stroke="blue"><title>G4 RS4 h2</title></line>
+<line class="order" x1="50.0" y1="349.7" x2="620.0" y2="272.0" stroke="blue"><title>G4 RS4 h3</title></line>
+<line class="order" x1="50.0" y1="353.9" x2="620.0" y2="307.3" stroke="blue"><title>G5 RS1 h1</title></line>
+<line class="order" x1="50.0" y1="347.7" x2="620.0" y2="254.6" stroke="blue"><title>G5 RS1 h2</title></line>
+<line class="order" x1="50.0" y1="341.6" x2="620.0" y2="202.0" stroke="blue"><title>G5 RS1 h3</title></line>
+<line class="order" x1="50.0" y1="357.5" x2="620.0" y2="338.6" stroke="blue"><title>G5 RS2 h1</title></line>
+<line class="order" x1="50.0" y1="355.0" x2="620.0" y2="317.3" stroke="blue"><title>G5 RS2 h2</title></line>
+<line class="order" x1="50.0" y1="352.5" x2="620.0" y2="295.9" stroke="blue"><title>G5 RS2 h3</title></line>
+<line class="order" x1="50.0" y1="359.1" x2="620.0" y2="352.2" stroke="blue"><title>G5 RS3 h1</title></line>
+<line class="order" x1="50.0" y1="358.2" x2="620.0" y2="344.3" stroke="blue"><title>G5 RS3 h2</title></line>
+<line class="order" x1="50.0" y1="357.3" x2="620.0" y2="336.5" stroke="blue"><title>G5 RS3 h3</title></line>
+<line class="order" x1="50.0" y1="355.1" x2="620.0" y2="317.6" stroke="blue"><title>G5 RS4 h1</title></line>
+<line class="order" x1="50.0" y1="350.1" x2="620.0" y2="275.3" stroke="blue"><title>G5 RS4 h2</title></line>
+<line class="order" x1="50.0" y1="345.2" x2="620.0" y2="232.9" stroke="blue"><title>G5 RS4 h3</title></line>
+<line class="order" x1="50.0" y1="354.7" x2="620.0" y2="314.4" stroke="blue"><title>G7 RS1 h1</title></line>
+<line class="order" x1="50.0" y1="349.4" x2="620.0" y2="268.9" stroke="blue"><title>G7 RS1 h2</title></line>
+<line class="order" x1="50.0" y1="344.1" x2="620.0" y2="223.3" stroke="blue"><title>G7 RS1 h3</title></line>
+<line class="order" x1="50.0" y1="357.8" x2="620.0" y2="341.5" stroke="blue"><title>G7 RS2 h1</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.1" stroke="blue"><title>G7 RS2 h2</title></line>
+<line class="order" x1="50.0" y1="353.5" x2="620.0" y2="304.6" stroke="blue"><title>G7 RS2 h3</title></line>
+<line class="order" x1="50.0" y1="359.2" x2="620.0" y2="353.2" stroke="blue"><title>G7 RS3 h1</title></line>
+<line class="order" x1="50.0" y1="358.4" x2="620.0" y2="346.4" stroke="blue"><title>G7 RS3 h2</title></line>
+<line class="order" x1="50.0" y1="357.6" x2="620.0" y2="339.7" stroke="blue"><title>G7 RS3 h3</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.4" stroke="blue"><title>G7 RS4 h1</title></line>
+<line class="order" x1="50.0" y1="351.4" x2="620.0" y2="286.7" stroke="blue"><title>G7 RS4 h2</title></line>
+<line class="order" x1="50.0" y1="347.2" x2="620.0" y2="250.1" stroke="blue"><title>G7 RS4 h3</title></line>
+<line class="order" x1="50.0" y1="353.6" x2="620.0" y2="305.0" stroke="blue"><title>G8 RS1 h1</title></line>
+<line class="order" x1="50.0" y1="347.2" x2="620.0" y2="250.1" stroke="blue"><title>G8 RS1 h2</title></line>
+<line class="order" x1="50.0" y1="340.8" x2="620.0" y2="195.1" stroke="blue"><title>G8 RS1 h3</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.4" stroke="blue"><title>G8 RS4 h1</title></line>
+<line class="order" x1="50.0" y1="351.4" x2="620.0" y2="286.7" stroke="blue"><title>G8 RS4 h2</title></line>
+<line class="order" x1="50.0" y1="347.2" x2="620.0" y2="250.1" stroke="blue"><title>G8 RS4 h3</title></line>
+<line class="order" x1="50.0" y1="347.4" x2="620.0" y2="252.1" stroke="blue"><title>GR RS2 h1</title></line>
+<line class="order" x1="50.0" y1="334.8" x2="620.0" y2="144.1" stroke="blue"><title>GR RS2 h2</title></line>
+<line class="order" x1="50.0" y1="322.2" x2="620.0" y2="36.2" stroke="blue"><title>GR RS2 h3</title></line>
+<line class="order" x1="50.0" y1="355.4" x2="620.0" y2="320.4" stroke="blue"><title>GR RS3 h1</title></line>
+<line class="order" x1="50.0" y1="350.8" x2="620.0" y2="280.8" stroke="blue"><title>GR RS3 h2</title></line>
+<line class="order" x1="50.0" y1="346.1" x2="620.0" y2="241.1" stroke="blue"><title>GR RS3 h3</title></line>
+<line class="order" x1="50.0" y1="355.7" x2="620.0" y2="323.4" stroke="blue"><title>GR RS4 h1</title></line>
+<line class="order" x1="50.0" y1="351.4" x2="620.0" y2="286.7" stroke="blue"><title>GR RS4 h2</title></line>
+<line class="order" x1="50.0" y1="347.2" x2="620.0" y2="250.1" stroke="blue"><title>GR RS4 h3</title></line>
+<line class="mode" x1="50.0" y1="351.6" x2="620.0" y2="351.6" stroke="red" stroke-dasharray="4"><title>housing panel f_1 (step 6) 684.2 Hz</title></line>
+<line class="mode" x1="50.0" y1="359.8" x2="620.0" y2="359.8" stroke="red" stroke-dasharray="4"><title>DMF f_res (S11) 19.49 Hz</title></line>
+<line class="mode" x1="50.0" y1="359.7" x2="620.0" y2="359.7" stroke="red" stroke-dasharray="4"><title>DMF f_res,2 (S11) 27.57 Hz</title></line>
+<line class="mode" x1="50.0" y1="359.5" x2="620.0" y2="359.5" stroke="red" stroke-dasharray="4"><title>driveline torsional band 40 Hz</title></line>
+<line class="mode" x1="50.0" y1="359.0" x2="620.0" y2="359.0" stroke="red" stroke-dasharray="4"><title>driveline torsional band 80 Hz</title></line>
+</svg>

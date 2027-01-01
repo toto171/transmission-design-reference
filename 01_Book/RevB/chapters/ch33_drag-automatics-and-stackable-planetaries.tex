@@ -1,0 +1,105 @@
+% Chapter 33 -- Drag automatics and stackable planetaries
+% New in Revision B (Part IX has no Revision A text). Lane B, 2026-11-07, round 9 stage 3.
+% Evidence: 05_Evidence/PartIX/ch33_notes.md; rows in tools/partIX_checks/ch33_bookrows.py (IX-33.01 upward).
+% S14 SPEC v0.4.1 forms on pack B12 tooth counts; S14 module not read (being repaired). The charter's 'Phase 1 planetary
+% research' is not held in the repository; the base is pack B12 and collection 08.
+\chapter{Drag automatics and stackable planetaries}
+\label{ch:drag}
+
+A drag-race gearbox is shifted perhaps every 0.8\,s, with the engine clutch engaged throughout \srcs{\one{Grunbaum 2018}{col.~1}; \one{Lenco CS2}{}}. A Lenco does it with one planetary set per case: in low a sprag holds the sun, and on the shift a clutch pack locks the set solid while the sprag overruns. Stack three cases and first gear is the product of three section ratios; Lenco's own example, 1.37 by 1.37 by 1.31, gives \pend{S14}{2.459} \src{Lenco overview}{}. Every gear change is a power shift handled by a one-way clutch, which is why the type has survived since the company's start in 1970 \src{Lenco about}{}.
+
+This chapter treats the two drag families. The stackable planetary is \sheet{S14}'s B12 benchmark, and it is the cleanest test of the planetary synthesis in the book. The converter-driven automatic with a transmission brake carries the rest. \sheet{S14} is being repaired this round, so its numbers carry a pending mark, evaluated from the specification's forms on the pack's tooth counts. The charter names ``the Phase~1 planetary research'' as this part's base; that report is not held in the repository, and the chapter rests on pack B12 and collection 08 instead. Chapter~\ref{ch:planetary} gives the planetary relations, and the notation follows it: $z_s$, $z_r$, $z_p$ for sun, ring and planet, $i$ a section's reduction with the sun held, $T_r$, $T_s$, $T_c$ the member torques.
+
+\section{One section}
+\label{sec:dragsection}
+
+Each Lenco case holds a planet set, a sprag that holds the sun for the underdrive, a multi-plate wet clutch that locks the sun assembly for 1:1, and a shift fork worked by a servo; the reverse unit is separate \srcs{\one{Lenco CS2}{}; \one{Lenco technical}{}; \one{Lenco shifters}{}}. The ring is the input and the carrier the output. With the sun held, \sheq{S14.1} gives
+\begin{equation}
+i = \frac{\omega_r}{\omega_c} = 1 + \frac{z_s}{z_r},\qquad T_s = T_r\,\frac{z_s}{z_r} = T_r\,(i - 1)
+\end{equation}
+which is the pack's rule and \sheet{S14}'s ``Lenco section'' line. A set with stepped planets, the sun meshing one step $z_a$ and the ring the other $z_b$, gives $i = 1 + z_s z_b/(z_a z_r)$. The form makes every ratio sit between 1 and 2, and the CS2's single-planet options run from \pend{S14}{1.206} to \pend{S14}{1.731}; the stepped sets reach down to 1.16 at the same centre distance \src{Lenco technical}{}.
+
+\begin{workedexample}{CS2 section ratios from tooth counts}
+\emph{Data.} Pack B12's CS2 table: sixteen single-planet rows and seven stepped rows, with tooth counts and stated ratios \src{Lenco technical}{}.
+
+\emph{Ratios.} The 1.31 option is $z_s = 25$, $z_r = 80$: \pend{S14}{1.3125}. The 1.16 option is stepped, sun 22, planet steps 36 at the sun and 21 at the ring, ring 79: \pend{S14}{1.1625}. The largest difference from a stated ratio is \pend{S14}{0.0059} for the single rows and \pend{S14}{0.0058} for the stepped, inside \sheet{S14}'s 0.006.
+
+\emph{Coaxiality.} \sheq{S14.3} asks $z_r = z_s + 2z_p$ for standard-depth gears. \pend{S14}{8} of the sixteen single rows meet it and the other \pend{S14}{8} are one tooth off, the case the specification allows with unequal profile shifts. No row is further off. Every stepped row closes with equal centre distances: for 1.16, $22 + 36 =$ \rc{IX-33.16} 58 on the sun side and $79 - 21 =$ \rc{IX-33.17} 58 on the ring side.
+
+\emph{Assembly.} The planet count is not published. All sixteen single rows have $(z_s + z_r)$ divisible by 3, so all assemble with three equally spaced planets. The stepped rows do not agree on a count: \sheet{S14}'s stepped condition passes \pend{S14}{4} of seven at three planets and \pend{S14}{6} at two.
+
+\emph{Reading.} The single rows are a clean check of \sheq{S14.1} and \sheq{S14.3}. The stepped rows check the ratio and the closure, and their assembly needs the planet count, or the timing of the two steps, which the pack does not give.
+\end{workedexample}
+
+\section{The stack}
+\label{sec:dragstack}
+
+Cases bolt together in line. Each speed needs one more case: a five-speed requires four \src{Lenco overview}{}. A gear's ratio is the product of the sections not yet shifted, top is 1:1, the step between gears is the ratio of the section that shifts, and the spread is the first-gear ratio \srcs{\one{Lenco CS2}{}; \one{Lenco overview}{}}. A typical race car uses four or five speeds, three or four modules \src{Grunbaum 2018}{col.~1}. With 23 options per case, three cases allow \rc{IX-33.52} 12\,167 orderings at most, which Lenco states as over 7000 first-gear combinations for a four-speed \src{Lenco overview}{}.
+
+\begin{workedexample}{torque through Lenco's example stack}
+\emph{Data.} Sections of 1.37, 1.37 and 1.31 \src{Lenco overview}{}. No CS2 torque rating is published; as a stand-in, the input is the 900\,lb\,ft, \rc{IX-33.24} 1220\,N\,m, that Lenco rates its ST1200 for \src{Lenco ST1200}{}.
+
+\emph{Gears.} First \pend{S14}{2.459}, second \pend{S14}{1.795}, third \pend{S14}{1.31}, fourth 1. The engine falls \rc{IX-33.21} 27\,\% on each of the first two shifts and \rc{IX-33.23} 24\,\% on the last.
+
+\emph{Torque by section.} The first section sees 1220\,N\,m, the second \pend{S14}{1672\,N\,m}, the third \pend{S14}{2290\,N\,m}, and the output \pend{S14}{3000\,N\,m} in first gear. The sprags react $T_r(i - 1)$: \pend{S14}{451}, \pend{S14}{619} and \pend{S14}{710\,N\,m}.
+
+\emph{Reading.} The sections are alike on the drawing and not in service. The last section carries 2.5 times the first one's input torque, and its sprag 1.6 times the first sprag's reaction. If cases are interchangeable, the rating is set by the last position, and the order in which the sections shift decides which clutch pack meets which torque.
+\end{workedexample}
+
+\section{The shift}
+\label{sec:dragshift}
+
+The shift is a clutch-to-clutch shift with the off-going element replaced by a sprag, the arrangement Chapter~\ref{ch:planetary} describes for the Lepelletier's first gear (\S\ref{sec:plnowc}). The servo applies the clutch pack. As soon as it carries the sun's reaction the sprag unloads and overruns, so there is no torque hole to control and no off-going element to release. The pack then has to bring the input down through the step while carrying torque. On a 1.37 step at 8000\,rpm the input loses \pend{S10}{226\,rad/s}; with a stand-in 0.15\,kg\,m$^2$ that is \pend{S10}{3.8\,kJ} by \sheet{S10}'s $E = \tfrac12 J\Delta\omega^2$, which the sheet's B12 row computes when the pack holds inertias, and reports NOT\_RUN until then. That energy goes into a wet pack and not into dogs, which is the type's advantage. \sheet{S12} owns the pack's capacity, energy and temperature.
+
+What the pack can say: discs 0.058--0.061\,in new, \rc{IX-33.41} 1.47--\rc{IX-33.42} 1.55\,mm, replaced at 0.052\,in, \rc{IX-33.43} 1.32\,mm; pack clearance 0.080--0.120\,in, \rc{IX-33.39} 2.0--\rc{IX-33.40} 3.0\,mm \src{Lenco technical}{}. The servo is a 2.5 or 3\,in piston on CO$_2$ or air, with the shift pressure adjustable per case \srcs{\one{Lenco technical}{}; \one{Lenco shifters}{}}, \rc{IX-33.37} 317 or \rc{IX-33.38} 456\,N per bar. No pressure, flow or shift time is published. Large sprags are now standard, with strip-and-clip versions for tyre shake \src{Lenco technical}{}.
+
+The shift sequence used to be a row of levers, one per servo, moved in turn. Grunbaum's patent replaces them with one lever that walks a set of sliders through the servos in order, because at a shift every 0.8\,s the driver could otherwise pull the wrong lever \src{Grunbaum 2018}{col.~1}. Timed electronic shift controllers for drag cars exist in the held patents \srcs{\one{McFadden 1995}{}; \one{McFadden 1998}{}} without a text layer, so by title only.
+
+\begin{keyidea}{A sprag makes the drag shift self-timing}
+In a stacked planetary each upshift is a hand-over from a one-way clutch to a friction clutch. The off-going side times itself, so the only thing to calibrate is how hard the on-coming pack is applied. That is why a drag box can shift under full power with the engine clutch closed. The cost is a box with no engine braking in the underdrive gears, and a pack that absorbs the whole inertia step every shift.
+\end{keyidea}
+
+\section{Converter drives and the transbrake}
+\label{sec:dragconv}
+
+The second family puts a torque converter in front of the planetary. Hughes and Shell's patent describes the type: a single case holding a converter input with its pump, an anti-lockup safety sprag, a planetary set and a transmission brake, with the valves in the oil pan for access \src{Hughes 2002}{cols~1--2}. It converts from two speeds to three, four or five by removing the reverser, adding planetary sets in their own housings and refitting the reverser, and its planetary set can be a Lenco's \src{Hughes 2002}{cols~1--4}. The safety sprag prevents rear-wheel lock-up if the engine fails \src{Hughes 2002}{cols~3--4}. Lenco's own converter unit, the Lencodrive, weighs about 108\,lb in two-speed and 135\,lb in three-speed form, \rc{IX-33.55} 49 and \rc{IX-33.56} 61\,kg, with magnesium cases \src{Lencodrive}{}. Bruno's converter drive bolts in front of a planetary or clutchless gearbox, with an air transbrake and, on the planetary versions, a sprag \src{Bruno's BRT}{}. The production automatics drag racers modify, the Powerglide and the TH400, have no open rightsholder documents and are cited, not held \srcs{\one{Powerglide manual}{}; \one{TH400 manuals}{}}.
+
+The transmission brake is what the converter makes possible. It holds the car on the line with the engine at full torque and releases instantly \src{Hughes 2002}{col.~1}. In Hughes's unit it is a clutch pack and piston acting on the outer sprag race, large because the race offers a large surface, and he notes that a small transbrake pack makes the earlier design inconsistent \src{Hughes 2002}{cols~1--2}. Release rate is the subject of a family of patents held without text \srcs{\one{Hammond 2000}{}; \one{Reid 1997}{}; \one{Tobler 1989}{}; \one{Rossler 2007}{}; \one{Callis 2006}{}; \one{Ward 2008}{}}.
+
+While the transbrake holds, the converter is at stall, and every watt the engine makes goes into the oil, because the efficiency $\mathrm{SR}\cdot\mathrm{TR}$ is zero. At the stand-in 1220\,N\,m and a stand-in stall speed of 5000\,rpm that is \pend{S13}{639\,kW}. The transbrake reacts the turbine torque, $\mathrm{TR}_{\mathrm{stall}}$ times the engine's: at \sheet{S13}'s typical 1.7--2.5 that is \pend{S13}{2074} to \pend{S13}{3051\,N\,m}, more than the engine torque on any section of the stack. \sheet{S13} places the stall point (\sheq{S13.2}, Chapter~\ref{ch:converter}); \sheet{S12} sizes the transbrake pack against the turbine torque; neither sheet has a drag duty case.
+
+\section{Ratings}
+\label{sec:dragrating}
+
+\begin{conflict}{what is a drag gearbox rated for?}
+Lenco rates by power. The CS2 carries up to 3500\,hp, \rc{IX-33.32} 2610\,kW, with 3/4\,in planetary gears \src{Lenco CS2}{}. The ST1200 carries 1200\,hp and 900\,lb\,ft with the same 3/4\,in gear set, in 8620 steel against the 9310 of the race units \src{Lenco ST1200}{}. The CS4 states a vehicle mass, up to 2700\,lb, and nothing else \src{Lenco CS4}{}. No CS2 torque rating, mass, length or input speed is public (pack B12).
+
+The two ratings on one gear width differ by \rc{IX-33.34} 2.9 times. The ST1200's pair implies \rc{IX-33.31} 7000\,rpm; at that speed 3500\,hp would be \rc{IX-33.33} 3560\,N\,m, an inference and not a published number. Steel accounts for part of the gap. The rest is duty: a drag run lasts seconds, and a rating for it says how much the gears survive in a few hundred runs, not in a road car's life.
+
+\sheet{S04} rates a gear on a load spectrum, so it can reproduce a drag rating only from a drag spectrum, and \sheet{S02} has none. No held source gives one; the NHRA rules that would bound the classes are not held \src{NHRA rulebook}{}. Until a spectrum exists, compare a drag gearbox with Lenco's power rating at the class's power, and do not expect \sheet{S04}'s life rating to agree with it.
+\end{conflict}
+
+\section{What the sheets cover}
+\label{sec:dragopen}
+
+\sheet{S14} reproduces the section ratios and the coaxiality of the CS2 table, which makes B12 its exact benchmark. Its ``Lenco section'' line covers only single-planet sets; the stepped rows need the stepped ratio and an assembly condition that depends on a planet count the pack does not give (BACKLOG~249). \sheet{S10}'s B12 engagement energy is NOT\_RUN for want of inertias. \sheet{S12} and \sheet{S13} hold the pack, the transbrake and the converter, with no drag case, and no sheet holds a drag spectrum. Held patents on stacked sets show the arrangement in other uses: GM's multi-speed stacked planetary \src{Hart 2014}{}, Simpson's 1959 planetary \src{Simpson 1959}{} and a sequential planetary stack for bicycles \src{Witonis 2013}{}. Before quoting a stack's capacity, write down the order in which its sections shift; the torque each one sees follows from it.
+
+\begin{erratum}{the pack's ratio table and Lenco's example}
+\emph{CS3 rows.} The CS3 table prints 1.368 for planet 21, sun 25, ring 74, which gives \rc{IX-33.47} 1.338, and 1.566 for 18, 45, 81, which gives \rc{IX-33.48} 1.556. The second set closes ($81 - 45 - 2\times18 =$ \rc{IX-33.50} 0), so its teeth are right and the printed ratio has a transposed digit: read 1.556. The first is off by \rc{IX-33.49} 7 teeth on coaxiality, so the teeth themselves are wrong and neither number can be trusted. The unit is discontinued for cars (pack B12, open items 4--5).
+
+\emph{Lenco's example.} 1.37 by 1.37 by 1.31 is \rc{IX-33.51} 2.459, printed as 2.46 on one page and 2.47 on another \srcs{\one{Lenco CS2}{}; \one{Lenco overview}{}}. Read 2.46. Nor is 1.37 a CS2 option: the table has 1.35 and 1.38 \src{Lenco technical}{}. The example is arithmetic, not a buildable CS2.
+
+\emph{The CS2 page.} It promises up to 12 first-gear ratios where the technical table lists 23 options per case and the CS1 page 19 (pack B12, open item 1). Use the table.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A stackable planetary has one set per case: sprag holds the sun for $i = 1 + z_s/z_r$, a clutch pack locks it for 1:1. First gear is the product of the sections; each step is the shifting section's ratio.
+\item The CS2 tooth counts reproduce every stated ratio within 0.006. Half the single rows need a one-tooth profile-shift allowance; all assemble with three planets. The stepped rows' assembly depends on an unpublished planet count.
+\item Torque grows down the stack. On Lenco's example the last section carries 2.5 times the first one's input torque, so position and shift order set the rating.
+\item Every upshift is a sprag-to-clutch hand-over, self-timed, with the inertia step absorbed in a wet pack.
+\item Converter drives add a transbrake on the sprag race. At stall all the engine's power goes into the oil, and the brake reacts the converter's multiplied torque.
+\item Lenco rates by power and duty. The same 3/4\,in gears carry 1200\,hp in one unit and 3500\,hp in another, and no sheet holds the drag spectrum that would reproduce either.
+\end{enumerate}

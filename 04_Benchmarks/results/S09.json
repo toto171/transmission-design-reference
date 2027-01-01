@@ -1,0 +1,513 @@
+{
+ "sheet": "S09",
+ "runs": [
+  {
+   "benchmark": "B2",
+   "application": "Honda Civic Type R 6MT 1→2 shift time and knob force (SPEC §7(b))",
+   "inputs": {
+    "ratios": {
+     "value": [
+      3.625,
+      2.115
+     ],
+     "unit": "–",
+     "source": "B2-S01",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "hot shift time at 250 N within 0.10–0.20 s; plateau knob force 30–60 N",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: pack B2 holds no synchroniser type (null), no gear masses or cone data, and S03 has no B2 gear set, so J_red and d_c are not available. Estimate with the guide's J_in 0.008 and one brass EK73 cone, 1→2 at 6,500 rpm: t_s 0.57 s - set by the assumptions, not a check"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S09",
+   "sheet_version": "0.1.4",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "formula check",
+   "application": "Published brass single-cone blocking design α 6.5°, β 110°, μ_c 0.09, d_z/d_c 1.1 (SPEC §7(c))",
+   "inputs": {
+    "design": {
+     "value": {
+      "alpha": 6.5,
+      "beta": 110,
+      "mu_c": 0.09,
+      "dz_dc": 1.1
+     },
+     "unit": "°, –",
+     "source": "SPEC §7(c)",
+     "confidence": "High"
+    }
+   },
+   "checks": [
+    {
+     "name": "S_b at μ_z 0.10 = 1.288 (formula reproduction)",
+     "ours": 1.2884922881085745,
+     "public": 1.288,
+     "deviation": 0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "design check at μ_z,min 0.06 reports FAIL (expected outcome, S_b 1.18 < 1.25)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "S_b 1.176 vs CAL_S09_Sb_min 1.25"
+    },
+    {
+     "name": "S_b independent of F_s (100 N vs 400 N)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S09",
+   "sheet_version": "0.1.4",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "DCT preselection of 2nd in 1st at 6,000 rpm (Book RevB ch 15 worked example, DQ250 ratios)",
+   "inputs": {
+    "case": {
+     "value": {
+      "J_in": 0.03,
+      "J_g": 0.002,
+      "t": 0.3,
+      "i1": 3.462,
+      "i2": 2.05,
+      "n_e": 6000
+     },
+     "unit": "kg·m², s, rpm",
+     "source": "Book RevB ch15 §15 'sizing the cone count for a preselection' (Revision A's assumed inputs)",
+     "confidence": "Medium"
+    }
+   },
+   "checks": [
+    {
+     "name": "T_c,req from Revision A's 500-rpm start, drag neglected [Nm]",
+     "ours": 66.5770734947744,
+     "public": 66.6,
+     "deviation": -0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_c,req from the engine-speed start with 5 Nm open-clutch drag opposing (i·T_d = 10.25 Nm) [Nm]",
+     "ours": 63.61748667307494,
+     "public": 63.6,
+     "deviation": 0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "drag sign from the drag direction (rulings §96(c), §113(d)), not the manual up/down convention"
+    },
+    {
+     "name": "single cone T_c at F_s 1,000 N (S09.3) [Nm]",
+     "ours": 27.82606513679234,
+     "public": 27.8,
+     "deviation": 0.0009,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "default ω_idle without S12.5 data = 0.2 n_e",
+     "ours": 125.66370614359174,
+     "public": 125.66370614359174,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S09",
+   "sheet_version": "0.1.4",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Synchroniser guide §8: 2nd-gear single cone, 1→2 at 5,000 rpm (SPEC §7(a))",
+   "inputs": {
+    "i": {
+     "value": {
+      "1": 3.5,
+      "2": 2.0,
+      "3": 1.4
+     },
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "n_shift_rpm": {
+     "value": 5000.0,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "J_in": {
+     "value": 0.008,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "t_target": {
+     "value": 0.25,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "d_c": {
+     "value": 72.3,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "b": {
+     "value": 8.0,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "alpha": {
+     "value": 7.5,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "d_c_double": {
+     "value": [
+      73.0,
+      66.9
+     ],
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "mu_c": {
+     "value": 0.1,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "mu_c_min": {
+     "value": 0.08,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "mu_z": {
+     "value": 0.1,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "mu_z_min": {
+     "value": 0.05,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "d_z": {
+     "value": 84.0,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "beta": {
+     "value": 120.0,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "T_drag_in": {
+     "value": 1.0,
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    },
+    "lining": {
+     "value": "brass",
+     "unit": "",
+     "source": "06_Guides/gearbox-synchronisers-study-guide.md §8",
+     "confidence": "assumed in the guide; cone EK73/DK73 from Stockinger et al."
+    }
+   },
+   "checks": [
+    {
+     "name": "Δω at the 2nd-gear wheel, 1→2 at 5,000 rpm [rad/s] (S09.2)",
+     "ours": 112.1997376282069,
+     "public": 112.2,
+     "deviation": -0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "J_red = J_in i² [kg·m²] (S09.1)",
+     "ours": 0.032,
+     "public": 0.032,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "T_c for 0.25 s, drag neglected [Nm] (S09.3/S09.5)",
+     "ours": 14.361566416410485,
+     "public": 14.36,
+     "deviation": 0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_s,req, drag neglected [N] (step 6)",
+     "ours": 518.5506441630517,
+     "public": 518.6,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_b nominal, μ 0.10 / μ_D 0.10, β 120° (S09.4)",
+     "ours": 1.461171043124296,
+     "public": 1.4617414248021108,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_b worst, μ 0.08 / μ_D 0.05, β 120°",
+     "ours": 1.029228046012152,
+     "public": 1.0296010296010296,
+     "deviation": -0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "guide prints the margin as 1.03"
+    },
+    {
+     "name": "S_b worst at β 125°",
+     "ours": 1.1502418827459233,
+     "public": 1.15,
+     "deviation": 0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "S_b nominal at β 125°",
+     "ours": 1.6495490969023268,
+     "public": 1.65,
+     "deviation": -0.0003,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "double cone (73.0 + 66.9 mm) F_s,req [N]",
+     "ours": 267.9857867976314,
+     "public": 268,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "double cone S_b worst at β 120°",
+     "ours": 1.99154915127386,
+     "public": 1.99,
+     "deviation": 0.0008,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "t_s at F_s,req, drag neglected [s]",
+     "ours": 0.25,
+     "public": 0.25,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "E, drag neglected [J] (S09.5)",
+     "ours": 201.42049798141548,
+     "public": 201.4,
+     "deviation": 0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "A = π d_c b [mm²]",
+     "ours": 1817.0971908363363,
+     "public": 1817,
+     "deviation": 0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "e = E/A [J/mm²]",
+     "ours": 0.11084739935606294,
+     "public": 0.1108,
+     "deviation": 0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "q = E/(A t_s) [W/mm²]",
+     "ours": 0.44338959742425177,
+     "public": 0.443,
+     "deviation": 0.0009,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "p_c = F_s/(sin α A) [N/mm²] (ruling §96(a))",
+     "ours": 2.186328179337942,
+     "public": 2.19,
+     "deviation": -0.0017,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "t_s upshift with 2 Nm drag helping [s]",
+     "ours": 0.2194405787762164,
+     "public": 0.219,
+     "deviation": 0.002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "E upshift with drag [J] (T_c/(T_c + T_drag))",
+     "ours": 176.79932261774218,
+     "public": 177,
+     "deviation": -0.0011,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "t_s with the same drag opposing [s]",
+     "ours": 0.290447948355172,
+     "public": 0.29,
+     "deviation": 0.0015,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Δω downshift 3→2 ending at 5,000 rpm [rad/s]",
+     "ours": 78.53981633974485,
+     "public": 78.5,
+     "deviation": 0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "t_s downshift at F_s [s]",
+     "ours": 0.20331356384862043,
+     "public": 0.203,
+     "deviation": 0.0015,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "E downshift [J] (T_c/(T_c − T_drag))",
+     "ours": 114.66425397494325,
+     "public": 115,
+     "deviation": -0.0029,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_s,req upshift with drag [N]",
+     "ours": 446.3369831837701,
+     "public": 446,
+     "deviation": 0.0008,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "F_s,req downshift with drag [N]",
+     "ours": 435.19911189341786,
+     "public": 435,
+     "deviation": 0.0005,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "input-side drag where the downshift becomes the sizing case [Nm]",
+     "ours": 1.0771174812307862,
+     "public": 1.08,
+     "deviation": -0.0027,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "v_s = Δω_0 (d_c + b sin α)/2 [m/s] at the large end of the face (round 7 §173(a), SPEC v0.5.4)",
+     "ours": 4.1146005333424736,
+     "public": 4.11,
+     "deviation": 0.0011,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "d_c 72.3 mm + b 8.0 mm x sin 7.5° = 73.34 mm, the guide's 73.3 mm; 4.115 m/s; PV 8996 N/(mm·s); b is lane E's reading (BACKLOG 223)"
+    },
+    {
+     "name": "e = E/A against CAL_S09_e_perm brass 0.15 J/mm² (hot upshift, drag neglected: 0.111)",
+     "ours": 0.11084739935606294,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 0.15]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "q = E/(A t_s) against CAL_S09_q_perm brass 0.8 W/mm² (0.443)",
+     "ours": 0.44338959742425177,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 0.8]",
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S09",
+   "sheet_version": "0.1.4",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

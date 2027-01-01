@@ -1,0 +1,65 @@
+# Transmission design reference
+
+An open reference for designing vehicle transmissions: a 560-page book, 27 calculation sheets that run, 13 benchmark packs on real transmissions and couplings, and a list of 1,122 source documents with links. It covers manual, automated manual, torque-converter automatic, dual-clutch, continuously variable, electric, driveline and racing transmissions.
+
+**Website:** https://toto171.github.io/transmission-design-reference/
+
+Every number should carry a source ID, a sheet equation ID or a `CALIBRATE` mark that says which test would supply it. Where two sources disagree, both readings are given.
+
+## Read this before you use a number
+
+- **No engineer has independently signed off any sheet.** The reviews so far were done by an AI reviewer, and much of the writing and code was produced with AI. Check anything you intend to build on.
+- The sheets and Parts I to V of the book have had that AI review. **Parts VI to XI are drafts whose review is not finished**: only Part VI and chapters 35 and 36 have had a first pass. Parts VI to IX still carry 355 pending values, marked in orange.
+- Of the benchmark checks, **700 pass, 14 miss their tolerance, 95 have not been run** and 101 are for information only. The misses are listed with their suspected causes in the release notes at the front of the book.
+- Values marked `CALIBRATE` are defaults, to be replaced with your own test or supplier data.
+
+## Known faults in this version
+
+Found after version 1.0 was released. Fixes are being made for version 1.1.
+
+- **S04 and S08: contact stress reads too low for helical gears.** Confirmed in v1.0, fix coming in v1.1. S04 leaves out a factor that ISO 6336:2019 adds for helical gears. For an overlap ratio of 1 or more, its contact stress is about 9.5 % too low with no flank modification and about 3.4 % too low where the modification comes from experience. This is the unsafe direction: a pair that passes in the sheet can fail. S08 uses the same calculation for its final-drive pair. Bending stress is not affected in the unsafe direction: a second factor is left out there, which keeps the result on the higher, safe side. **Do not rely on version 1.0 of S04 for the contact rating of helical gears.**
+- **S08: shear and bending in the differential pin read too low.** Confirmed in v1.0, fix coming in v1.1. The sheet loads the cross pin as if it were held at both ends and pushed in the middle, which is not how a differential loads it. Shear reads low, and so does bending for most real designs. This is the unsafe direction. In the example in chapter 27, shear rises from 74 to 111 MPa, assuming a case-bore radius of 40 mm. The corrected form comes from a force balance. It has no published source, and its independent check is still to come. **Do not rely on version 1.0 of S08 for the strength of the differential pin.**
+- **S04 and S05: changing a tooth count in the workbook does not update the gear diameters.** Being fixed. In the S04 workbook the diameters, contact ratios and centre distance are typed values carried over from S03. If you change a tooth count, module or helix angle, they stay as they were and nothing warns you. The S05 workbook is laid out the same way and probably behaves the same. The Python modules are not affected. **Work out the new geometry in S03 and type all of it into the workbook, or run the Python module instead.**
+
+This is version 1.0.
+
+## Where things are
+
+| You want | Look in |
+| --- | --- |
+| The book | [`01_Book/RevB/build/main.pdf`](01_Book/RevB/build/main.pdf), with one PDF per part beside it; LaTeX source in `01_Book/RevB/` |
+| A calculation sheet | `03_Sheets/S<nn>_<name>/`: `SPEC.md` is the method, then the Python module, the Excel workbook with live formulas, and the tests |
+| Symbols | [`03_Sheets/NOTATION.md`](03_Sheets/NOTATION.md) |
+| Benchmark gearboxes and results | `04_Benchmarks/B<n>_<name>/` and `04_Benchmarks/results/` |
+| Sources | [`02_Library/manifest_all.csv`](02_Library/manifest_all.csv), with a reading guide for most collections |
+| The website's source | [`site/build.py`](site/build.py) builds it from the data files here |
+| A topic | [`00_Charter/INDEX.md`](00_Charter/INDEX.md): topic to chapter, sheet and sources |
+| Known errors and open work | [`ERRATA.md`](00_Charter/ERRATA.md) and [`BACKLOG.md`](00_Charter/BACKLOG.md) in `00_Charter/` |
+
+The `RULINGS_*` files in `00_Charter/` record the method decisions of each review round. Seven are numbered by round and four are labelled `fable`; a note such as "fable-4 §254" points to a section of the file with that label.
+
+Identifiers: `L07-054` is a library document, `C07-028` a document cited but not held, `S09.3` an equation in a sheet, `B3` a benchmark gearbox.
+
+## Run a sheet
+
+Python 3.12. LibreOffice is needed for the tests that compare a workbook with its module.
+
+```
+pip install -r requirements.txt
+cd 03_Sheets/S01_vehicle-targets-and-ratios
+python -m unittest discover -s tests -v
+python run_benchmark.py
+python export_workbook.py
+```
+
+`python 09_Tools/build_book.py` builds the book with MiKTeX or TeX Live.
+
+## What is not here
+
+No library PDF is included. The manifest gives each document's source link instead. [`LEFT_OUT.md`](LEFT_OUT.md) lists everything else that was held back and why, so a few logs mention files you will not find.
+
+## Licence
+
+Code, calculation sheets and data tables made for this project: [Apache 2.0](LICENSE). The book, guides and other prose: [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Neither covers third-party material; see [`NOTICE`](NOTICE).
+
+Corrections are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).

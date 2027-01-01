@@ -1,0 +1,767 @@
+% Chapter 21 -- The power-split eCVT
+% Rebuilt from Revision A Part IV chapter 14 (raw text 05_Evidence/RevA/text/Automotive_Transmissions_Part_IV_CVT.txt,
+% lines 3140-3656). Evidence: 05_Evidence/PartVI/ch21_notes.md. Checks: tools/partVI_checks/ch21_recompute.py (rows
+% VI-21.01 to VI-21.30, Revision A's printed numbers) and tools/partVI_checks/ch21_bookrows.py (rows VI-21.90 upward).
+\chapter{The power-split eCVT}
+\label{ch:powersplit}
+
+A Toyota hybrid transaxle changes its ratio continuously, and no part of it carries torque by friction to do so. The
+engine drives the carrier of one planetary set, the generator MG1 drives the sun through a hollow rotor, and the ring
+drives the differential through a train of fixed gears, with the traction motor MG2 geared to the same ring
+\src{Burress 2011}{pp.37--38}. Change MG1's speed and the engine speed changes against the road speed. That is the
+whole ratio mechanism. The variators of Chapters~\ref{ch:beltvariator} to \ref{ch:toroidal} squeeze a belt or shear a
+film to carry power across a ratio. This one sends part of the power round an electrical loop instead, and the loop is
+the weak link: two machines and two inverters, each losing a few per cent at its best and more at part load.
+
+The conclusion of the chapter, stated once: a power-split transmission is as good as the share of power it keeps out
+of its variable branch. The tooth counts fix the torque split (\S\ref{sec:psptorque}). The kinematics fix the one
+speed ratio at which the electrical branch carries nothing (\S\ref{sec:pspmp}). Every later architecture, from the
+second planetary set to the four-speed gearbox behind the ring, exists to put more of the driving near such a point or
+to replace it by a fixed gear (\S\ref{sec:psparch}, \S\ref{sec:pspdht}). The 2010 Prius transaxle, with the tooth
+counts and machine data Oak Ridge measured, is the worked example (\S\ref{sec:pspprius}). The last two sections set the
+eCVT against the belt CVT on the evidence the library holds, and close the argument Part~VI has run since
+Chapter~\ref{ch:beltvariator}.
+
+Sheet \sheet{S14} (planetary synthesis) owns the kinematics, the torque split, the electrical-path power and the
+mechanical point (its step~9); \sheet{S18} owns the gear and pump losses; \sheet{S17} holds the motor loss map the
+electrical branch needs; \sheet{S01} sets the overall ratios. Dedicated hybrid transmissions are a subject of
+\partref{VII}; \S\ref{sec:pspdht} keeps to what Revision~A covered, corrected.
+
+\emph{Notation in this chapter.} The planetary algebra is Chapter~\ref{ch:planetary}'s: speeds $\omega_s$, $\omega_r$,
+$\omega_c$ of sun, ring and carrier, tooth counts $z_s$, $z_r$, $z_p$, $n_p$ planets, and the signed basic ratio $i_0$,
+which is $-z_r/z_s$ for the single-star sets of this chapter (\sheet{S14} step~1). Revision~A and most of the hybrid
+literature write a positive $\rho$. It is $-i_0 = z_r/z_s$ in half the sources and $z_s/z_r$ in the other half
+(\S\ref{sec:psptorque}), so this chapter does not use $\rho$. In the input split the engine is on the carrier, MG1 on
+the sun, and MG2 and the output on the ring. $T_c$ and $P_c = T_c\omega_c$ are the engine torque and power at the
+carrier, as in Chapter~\ref{ch:planetary} (Chapter~\ref{ch:wetclutch} uses $T_c$ for clutch capacity); NOTATION's
+$T_e(n)$ and $P_e(n)$ are full-load curves and are not used for operating values. The speed ratio
+$\Omega = \omega_r/\omega_c$ replaces Revision~A's $SR$, which in this book is the converter speed ratio of \sheet{S13}.
+$\Omega_{MP}$ is its value at the mechanical point. The electrical fraction $\chi_{el}$ is the share of the engine
+power that MG1 takes off at the sun, positive when MG1 generates; \sheet{S14}'s $P_{el}$ is that power in watts.
+$\eta_{el}$ is the round-trip efficiency of the electrical path (MG1, two inverters, MG2) and $\eta_{tr}$ the
+transmission efficiency it leaves. For the compound split of
+\S\ref{sec:psprecirc} the source's symbols are kept: Willis ratios $\tau_{W1}$, $\tau_{W2}$, global ratio
+$\tau_{gl}$ and branch ratio $\tau_{eCVT}$. They are speed ratios between that paper's own shafts, not $i_0$.
+
+\section{The planetary gearset as a variator}
+\label{sec:pspvariator}
+
+Chapter~\ref{ch:planetary} used a planetary set as a ratio-maker: hold one member and the other two are geared
+together. The power split holds nothing. Solve the Willis equation \eqref{eq:plnwillis} for the sun,
+\begin{equation}
+\omega_s = i_0\,\omega_r + (1 - i_0)\,\omega_c
+\sheq{S14.1}
+\label{eq:pspwillis}
+\end{equation}
+and one equation still binds three speeds. The road fixes $\omega_r$ through the counter and final gears, MG1 fixes
+$\omega_s$, and the engine speed $\omega_c$ follows. Revision~A's form, $(1+\rho)\,\omega_c = \omega_s + \rho\,\omega_r$
+with $\rho = z_r/z_s$ \src{Springer-OA-Review}{eq.~30, p.17}, is \eqref{eq:pspwillis} with $\rho = -i_0$; Huang's
+$z_s\omega_s + z_r\omega_r = (z_s + z_r)\,\omega_c$ \src{ModeShift-2017}{eq.~1, p.4} is it multiplied through by $z_s$.
+
+Toyota introduced the arrangement in 1997 \src{JAEV-eCVT-Review}{p.1297}. Oak Ridge took apart three generations of it.
+In the 2004 Prius, the 2007 Camry and the 2010 Prius alike, MG1's hollow rotor drives the sun, the engine shaft runs
+through it to the carrier, and the ring drives the differential; the 2004 Prius connects MG2 to the ring directly, the
+2010 Prius and the 2007 Camry through a reduction planetary whose carrier is fixed to the case
+\src{Burress 2011}{pp.37--38}.
+
+\begin{keyidea}{The ratio is set by a current}
+One planetary set and one controlled machine decouple engine speed from road speed. No belt, chain or roller carries
+torque by friction, so there is no clamping force, no slip margin and no traction fluid, and the problems of
+Chapters~\ref{ch:beltvariator} to \ref{ch:toroidal} do not arise. What replaces them is an electrical branch whose
+losses are paid on whatever power passes through it.
+\end{keyidea}
+
+Two things come with the trick. MG2 is geared to the wheels, so its rotor turns whenever the car moves, loaded or not.
+ORNL measured the spin losses of the 2007 Camry transaxle by removing one assembly at a time: with the motor rotor out,
+the drive gears carried most of the remaining loss and the planetary sets ``only a small amount''
+\src{Burress 2008}{pp.63--64}. And the freedom is in speed only. The torques have none.
+
+\section{The torque split is fixed by the tooth counts}
+\label{sec:psptorque}
+
+The member torques of a set are in fixed proportion, \eqref{eq:plntorque}: $T_s : T_r : T_c = 1 : -i_0 : (i_0 - 1)$.
+With the engine torque $T_c$ on the carrier, the sun carries $T_c/(i_0 - 1)$ and the ring $-i_0\,T_c/(i_0 - 1)$, so the
+shares are
+\begin{equation}
+\frac{|T_s|}{T_c} = \frac{1}{1 - i_0} = \frac{z_s}{z_s + z_r}, \qquad
+\frac{|T_r|}{T_c} = \frac{-i_0}{1 - i_0} = \frac{z_r}{z_s + z_r}.
+\sheq{S14.1}
+\label{eq:psptorque}
+\end{equation}
+Huang prints the same proportion as $1 : z_r/z_s : -(1 + z_r/z_s)$ \src{ModeShift-2017}{eq.~2, p.4}. No controller can
+change it. MG1 must hold the sun's share of the engine torque at whatever speed \eqref{eq:pspwillis} demands, or the
+engine cannot make torque at all. With the 2010 Prius set ($z_s = 30$, $z_r = 78$, \S\ref{sec:pspprius}) the sun reacts
+\pend{S14}{27.78\,\%} of the engine torque and the ring delivers \pend{S14}{72.22\,\%} (rows VI-21.01, VI-21.02). The
+ring's share reaches the wheels through gear teeth. MG1 converts what it holds into electricity, and MG2 puts it back
+into the ring. The electrical path is a permanent branch carrying about a quarter of the engine torque, not a
+charging circuit.
+
+Choosing $z_r/z_s$ is choosing the split. A larger ring-to-sun ratio sends more torque through the teeth and less
+through MG1, but the sun gets smaller for a given ring and carries its torque on a smaller diameter \nosrc. The one
+sensitivity study in the library ran ADVISOR's power-split Prius model over the UDDS cycle at three ring-to-sun ratios
+and built the planetary set in a CAE model (module 4, helix angle $10^\circ$, face width 30\,mm) to read its mass and
+natural frequency \src{Springer-OA-Review}{p.16}. Table~\ref{tab:pspsens} reproduces it.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ring-to-sun ratio sensitivity, ADVISOR power-split Prius on UDDS, with the planetary set's mass and natural
+frequency from a CAE model \src{Springer-OA-Review}{Table~3, p.16}. The mass is the gearset's, not the battery's.}
+\label{tab:pspsens}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$z_r/z_s$ & Fuel (L/100\,km) & NO$_x$ (g/km) & Gearset mass (kg) & Natural frequency (Hz)\\
+\midrule
+2.4 & 4.8 & 0.153 & 10.16 & 6402\\
+2.6 & 4.9 & 0.152 & 11.52 & 7481\\
+2.8 & 4.9 & 0.153 & 13.39 & 3692\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fuel moves by 0.1\,L/100\,km across the range, which is the rounding step of the table; the paper reads it as a
+2.04\,\% reduction at 2.4 \src{Springer-OA-Review}{p.18} \rc{VI-21.04}. The gearset mass moves by \rc{VI-21.05} 32\,\%
+from end to end. The vehicle behind the table has a 43\,kW engine of 39\,\% peak efficiency, a 31\,kW motor of 91\,\%,
+a 15\,kW generator of 84\,\%, a 308\,V battery and 1368\,kg \src{Springer-OA-Review}{p.16}. That engine is smaller than
+the 2010 Prius's 73\,kW \src{Burress 2011}{p.3}, so the model describes an older car, and its machine efficiencies are
+peak values of that generation. Their product, \rc{VI-21.03} 76.4\,\%, is the round trip of the electrical path at two
+peak points; \S\ref{sec:pspcompare} sets it against the 2010 hardware.
+
+\begin{erratum}[Revision A]{the sensitivity table was read as battery mass}
+Revision~A printed the mass column of Table~\ref{tab:pspsens} as ``required battery mass'' and drew the lesson ``size the
+split for the electrical hardware, not for the fuel figure''. The column sits under the heading ``CAE analysis data''
+and the text reports it as the drop ``in mass by 11.8\,\%'' of the modelled gearset \src{Springer-OA-Review}{Table~3,
+p.16; p.18}. The study says nothing about battery size. What it does show is that the fuel result is flat to the
+table's resolution over 2.4 to 2.8. The paper's own figure for the step to 2.8, ``20.6\,\% increase in mass''
+\src{Springer-OA-Review}{p.18}, does not follow from its table, which gives \rc{VI-21.144} 16.2\,\%.
+\end{erratum}
+
+\begin{conflict}{half the literature defines $\rho$ the other way up}
+Mandol and Huang write $\rho = z_r/z_s$ \srcs{\one{Springer-OA-Review}{eq.~30, p.17}; \one{ModeShift-2017}{eqs.~1--2,
+p.4}}. Wang writes $\rho = N_s/N_r$ \src{JAEV-eCVT-Review}{eq.~3, p.1298} and Katariya $\rho_i = $ sun teeth over ring
+teeth \src{GaTech-TwoMode}{p.8}. The two are reciprocals, every expression containing $\rho$ differs between them, and
+none of the four papers mentions the other convention. \sheet{S14} and this book use neither: the signed $i_0$ carries
+the set type as well as the tooth ratio. Re-derive any expression taken from these sources from \eqref{eq:pspwillis} and
+\eqref{eq:plntorque}; do not translate it.
+
+Wang's further torque relations need the same care. Its eq.~4, for Ford's two-set system, puts the planet tooth count
+into a torque ratio, which an idler cannot affect, and its eq.~6 for the compound split gives the engine a negative
+share of the output torque under a sign convention the paper does not state \src{JAEV-eCVT-Review}{eqs.~4, 6,
+pp.1298--1299}. The fastest check on any power-split expression is to set the electrical power to zero and see whether
+it collapses to the mechanical point of \S\ref{sec:pspmp}.
+\end{conflict}
+
+\section{The mechanical point}
+\label{sec:pspmp}
+
+If the electrical path loses a quarter of what it carries, the designer wants as little power in it as possible, and
+there is one operating condition where it carries none. Ho and Hwang put it this way: ``the optimum point of performance
+for hybrid transmissions occurs when the vehicle (working in either the input-split mode or the compound-split mode)
+operates around the mechanical points (MPs), i.e., the points at which the electric motor speed is equal to zero. In
+other words, the entire EN power is transmitted through the mechanical path to drive the vehicle directly, and hence no
+energy loss occurs in the electrical path. (It is noted that the input-split mode has one MP, while the compound-split
+mode has two MPs.)'' \src{MDPI-Ravigneaux-Synthesis}{p.13}. A machine at zero speed carries no power whatever torque it
+holds; at that instant the transmission is a gear train.
+
+Set $\omega_s = 0$ in \eqref{eq:pspwillis}:
+\begin{equation}
+\Omega_{MP} = \frac{\omega_r}{\omega_c}\bigg|_{\omega_s = 0} = \frac{i_0 - 1}{i_0} = 1 + \frac{z_s}{z_r}
+\sheq{S14.1}
+\label{eq:pspmp}
+\end{equation}
+This is the sun-held overdrive of \S\ref{sec:plnsimple}, with MG1's zero speed in place of a brake. For $z_r/z_s = 2.6$
+the ring turns \pend{S14}{1.3846} times as fast as the engine (row VI-21.06): an engine-to-ring ratio of
+\pend{S14}{0.7222} (VI-21.07), a mild overdrive.
+
+Away from that point MG1 turns, and the power it takes is its torque from \eqref{eq:psptorque} times its speed from
+\eqref{eq:pspwillis}. As a share of the engine power,
+\begin{equation}
+\chi_{el} = 1 - \frac{\Omega}{\Omega_{MP}} = 1 - \frac{-i_0}{1 - i_0}\,\Omega ,
+\label{eq:pspchi}
+\end{equation}
+Revision~A's $1 - \rho\,SR/(1 + \rho)$ in this book's symbols. The electrical power is proportional to the offset of the
+road speed from the mechanical point, $P_{el} = T_c\,(\omega_c - \omega_r/\Omega_{MP})$. Wang writes
+$P_{elec} = (\omega_e - \omega_d)\,T_e$ \src{JAEV-eCVT-Review}{eq.~8, p.1299}, but for the gearless double-rotor
+machine, in which engine and driveline torques are equal; the planetary takes the same form once the road speed is
+referred to the engine through $\Omega_{MP}$ \nosrc. \sheet{S14} step~9 computes $P_{el}$ and the mechanical point.
+
+What the electrical fraction costs depends on $\eta_{el}$. With lossless gears and no battery flow, a branch that
+carries $\chi_{el}P_c$ at efficiency $\eta_{el}$ returns
+\begin{equation}
+\eta_{tr} = 1 - \chi_{el}(1 - \eta_{el}) \quad (\chi_{el} \ge 0), \qquad
+\eta_{tr} = 1 - |\chi_{el}|\,\frac{1 - \eta_{el}}{\eta_{el}} \quad (\chi_{el} < 0),
+\label{eq:psptr}
+\end{equation}
+the second form because beyond the mechanical point MG2 must generate $|\chi_{el}|P_c/\eta_{el}$ for MG1 to put
+$|\chi_{el}|P_c$ back into the sun \nosrc. Table~\ref{tab:pspchi} evaluates both at a path efficiency of 0.90, the value
+a compound-split study assumes (\S\ref{sec:psprecirc}), and at Revision~A's 0.764.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Electrical fraction \eqref{eq:pspchi} of a single-set input split with $z_r/z_s = 2.6$, and the transmission
+efficiency \eqref{eq:psptr} it leaves with lossless gears. Negative fractions mean power circulates backwards: MG1
+motors and MG2 generates. Fractions: \pend{S14}{} (rows VI-21.08 to VI-21.15); efficiencies \rc{VI-21.110} to
+\rc{VI-21.125}.}
+\label{tab:pspchi}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$\Omega = \omega_r/\omega_c$ & 0.4 & 0.6 & 0.8 & 1.0 & 1.2 & 1.3846 & 2.0 & 2.5\\
+\midrule
+$\chi_{el}$ & 71.1\,\% & 56.7\,\% & 42.2\,\% & 27.8\,\% & 13.3\,\% & 0 & $-44.4$\,\% & $-80.6$\,\%\\
+$\eta_{tr}$ at $\eta_{el} = 0.90$ & 0.929 & 0.943 & 0.958 & 0.972 & 0.987 & 1 & 0.951 & 0.910\\
+$\eta_{tr}$ at $\eta_{el} = 0.764$ & 0.832 & 0.866 & 0.900 & 0.934 & 0.969 & 1 & 0.863 & 0.751\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the table from the left. Pulling away or climbing, with the engine far faster than the ring, seven-tenths of the
+engine power goes round the electrical loop. At the mechanical point none does. Past it the fraction turns negative and
+grows without limit: the loop now carries power backwards, and every lap is taxed. The ``1'' in the middle column is the
+idealisation of \eqref{eq:psptr}, not a measurement. At the mechanical point the set still loses the rolling power of its
+meshes. With the sun stationary, $|T_s(\omega_s - \omega_c)| = P_c/(1 - i_0)$, and the rolling-power method
+\eqref{eq:plnroll} gives $\eta = 1 - (1 - \eta_0)/(1 - i_0)$: \pend{S14}{0.993} at \sheet{S14}'s default mesh
+efficiencies \calib{S14}{CAL_S14_eta_mesh}, \pend{S14}{0.989} with 0.97 external (rows VI-21.103, VI-21.104). The
+counter and final gears, the MG2 reduction, the bearings, the pump and MG2's spin losses come on top (\sheet{S18}).
+
+\begin{keyidea}{The input split is a low-speed device with a high-speed cliff}
+``A large power loss is incurred under high vehicle speeds (due to the high energy conversion on the electrical path).
+Consequently, the input-split mode functions well only at low speeds,'' while ``the compound-split mode works well at
+high speeds since the power conversion on the electrical path is low'' \src{MDPI-Ravigneaux-Synthesis}{p.13}. Every
+elaboration in \S\ref{sec:psparch} and \S\ref{sec:pspdht}, from the second planetary set to the fixed gears, exists to
+put more of the driving range near a mechanical point.
+\end{keyidea}
+
+The toroidal power split of Chapter~\ref{ch:toroidal} made the same argument with rollers: put the variable element in
+one branch and the transmission can beat the element. The algebra is the same; only the variable element differs.
+
+\section{Worked example: the 2010 Prius transaxle (P410)}
+\label{sec:pspprius}
+
+ORNL's evaluation of the 2010 Prius gives every tooth count of the transaxle (Table~\ref{tab:psporml})
+\src{Burress 2011}{Table~2.6, p.42}, and its 2013 gearing comparison counts the MG2 reduction and drive gears again
+independently: sun 22, planets 18, ring 58, reduction 2.636; drive gears 54, 55, 24 and 77, giving 3.268
+\src{Ayers 2013}{p.7}. The published machine ratings are MG2 60\,kW, 207\,N\,m and 13\,500\,rpm, generator 42\,kW, with
+a boost converter raising the 201.6\,V battery to as much as 650\,V \src{Burress 2011}{Table~2.1, p.6}. MG2 peaks at
+96\,\% efficiency between 4500 and 6500\,rpm at 650\,V \src{Burress 2011}{p.62}, the inverter above 99\,\% above
+4500\,rpm and 30\,N\,m \src{Burress 2011}{p.63}. The engine is a 73\,kW 1.8\,L Atkinson-cycle unit
+\src{Burress 2011}{p.3}. Benchmark pack B8 carries the same data; its designation P410 for this transaxle, P610 for the
+fourth-generation Prius and P710 for the Camry family is the charter's, and no held document states the P-codes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Tooth counts of the 2010 Prius transaxle \src{Burress 2011}{Table~2.6, p.42}; planet counts from the text
+\src{Burress 2011}{p.41}.}
+\label{tab:psporml}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Unit & Arrangement & Sun & Planet & Ring & Planets & Ratio\\
+\midrule
+Power-split set & engine--carrier, MG1--sun, ring out & 30 & 23 & 78 & 4 & $i_0 = -2.6$\\
+MG2 reduction set & carrier fixed, MG2--sun & 22 & 18 & 58 & 5 & 2.636\\
+Counter gears & ring's outer teeth to counter & \multicolumn{3}{c}{54 : 55} & -- & 1.019\\
+Final gears & counter to differential & \multicolumn{3}{c}{24 : 77} & -- & 3.208\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{workedexample}{the P410 power split (\sheet{S14})}
+\textbf{Given.} Table~\ref{tab:psporml} and the machine ratings above.
+
+\textbf{Ratios.} $i_0 = -78/30 = \pend{S14}{-2.6}$ (VI-21.90). MG2 to ring $58/22 = \pend{S14}{2.636}$ (VI-21.92); ring to
+differential $(77/24)(55/54) = \rc{VI-21.93}$ 3.268, as ORNL prints it; MG2 to differential \rc{VI-21.94} 8.615.
+
+\textbf{Torque split.} By \eqref{eq:psptorque}, the ring takes \pend{S14}{72.22\,\%} of the engine torque and MG1 holds
+\pend{S14}{27.78\,\%}.
+
+\textbf{Mechanical point.} By \eqref{eq:pspmp} $\Omega_{MP} = 1 + 30/78 = \pend{S14}{1.3846}$, so with MG1 stopped the
+engine turns the differential through \rc{VI-21.95} 2.360:1, the one overall ratio at which the electrical branch is
+idle. Where it should sit on the speed range is \sheet{S01}'s cruise-ratio question \sheq{S01.4} \nosrc.
+
+\textbf{At MG2's speed limit.} 13\,500\,rpm at MG2 is \rc{VI-21.96} 5121\,rpm at the ring. With MG1 stopped the engine
+runs at \pend{S14}{3698\,rpm} (VI-21.97). With the engine stopped \eqref{eq:pspwillis} puts MG1 at
+$i_0\,\omega_r$, \pend{S14}{$-13\,314$\,rpm} (VI-21.98). The 2010 report finds no published MG1 speed or torque rating
+\src{Burress 2011}{Table~2.1, p.6}; the 2004 generator turned at up to 10\,000\,rpm \src{Staunton 2006}{p.10}. If the
+2010 machine kept that limit, the engine could not stay off at MG2's top speed, which would ask MG1 for about
+13\,300\,rpm backwards \nosrc.
+
+\textbf{What MG1's rating allows.} Ignoring the battery and losses, MG1's 42\,kW caps the engine power at
+$42\,\mathrm{kW}/\chi_{el}$. The full 73\,kW needs $\chi_{el} \le \rc{VI-21.99}$ 0.575, that is
+$\Omega \ge \rc{VI-21.100}$ 0.588 by \eqref{eq:pspchi}: an engine-to-differential ratio no higher than
+\rc{VI-21.101} 5.56. Below that, full engine power is available only with the battery taking or giving the difference
+\nosrc.
+
+\textbf{MG2 at the wheels.} 207\,N\,m through 8.615 is \rc{VI-21.102} 1783\,N\,m at the differential, before losses.
+
+\textbf{Gear loss at the mechanical point.} \pend{S14}{0.993} of the engine power passes the power-split set at the
+default mesh efficiencies (\S\ref{sec:pspmp}).
+
+\textbf{Reading.} The split set itself loses well under one per cent at the mechanical point; the electrical branch
+loses $\chi_{el}(1 - \eta_{el})$, several per cent wherever $\Omega$ is far from 1.38. The design question for this
+transaxle is how much of a cycle it spends near 2.36:1 overall, not how efficient its planetary is.
+\end{workedexample}
+
+\begin{conflict}{the power-split set does not close: 30 + 2(23) = 76, not 78 (\sheet{S14} \S7)}
+For a standard single-star set coaxiality requires $z_r = z_s + 2z_p$ (\sheet{S14}, S14.3). ORNL's counts give
+\pend{S14}{76} against a ring of 78 (VI-21.105). \sheet{S14}'s benchmark case allows two readings, a profile-shifted set
+or a transcription error, and asks the book to record the resolution. The evidence favours the first. ORNL's separate
+Camry report prints the same 78, 23 and 30 for the 2007 Camry's power-split set \src{Burress 2008}{Table~2.6, p.42},
+and the 2010 report says the planetary counts ``do not differ between the three designs'' \src{Burress 2011}{p.41}, so
+the numbers were read off two transaxles and agree. They close with profile shift. With the planet--ring pair at its
+standard centre distance $27.5\,m$ and a $20^\circ$ basic rack, the sun--planet pair must open from $26.5\,m$ to
+$27.5\,m$, an operating pressure angle of $25.1^\circ$ and $x_\Sigma = \pend{S03}{+1.13}$ by \sheq{S03.3} (VI-21.106);
+\sheet{S03} accepts 0 to $+1.2$. The split between the two meshes, and the helix angle, are not published, so this is
+one of many feasible shift sets \nosrc. The other conditions pass: $(z_s + z_r)/n_p = \pend{S14}{27}$, an integer, and the
+neighbour clearance $(z_s + z_p)\sin(\pi/n_p) = \pend{S14}{37.5} > z_p + 2$ (VI-21.107, VI-21.108). The MG2 set closes
+exactly, $22 + 2(18) = 58$. The Camry's reduction set does not: $23 + 2(18) = 59$ against a ring of 57
+\src{Burress 2008}{Table~2.6, p.42} \rc{VI-21.150}, two teeth the other way. \sheet{S14} should flag both and accept
+them when the user permits profile shift.
+\end{conflict}
+
+\subsection{The current transaxles}
+\label{sec:pspcurrent}
+
+The fourth-generation Prius (2017 car, the P610 of the charter) moved MG1 and MG2 onto separate axes, gave both a
+smaller diameter and a greater length, and replaced the planetary MG2 reduction by parallel gears; Toyota claims a
+20\,\% reduction in mechanical loss and a transaxle 47\,mm shorter, and the transaxle as received weighs 78.4\,kg
+\src{Burress 2017}{p.17}. Its MG2 is rated 53\,kW at 600\,V and 17\,000\,rpm. ORNL's slide on four generations of Prius traction motor shows the
+trend behind that (Table~\ref{tab:pspmg2}): voltage and speed rose so that the machine could shrink, and from 2010 the
+speed needed a reduction gear \src{Burress 2017}{p.19}. The power-split set itself is unchanged in function.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Prius traction motor (MG2) ratings and stator stack heights by generation \src{Burress 2017}{p.19}. ORNL's
+2010 report gives 13\,500\,rpm for the 2010 machine (see the box below).}
+\label{tab:pspmg2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model year & Power (kW) & DC voltage (V) & Speed (rpm) & Stack height (in)\\
+\midrule
+2002 & 33 & 274 & 6000 & 3.5\\
+2004 & 50 & 500 & 6000 & 3.3\\
+2010 & 60 & 650 & 13\,000 & 2\\
+2017 & 53 & 600 & 17\,000 & 2.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+ Its tooth counts are not in any held document, nor are those of the
+Camry and RAV4 transaxles (P710); the pack names Toyota's SAE papers on them, which the library does not hold, and its
+Camry specification sheet is not in the library either. What the current transaxles show is the direction of travel: higher machine speed,
+parallel gears instead of planetary reduction, and a claimed fifth less mechanical loss.
+
+\begin{conflict}{the 2010 MG2 rating, in two ORNL documents}
+The 2010 report gives MG2 207\,N\,m in its specification table \src{Burress 2011}{Table~2.1, p.6} and 205\,N\,m in its
+summary table \src{Burress 2011}{Table~4.1, p.77}; the 2017 slides give the 2010 machine 13\,000\,rpm
+\src{Burress 2017}{p.19} against the report's 13\,500\,rpm. This chapter uses 207\,N\,m and 13\,500\,rpm, the
+published-specification values. The worked example's speeds scale with the rating: at 13\,000\,rpm the engine at the
+mechanical point would turn \rc{VI-21.151} 3561\,rpm.
+\end{conflict}
+
+\section{Recirculation, and where it starts}
+\label{sec:psprecirc}
+
+The negative entries of Table~\ref{tab:pspchi} are the failure mode of every split transmission, mechanical or electrical.
+Past the mechanical point MG1 must motor to keep the engine speed down, MG2 must generate to feed it, and the power that
+circulates grows with the distance from the point. A single-set input split cannot avoid it at high road speed; a
+compound split moves it.
+
+The cleanest published analysis treats a compound split built from two planetary sets whose four central members are
+tied to input and output and whose two carriers drive the electrical branch \src{MDPI-CPS}{p.3}. With Willis ratios
+$\tau_{W1}$, $\tau_{W2}$ and branch ratio $\tau_{eCVT}$ (speed of one machine over the other) the global ratio is
+\begin{equation}
+\tau_{gl} = \frac{\omega_o}{\omega_i} = \frac{\tau_{W1}\tau_{eCVT}(\tau_{W2} - 1) - \tau_{W2}(\tau_{W1} - 1)}
+{\tau_{eCVT}(\tau_{W2} - 1) - (\tau_{W1} - 1)}
+\label{eq:pspcps}
+\end{equation}
+\src{MDPI-CPS}{eq.~5, p.3}, and, without losses, the share of input power that crosses the branch is
+\begin{equation}
+\frac{P_{eCVT}}{P_i} = \frac{\partial \tau_{gl}}{\partial \tau_{eCVT}}\,\frac{\tau_{eCVT}}{\tau_{gl}}
+\label{eq:pspfrac}
+\end{equation}
+whatever the internal arrangement \src{MDPI-CPS}{eq.~19, p.7}. The paper's example is designed for $0.7 \le \tau_{gl} \le
+1.5$ with the branch ratio between $-1.3$ and $+1.3$, which gives $\tau_{W1} = 1.722$ and $\tau_{W2} = 1.357$; at an
+input speed of 4000\,rpm the faster machine reaches 7360\,rpm at $\tau_{gl} = 0.7$, and the branch is assumed to be
+0.90 efficient \src{MDPI-CPS}{eqs.~28--29, p.9}.
+
+The design has two mechanical points: at $\tau_{eCVT} = 0$ one machine stops and $\tau_{gl} = \tau_{W2} = 1.357$; as
+$\tau_{eCVT}$ grows without limit the other stops and $\tau_{gl} \to \tau_{W1} = 1.722$ \rc{VI-21.133}, outside the
+design range. Between them the
+input power splits twice before it reaches the branch, so the branch never carries all of it; the paper finds this flow
+``always advantageous'' \src{MDPI-CPS}{p.10}. Below the lower point the branch power, by \eqref{eq:pspfrac}, rises
+through \rc{VI-21.128} 0.71 of the input at $\tau_{gl} = 1.0$ and equals the input at \rc{VI-21.129} 0.929; at the bottom of
+the range, 0.7, it is \rc{VI-21.127} 2.63 times the input. With the paper's efficiency formula for that flow and a 0.90
+branch, the whole transmission is \rc{VI-21.131} 0.818 efficient at 0.7 and \rc{VI-21.130} 0.900 at 0.88. Table~\ref{tab:pspcps} collects the values. That
+is the paper's boundary: ``the efficiency of the whole system \ldots\ is much higher than the efficiency of the eCVT for
+most of the range of the global transmission ratio ($0.88 < \tau_{gl} < 1.5$)'', and below 0.88 ``a significant fraction
+of the input power recirculates through the eCVT, making the overall efficiency drop'' \src{MDPI-CPS}{p.10}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The compound split of Mantriota, Reina and Ugenti \src{MDPI-CPS}{eqs.~5, 19, 27, 29, pp.3--9}: branch ratio, branch power
+share by \eqref{eq:pspfrac} and system efficiency with a 0.90 branch in flow (b). Values \rc{VI-21.126} to
+\rc{VI-21.131} and \rc{VI-21.152} to \rc{VI-21.155}.}
+\label{tab:pspcps}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\tau_{gl}$ & 0.70 & 0.80 & 0.88 & 0.929 & 1.00 & 1.20\\
+\midrule
+$\tau_{eCVT}$ & 1.30 & 1.22 & 1.15 & 1.09 & 1.00 & 0.61\\
+$|P_{eCVT}/P_i|$ & 2.63 & 1.76 & 1.25 & 1.00 & 0.71 & 0.19\\
+$\eta_{gl}$ & 0.818 & 0.868 & 0.900 & 0.918 & 0.940 & 0.982\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keyidea}{A split can be more efficient than its variable branch}
+Over $0.88 < \tau_{gl} < 1.5$ the compound split beats the 0.90 of its own electrical branch, because most of the power
+never enters the branch. It is the weighted average of a good path and a poor one with little in the poor one. Below
+0.88 the poor path carries more than the input and the average falls below either. A split transmission is defined by
+the width of the window in which its branch carries less than the input, and the architectures of the next section
+widen that window or add more of them.
+\end{keyidea}
+
+\begin{erratum}[Revision A]{eq.~18 of the compound-split paper is not a no-recirculation criterion}
+Revision~A called $|\tau_{eCVT}| < \tau_{W2}(1 - \tau_{W1})/[\tau_{W1}(1 - \tau_{W2})]$ ``its no-recirculation
+criterion'', evaluated it to 1.5937 \rc{VI-21.16} and read the $\pm 1.3$ design window as ``chosen to fit inside it''.
+The paper derives that inequality from the condition $|T_3| > |T_1|$; it separates power-flow type (a) from (n), (b)
+from (m) and (c) from (i), which differ in the direction of power across the two input shafts \src{MDPI-CPS}{eqs.~16--18,
+p.6; Table~3, p.7}. Recirculation through the branch happens inside flow (b), which the paper finds for
+$0.7 < \tau_{gl} < 1.357$ with the inequality satisfied throughout \src{MDPI-CPS}{p.9}. The onset is where
+\eqref{eq:pspfrac} reaches 1, at $\tau_{gl} = 0.929$, and the paper's 0.88 is where the system efficiency falls to the
+branch's 0.90 \nosrc; its sentence ``no recirculation occurs'' between 0.88 and 1.357 \src{MDPI-CPS}{p.10} is loose by that
+margin.
+\end{erratum}
+
+\begin{conflict}{no sheet owns the efficiency of an electrical branch (\sheet{S14} step~9, \sheet{S18})}
+\sheet{S14} step~9 solves MG1's speed and torque, reports $P_{el} = T_{MG1}\,\omega_{MG1}$ and the mechanical point, and is
+checked against B8. It does not say how a recirculating sign is flagged (its step~7 flags recirculation by rolling power,
+$|P_{mesh}| > P_{in}$, which does not detect a negative $P_{el}$), and it does not turn $P_{el}$ into a transmission
+efficiency. \sheet{S18} sums mesh, churning, bearing, seal, drag, pump, converter and variator losses and has no
+electrical-branch term; \sheet{S17} holds a motor loss map \calib{S17}{CAL_S17_motor_loss_map} but for an EV drive unit.
+Table~\ref{tab:pspchi} and the compound-split efficiencies above therefore carry recomputation marks, not pending
+markers. B8 cannot check a transaxle efficiency either: the held ORNL data for the 2010 car are motor and inverter maps
+\src{Burress 2011}{pp.62--63}, and the Camry report measured only the no-load spin losses of the gears
+\src{Burress 2008}{pp.63--64}. Logged for the specification owner.
+\end{conflict}
+
+\section{Architectures: buying more mechanical points}
+\label{sec:psparch}
+
+Everything from here varies one theme. A single set with a machine on the sun gives one mechanical point; more hardware
+buys more of them, or buys fixed ratios that make them unnecessary.
+
+The \emph{input split} is the baseline: engine on the carrier, MG1 on the sun, MG2 and the output on the ring, one
+mechanical point, and the high-speed fall-off of Table~\ref{tab:pspchi}. It needs one planetary set and no clutch, which
+is why it is the most compact and cheapest form; Toyota's THS is the type \src{MDPI-Energies-Architectures}{pp.13--14}.
+The \emph{output split} puts the engine and MG2 on the same member instead. The first-generation Chevrolet Volt used it
+with three clutches for four operating modes; the second generation, Voltec~II, has two planetary sets and five modes,
+two eCVT, one fixed ratio and two electric \src{MDPI-Energies-Architectures}{pp.13--14, 16}. The \emph{compound split}
+uses two or more sets so that both machines take part in the split. GM's Allison hybrid system began with two sets and
+two eCVT modes, and its second generation, the ``two-mode hybrid'' in GM's terms, has three planetary sets and four
+clutches \src{MDPI-Energies-Architectures}{p.13}. In that triple-set AHS2 two further shift elements produce four
+fixed-ratio modes on top of the two eCVT modes \src{MDPI-Energies-Architectures}{p.17, Table~5, p.18}. Counted from the
+other side, the GM two-mode has four fixed gears between 0.75 and 3, an input-split mode and a compound-split mode, from
+three sets, two machines and four clutches \src{arXiv-3PG}{pdf p.2}.
+
+\begin{keyidea}{Each clutch in a two-mode buys a mechanical point}
+``Usage of an extra mechanical point in two-mode EVT limits electro-mechanical power for acceleration, hills and towing''
+\src{GaTech-TwoMode}{p.2}. A compound split returns the electrical fraction to zero twice across the speed range instead
+of once, and the peaks between are lower. The added hardware buys places where the electrical branch rests, not ratio
+range.
+\end{keyidea}
+
+Katariya's model of GM's two-set front-drive two-mode gives the tooth counts: first set sun 44, ring 104; second set sun
+37, ring 83 \src{GaTech-TwoMode}{Table~3, p.26; pp.40--41}. His sun-over-ring ratios are $44/104 = $ \rc{VI-21.18}
+0.4231 and $37/83 = $ \rc{VI-21.19} 0.4458. The two sets are close in ratio, but that does not put the mechanical points
+close together. From his kinematic matrices \src{GaTech-TwoMode}{eqs.~3--4, p.8; p.46}, machine A stops at an
+output-to-engine speed ratio of \rc{VI-21.134} 0.534 in both modes (the natural place for a synchronous mode change
+\nosrc) and machine B stops in
+the second mode at \rc{VI-21.135} 1.635: two mechanical points a factor of \rc{VI-21.136} 3.06 apart, against the input
+split's single point.
+
+\subsection{How large the design space is}
+\label{sec:pspspace}
+
+Large enough to search by machine. With three planetary sets there are nine member nodes; assigning engine, two
+machines and output to them gives $P(9,4) = 3024$ configurations \rc{VI-21.20}. A further 38 clutch positions are
+possible, and a configuration with three to five connections can form
+$\binom{38}{3} + \binom{38}{4} + \binom{38}{5} = 584\,193$ modes \rc{VI-21.21}. Limited to three permanent connections and
+three clutches the count of designs is $1.67 \times 10^{11}$ \rc{VI-21.22}; fixing the configuration to the GM two-mode's
+and two of the three permanent connections brings it to 19\,085\,220 \rc{VI-21.23} \src{arXiv-3PG}{pdf pp.5--6,
+eqs.~5--8}. A launch screen then left 28\,731 unique designs between 5 and 8\,s from 0 to 100\,km/h, 261 of them under
+7\,s; 29 of those beat the GM two-mode's fuel economy on both the city and the highway cycle, and 14 of the 29 also beat
+its launch \src{arXiv-3PG}{pdf pp.9--10}. The best, Design~III, reaches 29.38\,mpg weighted and 6.58\,s with three clutches
+instead of four and fixed ratios of 1, 1.5 and 3; its gains over the two-mode are 2.61\,\% on the city cycle and
+0.08\,\% on the highway \src{arXiv-3PG}{pdf p.10}. With one planetary set the space is small: twelve power-split
+configurations in all \src{TUe-Wei}{p.22}.
+
+\begin{conflict}{three counting slips in the architecture literature}
+The three-set study says in its abstract that it identified 8 designs with better launch and better fuel economy than the
+benchmark \src{arXiv-3PG}{pdf p.1}; its results and its conclusion say 14 \src{arXiv-3PG}{pdf pp.10--11}. The review's
+mode table for the AHS2 gives the first and fourth fixed gears the same element states, C2 and B1 applied
+\src{MDPI-Energies-Architectures}{Table~5, p.18}; two distinct fixed ratios need two distinct combinations. Neither changes
+a conclusion. Rebuild mode tables from the kinematics (\sheet{S14} steps~3--4), not from a published figure.
+\end{conflict}
+
+\begin{erratum}[Revision A]{the three-set design count}
+Revision~A wrote that 38 clutch arrangements give ``584\,193 mode combinations and $1.67 \times 10^{11}$ candidate
+designs, reduced by feasibility screening to 19\,085\,220''. The 584\,193 are the modes of one configuration, and the
+reduction to 19\,085\,220 comes from two assumptions on the configuration and its permanent connections, not from a
+feasibility screen \src{arXiv-3PG}{pdf p.6}. The screening that follows is by launch time and fuel economy.
+\end{erratum}
+
+\section{The dedicated hybrid transmission}
+\label{sec:pspdht}
+
+If mechanical points are what the designer wants, there is a blunter way to get them than more planetary sets: add
+ordinary fixed gears and select one whenever the electrical fraction would otherwise be large. Sieg and K\"u\c{c}\"ukay
+simulated seven hybrid concepts for a C-segment car of 1600\,kg in charge-sustaining WLTC operation
+\src{MDPI-Vehicles-DHT}{Table~5, p.107; pp.116--118}. Their power-split DHT is the fourth-generation Prius structure: engine on the
+carrier with a one-way clutch, one machine on the sun and one on the ring through a reduction gear. The variant with a
+four-speed gearbox puts two planetary sets and four shift elements between the ring machine and the final drive, which
+gives four input-split eCVT modes and four electric modes \src{MDPI-Vehicles-DHT}{pp.103--105}. Table~\ref{tab:pspdht}
+gives the results.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Charge-sustaining WLTC CO$_2$ for a C-segment car across seven hybrid concepts, best to worst, with the average
+transmission efficiency in hybrid operation \srcs{\one{MDPI-Vehicles-DHT}{pp.116--118 (CO$_2$)}; \one{MDPI-Vehicles-DHT}{pp.121--123
+($\eta_{TM}$)}}. The series--parallel DHT's efficiency is given only as lower than the power-split DHT's.}
+\label{tab:pspdht}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Concept & CO$_2$ (g/km) & $\eta_{TM}$, hybrid operation\\
+\midrule
+Multi-mode DHT, three planetary sets & 109.4--111.8 & 94.6--95.3\,\%\\
+Power-split DHT with four-speed gearbox & 110.2--111.0 & 94.6--95.0\,\%\\
+P2 parallel hybrid & 111.0--111.6 & over 94\,\%\\
+Multi-mode DHT, two planetary sets & 111.2--114.2 & 95.0--96.1\,\%\\
+Series--parallel DHT & 113.0--117.1 & --\\
+P1P4 & 115.0--118.5 & about 93.5\,\%\\
+Power-split DHT & 115.7--117.5 & about 97\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mechanism is the one this chapter has been building. With the four-speed gearbox, ``less power of the ICE must be
+transmitted via the electrical branch by adjusting the speed of the ring gear. This increases the transmission efficiency
+and reduces CO$_2$ emissions'' \src{MDPI-Vehicles-DHT}{p.118}.
+
+\begin{keyidea}{Fixed ratios buy back electrical hardware}
+To meet the same driving requirements in the C segment, the power-split DHT needs 190\,kW of installed machine power,
+60\,kW on the sun and 130\,kW on the ring; with the four-speed gearbox it needs 80\,kW, the same as the P2 hybrid
+\src{MDPI-Vehicles-DHT}{Fig.~10, p.112; p.113}, a reduction of \rc{VI-21.17} 58\,\%. Machines, magnets and inverters are
+the expensive part of a hybrid; gears are made on existing lines \nosrc. The four-speed trades a little peak efficiency
+for much less electrical hardware.
+\end{keyidea}
+
+\begin{conflict}{the efficiency ranking is the CO$_2$ ranking upside down}
+Read Table~\ref{tab:pspdht} down both columns. The plain power-split DHT has the highest average transmission efficiency,
+about 97\,\%, and the worst CO$_2$; the three-set multi-mode is among the least efficient transmissions and has the best
+CO$_2$. The paper explains it: the plain power-split's large machines ``operate at low average loads and have a low
+average efficiency'', and its electric driving and recuperation lose more, so the engine runs more \src{MDPI-Vehicles-DHT}{p.118}.
+None of that is in $\eta_{TM}$. A transmission efficiency averaged over the power that flows through it does not rank
+hybrid transmissions; the cycle result does.
+\end{conflict}
+
+\emph{Cost.} ICCT's figures come from FEV's teardown of a 2010 Ford Fusion input split, extended to a P2 and a P0 system
+and to European production \src{ICCT}{p.24}. For a 2010 large car at 450\,000 units a year they are
+\texteuro2231 for the power split, \texteuro2081 for the P2 and \texteuro1175 for the P0 \src{ICCT}{Table~8, p.25}. The
+power split's total is net of an \texteuro869 credit for the conventional transmission and parts it replaces; before the
+credit its hybrid hardware costs \rc{VI-21.139} \texteuro3100, against \rc{VI-21.140} \texteuro2278 for the P2. In the
+simulation of Table~\ref{tab:pspdht} the plain power split emits \rc{VI-21.145} 3.7 to 5.9\,\% more CO$_2$ than the P2. The
+two studies describe different vehicles, so the comparison is indicative; on both counts the plain power split is the
+dearer and the worse of the two, which is the market's reason for adding fixed gears to it \nosrc. \partref{VII} takes
+dedicated hybrid transmissions further.
+
+\begin{erratum}{transcription slips in the DHT benchmark}
+The paper is sound, but four slips will make a reader doubt their own arithmetic. On p.114 the text gives the two-set
+multi-mode DHT 170\,kW in the E segment where its Figure~10 shows 270\,kW, and its own next page uses 270 (a 130\,kW gap
+to the P2's 140) \src{MDPI-Vehicles-DHT}{Fig.~10, p.112; pp.114--115}. On p.115 it gives the series--parallel DHT 338\,\% of
+the P2's machine power in the D segment and 350\,\% in the C segment; the figure gives \rc{VI-21.138} 350\,\% in D and
+\rc{VI-21.137} 338\,\% in C. The legend of its Figure~14 reads ``P0P4'' for the concept the text calls P1P4, and WLTC is
+printed ``WTLC'' twice \src{MDPI-Vehicles-DHT}{pp.118, 122, 124}.
+\end{erratum}
+
+\section{The belt CVT and the eCVT, measured against each other}
+\label{sec:pspcompare}
+
+Part~VI has now described three continuously variable transmissions. Put them on one axis and the comparison is not the
+one usually drawn.
+
+\subsection{What the belt CVT loses}
+\label{sec:pspbeltloss}
+
+Bonsen's thesis on the Jatco CK2 pushbelt CVT is the most careful public accounting. In his energy-flow comparison of a CVT
+driveline and a manual one, 32\,\% of the energy reaches the wheels with 8\,\% lost in the transmission and 60\,\% in the
+engine, against 33.25\,\%, 1.75\,\% and 65\,\% for the manual \src{Bonsen}{Fig.~1.7, p.8}. The transmission is ``assumed
+to have an average efficiency of around 80\,\%'' \src{Bonsen}{p.7}, which is \rc{VI-21.24} 32/40; the manual's is
+\rc{VI-21.141} 0.95. The CVT loses more in the gearbox and less in the engine, and the wheels receive \rc{VI-21.142}
+3.8\,\% less energy than the manual's. Production clamping forces are ``at least 30\,\% or more'' above what normal
+operation needs \src{Bonsen}{p.7}; Chapter~\ref{ch:cvtcontrol} showed why the margin exists, and \sheet{S16} defaults to a
+factor of 1.25 \calib{S16}{CAL_S16_S_clamp}.
+
+The margin costs efficiency directly. On Bonsen's Figure~5.1 the variator is about 0.85 efficient at a safety factor of
+1, falling to 0.62 to 0.67 at 2.5 depending on ratio \src{Bonsen}{Fig.~5.1, p.82}. At one part-load point
+the whole CVT is 69\,\% efficient as built, 82\,\% with optimal clamping and 87\,\% with efficient actuation as well
+\src{Bonsen}{pp.9--10}. Optimal clamping on the CK2 gains 5\,\% at high torque and more than 20\,\% at low torque
+\src{Bonsen}{p.75}; the slip controller he built gained up to 30\,\% at low torque in underdrive and about 4\,\% at high
+torque \src{Bonsen}{p.109}.
+
+The loss stack explains the shape (Figure~4.7, read from the plot). The pump takes about 1.0\,kW up to 115\,N\,m and
+1.3\,kW at 200\,N\,m; the variator's torque loss about another 1.0\,kW at low torque; slip and the final reduction the rest, 2.0\,kW in
+all at 20\,N\,m and 3.5\,kW at 200\,N\,m \src{Bonsen}{Fig.~4.7, p.74}. At 20\,N\,m the pump is \rc{VI-21.143} half the
+loss. Bosch's loss distribution for a CVT gives pump and actuation 42\,\%, variator 29\,\%, torque converter 8\,\%,
+drive--reverse unit 6\,\% and final drive 15\,\% \src{JSAE-Key-Technologies}{Fig.~4, p.2}.
+
+\begin{keyidea}{The belt CVT's variator is good; its supporting cast is not}
+Measured on Bonsen's rig at 8\,kN and 225\,rad/s, the variator alone peaks near 0.97 at medium ratio and near 0.93 at
+low ratio and overdrive, at slips around 1\,\% \src{Bonsen}{Fig.~4.1, p.72; p.71}. That is better than any electrical
+round trip. But the belt carries all the power, and the pump costs about a kilowatt whether the car is accelerating or
+coasting. The eCVT passes only $\chi_{el}$ of the power through its worse path, and nothing at the mechanical point.
+\end{keyidea}
+
+\begin{erratum}[Revision A]{the pushbelt numbers}
+Revision~A printed the pump loss as ``about 0.5\,kW essentially independent of load'' and the total as ``about 3\,kW at
+200\,N\,m''; the figure shows about 1.0\,kW rising to 1.3\,kW, and 3.5\,kW \src{Bonsen}{Fig.~4.7, p.74}. It printed the variator's best as ``about 95\,\%, falling to 85\,\% to 87\,\% at the extremes''; the
+measurement gives about 0.97 and 0.93 \src{Bonsen}{Fig.~4.1, p.72}. It printed 0.60 at a
+safety factor of 2.5 (0.62 to 0.67 on the figure) and wrote that ``production units run at 1.2 to 1.3'' with the same
+page as source; p.82 says nothing about production values, and the production margin in the thesis is the ``at least
+30\,\%'' of p.7. It labelled the 8\,\% and 1.75\,\% energy shares as NEDC; the figure names no cycle and cites a Bosch
+symposium paper for the data \src{Bonsen}{pp.7--8}. And it compared the two transmission losses without the engine
+losses beside them, which reverse most of the difference.
+\end{erratum}
+
+\begin{erratum}{a dimensionally impossible clamping formula}
+The same thesis prints the minimum clamping force as $F_{min} = T_{min} R_p\cos\beta/(2\mu_{max})$
+\src{Bonsen}{eq.~5.3, p.81}. Torque times length over a pure number is N\,m$^2$, not newtons. The running radius belongs in
+the denominator, as the thesis's own torque equation $T_p = (2/\cos\beta)\,\mu_{eff}\min(F_p, F_s)\,R_p$ shows
+\src{Bonsen}{eq.~3.10, p.55}, and as \sheq{S16.2} writes it. The slip is confined to that printed line. Check every
+clamping, traction and life formula for dimensions before using it; the traction-drive load convention of
+Chapter~\ref{ch:toroidal}, Wang's compound-split torque relation (\S\ref{sec:psptorque}) and this line would each have been
+caught that way.
+\end{erratum}
+
+\subsection{What the electrical path loses}
+\label{sec:pspelloss}
+
+The 2010 Prius MG2 peaks at 96\,\% and its inverter exceeds 99\,\% \src{Burress 2011}{pp.62--63}. ORNL did not publish an
+MG1 map. If MG1 matched MG2, a round trip at the two machines' best points would be
+$0.96^2 \times 0.99^2 = $ \rc{VI-21.109} 0.903 \nosrc: the 0.90 the compound-split study assumes for its branch
+\src{MDPI-CPS}{p.9}. The ADVISOR model's peak values give 0.764 (\S\ref{sec:psptorque}), and van Druten's flywheel study
+set a mechanical variator of 85\,\% against an electrical one of 75\,\% built from synchronous permanent-magnet machines
+\src{TUe-vanDruten}{p.62; table, p.72}. Those are peak or design values. Away from their best points the machines lose
+more, and a power split whose machines are sized for launch runs them at low load most of the time
+\src{MDPI-Vehicles-DHT}{p.118}. \sheet{S17} holds the published 2010 MG2 map as the default loss map
+\calib{S17}{CAL_S17_motor_loss_map}; a cycle estimate of $\eta_{el}$ needs that map for both machines.
+
+The argument against making the whole transmission electrical follows. A series hybrid, a ``pure electrical CVT'',
+needs two machines each sized to the engine's maximum power, and the conversion from the mechanical domain to the
+electrical and back ``is not highly efficient''; a power split gives ``higher transmission efficiency since most of the
+power is transmitted over the mechanical branch'' and needs ``a lower maximum power flow through the electrical branch,
+which results in smaller electric machines'' \src{TUe-CVT-Hybrid}{pp.573--574}. Both halves of that sentence are about
+avoiding the electrical path.
+
+\subsection{Which wins where}
+\label{sec:pspwins}
+
+The library holds no measured cycle comparison of a belt CVT and an eCVT in the same car, so this is the book's
+reading of the component evidence above \nosrc. The belt wins at part load near its best ratio, where its variator
+is better per kilowatt carried than any electrical round trip, provided the pump and the clamping margin are under
+control. The eCVT wins near its mechanical point, where it is a gear train, and at high power, where its machines run
+near their best while the belt's clamping and pump losses grow with torque. Both lose far from their best region: the
+belt to pump and clamping losses that do not scale down, the input split to recirculation that grows with road speed.
+The answer to both is the same: add fixed ratios. The toroidal power split of Chapter~\ref{ch:toroidal} cut its
+variator's share of the power, and the DHT of \S\ref{sec:pspdht} cut its electrical share with four gears and its
+machine power from 190\,kW to 80\,kW.
+
+\begin{keyidea}{The toroidal power split and the electrical DHT are one idea}
+Both put a continuously variable element of modest efficiency in one branch of a planetary split, keep its share of the
+power small, and add fixed ratios that give further operating points at which it carries nothing. One does it with rollers
+and traction fluid, the other with magnets and silicon. The algebra of Chapter~\ref{ch:toroidal} and of
+\S\ref{sec:pspmp} is the same, down to the reversal of the branch power at a mode change.
+\end{keyidea}
+
+\section{Less power through the variator}
+\label{sec:pspclose}
+
+Part~VI began with a belt squeezed between two cones, clamped with a margin because nothing measures how close it is to
+slipping. It went on to a traction drive that sheared a film instead and met the same problem in another form. It ends
+with a transmission whose variable element touches nothing.
+
+Every continuously variable transmission in this Part fails in the same place: the variable path carries power through
+something that is not a gear tooth, and that path loses more. A measured pushbelt variator reaches 0.97 at its best ratio
+(\S\ref{sec:pspbeltloss}); the 2010 Prius's electrical round trip would be about 0.90 at its best points if MG1 matched MG2; the power-split set of
+the same car loses under one per cent at the mechanical point. The fix that worked was not a better variator. It was to
+split the power, give almost all of it to the gears, and use the variable element only for the difference. Do that and the
+variator's own efficiency matters in proportion to its share.
+
+That is why the eCVT displaced the belt where both compete for full hybrids, and why the eCVT is in turn acquiring fixed
+gears \nosrc. Each step moves power out of the variable path and into the geared one. Followed to the end the variable path
+vanishes; an electric drive with one ratio has no variator, because its machine is efficient over a range wide enough that a
+fixed ratio does (\partref{VII}). For a designer working on a power split now, the actions are the ones this chapter
+computes: place the mechanical point where the cycle spends its time (\eqref{eq:pspmp}, \sheet{S14} step~9), bound the
+electrical fraction over the rest of the cycle (\eqref{eq:pspchi}), and price the machines against the fixed gears that
+would let them shrink (\S\ref{sec:pspdht}).
+
+\begin{erratum}[Revision A]{further corrections to chapter 14}
+\emph{Quotations.} Revision~A's two quotations of Ho and Hwang change the wording inside the quotation marks;
+\S\ref{sec:pspmp} quotes them as printed (p.13).
+
+\emph{Wang's power equation.} Revision~A gave $P_{elec} = (\omega_e - \omega_d)T_e$ as ``the same statement'' as its
+electrical-fraction formula. Wang's equation belongs to the gearless double-rotor machine \src{JAEV-eCVT-Review}{eq.~8,
+p.1299}; for the planetary it holds only with the road speed referred through $\Omega_{MP}$ (\S\ref{sec:pspmp}).
+
+\emph{The two-mode's ratios.} Revision~A wrote that the two sets are ``deliberately close in ratio'' so that the mechanical
+points are ``spaced across the useful speed range''; the source says neither, and the computed points are a factor 3.06
+apart (\S\ref{sec:psparch}).
+
+\emph{DHT cost.} Revision~A wrote that the power split ``delivers, on the numbers above, roughly the same cycle result as
+the P2''. On those numbers it emits 3.7 to 5.9\,\% more (\S\ref{sec:pspdht}). The ICCT table is on p.25, not p.24.
+
+\emph{Machine efficiencies.} Revision~A called the 91\,\% and 84\,\% machines' 76.4\,\% round trip ``worse than any
+mechanical variator in this book'' without saying they were the peak values of an older vehicle model; the 2010 hardware
+gives about 0.90 (\S\ref{sec:pspelloss}). Its closing figures, a pushbelt ``at 95\,\%'' and ``a gear pair at 99\,\%'', are
+replaced by the measured 0.97 and by the set loss computed here; the 99\,\% had no source.
+
+\emph{Dropped for want of a source.} ``Tens of millions of units, in service for a quarter of a century''; the claim that
+the DHT ``is currently displacing both'' input and compound splits; and the statement that a raised ring-to-sun ratio
+limits sun torque per unit face width.
+
+\emph{Locators.} Revision~A cited PDF page numbers where the documents print their own: Katariya pp.2, 8 (Revision~A
+pp.11, 17), Appendix~A pp.40--41 (49--50); Wei p.22 (41); Hofman pp.573--574 (3--4); Wang eq.~3 on p.1298 and eqs.~7--8 on
+p.1299 (both p.1297).
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item One Willis equation, $\omega_s = i_0\omega_r + (1 - i_0)\omega_c$, leaves one degree of freedom once the road fixes
+the ring; MG1 on the sun occupies it and sets the engine speed. No part carries torque by friction.
+\item The torque split is fixed by the teeth: the sun holds $z_s/(z_s + z_r)$ of the engine torque and the ring delivers
+$z_r/(z_s + z_r)$, 27.78\,\% and 72.22\,\% for the 2010 Prius's 30 and 78 teeth.
+\item The literature writes $\rho$ as $z_r/z_s$ and as $z_s/z_r$ without saying so. Use the signed $i_0$ and re-derive;
+check any formula by setting the electrical power to zero.
+\item The mechanical point is $\Omega_{MP} = 1 + z_s/z_r$, 1.3846 for the Prius set: an engine-to-differential ratio of
+2.360 in the 2010 transaxle.
+\item The electrical fraction is $\chi_{el} = 1 - \Omega/\Omega_{MP}$: 71\,\% at $\Omega = 0.4$, 28\,\% at 1, zero at the
+mechanical point and negative, recirculating, beyond it.
+\item At a 0.90 electrical path the input split is 0.93 efficient at $\Omega = 0.4$ and 0.91 at 2.5 with lossless gears; the
+planetary set itself loses about 0.7\,\% at the mechanical point.
+\item ORNL's counts for the power-split set, 30/23/78, appear in two independent teardowns and close only with profile
+shift, about $x_\Sigma = +1.13$ on the sun--planet mesh if the ring mesh is standard. \sheet{S14} should flag and accept it.
+\item MG1's 42\,kW lets the 2010 car pass its full 73\,kW engine power without the battery only at $\Omega \ge 0.59$.
+\item In the published compound split the branch carries the whole input at $\tau_{gl} = 0.929$ and 2.63 times it at 0.7; the
+system beats its 0.90 branch only for $0.88 < \tau_{gl} < 1.5$. Its eq.~18 is not a recirculation criterion.
+\item A compound split has two mechanical points; GM's front-drive two-mode puts them at output-to-engine ratios of 0.534
+and 1.635.
+\item The three-set design space holds $1.67 \times 10^{11}$ candidates; 261 met a 7\,s launch, 29 beat the GM two-mode on
+both cycles, and the best gained 2.61\,\% city and 0.08\,\% highway with one clutch fewer.
+\item A four-speed gearbox behind a power-split DHT cuts installed machine power from 190 to 80\,kW and its WLTC CO$_2$ from
+115.7--117.5 to 110.2--111.0\,g/km, while its average transmission efficiency falls from 97\,\% to about 95\,\%. Rank
+hybrid transmissions on the cycle, not on $\eta_{TM}$.
+\item FEV's 2010 costs put the power split at \texteuro2231 against \texteuro2081 for a P2, net of an \texteuro869 credit.
+\item A pushbelt CVT driveline loses 8\,\% of its energy in the transmission against a manual's 1.75\,\% but 5 points less
+in the engine; the pump takes about 1\,kW at all loads, half the loss at 20\,N\,m.
+\item The measured pushbelt variator peaks at 0.97, better than any electrical round trip. The eCVT wins by carrying less
+power through its variable path, and the fix for every CVT in Part~VI was less power through the variator.
+\end{enumerate}

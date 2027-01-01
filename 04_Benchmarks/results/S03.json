@@ -1,0 +1,398 @@
+{
+ "sheet": "S03",
+ "runs": [
+  {
+   "benchmark": "B1",
+   "application": "TR-6060 centre distance 85 mm vs S03.1 pre-sizing",
+   "inputs": {
+    "a": {
+     "value": 85,
+     "unit": "mm",
+     "source": "B1-S01",
+     "confidence": "High"
+    },
+    "ratings": {
+     "value": {
+      "Cadillac ATS-V": [
+       583,
+       2.66
+      ],
+      "Cadillac CTS-V": [
+       759,
+       2.66
+      ],
+      "Camaro SS": [
+       617,
+       2.66
+      ],
+      "Camaro ZL1": [
+       810,
+       2.29
+      ],
+      "Camaro ZL1 / 1LE": [
+       880,
+       2.29
+      ],
+      "Challenger Hellcat": [
+       880,
+       2.26
+      ]
+     },
+     "unit": "Nm, -",
+     "source": "B1-S01",
+     "confidence": "High"
+    }
+   },
+   "outputs": {
+    "Cadillac ATS-V": {
+     "T_in": 583,
+     "i_1": 2.66,
+     "a_sized": 80,
+     "a_exact": 79.74636150245419,
+     "i_cm": 2.09,
+     "governing": "1st pair",
+     "Z_NT": 1.3442843361964787,
+     "a_exact_endurance_sigma": 97.13408106871447
+    },
+    "Cadillac CTS-V": {
+     "T_in": 759,
+     "i_1": 2.66,
+     "a_sized": 88,
+     "a_exact": 87.07669776950169,
+     "i_cm": 2.09,
+     "governing": "1st pair",
+     "Z_NT": 1.3442843361964787,
+     "a_exact_endurance_sigma": 106.06270757667643
+    },
+    "Camaro SS": {
+     "T_in": 617,
+     "i_1": 2.66,
+     "a_sized": 82,
+     "a_exact": 81.2674089844181,
+     "i_cm": 2.09,
+     "governing": "1st pair",
+     "Z_NT": 1.3442843361964787,
+     "a_exact_endurance_sigma": 98.98677436579861
+    },
+    "Camaro ZL1": {
+     "T_in": 810,
+     "i_1": 2.29,
+     "a_sized": 85,
+     "a_exact": 84.32456143666413,
+     "i_cm": 1.9,
+     "governing": "1st pair",
+     "Z_NT": 1.3442843361964787,
+     "a_exact_endurance_sigma": 102.7105015495993
+    },
+    "Camaro ZL1 / 1LE": {
+     "T_in": 880,
+     "i_1": 2.29,
+     "a_sized": 87,
+     "a_exact": 86.68686735040717,
+     "i_cm": 1.9,
+     "governing": "1st pair",
+     "Z_NT": 1.3442843361964787,
+     "a_exact_endurance_sigma": 105.58787939871358
+    },
+    "Challenger Hellcat": {
+     "T_in": 880,
+     "i_1": 2.26,
+     "a_sized": 87,
+     "a_exact": 86.29280415400372,
+     "i_cm": 1.88,
+     "governing": "1st pair",
+     "Z_NT": 1.3442843361964787,
+     "a_exact_endurance_sigma": 105.10789553807723
+    }
+   },
+   "checks": [
+    {
+     "name": "pre-sized centre distance within 10 % of 85 mm (Cadillac ATS-V, 583 Nm, i_1 2.66)",
+     "ours": 79.74636150245419,
+     "public": 85,
+     "deviation": -0.0618,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "S03.1, peak-rating basis: T_peak against Z_NT 1.344 x 1,400 MPa at CAL_S03_peak_cycles 1e6; K 1.6, psi_d 0.8, beta 25 deg, eps 1.5/1.0 (CALIBRATE); constant-mesh ratio chosen by the sheet 2.09, governing 1st pair; with the endurance sigma_HP (v0.1.0 basis) 97.1 mm"
+    },
+    {
+     "name": "pre-sized centre distance within 10 % of 85 mm (Cadillac CTS-V, 759 Nm, i_1 2.66)",
+     "ours": 87.07669776950169,
+     "public": 85,
+     "deviation": 0.0244,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "S03.1, peak-rating basis: T_peak against Z_NT 1.344 x 1,400 MPa at CAL_S03_peak_cycles 1e6; K 1.6, psi_d 0.8, beta 25 deg, eps 1.5/1.0 (CALIBRATE); constant-mesh ratio chosen by the sheet 2.09, governing 1st pair; with the endurance sigma_HP (v0.1.0 basis) 106.1 mm"
+    },
+    {
+     "name": "pre-sized centre distance within 10 % of 85 mm (Camaro SS, 617 Nm, i_1 2.66)",
+     "ours": 81.2674089844181,
+     "public": 85,
+     "deviation": -0.0439,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "S03.1, peak-rating basis: T_peak against Z_NT 1.344 x 1,400 MPa at CAL_S03_peak_cycles 1e6; K 1.6, psi_d 0.8, beta 25 deg, eps 1.5/1.0 (CALIBRATE); constant-mesh ratio chosen by the sheet 2.09, governing 1st pair; with the endurance sigma_HP (v0.1.0 basis) 99.0 mm"
+    },
+    {
+     "name": "pre-sized centre distance within 10 % of 85 mm (Camaro ZL1, 810 Nm, i_1 2.29)",
+     "ours": 84.32456143666413,
+     "public": 85,
+     "deviation": -0.0079,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "S03.1, peak-rating basis: T_peak against Z_NT 1.344 x 1,400 MPa at CAL_S03_peak_cycles 1e6; K 1.6, psi_d 0.8, beta 25 deg, eps 1.5/1.0 (CALIBRATE); constant-mesh ratio chosen by the sheet 1.90, governing 1st pair; with the endurance sigma_HP (v0.1.0 basis) 102.7 mm"
+    },
+    {
+     "name": "pre-sized centre distance within 10 % of 85 mm (Camaro ZL1 / 1LE, 880 Nm, i_1 2.29)",
+     "ours": 86.68686735040717,
+     "public": 85,
+     "deviation": 0.0198,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "S03.1, peak-rating basis: T_peak against Z_NT 1.344 x 1,400 MPa at CAL_S03_peak_cycles 1e6; K 1.6, psi_d 0.8, beta 25 deg, eps 1.5/1.0 (CALIBRATE); constant-mesh ratio chosen by the sheet 1.90, governing 1st pair; with the endurance sigma_HP (v0.1.0 basis) 105.6 mm"
+    },
+    {
+     "name": "pre-sized centre distance within 10 % of 85 mm (Challenger Hellcat, 880 Nm, i_1 2.26)",
+     "ours": 86.29280415400372,
+     "public": 85,
+     "deviation": 0.0152,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "S03.1, peak-rating basis: T_peak against Z_NT 1.344 x 1,400 MPa at CAL_S03_peak_cycles 1e6; K 1.6, psi_d 0.8, beta 25 deg, eps 1.5/1.0 (CALIBRATE); constant-mesh ratio chosen by the sheet 1.88, governing 1st pair; with the endurance sigma_HP (v0.1.0 basis) 105.1 mm"
+    }
+   ],
+   "status": "PASS",
+   "notes": "SPEC v0.3 (BACKLOG 84/89): Tremec input-torque ratings are peak ratings; sized with T_peak and Z_NT(10^6) = 1.344 (ruling §106, log-log S-N line) on sigma_HP,prelim. Pass/fail at 10 % as ruled. v0.1.0 (endurance sigma_HP with the peak torque) gave +16 to +24 %.",
+   "sheet": "S03",
+   "sheet_version": "0.3.1",
+   "run_date": "2026-11-02"
+  },
+  {
+   "benchmark": "B1",
+   "application": "TR-6060 tooth-count ratio and tip-envelope checks (SPEC §7/§8)",
+   "inputs": {},
+   "outputs": {},
+   "checks": [
+    {
+     "name": "§8 ratios from B1/B2 tooth counts match the published ratios to 4 decimals",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: no production tooth counts held for B1/B2 (packs hold centre distance only; BACKLOG 67)"
+    },
+    {
+     "name": "§7 computed tip diameters inside the housing envelope",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: no production tooth counts held for B1/B2 (packs hold centre distance only; BACKLOG 67); no housing envelope in the packs either"
+    }
+   ],
+   "status": "NOT_RUN",
+   "notes": "Recorded as NOT_RUN per lane D (BACKLOG 89); runs when a pack holds counted teeth and a housing envelope.",
+   "sheet": "S03",
+   "sheet_version": "0.3.1",
+   "run_date": "2026-11-02"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-001 Table 4 (Gear Technology 2001), spur 25/40, m 0.20 in",
+   "inputs": {
+    "source": "L07-001 p. 21 Table 4, read from the page image",
+    "values_in": {
+     "without": {
+      "x1": 0.0,
+      "x2": 0.0,
+      "rf1": 2.25,
+      "rf2": 3.75,
+      "ra1": 2.7,
+      "ra2": 4.2,
+      "a": 6.5,
+      "c1": 0.05,
+      "c2": 0.05
+     },
+     "with": {
+      "x1": 0.9,
+      "x2": 0.7,
+      "rf1": 2.43,
+      "rf2": 3.89,
+      "ra1": 2.88,
+      "ra2": 4.34,
+      "a": 6.78,
+      "c1": 0.01,
+      "c2": 0.01
+     }
+    }
+   },
+   "outputs": {
+    "without": {
+     "a": 165.1,
+     "alpha_wt": 0.3490658503988659,
+     "x_sum": 0.0,
+     "k": 0.0,
+     "df1": 114.3,
+     "df2": 190.5,
+     "da1_unshortened": 137.16,
+     "da2_unshortened": 213.35999999999999,
+     "da1": 137.16,
+     "da2": 213.35999999999999,
+     "eps_alpha": 1.662592431512149,
+     "clearance1_unshortened": 1.269999999999996,
+     "clearance2_unshortened": 1.2700000000000031
+    },
+    "with": {
+     "a": 172.21290994523793,
+     "alpha_wt": 0.4490025844166023,
+     "x_sum": 1.6,
+     "k": 0.1998208769216674,
+     "df1": 123.444,
+     "df2": 197.612,
+     "da1_unshortened": 146.304,
+     "da2_unshortened": 220.47199999999998,
+     "da1": 144.27381989047586,
+     "da2": 218.44181989047584,
+     "eps_alpha": 1.255776102743557,
+     "clearance1_unshortened": 0.25490994523792665,
+     "clearance2_unshortened": 0.25490994523793375
+    }
+   },
+   "checks": [
+    {
+     "name": "without shift: rf1 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 57.1500 mm, table 57.1500 mm (2.25 in), diff +0.0000 mm"
+    },
+    {
+     "name": "without shift: rf2 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 95.2500 mm, table 95.2500 mm (3.75 in), diff +0.0000 mm"
+    },
+    {
+     "name": "without shift: ra1 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 68.5800 mm, table 68.5800 mm (2.7 in), diff +0.0000 mm"
+    },
+    {
+     "name": "without shift: ra2 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 106.6800 mm, table 106.6800 mm (4.2 in), diff +0.0000 mm"
+    },
+    {
+     "name": "without shift: a to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 165.1000 mm, table 165.1000 mm (6.5 in), diff +0.0000 mm"
+    },
+    {
+     "name": "without shift: c1 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 1.2700 mm, table 1.2700 mm (0.05 in), diff -0.0000 mm"
+    },
+    {
+     "name": "without shift: c2 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 1.2700 mm, table 1.2700 mm (0.05 in), diff +0.0000 mm"
+    },
+    {
+     "name": "with shift: rf1 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 61.7220 mm, table 61.7220 mm (2.43 in), diff +0.0000 mm"
+    },
+    {
+     "name": "with shift: rf2 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 98.8060 mm, table 98.8060 mm (3.89 in), diff +0.0000 mm"
+    },
+    {
+     "name": "with shift: ra1 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 73.1520 mm, table 73.1520 mm (2.88 in), diff +0.0000 mm"
+    },
+    {
+     "name": "with shift: ra2 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 110.2360 mm, table 110.2360 mm (4.34 in), diff +0.0000 mm"
+    },
+    {
+     "name": "with shift: a to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 172.2129 mm, table 172.2120 mm (6.78 in), diff +0.0009 mm; table prints 6.78 / 0.01 in to 2 decimals"
+    },
+    {
+     "name": "with shift: c1 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 0.2549 mm, table 0.2540 mm (0.01 in), diff +0.0009 mm; table prints 6.78 / 0.01 in to 2 decimals"
+    },
+    {
+     "name": "with shift: c2 to 0.01 mm",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours 0.2549 mm, table 0.2540 mm (0.01 in), diff +0.0009 mm; table prints 6.78 / 0.01 in to 2 decimals"
+    }
+   ],
+   "status": "PASS",
+   "notes": "Geometry reproduced against a published table. The 0.001 contact-ratio acceptance test (SPEC §8) is a self-consistency test: L07-001 prints no contact ratios, so the module is checked against S03.4 written out by hand (tests/test_units.py) and a helical a -> x_sum -> a round trip, not against a published value.",
+   "sheet": "S03",
+   "sheet_version": "0.3.1",
+   "run_date": "2026-11-02"
+  }
+ ]
+}

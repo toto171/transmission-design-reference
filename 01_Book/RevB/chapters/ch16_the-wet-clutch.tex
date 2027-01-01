@@ -1,0 +1,640 @@
+% Chapter 16 -- The wet clutch
+% Rebuilt from Revision A Part III chapter 9 (raw text lines 795--1522).
+% Evidence: partV brief ch16 (2026-11-02); recomputations in tools/partV_checks/ch16_recompute.py (rows
+% V-16.01--V-16.90, agent script) and tools/partV_checks/ch16_bookrows.py (rows V-16.91 upward, writer).
+\chapter{The wet clutch}
+\label{ch:wetclutch}
+
+A dual-clutch transmission has two wet clutches, and both of its hard problems live inside them. The launch is
+absorbed as heat in a slipping pack, and the open pack drags in every gear at every speed. Chapter~\ref{ch:dctarch}
+treated the clutch as a device that turns pressure into torque. Chapter~\ref{ch:hydraulics} sized the same element as
+a shift clutch in a planetary automatic and worked through its fill. This chapter opens the pack: how many faces it
+has and how hard they are pressed (\S\ref{sec:wcpack} to \S\ref{sec:wcclamp}), what the oil film does as the plates
+close (\S\ref{sec:wcgap}), why the slope of the friction curve decides whether the car shudders
+(\S\ref{sec:wcjudder}), what the open clutch costs (\S\ref{sec:wcdrag}), where the launch heat goes
+(\S\ref{sec:wcheat}), and what the facings and the oil are made of (\S\ref{sec:wcmaterials}).
+
+Sheet \sheet{S12} (wet clutches and brakes) computes most of it. Its capacity and centrifugal-force equations are
+settled. Its open-drag model and its thermal limits are the parts the library supports least, and the chapter says
+so where they come up.
+
+\emph{Notation in this chapter.} A pack has $n_f$ friction faces (Revision~A's $z$; its $n_f$ counted friction discs),
+facing radii $r_i$ and $r_o$, a mean friction radius $r_m$, a piston area $A_p$ and a clamp load $F_n$ (as in
+Chapter~\ref{ch:lockup}; NOTATION keeps $F_a$ for the axial mesh force). Pressures are $p$, the kiss pressure
+$p_{\mathrm{kiss}}$. $F_{cf}$ is the centrifugal force of the oil in a rotating chamber whose outer wall is at
+$r_{o,p}$ and whose free oil surface is at $r_{\mathrm{fill}}$ (NOTATION v0.5); Revision~A wrote the chamber radii as
+$r_i$ and $r_o$, which collide with the facing radii. $\mu_d$ is the dynamic friction coefficient. Oil viscosity is
+$\mu_{\mathrm{oil}}$ (dynamic) and $\nu$ (kinematic), as \sheq{S12.5} and Chapter~\ref{ch:hydraulics} write them;
+Part~I writes $\eta$ for the dynamic one. The open gap per face is $h_{\mathrm{gap}}$. Slip energy is $E_s$
+(\sheet{S12} writes $E$); the local heat flux at the interface is $\dot q$ in W/m$^2$, which is not NOTATION's $q$,
+the specific power of an event in W/mm$^2$. The share of the heat entering the steel is $\eta_{\mathrm{steel}}$
+(\sheet{S12}; Revision~A's $\beta_1$ would clash with the helix angle) and thermal conductivity is $k$. Leister's drag
+coefficient $\zeta_m$, gap Reynolds number $\mathrm{Re}_l$ and dimensionless flow $Q^{*}$ keep his symbols; his
+relative speed $\Omega$ is $\omega$ here and his radii $R_1$, $R_2$ are $r_i$, $r_o$. The Patir--Cheng flow factor is
+$\phi_{\mathrm{PC}}$, because $\phi_{k,k+1}$ and $\phi_{sh}$ are taken.
+
+\section{The pack and its capacity}
+\label{sec:wcpack}
+
+A wet clutch pack alternates friction discs and steel plates in oil. The friction discs carry facing on both sides and
+are splined to one member, usually the inner carrier; the steels are plain and splined to the other, the outer drum. A
+piston at one end clamps the stack against a reaction plate at the other. Each friction disc therefore brings two
+faces, and the pack's capacity is \sheet{S12}'s clutch law, derived in Chapter~\ref{ch:hydraulics} as
+\eqref{eq:hydcap}:
+\[
+T_c = n_f\, \mu_d\, \bigl(p A_p - F_{\mathrm{spring}} + F_{cf}\bigr)\, r_m \sheq{S12.1}
+\]
+The bracket is the clamp load $F_n$. This chapter takes the four factors in turn: the face count here, the radius in
+\S\ref{sec:wcradius}, the clamp load in \S\ref{sec:wcclamp} and the friction coefficient in \S\ref{sec:wcjudder}.
+
+\begin{keyidea}{Count faces, not discs}
+$n_f$ in \sheq{S12.1} counts friction faces. A pack of five friction discs has ten. Revision~A's $n_f$ counted discs
+and its $z$ counted faces, and Chapter~\ref{ch:hydraulics} showed what the confusion costs: a factor of two in
+capacity, and a reaction brake that fails the safety rule with one reading and passes it generously with the other
+(\S\ref{sec:hydcap}). \sheet{S12}'s pitfalls list says the same.
+\end{keyidea}
+
+\emph{Spline friction.} \sheq{S12.1} assumes that every face carries the same clamp load. Each plate slides axially on
+its spline, so part of the piston force is reacted through spline friction before it reaches the far faces. B\k{a}k
+reproduces Osi\'nski's treatment of this loss as a single factor for the whole pack, $T_c = k\, n_f \mu F_n r_m$, with
+$k$ tabulated against the number of friction surfaces from 1 at three surfaces to 0.76 at eleven
+\src{Bak 2021}{eq.~(4), Table~1, p.3}. For ten faces $k = 0.79$ \src{Bak 2021}{Table~1, p.3}, a shortfall of 21\,\%
+\rc{V-16.04} against \sheq{S12.1}. Osi\'nski's own book is not in the library.
+
+\begin{conflict}{does the spline loss exist?}
+Osi\'nski's factor says a ten-face pack carries 79\,\% of its ideal torque. B\k{a}k's own measurements on wet packs give
+torques ``significantly higher'' than the factor predicts, so the real loss is smaller, but the paper concludes that
+spline friction ``should not be omitted'' \src{Bak 2021}{pp.13--14}. \sheet{S12} omits it: \sheq{S12.1} has no factor,
+which is $k = 1$. On the example pack of \S\ref{sec:wcclamp} Osi\'nski's factor would cut the capacity from 476 to
+\rc{V-16.91} 376\,N\,m and the margin over a 350\,N\,m engine from 1.36 to \rc{V-16.92} 1.07. Treat the factor as the
+upper bound of a design risk. Size with $k = 1$ and the sheet's safety factor, and measure the loss on the pack if the
+margin is thin.
+\end{conflict}
+
+The face count is the first design lever. For a given torque and diameter, more faces need less clamp load, so a
+smaller piston or a lower pressure. Against that, every face adds an oil gap, and the open-clutch drag of
+\sheq{S12.5} is proportional to $n_f$ (\S\ref{sec:wcdrag}).
+
+\section{The effective radius}
+\label{sec:wcradius}
+
+Torque is friction force times radius integrated over the annular face, and the result depends on how the pressure is
+distributed. If it is uniform, $r_m$ is the expression in \eqref{eq:hydcap}. If the facing has worn until the wear
+rate is uniform, the product of pressure and radius is constant and
+\begin{equation}
+r_m = \frac{r_o + r_i}{2} \qquad \text{(uniform wear)}.
+\label{eq:wcuw}
+\end{equation}
+Uniform pressure gives the larger radius. \sheet{S12} uses it by default, on the ground that wet clutches wear little,
+and keeps \eqref{eq:wcuw} as the conservative alternative. The one held measurement supports neither: B\k{a}k's friction
+discs wore mostly in annuli near the inner and the outer radius \src{Bak 2021}{p.10}, the mark of pressure peaks at both
+edges. The pressure is not uniform, and the wear is not either.
+For the packs a dual-clutch transmission uses the question hardly matters, as the example shows.
+
+\begin{workedexample}{the two clutches of the VW 02E (\sheet{S12})}
+\textbf{Given.} Barr's model of the 02E (DQ250) dual-clutch transmission prints a complete parameter set for both
+clutches. K1: $r_o = 96.5$\,mm, $r_i = 81.5$\,mm; K2: $r_o = 68.5$\,mm, $r_i = 52.5$\,mm
+\src{Barr 2014}{p.209}. K1 has 8 friction faces and a piston area of $4.5 \times 10^{-3}$\,m$^2$, K2 10 faces and
+$6.0 \times 10^{-3}$\,m$^2$ \src{Barr 2014}{p.208}. The initial return-spring forces are 2700\,N (K1) and 1330\,N
+(K2), with spring rates of 1800 and 190\,N/mm \src{Barr 2014}{p.209}.
+
+\textbf{K1.} Uniform pressure gives $r_m = 89.21\unit{mm}\,\rc{V-16.81}$, uniform wear 89.00\unit{mm}\,\rc{V-16.99}: a
+difference of 0.24\,\%\,\rc{V-16.82}.
+
+\textbf{K2.} 60.85\unit{mm}\,\rc{V-16.83} against 60.50\unit{mm}\,\rc{V-16.100}, 0.58\,\%\,\rc{V-16.84}.
+
+\textbf{Size.} The outer diameters are 193 and 137\,mm \rc{V-16.101}. The two clutches of the Porsche PDK in the 991.1
+are 201.9 and 152.9\,mm in diameter (pack B5), the same class.
+
+\textbf{Reading.} A wet DCT pack is a narrow annulus far from the axis, and on such an annulus the two pressure
+assumptions agree to well under one per cent, less than the scatter of $\mu_d$. Revision~A's companion case, a
+40--95\,mm annulus, differs by 5.5\,\%\,\rc{V-16.10}; that is a dry plate or a brake, not a DCT pack. The two 02E
+clutches are nested, K2 inside K1, which is why the inner one needs more faces and more piston area for the same torque.
+\end{workedexample}
+
+A single radius in a published parameter table deserves suspicion. If it is larger than $(r_o + r_i)/2$ could
+plausibly be, it is an outer radius or a term in a dimensionless group, and substituting it into \sheq{S12.1}
+overpredicts torque. Re-derive $r_m$ from $r_o$ and $r_i$.
+
+\begin{erratum}{radii printed in millimetres that are metres}
+Barr's parameter table prints the four 02E clutch radii as ``0.0965, 0.0815, 0.0685, 0.0525'' with the unit [mm]
+\src{Barr 2014}{p.209}. Read literally they describe a clutch a fifth of a millimetre across. The values are metres,
+and the example above uses them as such.
+\end{erratum}
+
+\section{The clamp load}
+\label{sec:wcclamp}
+
+The clamp load is the piston force less the return spring plus the centrifugal force of the oil in the apply chamber,
+the bracket of \sheq{S12.1}.
+
+\emph{The return spring} holds the clutch open, and it is the reason the kiss point sits above zero pressure. By
+\sheq{S12.3}, $p_{\mathrm{kiss}} = (F_{\mathrm{spring}} + F_{\mathrm{seal}})/A_p$, part of \eqref{eq:hydfillvol}; the fill
+that brings the piston there is the subject of \S\ref{sec:hydfill} and is not repeated. With the seal friction set to
+zero, the 02E's springs put the kiss point of K1 at 6.0\unit{bar}\,\rc{V-16.87} and that of K2 at
+2.2\unit{bar}\,\rc{V-16.88}. Both are higher than \sheet{S12}'s typical range, a point taken up in the conflict box
+below.
+
+\emph{The centrifugal force.} The apply chamber is full of oil and turns with the drum. Oil in a rotating annulus with a
+free surface at $r_{\mathrm{fill}}$ carries a pressure that is zero at the surface and rises with the square of radius:
+\begin{equation}
+p_{cf}(r) = \tfrac12\, \rho\, \omega^2 \bigl(r^2 - r_{\mathrm{fill}}^2\bigr).
+\label{eq:wcprofile}
+\end{equation}
+Integrated over the wetted part of the piston annulus, from $r_f = \max(r_{i,p}, r_{\mathrm{fill}})$ to $r_{o,p}$, with
+the pressure datum at the free surface $r_{\mathrm{fill}}$, it gives
+\begin{equation}
+F_{cf} = \frac{\pi \rho\, \omega^2}{4} \Bigl[\bigl(r_{o,p}^2 - r_{\mathrm{fill}}^2\bigr)^2 - \bigl(r_f^2 - r_{\mathrm{fill}}^2\bigr)^2\Bigr]
+\sheq{S12.2}
+\label{eq:wcfcf}
+\end{equation}
+the one-line form of \sheet{S12} (v0.4, with the domain of the 2026-11-02 rulings). When the oil surface lies at or
+outside the piston's inner radius the second term vanishes and the force is $(\pi\rho\omega^2/4)(r_{o,p}^2 -
+r_{\mathrm{fill}}^2)^2$; when the oil stands inward of the piston the second term subtracts the part of the head that acts
+below the piston. For a chamber full to its inner wall, $r_{\mathrm{fill}} = r_{i,p}$ and both forms agree; a balance
+chamber uses the same form with its own $r_{\mathrm{fill}}$. The other closed form in circulation, $(\pi\rho\omega^2/4)(r_{o,p}^4 - r_{\mathrm{fill}}^4)$,
+puts the pressure datum on the axis. It holds only for a chamber filled to the axis, and it overstates a piston
+annulus by factors of 1.2 to 2.9 at radius ratios of 0.3 to 0.7 (\sheet{S12} v0.3; rows IV-12.77 to IV-12.79).
+Chapters~\ref{ch:lockup} and~\ref{ch:hydraulics} met this equation before the ruling and left it open in their
+conflict boxes (\S\ref{sec:luapply}, \S\ref{sec:hydcap}). The ruling closes both. Chapter~\ref{ch:lockup}'s caveat
+stands: a converter clutch, with two films turning at different speeds, still needs Ejiri's relation
+\eqref{eq:luejiri}, region by region.
+
+Revision~A's equation for the centrifugal head is \eqref{eq:wcprofile} evaluated at the outer wall, a peak pressure,
+not a force. On its example chamber, 50 to 64\,mm at 6000\,rpm in oil of 850\,kg/m$^3$ (the density of
+\src{Leister 2020}{Table~1, p.11}; the chamber has no source), the peak is 2.68\unit{bar}\,\rc{V-16.11}. The force by
+\eqref{eq:wcfcf} is 671\unit{N}\,\rc{V-16.12}, an area-mean pressure of 1.34\unit{bar}\,\rc{V-16.13}, half the peak. The
+axis-datum form would give 4.13\,\rc{V-16.14} times as much, because the annulus is narrow and far from the axis
+($r_{\mathrm{fill}}/r_{o,p} = 0.78$). The force acts to apply the clutch: it is 61\,\% \rc{V-16.98} of the 1100\,N
+return spring of the example below, and it grows with the square of speed. A clutch calibrated at idle with no
+compensation would carry the wrong torque at the top of the speed range, and an open one would drift towards contact.
+
+\emph{The balance chamber} is the cure. A second chamber behind the piston, fed with low-pressure lubricating oil,
+turns with the piston and develops its own centrifugal force on the other face. DCT pistons are built with this
+``rotational pressure compensation'' \src{Olivi 2013}{p.12}, and planetary automatics with the same centrifugal
+balancing feature \src{Watechagit 2004}{p.116}. The two forces cancel only if the two chambers have the same
+$r_{o,p}$ and $r_{\mathrm{fill}}$; otherwise the residual is the difference of two \sheq{S12.2} terms, and that is what
+the sheet should be given. A clutch model without the balance chamber shows torque drifting upward with speed where
+the hardware does not.
+
+\begin{workedexample}{sizing a launch clutch (\sheet{S12}, \sheet{S15})}
+\textbf{Given.} Revision~A's example pack, which has no source and is used here as an illustration of the 02E's size:
+10 faces, $r_i = 65$\,mm, $r_o = 95$\,mm, $A_p = 40$\,cm$^2$, a return-spring preload of 1100\,N, and a balance chamber
+that cancels $F_{cf}$. The facing is paper, $\mu_d = 0.12$ new and 0.10 hot \calib{S12}{CAL_S12_mu_d}. The engine
+delivers 350\,N\,m and the commanded pressure is 15\,bar.
+
+\textbf{Clamp load and capacity.} $F_n = 15 \times 10^5 \times 40 \times 10^{-4} - 1100 = 4900\unit{N}\,\rc{V-16.17}$.
+With $r_m = 80.94\unit{mm}\,\rc{V-16.05}$, $T_c = 10 \times 0.12 \times 4900 \times 0.08094 = 476\unit{N\,m}\,\rc{V-16.18}$,
+a margin of 1.36\,\rc{V-16.19}. The uniform-wear radius gives 470\unit{N\,m}\,\rc{V-16.21}.
+
+\textbf{Against the rule.} \sheet{S12} asks for a margin of 1.3 at the hot minimum friction coefficient
+\calib{S12}{CAL_S12_S_T_rule}. Hot, at $\mu_d = 0.10$, the capacity is 397\unit{N\,m}\,\rc{V-16.94} and the margin
+1.13\,\rc{V-16.95}: at 15\,bar the pack fails the rule, and by \sheq{S15.4}, with the factor on the torque term only, it
+needs 16.8\unit{bar}\,\rc{V-16.96}. New, at 0.12, it would pass and need 14.5\unit{bar}\,\rc{V-16.97}, which is why the rule
+names the friction coefficient.
+
+\textbf{Facing pressure and kiss point.} One face is 15\,080\unit{mm^2}\,\rc{V-16.125}, so the facing pressure at 15\,bar is
+0.32\unit{MPa}\,\rc{V-16.93}, well inside \sheet{S12}'s 1.0\,MPa for a slipping clutch \calib{S12}{CAL_S12_pf_max}.
+The kiss point is $1100/(40 \times 10^{-4}) = 2.75\unit{bar}\,\rc{V-16.20}$.
+
+\textbf{The 02E for comparison.} Carrying 350\,N\,m at $\mu_d = 0.12$ with no safety factor and $F_{cf} = 0$ takes
+15.1\unit{bar}\,\rc{V-16.85} on K1 and 10.2\unit{bar}\,\rc{V-16.86} on K2. On K1 the spring alone takes 6.0 of those 15.1\,bar,
+40\,\%\,\rc{V-16.102}.
+
+\textbf{Reading.} The example pack is of the 02E's size, and it passes or fails on which friction coefficient the
+rule is applied with. That coefficient, not the radius, is the input to settle first: the drop from 0.12 to 0.10 costs
+17\,\% \rc{V-16.126} of capacity, of the same order as Osi\'nski's factor at its upper bound, and unlike the spline loss
+it is certain to happen. A stiff return spring
+buys a clean release and pays for it in kiss pressure and in line pressure at full torque.
+\end{workedexample}
+
+\emph{The clamp-load side of the specification (corrected 2026-11-02).} This chapter raised three points, and the
+specification owner ruled all three. \sheq{S12.2} is the one-line form \eqref{eq:wcfcf}, and the step's prose no longer
+prints the axis-datum form. The return-spring preload band is 150 to 2700\,N with the held values beside it, Revision~A's
+1100\,N and the 02E's 1330 and 2700\,N \src{Barr 2014}{p.209}; the typical kiss pressure is 0.5 to 6\,bar with the 02E's
+2.2 and 6.0\,bar; and a preload outside the band is reported, not failed. The safety-factor rule is taken at the hot minimum
+$\mu_d$ of \calib{S12}{CAL_S12_mu_d}, which the example above fails at 15\,bar.
+
+\section{What happens in the gap}
+\label{sec:wcgap}
+
+Between open and locked, a wet clutch passes through three regimes, and the governing equations change from one to
+the next. Barr's thesis describes the sequence for a DCT clutch \src{Barr 2014}{pp.48--49}.
+
+\emph{The squeeze film.} At the start of engagement the plates are separated by oil, by an open clearance of 0.15 to
+0.35\,mm per face in \sheet{S12}'s typical range. Closing them pushes the oil out sideways, and the pressure needed to do
+so carries the clamp load. The governing equation is the Reynolds equation of Chapter~\ref{ch:friction},
+\eqref{eq:reynolds}, with three additions that a plain bearing does not need. The first is roughness: the facing is
+not smooth on the scale of the film, and the average flow is not the flow of the average gap. Patir--Cheng flow
+factors $\phi_{\mathrm{PC}}(h/\sigma)$ multiply the pressure-flow terms; Barr's model uses a polynomial pressure-flow
+factor and an exponential shear-flow factor with fitted constants \src{Barr 2014}{pp.51--52}, not the single
+exponential Revision~A printed. The second is porosity. A paper facing is a porous mat, 63.4\,\% void with a mean pore
+size of 5.6\,\textmu m in one characterised material \src{Yagi 2015}{p.2}, so oil also escapes axially into the facing.
+Darcy's law describes that path and enters the Reynolds equation as a distributed sink. Barr's model uses a
+permeability of $4.93 \times 10^{-12}$\,m$^2$ \src{Barr 2014}{p.209}, a fitted model parameter; no measured
+permeability of a wet-clutch facing is held. The third is the boundary condition at the porous wall, where the
+Beavers--Joseph slip condition replaces no-slip \std. Both the sink and the slip let the plates approach faster than a
+solid-wall model predicts. In a grooved clutch the gap is an equivalent film thickness that adds the compressed void
+volume of the facing and the groove volume to the plate separation \std, so two clutches with the same measured
+clearance can behave quite differently.
+
+\emph{Mixed lubrication.} Once the film is a few roughness heights thick, asperities touch. The load is shared between
+film and contacts, and the contact side is usually modelled by Greenwood and Williamson's statistics of asperity
+heights \std.
+
+\emph{Boundary contact.} When the asperities carry most of the load, torque is set by the boundary friction of the
+tribofilm on them (Chapter~\ref{ch:friction}, \S\ref{sec:boundary}). Almost all the useful torque comes from here.
+
+\begin{keyidea}{The squeeze film carries load, not torque}
+Through most of the squeeze phase the clutch transmits almost nothing, although the film is holding the plates apart
+against kilonewtons. Torque appears when boundary contact begins. A controller that reads torque is reading asperity
+contact, not plate position, and a clutch can be within a few tens of micrometres of carrying its torque while still
+reading close to zero. That is why the kiss point has to be learned (\S\ref{sec:hydfillcal}, Chapter~\ref{ch:dctshift}).
+\end{keyidea}
+
+Revision~A based this on flow-visualisation work that is not in the library. The arithmetic supports it on its own.
+The viscous torque of a full film is the laminar term of \sheq{S12.5} with the wetted radius at $r_o$. For the example
+pack slipping at 3000\,rpm in an oil of 0.0136\,Pa\,s, the viscosity of \src{Leister 2020}{Table~1, p.11} at
+40\,\textdegree C, it gives Table~\ref{tab:wcviscous}.
+
+\begin{table}[htbp]
+\centering
+\caption{Viscous torque of a full film in the example pack (10 faces, 65--95\,mm) at 3000\,rpm slip, against the pack's
+capacity of 476\,N\,m. Laminar term of \sheq{S12.5} with $r_e = r_o$, $\mu_{\mathrm{oil}} = 0.0136$\,Pa\,s
+\src{Leister 2020}{Table~1, p.11}.}
+\label{tab:wcviscous}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Gap per face (\textmu m) & Viscous torque (N\,m) & Share of capacity (\%)\\
+\midrule
+300 & 14.2 & 3.0\\
+200 & 21.3 & 4.5\\
+100 & 42.7 & 9.0\\
+50 & 85.4 & 17.9\\
+20 & 213 & 44.8\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Torques: the \sheet{S12} laminar term, rows V-16.103 to V-16.107; shares \rc{V-16.108} to \rc{V-16.112}.}
+\end{table}
+
+Viscous torque is a few per cent of capacity for most of the approach and becomes comparable with it only in the last
+few tens of micrometres, which the plates cross in milliseconds. On a torque trace that is a signal near zero followed
+by a steep rise, and a purely hydrodynamic model cannot produce the rise.
+
+\section{The friction slope and judder}
+\label{sec:wcjudder}
+
+The friction coefficient is not a constant. It depends on sliding speed, pressure, temperature, the oil's chemistry and
+the age of the facing, and of these the dependence on sliding speed decides whether the car can be driven. The physics
+is already in the book: the sign rule in Chapter~\ref{ch:friction} (\S\ref{sec:boundary}), the dry-clutch case with
+almost no driveline damping in Chapter~\ref{ch:clutch} (\S\ref{sec:judder}), and the modal analysis of a slipping
+converter clutch, with the friction slope entering the damping matrix \eqref{eq:ludamp}, in Chapter~\ref{ch:lockup}
+(\S\ref{sec:lushudder}). A DCT clutch in creep, launch tip-in or hill hold is the slipping wet clutch Chapter~\ref{ch:friction}
+named. \sheet{S12} screens it at operating temperature on the measured $\mu(v)$ table of the friction pair in its fluid
+\calib{S12}{CAL_S12_mu_v_table}. Since the 2026-11-02 rulings the governing test in \sheq{S12.6} is the end-point one of
+the friction-drift literature, the dynamic coefficient against the static \src{Barr 2014}{pp.133--134}; the sign of
+$\mathrm{d}\mu/\mathrm{d}v$ over the slip window is the secondary screen, reported when $\mu(v)$ is not monotonic.
+
+\emph{The $-0.005$\,s/m threshold is withdrawn.} Chapter~\ref{ch:friction} said that this chapter would take up
+Revision~A's critical gradient. Revision~A obtained it from the damping balance that Chapter~\ref{ch:lockup}'s conflict
+box calls criterion (b) (\S\ref{sec:lufluid}): the clutch's friction damping set against a driveline damping of
+0.1\,N\,m\,s/rad. Neither the damping nor the threshold had a source, and the ``derivation'' showed only that the two
+assumed numbers meet at a clamp load of about 300\,N. Two unsourced inputs that agree with each other are not evidence
+for either. \sheet{S12} v0.2 replaced the threshold with the sign test, $\mathrm{d}\mu/\mathrm{d}v \ge 0$\,s/m by default
+\calib{S12}{CAL_S12_dmu_dv_min}; the one held threshold is from a dry-clutch simulation, near equilibrium at $-0.005$\,s/m
+with a damped driveline \src{Albers and Herbst 1998}{p.33}. A friction pair that
+fails the sign test is judged by the modal analysis of \S\ref{sec:lushudder} with a measured slope, not by a number
+from the literature.
+
+\emph{Ageing.} The slope does not stay positive. Di and colleagues rate anti-shudder performance by the sign of
+$\mathrm{d}\mu/\mathrm{d}v$ at 0.3 and 0.9\,m/s during a Wazau endurance test at 40\,\textdegree C
+\src{Di 2019}{p.3}. Their ATF-A turned negative at 0.9\,m/s after 48\,h and at 0.3\,m/s after 72\,h; ATF-B lasted to
+168 and 192\,h \src{Di 2019}{Table~2, p.4}. The ratio between the two fluids is 3.5 \rc{V-16.39} or 2.7 \rc{V-16.40},
+depending on the reference speed, and both fluids were positive when new. Chapter~\ref{ch:lockup} quoted ATF-A
+(\S\ref{sec:lufluid}); ATF-B is what shows the spread. The same paper relates the anti-shudder life to calcium
+phosphate tribofilms. The films of the other three fluids are thicker than 900\,nm, which is the depth of its XPS
+analysis, and that of the poor fluid, ATF-D, is about 100\,nm \src{Di 2019}{p.9; p.2}. ``Healthy'' means thicker than
+the method could measure.
+
+At the molecular level, a rising slope has been attributed to gauche conformational defects in the adsorbed layer,
+which multiply with sliding speed and stiffen the layer against shear \src{Bakan 2015}{p.68}. The facing ages too.
+Degraded oil and wear debris block the pores of a paper facing, its surface glazes, and the slope turns negative
+\src{Bakan 2015}{pp.14--15}; no held source gives the number of cycles this takes. Test standards condense the
+$\mu$--$v$ curve into a ratio of coefficients at two reference speeds, and the numbering of those speeds, and so which
+one is the numerator, differs between documents \std. Before applying a published ratio threshold, find out which
+speed is on top.
+
+A shudder complaint therefore has three common causes that feel the same to the driver: a fluid aged past its
+friction durability, a calibration that holds the clutch slipping at light load for longer than intended, and a glazed
+facing. Changing the oil fixes only the first.
+
+\section{Drag when the clutch is open}
+\label{sec:wcdrag}
+
+An open wet clutch is not disconnected. In a DCT the open clutch's drum turns with the engine and its hub with the idle
+input shaft, which the preselected gear drives from the output (Chapter~\ref{ch:dctarch}). The plates sit a fraction of a
+millimetre apart in oil at that speed difference, and shearing the oil costs torque that is pure loss. This is the
+chapter's most DCT-specific subject and its least settled. \sheet{S12} models it as
+\begin{equation}
+T_{\mathrm{drag}} = n_f \left[\frac{\mu_{\mathrm{oil}}\, \omega\, \pi \bigl(r_e(\omega)^4 - r_i^4\bigr)}{2 h_{\mathrm{gap}}}\right] + T_Q(Q, \omega),
+\qquad r_e \to r_i \ \text{as}\ \omega \to \infty
+\sheq{S12.5}
+\label{eq:wcdrag}
+\end{equation}
+with $\omega$ the relative speed, $r_e$ the radius out to which the gap stays wetted (Yuan's form, with coefficients
+\calib{S12}{CAL_S12_drag_coeffs}) and $T_Q$ a supply-flow term. With the gap full, $r_e = r_o$ and \eqref{eq:wcdrag}
+is the laminar drag of two parallel discs, Revision~A's equation. It is linear in speed and goes with the fourth power of
+radius. Doubling $r_o$ multiplies it by sixteen only if $r_i$ is zero; with $r_i = 65$\,mm kept, by 20.2
+\rc{V-16.46}.
+
+On the example pack with $h_{\mathrm{gap}} = 0.2$\,mm and the oil of Table~\ref{tab:wcviscous}, the full-gap
+model gives 1.4\unit{N\,m}\,\rc{V-16.113} at 200\,rpm and 14.2\unit{N\,m}\,\rc{V-16.114} at 2000\,rpm. Measured clutches
+do not follow it far. As speed rises, centrifugal action throws oil out of the gap faster than it is resupplied at the
+inner radius; air enters, the drag rises more slowly than linearly, passes a peak, and falls steeply as the film breaks
+into patches. At high speed the gaps carry an oil--air mist and drag is low. The measured drag-and-oil-level curves of
+Pointner-Gabriel and colleagues show the peak and the fall \src{Pointner-Gabriel 2023}{Fig.~7, p.6}.
+
+The peak is the design-relevant number, and it depends on how much oil is there. On a dip-lubricated, sinter-lined
+clutch run as a brake, with a nominal clearance of 0.35\,mm per gap, the peak was 7.675\,N\,m $\pm$ 0.074\,N\,m at
+225\,rpm with the oil at the reference level \src{Pointner-Gabriel 2023}{p.6}, and 12.571\,N\,m at 450\,rpm with the
+level raised to 1.75 times it \src{Pointner-Gabriel 2023}{p.9; levels p.6}. The oil was an industrial gear oil of 93.3
+and 14.4\,mm$^2$/s at 40 and 100\,\textdegree C and 878\,kg/m$^3$ \src{Pointner-Gabriel 2023}{Table~1, p.5}. Flooding
+the clutch raised the peak by 64\,\% \rc{V-16.43} and moved it to twice the speed \rc{V-16.44}. The rig is not a DCT
+clutch: a dip-lubricated pack is fed differently from one cooled by injection through the hub, and the result should
+not be carried across as a number.
+
+\emph{The dimensionless view.} Leister and colleagues express drag as a coefficient $\zeta_m$ against a gap Reynolds
+number $\mathrm{Re}_l$ \src{Leister 2020}{eqs.~(3a)--(3e), p.5}, and the oil supply as a dimensionless flow
+\begin{equation}
+Q^{*} = \frac{Q\,\nu}{\omega^2 r_o^2 h_{\mathrm{gap}}^3}.
+\label{eq:wcqstar}
+\end{equation}
+On the flooded branch $\zeta_m = \pi/\mathrm{Re}_l$ \src{Leister 2020}{eq.~(38), p.13}, which is exactly the laminar
+integral. The useful result is the transition: the gap stays full only while $Q^{*} \ge \pi/20 \approx 0.157$
+\src{Leister 2020}{pp.13--14}, from the condition that the radial pressure gradient vanishes at the outer
+radius. Solved for speed, the aeration onset is
+\begin{equation}
+\omega_{\mathrm{crit}} = \sqrt{\frac{20\, Q\, \nu}{\pi\, r_o^2\, h_{\mathrm{gap}}^3}}.
+\label{eq:wconset}
+\end{equation}
+
+\begin{workedexample}{when does an open clutch start to aerate? (\sheet{S12})}
+\textbf{Given.} Leister's own case: $r_i = 82.5$\,mm, $r_o = 93.75$\,mm, $h_{\mathrm{gap}} = 250$\,\textmu m, a supply
+of 1\,L/min ($1.667 \times 10^{-5}$\,m$^3$/s), $\nu = 16$\,mm$^2$/s, $\mu_{\mathrm{oil}} = 0.0136$\,Pa\,s
+\src{Leister 2020}{Table~1, p.11}.
+
+\textbf{Onset.} By \eqref{eq:wconset}, $\omega_{\mathrm{crit}}$ corresponds to 1062\unit{rpm}\,\rc{V-16.89}.
+
+\textbf{Drag there.} On the flooded branch one gap drags 0.294\unit{N\,m}\,\rc{V-16.90} at that speed.
+
+\textbf{Sensitivity.} The onset goes with the square root of supply flow and with $h_{\mathrm{gap}}^{-3/2}$. Doubling the
+flow raises it by 41\,\% \rc{V-16.123}; halving the clearance raises it by a factor of 2.8 \rc{V-16.124}.
+
+\textbf{Reading.} The supply sets where the peak sits, which is the dimensionless form of the flooding result above.
+The criterion is closed-form and has its own worked numbers, so it is a ready acceptance check for the critical speed
+that \sheq{S12.5}'s wetted-radius coefficients imply.
+\end{workedexample}
+
+\begin{conflict}{two drag models for one step}
+\sheet{S12} uses Yuan's shrinking wetted radius, \eqref{eq:wcdrag}, with fitted coefficients
+\calib{S12}{CAL_S12_drag_coeffs}. Leister uses a flooded laminar branch and a transition at $Q^{*} = \pi/20$. They are
+different models of the same step, and \sheet{S12}'s pitfalls say that open-drag models disagree by a factor of two at
+high speed. The specification's drag acceptance test asks for a published measurement to be reproduced within 30\,\% at
+the peak. The candidate, the 7.675\,N\,m peak above, comes from a dip-lubricated pack, while \eqref{eq:wcdrag} assumes
+injection with a supply term, so a failure there would not indict the model. This book uses \eqref{eq:wcdrag} to rank
+design options and Leister's onset to check the speed at which its drag turns over, and quotes no absolute drag loss
+from either.
+\end{conflict}
+
+\emph{How far to trust a drag model.} Revision~A wrote that the Karlsruhe models lose accuracy below about 5\,N\,m,
+with errors above 50\,\%. That statement is about Mauz's gear-pocketing model for gear churning, as quoted in a DCT
+study \src{Medleri Hire Math 2018}{p.29 (pdf p.45)}, and says nothing about clutch drag. No held source states the error of a
+clutch-drag model at low torque. The practical position does not change: a drag model ranks options, and a
+cycle-efficiency number has to be measured.
+
+\emph{What the designer can change.} \eqref{eq:wcdrag} names the levers. Drag on the flooded branch is proportional to
+$n_f$ and to $\mu_{\mathrm{oil}}$ and inversely proportional to $h_{\mathrm{gap}}$, so a larger, more even clearance
+helps directly; separating springs or wave plates that spread the released pack serve that purpose
+(Chapter~\ref{ch:dctarch}). The supply flow moves the aeration onset \eqref{eq:wconset}, and with it the peak. Grooves
+give the displaced oil somewhere to go and bring the film break-up on earlier, at some cost in contact area \std. The
+size of the pack enters twice: at a fixed clamp load, fewer faces need a larger radius, and the fourth power of radius
+works against them. Revision~A ranked the levers and gave a groove saving of about 14\,\%; neither the ranking nor the
+number has a held source, and the comparison between few large discs and many small ones has to be made with
+\eqref{eq:wcdrag} for the pack in hand.
+
+\section{Heat}
+\label{sec:wcheat}
+
+Everything a slipping clutch does not deliver to the output becomes heat at the interface. The local flux is
+\begin{equation}
+\dot q = \mu_d\, p\, v_s, \qquad v_s = \omega r,
+\label{eq:wcflux}
+\end{equation}
+with $p$ the local contact pressure. Under uniform pressure the flux rises linearly with radius; under uniform wear,
+$p r$ is constant and the flux is uniform. Either way the outer part of the annulus does at least its share of the work.
+The energy of one event is $E_s = \int T_c\, \Delta\omega\, \mathrm{d}t$ (\sheet{S12} step~4; \eqref{eq:hydslip} in
+Chapter~\ref{ch:hydraulics}). For a launch at constant engine speed with no road load it equals the kinetic energy given
+to the car, $E_s = \tfrac12 J_{\mathrm{eq}}\, \omega_e^2$: the dry-clutch launch energy \eqref{eq:launch} with
+$T_{\mathrm{load}} = 0$ (\S\ref{sec:clutchlaunch}). Half of the engine's work goes to the car and half into the clutch.
+
+\begin{workedexample}{the thermal duty of a launch (\sheet{S12}, \sheet{S19})}
+\textbf{Given.} Example inputs, as in Revision~A: a 1500\,kg car, an overall first-gear ratio of 14.26 and a rolling
+radius of 0.31\,m, so a reflected inertia at the clutch of $J_{\mathrm{eq}} = m r_w^2/i^2 = 0.709\unit{kg\,m^2}\,\rc{V-16.47}$.
+The pack is the example pack of \S\ref{sec:wcclamp}, 150\,800\unit{mm^2}\,\rc{V-16.50} of friction area over its ten faces, with six steel plates of 1.8\,mm in the same annulus. Steel properties are those of
+\src{Liu 2023b}{Table~1, p.3}: 7800\,kg/m$^3$, 51.2\,W/(m\,K) and 487\,J/(kg\,K). The sump is at 90\,\textdegree C.
+
+\textbf{A gentle launch, 2500\,rpm.} $E_s = 24.3\unit{kJ}\,\rc{V-16.48}$; the car locks up at 20.5\,km/h \rc{V-16.49}.
+Over the friction area that is 0.161\unit{J/mm^2}\,\rc{V-16.51}.
+
+\textbf{A hard launch, 4000\,rpm.} Energy goes with $\omega_e^2$: 62.2\unit{kJ}\,\rc{V-16.52} and
+0.413\unit{J/mm^2}\,\rc{V-16.53}, 27.5\,\%\,\rc{V-16.121} of \sheet{S12}'s default limit of 1.5\,J/mm$^2$
+\calib{S12}{CAL_S12_e_q_limits}. If the clutch carries 350\,N\,m, the slip lasts $J_{\mathrm{eq}}\omega_e/T_c =
+0.85\unit{s}\,\rc{V-16.119}$ and starts at a specific power of 0.97\unit{W/mm^2}\,\rc{V-16.120}, against the default
+1.5\,W/mm$^2$.
+
+\textbf{Temperature.} The six steels weigh 1.27\unit{kg}\,\rc{V-16.115}. By \sheq{S12.4} with
+$\eta_{\mathrm{steel}} = 0.9$ \calib{S12}{CAL_S12_eta_steel} and no cooling during the event, the bulk rise is
+35\unit{K}\,\rc{V-16.116} for the gentle launch and 90\unit{K}\,\rc{V-16.117} for the hard one, so one hard launch takes the
+steels from the 90\,\textdegree C sump to 180\,\textdegree C\,\rc{V-16.118}.
+
+\textbf{Reading.} The pack passes both of \sheet{S12}'s energy limits with room to spare, and the temperature is what
+binds. After one hard launch the steels are above the 150\,\textdegree C that \sheet{S19} allows the bulk oil at its
+peak \calib{S19}{CAL_S19_T_oil_max}, and the oil that wets them sees that temperature. What the steels themselves may
+reach has no held value \calib{S12}{CAL_S12_T_steel_max}, and neither has the number of such launches a pack survives
+\calib{S12}{CAL_S12_launches_life}; both are practice defaults in \sheet{S12}. Two
+hard launches in quick succession, before the pack has shed the first, are the case the sheet has to be able to
+refuse.
+\end{workedexample}
+
+\emph{Where the heat goes.} For two bodies in sliding contact, the share of the heat entering body~1 is set by their
+thermal effusivities,
+\begin{equation}
+\eta_1 = \frac{\sqrt{k_1 \rho_1 c_{p,1}}}{\sqrt{k_1 \rho_1 c_{p,1}} + \sqrt{k_2 \rho_2 c_{p,2}}}
+\label{eq:wcpartition}
+\end{equation}
+\src{Liu 2023b}{eq.~(14), p.5}. Liu and colleagues apply it to a steel plate against a dense friction plate (5600\,kg/m$^3$,
+30\,W/(m\,K) \src{Liu 2023b}{Table~1, p.3}) and get 0.5948 for the steel \src{Liu 2023b}{p.8}, which their Table~1
+reproduces \rc{V-16.64}. A paper
+facing conducts far less, and no held source gives its properties. \sheet{S12} uses a fixed 0.9 for the steel's share
+\calib{S12}{CAL_S12_eta_steel}, and its pitfalls say that the default is for paper; sintered and carbon facings share
+the heat. \sheq{S12.4} carries both halves:
+\begin{equation}
+\Delta T_{\mathrm{surf}} \approx 2 \dot q \sqrt{\frac{t_s}{\pi k \rho c_p}}, \qquad
+\Delta T_{\mathrm{bulk}} = \frac{\eta_{\mathrm{steel}}\, E_s}{n_{\mathrm{st}}\, m_{\mathrm{st}}\, c_p}
+\sheq{S12.4}
+\label{eq:wctemp}
+\end{equation}
+with $n_{\mathrm{st}} m_{\mathrm{st}}$ the mass of the steels and $\dot q$ the flux into the steel (\sheet{S12} writes
+$q$ and $E$).
+
+\begin{keyidea}{With a paper facing, the steels are the thermal path}
+A paper facing is a thermal insulator, and it protects its own carrier by sending the heat into the mating steel. The
+steels set the peak temperature, the steels are what distort, and the cooling oil has to reach the steels. A sintered or
+carbon facing changes the split, and with it the plate that runs hottest.
+\end{keyidea}
+
+\emph{The failure that sets the limit.} A steel plate heated unevenly expands unevenly, and a thin annulus held at its
+splines answers by buckling or coning. Once distorted it contacts unevenly and heats unevenly, and the process can run
+away as hot spotting \std. Liu and colleagues quote a critical circumferential temperature difference of only 2 to
+3\,\textdegree C from earlier work, and a radial difference about twice the circumferential, which the same sentence
+calls the main reason for clutch failure \src{Liu 2023b}{p.1}. On their disc, which runs from 85 to 125\,mm
+\src{Liu 2023b}{Table~1, p.3}, the simulated peak temperature sits at 118\,mm, inboard of the outer edge
+\src{Liu 2023b}{Fig.~7, p.6; conclusion~(1), p.9}, where \eqref{eq:wcflux} alone would put it at the edge. \sheet{S12}
+step~7 screens distortion with a practice limit on the temperature difference across the plate
+\calib{S12}{CAL_S12_buckling}.
+
+\begin{conflict}{what buckles a steel plate}
+Revision~A called the small circumferential gradient the dangerous one and said radial gradients matter less. The
+source it leaned on quotes both from earlier studies and says the radial one is ``the main reason causing the clutch
+failure'' \src{Liu 2023b}{p.1}; neither primary study is in the library. \sheet{S12} adopts neither reading: its step~7
+screen limits the temperature difference across the plate to 100\,K as practice. Until a held source settles the mechanism, treat both gradients as limits, and treat the 2 to
+3\,\textdegree C figure as a second-hand number that shows how little unevenness a thin plate tolerates.
+\end{conflict}
+
+\emph{Cooling.} A single launch is limited by thermal mass, as the example shows. A sequence of them is limited by what
+the oil carries away, which is \sheet{S19}'s mission (b). The average heat loads are simple: a 24.3\,kJ launch every
+30\,s is 810\unit{W}\,\rc{V-16.68} and every 10\,s 2.4\unit{kW}\,\rc{V-16.69}; a 62.2\,kJ launch every 10\,s is
+6.2\unit{kW}\,\rc{V-16.71}. Holding the car on a hill at 30\,N\,m and 200\,rpm of slip is 628\unit{W}\,\rc{V-16.70},
+continuously, at a sliding speed low enough that the friction slope matters (\S\ref{sec:wcjudder}). The oil-side film
+coefficient is a calibration, 1000 to 3000\,W/(m$^2$\,K) at 5\,L/min \calib{S12}{CAL_S12_h_oil}.
+
+\begin{workedexample}{sizing the cooling flow (\sheet{S15})}
+\textbf{Given.} The hard-launch sequence above, 6.2\,kW. Oil of 850\,kg/m$^3$ \src{Leister 2020}{Table~1, p.11} and
+2000\,J/(kg\,K), the value \sheet{S19} uses (\S\ref{sec:tcheat}). An allowed temperature rise of the oil through the
+pack of 30\,K, which has no held source. \sheet{S15} computes the rise as $P_{\mathrm{fric}}/(\rho c_p
+Q_{\mathrm{cool}})$ from the cooling flow, with a default flow per pack of 2 to 5\,L/min \calib{S15}{CAL_S15_dT_pack}.
+
+\textbf{Flow.} \sheet{S15} step~7 asks for $Q \ge P/(\rho c_p \Delta T)$, so $Q \ge 7.3\unit{L/min}\,\rc{V-16.122}$, inside
+\sheet{S15}'s typical clutch-cooling range of 5 to 15\,L/min.
+
+\textbf{Reading.} A pack cooled at that rate carries away the average heat of a hard launch every ten seconds, but the
+temperature of each launch still rides on the 90\,K of thermal mass above. The flow sizes the sequence, not the event. For scale, the
+PDK of the 997.2 circulates up to 42\,L/min in extreme situations (pack B5, low confidence, trade press), and the open clutch drags harder the more of
+it reaches the pack (\S\ref{sec:wcdrag}). The cooling schedule is therefore a drag decision as much as a thermal one.
+\end{workedexample}
+
+\section{Materials and fluids}
+\label{sec:wcmaterials}
+
+\emph{Friction materials.} Four families are in use (Table~\ref{tab:wcmaterials}). The friction coefficient of the
+facing in its own fluid is a measured input, not a property of the family.
+
+\begin{table}[htbp]
+\centering
+\caption{Wet friction materials. The friction coefficients are \sheet{S12}'s typical ranges (\sheet{S12} specification,
+\S3), to be replaced by the measured value \calib{S12}{CAL_S12_mu_d}; the character column is practice \std.}
+\label{tab:wcmaterials}
+\begin{tabular}{@{}p{0.33\textwidth}lp{0.42\textwidth}@{}}
+\toprule
+Family & $\mu_d$ (typical) & Character\\
+\midrule
+Paper (cellulose fibre, resin-bonded, filled) & 0.10--0.14 & highest friction and porosity, cheapest; the
+passenger-car default; limited temperature; glazes\\
+Woven (glass or aramid yarn) & no held value & tougher than paper at high energy per event\\
+Carbon & 0.09--0.12 & stable friction, high thermal capability; costly\\
+Sintered bronze & no held value & lower friction than paper; tolerates heat\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The porosity of a paper facing is its design variable. The characterised material of \S\ref{sec:wcgap}, 63.4\,\% void
+with 5.6\,\textmu m pores \src{Yagi 2015}{p.2}, is typical of the class. In parameter studies of wet-clutch models, fluid
+permeability ``has the most significant effect on dynamic friction'' of the material properties
+\src{Bakan 2015}{p.4}, a statement that thesis takes from earlier work. That fits \S\ref{sec:wcgap}: permeability sets
+how fast the squeeze film drains, and draining the film is what lets the asperities touch. In handsheets of aramid and
+cellulose fibre with diatomaceous earth, a fibre-to-filler ratio near 50:50 balanced friction against durability
+\src{Bakan 2015}{p.iv}. Deliberate micro-texture adds drainage between the scale of the pores and that of the grooves: the
+grooves of one textured disk were 140\,\textmu m deep and 20.4\,\textmu m wide on a 251\,\textmu m pitch
+\src{Yagi 2015}{Table~2, p.3}.
+
+\emph{Fluids.} The fluid in a wet DCT does four jobs that conflict: it lubricates the gears and bearings, carries heat
+out of the clutches, actuates the hydraulics, and gives the friction pair a rising slope. A change for any one moves the
+others. Viscosity shows it most clearly. \eqref{eq:wcdrag} is linear in $\mu_{\mathrm{oil}}$, so a fluid twice as viscous
+drags twice as hard when open. The fill of \S\ref{sec:hydfill} runs through passages whose flow depends on viscosity, so
+the kiss point moves with temperature. And the friction slope is set by the additive package, which ages
+(\S\ref{sec:wcjudder}). The commercial ATFs of the ageing study had densities of 844 to 846\,kg/m$^3$ at
+20\,\textdegree C \src{Di 2019}{Table~1, p.3}, close to the 850\,kg/m$^3$ used above. A DCT fluid is chosen for its
+friction durability first and its viscosity second, which is why the fluid and the facing are qualified together.
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 9}
+\emph{Errors.} Equation (9.6) subtracted the centrifugal force where it applies the clutch, against Revision~A's own
+next paragraph; \sheq{S12.1} adds it. Osi\'nski's derating was read as a per-interface series to be summed (8.65 of 10 \rc{V-16.01},
+13.5\,\% \rc{V-16.02}); it is one factor for the pack, 0.79 for ten faces \src{Bak 2021}{Table~1, p.3}, and the printed series stopped
+at 0.76 while its sum used a tenth term, 0.73 \rc{V-16.03}. The calcium-phosphate film was ``of order 900\,nm'' when
+healthy and ``100 to 200\,nm'' when judder-prone; 900\,nm is the depth of the XPS analysis, the healthy films exceed
+it, the poor one is about 100\,nm, and 200\,nm is the thickness above which the paper's other method (SAM) is unsuitable
+\src{Di 2019}{p.9; p.2}. The flip
+times were called accelerated ageing; they come from a Wazau endurance test and depend on the reference speed. The
+``above 50\,\% error below 5\,N\,m'' of the drag models belongs to Mauz's gear-churning model
+\src{Medleri Hire Math 2018}{p.29 (pdf p.45)}. The micro-texture's depth and width were swapped \src{Yagi 2015}{Table~2, p.3}. The
+peak temperature at 118\,mm was ``measured''; it is simulated \src{Liu 2023b}{Fig.~7, p.6}. Radial gradients were
+called the less dangerous ones, the reverse of the source \src{Liu 2023b}{p.1}. ``Doubling the outer radius multiplies
+drag by sixteen'' holds only for a zero inner radius; with 65\,mm it is 20.2 \rc{V-16.46}.
+
+\emph{Inconsistencies.} Revision~A recommended the uniform-wear radius for capacity and then used uniform pressure in its
+example (470 against 476\,N\,m, rows V-16.21 and V-16.18). Its 50--64\,mm chamber has an annulus of 50.1\,cm$^2$ \rc{V-16.15}, which cannot belong
+to its 40\,cm$^2$ piston. It compared the 2.7\,bar peak head with a uniform kiss pressure; the mean is half the peak (rows V-16.11 and
+V-16.13).
+Its launch temperature put all the heat into the steel two paragraphs before stating that 93\,\% goes there
+(row V-16.61).
+
+\emph{Dropped for want of a source.} The endurance-test band (energy, pressure, sliding speed and cycle count), the
+250\,\textdegree C plate temperature, glazing ``after 10\,000 cycles'', the 14\,\% groove saving, the specific cooling
+flow, both facing permeabilities, Table~9.1's friction ranges, the viscosity table and its fluid comparison, the oil
+viscosity of 0.025\,Pa\,s, the driveline damping of 0.1\,N\,m\,s/rad and the $-0.005$\,s/m threshold. The steel and
+paper properties of the launch and partition examples are replaced by held ones, which is why the hard-launch rise is
+90\,K here against Revision~A's 106\,K (rows V-16.117 and V-16.56).
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Capacity is \sheq{S12.1}, $T_c = n_f \mu_d (p A_p - F_{\mathrm{spring}} + F_{cf}) r_m$, with $n_f$ the number of
+faces, twice the number of friction discs.
+\item Spline friction can only reduce capacity. Osi\'nski's whole-pack factor is 0.79 for ten faces; the one held
+experiment finds a smaller loss. \sheet{S12} uses no factor; treat the loss as a bounded risk.
+\item Wet DCT packs are narrow annuli. On the VW 02E clutches the two pressure assumptions for $r_m$ differ by 0.24 and
+0.58\,\%, less than the scatter of $\mu_d$.
+\item The centrifugal force on a piston is \sheq{S12.2}, $(\pi\rho\omega^2/4)[(r_{o,p}^2 - r_{\mathrm{fill}}^2)^2 - (r_f^2 -
+r_{\mathrm{fill}}^2)^2]$ with $r_{\mathrm{fill}}$ the free oil surface and $r_f$ the larger of it and the piston's inner radius. It applies the clutch, and on a 50--64\,mm chamber at 6000\,rpm it is 671\,N.
+The balance chamber cancels it only when the two chambers match.
+\item The safety rule is taken at the hot minimum $\mu_d$: the example pack has a margin of 1.36 new and 1.13 hot, so it
+fails at 15\,bar and needs 16.8. The return spring sets the kiss point and a large share of the pressure at full torque.
+\item The squeeze film carries load, not torque: a full film at 200\,\textmu m transmits under 5\,\% of capacity.
+Torque reads asperity contact, which is why the kiss point has to be learned.
+\item Judder is screened by $\mu_d$ against $\mu_s$, with the sign of $\mathrm{d}\mu/\mathrm{d}v$ as the secondary screen
+(\sheq{S12.6}). The $-0.005$\,s/m threshold
+is withdrawn: it rested on two unsourced numbers. Fluids lose a positive slope with age at very different rates, 48
+against 168\,h in one test.
+\item Open drag is laminar only while the gap stays full. Leister's criterion $Q^{*} \ge \pi/20$ gives the aeration
+onset in closed form; flooding a measured clutch raised its drag peak by 64\,\% and doubled its speed. Drag models rank
+options; they do not give absolute losses.
+\item With a paper facing about 90\,\% of the heat goes into the steels. One hard launch in the example raises them by
+90\,K; the energy limits pass and the temperature binds. Thermal limits for the steels and endurance have no held source
+and are calibration marks.
+\item Cooling flow sizes a sequence of launches, not one: 7.3\,L/min carries a 62\,kJ launch every ten seconds at a 30\,K
+oil rise. More oil in the pack means more drag.
+\end{enumerate}

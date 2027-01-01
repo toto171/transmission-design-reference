@@ -1,0 +1,484 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S20_lubrication/schema.json",
+ "title": "S20 Lubrication — transmission design calculation sheet",
+ "version": "0.1.0",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fluid": {
+     "type": "object",
+     "description": "class, ν_40, ν_100 [mm²/s], VI, ρ_15 [kg/m³], pour point [°C], α_p [1/Pa], Roelands Z and S_0 (traction fluids, oil card), additive type, k_thermal [W/(m K)], conductivity [pS/m] (data sheet; fluids.json)"
+    },
+    "contacts": {
+     "type": "array",
+     "description": "per mesh: R_x (ρ_red) [m], u = (u_1 + u_2)/2 [m/s], v_slide, w' = F/b [N/m], R_q1, R_q2 [m], E' [Pa], width; per bearing: R_x, R_y or k, F [N], u (S03, S07)"
+    },
+    "T_oil": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "contact inlet (gear node) temperature [°C] per bin (S19)",
+     "x-symbol": "T_oil"
+    },
+    "spectrum": {
+     "type": "array",
+     "description": "(gear, torque_bin_Nm, speed_bin_rpm, cycles) from S02"
+    },
+    "geometry": {
+     "type": "object",
+     "description": "prism sump L, W [m] or a level-vs-volume table; lowest gear d_low, z_low [m]; pick-up and consumer positions x, y, z [m]; tilt attitudes (30 % grade, 20–30° side slope) (S22/user)"
+    },
+    "materials": {
+     "type": "object",
+     "description": "synchroniser lining (brass), clutch friction material, belt, seals, copper/yellow metals (S09, S12, S16)"
+    },
+    "test_ratings": {
+     "type": "object",
+     "description": "FZG A/8.3/90 stage, FVA 54 GFT class, SAE No. 2 μ-v slope, approvals (data sheet, CALIBRATE)"
+    },
+    "T_W": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "W-grade temperature for the SAE J306 Brookfield screen [°C] (input; J306 not held)",
+     "x-symbol": "T_W"
+    },
+    "v_pitch": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pitch-line velocity for the jet rule [m/s]",
+     "x-symbol": "v_pitch"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "nu_T": {
+     "type": "array",
+     "description": "ν(T) [mm²/s] by D341 (S07, S18, S15)",
+     "x-symbol": "ν(T)",
+     "x-source": "S20.1 (ASTM D341 form)",
+     "x-confidence": "High"
+    },
+    "walther_A_B": {
+     "type": "array",
+     "description": "A, B of S20.1",
+     "x-symbol": "A, B",
+     "x-source": "S20.1",
+     "x-confidence": "High"
+    },
+    "rho_T": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "density ρ(T) = ρ_15 [1 − 0.0007 (T − 15)] [kg/m³]",
+     "x-symbol": "ρ",
+     "x-source": "S20 step 1",
+     "x-confidence": "Medium"
+    },
+    "alpha_p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "pressure–viscosity coefficient [1/Pa] (CAL_S20_alpha_p default)",
+     "x-symbol": "α_p",
+     "x-source": "S20 §6 CAL_S20_alpha_p",
+     "x-confidence": "Medium"
+    },
+    "U": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "EHL speed group η_0 u/(E' R_x) [–] (written U in S20)",
+     "x-symbol": "U_EHL",
+     "x-source": "S20.2",
+     "x-confidence": "High"
+    },
+    "G": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "EHL materials group α_p E' [–] (local to S20; G is the shear modulus elsewhere)",
+     "x-symbol": "G (local)",
+     "x-source": "S20.2",
+     "x-confidence": "High"
+    },
+    "W": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "EHL load group w'/(E' R_x) line or F/(E' R_x²) point [–] (written W in S20)",
+     "x-symbol": "W_EHL",
+     "x-source": "S20.2",
+     "x-confidence": "High"
+    },
+    "H_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "dimensionless minimum film: D-H line (primary), H-J line (reported), H-D point [–]",
+     "x-symbol": "H_min",
+     "x-source": "S20.2; RP-1255 eqs. 21-59, 22-18",
+     "x-confidence": "High"
+    },
+    "h_min": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "minimum film thickness per contact per bin [µm] (S04, S07, G3)",
+     "x-symbol": "h_min",
+     "x-source": "S20.2",
+     "x-confidence": "High"
+    },
+    "Lambda": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "film parameter Λ = h_min/√(R_q1² + R_q2²) [–] and regime (boundary < 1 ≤ mixed ≤ 3 < full film)",
+     "x-symbol": "Λ",
+     "x-source": "S20.2",
+     "x-confidence": "High"
+    },
+    "share_below_1": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "share of cycles with Λ < 1 [–] (micropitting/wear exposure to S04)",
+     "x-symbol": "Λ exposure",
+     "x-source": "S20 step 3",
+     "x-confidence": "High"
+    },
+    "C_t": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "inlet shear-heating factor [–] (reported; CAL_S20_thermal_corr 'none')",
+     "x-symbol": "C_t",
+     "x-source": "S20.2a; RP-1255 eq. 23-21",
+     "x-confidence": "High"
+    },
+    "m_star": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fully flooded inlet boundary m* [–]",
+     "x-symbol": "m*",
+     "x-source": "S20.2a; RP-1255 eq. 22-27",
+     "x-confidence": "High"
+    },
+    "H_starved": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "starved minimum film when m < m* [–]",
+     "x-symbol": "H_min,s",
+     "x-source": "S20.2a; RP-1255 eq. 22-30",
+     "x-confidence": "High"
+    },
+    "p_spike": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "EHL pressure spike [Pa]",
+     "x-symbol": "p_spike",
+     "x-source": "S20.2a; RP-1255 eq. 21-57",
+     "x-confidence": "High"
+    },
+    "eta_roelands": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "η(p, T) by Roelands [Pa s]",
+     "x-symbol": "η",
+     "x-source": "S20.2a",
+     "x-confidence": "Medium"
+    },
+    "V_oil": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "oil quantity [L] (S15, S19, S23, manual)",
+     "x-symbol": "V_oil",
+     "x-source": "S20 step 4 (BACKLOG 90(k) name)",
+     "x-confidence": "Medium-high"
+    },
+    "level": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "static level and level at tilt [m]; immersion h_i/d; margins to pick-up/consumers",
+     "x-symbol": "level",
+     "x-source": "S20 step 4",
+     "x-confidence": "Medium-high"
+    },
+    "fed_map": {
+     "type": "array",
+     "description": "fed/not fed per consumer per attitude",
+     "x-symbol": "fed",
+     "x-source": "S20 step 4",
+     "x-confidence": "Medium-high"
+    },
+    "jet_dp": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "jet supply pressure Δp = V²/22.8 [N/cm²], V [m/s]",
+     "x-symbol": "Δp_jet",
+     "x-source": "S20 step 4; L05-095 pdf p. 12 eq. (9)",
+     "x-confidence": "High"
+    },
+    "fluid_selection": {
+     "type": "object",
+     "description": "base class and reasons; compatibility flags (GL-5 on brass = hard flag)",
+     "x-symbol": "—",
+     "x-source": "S20 steps 5, 6",
+     "x-confidence": "High"
+    },
+    "cold_start": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "ν and η at the W-grade temperature vs the J306 150 000 mPa s Brookfield limit",
+     "x-symbol": "ν_cold",
+     "x-source": "S20 step 1",
+     "x-confidence": "Medium"
+    },
+    "fluid_record": {
+     "type": "object",
+     "description": "fluid.json: ν_40, ν_100, α_p, Z, ρ, c_p, γ_lim(T, spin), FZG, GFT, X_L, μ pointers, CVT boundary friction, T_max, cleanliness, k_thermal, conductivity",
+     "x-symbol": "fluid",
+     "x-source": "S20 step 7",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S20_gamma_lim",
+   "default": {
+    "mineral": 0.05,
+    "traction": [
+     0.07,
+     0.1
+    ],
+    "dependence": "γ_lim(T, spin) after L03-040 Fig. 9, RP-1154 eq. 52"
+   },
+   "unit": "–",
+   "basis": "RP-1255 / lubricant literature; temperature and spin dependence L03-040 Fig. 9, RP-1154 eq. 52",
+   "fills_with": "traction rig at temperature and spin",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_alpha_p",
+   "default": {
+    "mineral": 1.5e-08,
+    "PAO_ester": [
+     1.1e-08,
+     1.3e-08
+    ]
+   },
+   "unit": "1/Pa",
+   "basis": "lubricant literature",
+   "fills_with": "high-pressure viscometry or supplier data",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_FZG_stage",
+   "default": 12,
+   "unit": "load stage",
+   "basis": "practice",
+   "fills_with": "FZG A/8.3/90",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_GFT",
+   "default": "GFT-high",
+   "unit": "class",
+   "basis": "—",
+   "fills_with": "FVA 54",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_XL",
+   "default": {
+    "mineral": 1.0,
+    "other": 0.85
+   },
+   "unit": "–",
+   "basis": "S18",
+   "fills_with": "FZG efficiency",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_immersion",
+   "default": 0.2,
+   "unit": "h_i/d_lowest",
+   "basis": "practice",
+   "fills_with": "spin-loss and lubrication (oil-flow visualisation) rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_Lambda_target",
+   "default": {
+    "gear_flank": 1.0,
+    "superfinished": 0.7
+   },
+   "unit": "–",
+   "basis": "practice",
+   "fills_with": "micropitting history",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_thermal_corr",
+   "default": "none",
+   "unit": "–",
+   "basis": "— (built as: C_t reported beside h_min, not applied to Λ; BACKLOG)",
+   "fills_with": "—",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_jet_ratio",
+   "default": 1.0,
+   "unit": "V_jet/v_pitch",
+   "basis": "L05-095 pdf pp. 9, 12",
+   "fills_with": "jet-lubrication rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_conductivity",
+   "default": [
+    10.0,
+    20000.0
+   ],
+   "unit": "pS/m",
+   "basis": "L05-036 p. 2, second-hand patent, Low (band, no single default)",
+   "fills_with": "e-fluid data sheet",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_efluid_nu",
+   "default": [
+    20.0,
+    25.0
+   ],
+   "unit": "mm²/s at 40 °C",
+   "basis": "no held source; held values beside it: 11.8–12.0 (L10-054), 32–36 (L10-053), ν_100 4.5 (L05-015)",
+   "fills_with": "e-fluid data sheet",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_Rq_Ra",
+   "default": 1.25,
+   "unit": "R_q/R_a",
+   "basis": "practice",
+   "fills_with": "profilometer R_q",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_roelands",
+   "default": {
+    "Z": null,
+    "S0": null
+   },
+   "unit": "–",
+   "basis": "oil card (SPEC step 2a 'CALIBRATE'); §6 has no row, no default (BACKLOG)",
+   "fills_with": "high-pressure viscometry",
+   "added_by_builder": true
+  },
+  {
+   "name": "CAL_S20_fluid_typical",
+   "default": {
+    "manual_GL4_75W80": {
+     "nu_40": [
+      50,
+      65
+     ],
+     "nu_100": [
+      8,
+      9
+     ]
+    },
+    "ATF": {
+     "nu_40": 30,
+     "nu_100": 6
+    },
+    "e_fluid": {
+     "nu_100": [
+      4.5,
+      5.5
+     ]
+    }
+   },
+   "unit": "mm²/s",
+   "basis": "practice",
+   "fills_with": "fluid data sheet",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_rho_T",
+   "default": 0.0007,
+   "unit": "1/K",
+   "basis": "practice",
+   "fills_with": "oil density measurement",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S20_fill",
+   "default": {
+    "immersion_band": [
+     0.1,
+     0.3
+    ],
+    "fill_tol_L": [
+     0.1,
+     0.2
+    ],
+    "typical_fill_L": {
+     "manual": [
+      1.5,
+      2.5
+     ],
+     "DCT_wet": [
+      6,
+      7
+     ],
+     "AT": [
+      7,
+      10
+     ]
+    }
+   },
+   "unit": "h_i/d_lowest; L",
+   "basis": "practice",
+   "fills_with": "owner's manuals, fill measurement",
+   "added_by_builder": false
+  }
+ ]
+}

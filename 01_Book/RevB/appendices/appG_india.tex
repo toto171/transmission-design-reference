@@ -1,0 +1,75 @@
+% Appendix G -- Indian regulation. Lane B, 2026-11-07, round 11. Written by hand from collection 13.
+% Rows XI-G.* in tools/partXI_checks/appG_bookrows.py (register tools/recompute_partXI.py). Evidence: 05_Evidence/PartXI/notes_partXI.md.
+% Page locators are PDF pages of the held files (the iCAT copies open with amendment sheets, so printed and PDF pages differ).
+\chapter{Indian regulation}
+\label{app:india}
+
+Three Indian rules reach into a transmission's design. AIS-003 sets a starting gradeability of 7\textdegree{} at the rated gross vehicle weight, from standstill, in the lowest gear \src{AIS-003}{\S\S5.2, 6.2, PDF p.~7}. AIS-137 Part~3 fixes the gear a manual gearbox must be in at every second of the Modified Indian Driving Cycle (MIDC), and puts an automatic in Drive and leaves it there \src{AIS-137 Part 3}{Type~I procedure, PDF p.~224; Table~3, PDF p.~249}. The draft CAFE 2027 notification sets each manufacturer's fleet fuel-consumption target from its average unladen mass, and gives a fixed credit to a car with six or more forward gears \src{draft CAFE 2027}{\S3(1), p.~4; Table~1.3, p.~6}. This appendix takes the three in that order, then lists what collection~13 does not hold.
+
+The collection is the iCAT copies of the AIS standards, the Central Motor Vehicles Rules, the draft notifications of 2026 and a set of policy and market reports (the collection's reading guide, \S1). It holds no Indian real-world drive cycle for a passenger car and no final CAFE~III gazette; the drafts stand in for the gazettes.
+
+\section{Starting gradeability, AIS-003}
+\label{sec:india-grade}
+
+AIS-003 defines starting gradeability as the steepest gradient on which the vehicle can start from standstill with all wheels on the slope, and states it as a percentage, $100\tan\theta$ \src{AIS-003}{\S\S2.1--2.2}. The vehicle is loaded to its gross vehicle weight, parked facing uphill, and started from neutral in the gear with the highest reduction; the start must succeed three times, ``without excessive shuddering or vibration'' \src{AIS-003}{\S\S3.9, 5.1--5.3, PDF p.~7}. Where the test track is not at the specified gradient, the load is changed until the vehicle just starts, and the result is scaled to the rated weight:
+\[
+G = 100 \tan\!\left[\sin^{-1}\!\left(\frac{W_T \sin\theta}{W_R}\right)\right],
+\]
+with $W_T$ the weight recorded on the test and $W_R$ the maximum recommended gross vehicle weight \src{AIS-003}{\S5.4, PDF p.~7}. The requirement is 1 in 15 (3.81\textdegree) for a two-wheeler of fixed ratio and at most 70\,cc, and 7\textdegree{} for every other vehicle \src{AIS-003}{\S6, PDF p.~7}. Seven degrees is \rc{XI-G.01} 12.28\,\%. AIS-049 applies the 7\textdegree{} to battery two-wheelers as well and runs the test once, at 60\,\% state of discharge \src{AIS-049}{\S2.2, PDF p.~7}.
+
+\begin{keyidea}{the Indian grade test is a launch test}
+AIS-003 asks for a start on the grade, not a climb at speed. The ratio sets the torque at the wheel; the launch element has to deliver it at zero speed without shudder, three times, with the engine and clutch brought back to working temperature between attempts. For a dry clutch this is an energy case for \sheet{S11}, for a converter a stall case for \sheet{S13}, and for an EV a motor-torque-at-standstill case for \sheet{S17}. The grade term alone asks for a tractive force of \rc{XI-G.03} 0.122 of the vehicle's weight at the rated mass; rolling resistance adds $f_0\cos\theta$, which \sheet{S01} carries as \calib{S01}{CAL_S01_f0_f1}. In \sheq{S17.1}'s lower bound and \sheet{S01} step~5, $\theta_t = 7^\circ$ at GVW is the Indian programme input.
+\end{keyidea}
+
+A change of tyre, gear ratio, engine torque or GVW does not always need a new test. AIS-003 scales the tested result linearly,
+\[
+G_n = \frac{T_n}{T_o}\,\frac{Gr_n}{Gr_o}\,\frac{GVW_o}{GVW_n}\,\frac{Tr_o}{Tr_n}\,G_o ,
+\]
+and waives the retest when $G_n$ is more than 1.2 times the statutory limit and $G_o/G_n$ is less than 1.3 \src{AIS-003}{\S\S8.2--8.4, PDF p.~8}. At 7\textdegree{} the first condition is $G_n > \rc{XI-G.04}$ 14.7\,\%.
+
+\begin{workedexample}{a shorter first gear under AIS-003 \S8.3}
+\textbf{Given.} An illustrative vehicle has tested at $G_o = 30$\,\%. A revision lowers the overall first-gear ratio by 5\,\%, everything else unchanged. These two inputs are for illustration and describe no vehicle in the packs.
+
+\textbf{Scaling.} \S8.3 gives $G_n = 0.95 \times 30 = \rc{XI-G.05}$ 28.5\,\%. That is above 14.7\,\%, and $G_o/G_n = \rc{XI-G.06}$ 1.053 is below 1.3, so no retest is needed.
+
+\textbf{Check against the force balance.} The tractive force scales by 0.95 and, with rolling resistance neglected, balances $W\sin\theta$, not $W\tan\theta$. On that reading the new gradient is \rc{XI-G.07} 28.4\,\%, and the standard's linear rule overstates it by \rc{XI-G.08} 0.44\,\%. The rule is close enough inside its own 1.3 limit; it is not a design method beyond it. This check is lane B's reading, not part of the standard.
+\end{workedexample}
+
+\begin{conflict}{is 7\textdegree{} the statutory limit?}
+The reading guide of collection~13 says that the CMV Rules text carrying the required gradeability percentages is not held (C13-004) and that only the 7\textdegree{} two-wheeler figure is in a held document (reading guide, \S4). AIS-003 \S6.2 is held and states 7\textdegree{} for all vehicles other than small fixed-ratio two-wheelers \src{AIS-003}{\S6.2, PDF p.~7}, and iCAT's ready reckoner maps gradeability to CMV Rule 124 \src{iCAT Ready Reckoner}{row~51, p.~3}. A search of the held Rules text \src{CMVR 1989}{} finds no gradeability percentage. The book uses 7\textdegree{} at GVW, from AIS-003, as the Indian target, and treats the statutory status of the figure as unconfirmed until the Rule 124 notification is held (BACKLOG 281).
+\end{conflict}
+
+\section{The test cycle and who chooses the gear, AIS-137 Part 3}
+\label{sec:india-midc}
+
+For type approval of an M or N vehicle up to 3500\,kg the Type~I test runs the MIDC on a chassis dynamometer. For a manual gearbox the cycle tables give the gear to be used in every phase. Its extra-urban part lasts 400\,s, reaches 90\,km/h and spends 233\,s, 58.2\,\% of its time, in fifth gear \src{AIS-137 Part 3}{Table~3 and breakdown, PDF pp.~249--250}. A footnote allows ``additional gears \ldots{} according to manufacturer recommendations'' on a gearbox with more than five \src{AIS-137 Part 3}{Table~3 note~2, PDF p.~249}. A semi-automatic gearbox uses ``the gears normally employed for driving'' as the manufacturer instructs. An automatic is tested in Drive, the cycle's gear-change points do not apply, and the accelerator is used to get the steadiest acceleration that lets the gears engage in their normal order \src{AIS-137 Part 3}{Type~I procedure, PDF p.~224}. A hybrid with a special shift strategy follows the manufacturer's instructions and its gear-shift indicator \src{AIS-137 Part 3}{\S3.1.2.5.4, PDF p.~401}.
+
+The consequence for a designer is a split by architecture. For a manual the certified fuel consumption depends on the ratios and the prescribed shift speeds, and not on any calibration, so the ratio spread is the lever. For an AT, AMT, DCT or CVT the shift map is part of what is certified, and the map that wins the test is one \sheet{S01} and \sheet{S02} can tune on the MIDC trace, which \sheet{S02} carries among its cycles (\sheet{S02} SPEC \S3). Electric vehicles are tested for energy and range on the Indian Driving Cycle; one of AIS-039's procedures applies 34 cycles of 108\,s each, and the standard offers alternatives to it \src{AIS-039}{PDF pp.~1, 4}.
+
+\begin{conflict}{MIDC or WLTP for the shift map}
+The draft CAFE 2027 computes the standard on the MIDC \src{draft CAFE 2027}{\S3(1), p.~4}, yet its own definitions say that newer regulations have moved to the WLTP, and it requires manufacturers to declare their CO$_2$ performance on both cycles for each model sold from 1 April 2026 \src{draft CAFE 2027}{definitions, p.~3; para.~(7), p.~8}. A shift map tuned for the MIDC, whose extra-urban part stops at 90\,km/h, may be the wrong map for the WLTC's class~3 trace. Until the final notification is held, run both traces through \sheet{S02} and choose the map against the cycle the compliance arithmetic uses, the MIDC, with the WLTC result reported beside it.
+\end{conflict}
+
+\section{The CAFE 2027 draft}
+\label{sec:india-cafe}
+
+The draft sets each manufacturer's annual average fuel-consumption standard, in petrol-equivalent litres per 100\,km on the MIDC, as $a\,(W - b) + c$, with $W$ the sales-weighted average unladen mass of its new cars \src{draft CAFE 2027}{\S3(1)(a), p.~4}. The fixed constant $b$ is 1229\,kg. Over the five years from FY2027--28 to FY2031--32 the slope $a$ falls from 0.00158 to 0.00131\,l/100\,km per kg and the intercept $c$ from 3.9960 to 3.3273\,l/100\,km \src{draft CAFE 2027}{Table~1.1, p.~4}. Fuel consumption is computed from tailpipe CO$_2$; for petrol, $FC = 0.04217 \times \mathrm{CO_2}$ \src{draft CAFE 2027}{p.~5}. Each listed technology earns a discount of 1.0\,g/km, 0.0422\,l/100\,km, up to a cap of 9.0\,g/km \src{draft CAFE 2027}{para.~(3), p.~6}. One listed technology is a transmission: ``6-Speed or Higher Transmission'', meaning six or more selectable forward ratios, with a stated minimum criterion of a 5\,\% fuel-efficiency improvement \src{draft CAFE 2027}{Table~1.3 item~4, p.~6}.
+
+\begin{workedexample}{what the target and the gearbox credit are worth}
+\textbf{The target.} A manufacturer whose fleet averages exactly $W = b$ has the target $c$: 3.9960\,l/100\,km in FY2027--28, \rc{XI-G.10} 94.8\,g/km of CO$_2$ as petrol, falling to 3.3273\,l/100\,km, \rc{XI-G.11} 78.9\,g/km, in FY2031--32, a cut of \rc{XI-G.12} 16.7\,\% in five years.
+
+\textbf{Mass.} Each 100\,kg of fleet-average mass above $b$ raises the FY2027--28 target by \rc{XI-G.13} 0.158\,l/100\,km, \rc{XI-G.14} 3.7\,g/km. The target moves with mass, so a lighter gearbox helps compliance only through the car's measured consumption, not through the target.
+
+\textbf{The credit.} One technology credit, 0.0422\,l/100\,km, is worth as much target as \rc{XI-G.15} 26.7\,kg of fleet-average mass in FY2027--28. On a car at the FY2027--28 target the 5\,\% criterion for a six-speed is \rc{XI-G.17} 0.200\,l/100\,km, \rc{XI-G.18} 4.7\,g/km; the credit, 1.0\,g/km, is \rc{XI-G.19} 21\,\% of the saving the criterion asks for.
+\end{workedexample}
+
+The credit is small next to the saving it asks for, and the reason is visible in the cycle. A manual is driven in the gears the MIDC tables prescribe, which stop at fifth, so a sixth gear shows on the certified result only where the manufacturer's recommendation brings it in. The credit pays for some of what the test does not see. This reading is lane B's; the draft gives no rationale. For a gearbox programme selling into India, the comparison in \S\ref{sec:india-midc} decides more than the credit does: a sixth ratio on an automatic counts in the test when the shift map uses it, and on a manual only when the recommendation is written into the test.
+
+\begin{erratum}[the draft CAFE 2027 notification]{two printing slips}
+Table~1.1 gives the unit of $c$ as ``l/100\,km per kg'' \src{draft CAFE 2027}{Table~1.1, p.~4}. In $a\,(W - b) + c$ the term $c$ is the standard itself at $W = b$, so its unit is l/100\,km; the per-kg unit belongs to $a$ alone. Paragraph~(3) on p.~6 gives the cap and the per-technology benefit as ``9.0\,g CO/km'' and ``1.0\,g CO/km'' \src{draft CAFE 2027}{p.~6}. The litre values printed beside them, 0.3795 and 0.0422\,l/100\,km, are the petrol factor 0.04217 times 9.0 (\rc{XI-G.16} 0.3795) and 1.0, so the gas is CO$_2$, as everywhere else in the draft. Read both as corrected here; check the final notification when it is held.
+\end{erratum}
+
+\section{What collection 13 does not hold}
+\label{sec:india-gaps}
+
+The reading guide lists the gaps (\S4). Those that bear on a transmission are four. No Indian real-world passenger-car drive cycle or road-load study is held, so \sheet{S02} has no Indian customer cycle beyond the MIDC and the IDC; the one measured Indian duty in the set is ICCT's study of electric buses and refuse trucks in Indore (L13-028). The final CAFE~III notification and the BS-VI gazettes are not held (C13-003, C13-007), only the 2026 drafts. The BIS standards IS~14272, IS~3028 and IS~13988 are cited and not held (C13-010 to C13-012). And no CMVR or AIS park-lock or park-brake grade clause has been found, which is why Chapter~\ref{ch:evreducer}'s park-grade conflict stays open. A programme that has to certify in India should obtain the final CAFE notification and the Rule~124 gradeability text before freezing the first-gear ratio.

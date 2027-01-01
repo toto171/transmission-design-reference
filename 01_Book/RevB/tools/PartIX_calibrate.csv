@@ -1,0 +1,13 @@
+sheet,cal_name (empty = mark requested),page,section
+S10,CAL_S10_cut_profile,390,30.2
+S10,CAL_S10_k_path,392,30.4
+S10,CAL_S10_zd_eff,392,30.4
+S10,CAL_S10_sigma_impact,392,30.4
+S10,,392,30.4
+S10,CAL_S10_mu_dog,392,30.5
+S10,,392,30.5
+S10,CAL_S10_cut_profile,393,30.7
+S10,,394,30.7
+S10,CAL_S10_wear_law,395,30.9
+S11,CAL_S11_mu_sintered,404,32.3
+S11,CAL_S11_T_limit,404,32.3

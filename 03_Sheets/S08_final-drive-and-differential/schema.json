@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S08 schema",
+  "x-status": "calibration list only; inputs and outputs not yet written (audit F3)",
+  "type": "object",
+  "properties": {},
+  "x-calibrations": [
+    {
+      "name": "CAL_S08_ZI_fit",
+      "default": 0.12,
+      "unit": "–",
+      "basis": "spec step 2: bevel geometry factor Z_I 0.1–0.15 typical for hypoids (mid value); no held AGMA/Gleason chart (C09-001 cited) — BACKLOG 162(b)(c)",
+      "fills_with": "compare with Gleason/KISSsoft on a known pair",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_J_fit",
+      "default": null,
+      "unit": "–",
+      "basis": "AGMA bending geometry factor chart fit: no held chart, AGMA route NOT_RUN (RULINGS round 7 §162(b))",
+      "fills_with": "digitise a held chart or compare with Gleason/KISSsoft",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_beta_v",
+      "default": "(β_m1 + β_m2)/2",
+      "unit": "°",
+      "basis": "builder's recollection of ISO 10300-1, unverified (RULINGS round 7 §162(b)); virtual helix angle of the virtual cylindrical pair",
+      "fills_with": "a held ISO 10300-1 text",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_hypoid_derate",
+      "default": 0.88,
+      "unit": "–",
+      "basis": "practice for lengthwise sliding (spec §6): σ_H,lim × 0.88 when a_hyp > 0; also carries Z_Hyp (not held; RULINGS round 7 §162(b))",
+      "fills_with": "axle pitting rig test",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_KHbe",
+      "default": 1.25,
+      "unit": "–",
+      "basis": "value unverified; AGMA 2003 and ISO 10300-1 cited, not held (C09-001, C09-002); confidence Low (overhung pinion, one member straddle; step 5's range 1.1–1.5)",
+      "fills_with": "a held AGMA 2003 or ISO 10300-1 text",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_diff_spectrum",
+      "default": {
+        "share_of_life": 0.05,
+        "d_n_rpm": 30.0,
+        "split_mu_events": 100
+      },
+      "unit": "–, rpm, events",
+      "basis": "no held source; placeholder (searched without result: L09-017, L09-032, L09-104; RULINGS round 8 §187(g))",
+      "fills_with": "fleet data",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_mu_LSD",
+      "default": 0.1,
+      "unit": "–",
+      "basis": "paper in GL-5 with LSD additive (spec §6)",
+      "fills_with": "clutch pack rig",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_backlash",
+      "default": 0.1,
+      "unit": "mm",
+      "basis": "L07-097 item 3 ('0.003 to 0.005 on a new ring and pinion for any AAM application') and item 7 ('set backlash to 0.004'), p. 1; band 0.076–0.127 mm; unit inches read from context; AAM truck and SUV axles (RULINGS round 8 §187(f))",
+      "fills_with": "—",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_presize_factors",
+      "default": "Z_H, Z_β = 1/√cos β_v by the S03 functions at α_n (drive), β_v at the current iterate; Z_ε at CAL_S03_eps_prelim (1.5, 1.0); Z_E as S03",
+      "unit": "–",
+      "basis": "S03.1's preliminary values (RULINGS round 8 §187(c))",
+      "fills_with": "the S04 factors at the step-5 rating",
+      "added_by_builder": false
+    },
+    {
+      "name": "CAL_S08_K_presize",
+      "default": 1.6,
+      "unit": "–",
+      "basis": "spec step 2: K ≈ 1.6 as S03.1",
+      "fills_with": "—",
+      "added_by_builder": true
+    },
+    {
+      "name": "CAL_S08_YNT_static",
+      "default": 2.5,
+      "unit": "–",
+      "basis": "spec step 6: Y_NT = 2.5 for the static differential tooth check (unsourced, BACKLOG 162(d))",
+      "fills_with": "static tooth-break test",
+      "added_by_builder": true
+    },
+    {
+      "name": "CAL_S08_rate_frac",
+      "default": 0.35,
+      "unit": "–",
+      "basis": "share of the 1st-gear pinion torque T_1 at which the step-5 rating runs; illustrative, no held source (BACKLOG 206(b); formerly the literal 0.35)",
+      "fills_with": "S02 axle spectrum",
+      "added_by_builder": true
+    },
+    {
+      "name": "CAL_S08_coast_frac",
+      "default": 0.3,
+      "unit": "–",
+      "basis": "coast torque as a share of the drive torque (coast forces and coast LSD); illustrative, no held source (BACKLOG 206(b); formerly the literal 0.3)",
+      "fills_with": "S02 axle spectrum",
+      "added_by_builder": true
+    },
+    {
+      "name": "CAL_S08_corner_frac",
+      "default": 0.2,
+      "unit": "–",
+      "basis": "cornering axle torque as a share of T_2 for the differential-action fatigue check; illustrative, no held source (BACKLOG 206(b); formerly the literal 0.2)",
+      "fills_with": "S02 differential-action spectrum",
+      "added_by_builder": true
+    },
+    {
+      "name": "CAL_S08_life_h",
+      "default": 5000.0,
+      "unit": "h",
+      "basis": "life for the differential fatigue cycle count; illustrative, no held source (BACKLOG 206(b); formerly the literal 5000)",
+      "fills_with": "S02 duty cycle / programme requirement",
+      "added_by_builder": true
+    },
+    {
+      "name": "CAL_S08_SF_static",
+      "default": 1.2,
+      "unit": "–",
+      "basis": "practice (static differential tooth check S_F,static ≥ 1.2; spec step 6, RULINGS round 7 §162(d))",
+      "fills_with": "—",
+      "added_by_builder": false
+    }
+  ]
+}

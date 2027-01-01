@@ -1,0 +1,322 @@
+{
+ "sheet": "S16",
+ "runs": [
+  {
+   "benchmark": "B7",
+   "application": "Jatco JF016E (CVT8) pack and the book ch18 worked example (SPEC section 7(a)(b)(c))",
+   "inputs": {
+    "a": {
+     "value": 173.0,
+     "unit": "mm",
+     "source": "CVT8 pulley-shaft centre distance (NS-16)",
+     "confidence": "Medium"
+    },
+    "T_p": {
+     "value": 250.0,
+     "unit": "Nm",
+     "source": "B7 pack",
+     "confidence": "High"
+    },
+    "i_var Low / OD": {
+     "value": [
+      2.631,
+      0.378
+     ],
+     "unit": "-",
+     "source": "B7 pack",
+     "confidence": "High"
+    },
+    "A_s": {
+     "value": 8704.0,
+     "unit": "mm2",
+     "source": "L03-109 Table A.2 p.225 (WFC280)",
+     "confidence": "Medium"
+    }
+   },
+   "checks": [
+    {
+     "name": "ch18 example: F_s,req at Low = 45.0 kN (T_p 250 Nm, i_var 2.631, r_s 79.7 mm, beta 11 deg, mu 0.09)",
+     "ours": 44995.74548256619,
+     "public": 45000.0,
+     "deviation": -0.0001,
+     "tolerance": "±0.2 %",
+     "status": "PASS",
+     "note": "S16.2: T_s cos(beta)/(2 mu r_s); the book prints 45.0 kN"
+    },
+    {
+     "name": "ch18 example: F_clamp = S_clamp x F_s,req = 58.5 kN (S_clamp 1.3)",
+     "ours": 58494.46912733605,
+     "public": 58500.0,
+     "deviation": -0.0001,
+     "tolerance": "±0.2 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ch18 example: secondary pressure 67.2 bar +-0.05 (A_s 87.04 cm2 WFC280, no centrifugal or spring term)",
+     "ours": 67.20412353784013,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[67.15, 67.25]",
+     "status": "PASS",
+     "note": "67.204 bar; book ch18 still prints 64.6 until BACKLOG 175 lands (lane B); not compared with an unsourced 20-60 bar band"
+    },
+    {
+     "name": "variator coverage from the geometry solver vs the published CVT8 coverage 7.0 within 2 % (SPEC section 7(a))",
+     "ours": 6.922160999999996,
+     "public": 7.0,
+     "deviation": -0.0111,
+     "tolerance": "±2 %",
+     "status": "PASS",
+     "note": "a 173 mm, r_p,min 30.3 mm, Low i_var 2.631 -> L_b 705.85 mm, i_min 0.3801 (published 0.378), coverage 6.922; geometry chosen to meet the published range (a consistency check of the solver, not a prediction)"
+    },
+    {
+     "name": "S16.1 exact belt length vs the approximation: difference < 0.3 % (SPEC section 8)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "efficiency identity at one published point (ratio 1, 50 % torque) within 1 % against L03-097 Fig. 4.1",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: Fig. 4.1 and T_loss (Fig. 4.4) not digitised, BACKLOG 191; the whole-unit Argonne comparison is withdrawn"
+    },
+    {
+     "name": "thrust-ratio map kappa(r_omega, tau_s) inside 0.57-1.75",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: numeric map empty until BACKLOG 176(b); tests use a synthetic kappa"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S16",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "K120",
+   "application": "Toyota K120 launch gear spread 7.5 (B7-S01)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "launch-gear envelope vs the pack's spread 7.5, +15 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "qualitative data only (launch gear, +15 %, belt 11 deg to 9 deg); K120 radii not public"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S16",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "NS-7",
+   "application": "CMM ratio-rate form (Carbone 2007)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "CMM ratio rate",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN alternative: dropped from v1.0 (Fable NS-7); Carbone 2007 cited, not held; BACKLOG 176(a)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S16",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S16 held rig data: P811 centrifugal terms (L03-109) and the L03-011 chain noise peak",
+   "inputs": {
+    "c_p": {
+     "value": 0.03148,
+     "unit": "N s2/rad2",
+     "source": "L03-109 Table A.1 p.224",
+     "confidence": "Medium"
+    }
+   },
+   "checks": [
+    {
+     "name": "P811 primary centrifugal term at 6000 rpm = 6.3 bar (L03-109 Table A.1, eqs 6.11a-c)",
+     "ours": 6.279206680402042,
+     "public": 6.3,
+     "deviation": -0.0033,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "P811 secondary centrifugal term at 6000 rpm = 1.7 bar",
+     "ours": 1.693440919771233,
+     "public": 1.7,
+     "deviation": -0.0039,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "chain pitch-passing frequency at 1450 rpm, r 54 mm (ratio 1), p 7.14 mm vs 1150 Hz (L03-011 eq. 1, Table 1)",
+     "ours": 1148.3973145475295,
+     "public": 1150.0,
+     "deviation": -0.0014,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "r 54 mm is the pulley radius at ratio 1.0 and p the chain pitch in L03-011 Table 1"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S16",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S16 step 9 toroidal variator, structural (status NO_PACK): Tanaka cavity of ch20 and RP-1154 eq. 52",
+   "inputs": {
+    "cavity": {
+     "value": {
+      "r0": 36.0,
+      "k0": 0.444,
+      "theta0": 50.0
+     },
+     "unit": "mm, -, deg",
+     "source": "ch20 (Tanaka-99), L03-059 eqs 24, 29",
+     "confidence": "Medium"
+    }
+   },
+   "checks": [
+    {
+     "name": "Tanaka cavity r_0 36, k_0 0.444, theta_0 50 deg at phi 28 deg: r_1 20.2 mm",
+     "ours": 20.197886657078627,
+     "public": 20.2,
+     "deviation": -0.0001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "... i_v 2.02",
+     "ours": 2.0229536335269094,
+     "public": 2.02,
+     "deviation": 0.0015,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Tanaka cavity r_0 36, k_0 0.444, theta_0 50 deg at phi 50 deg: r_1 28.8 mm",
+     "ours": 28.84364605128458,
+     "public": 28.8,
+     "deviation": 0.0015,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "... i_v 1.0",
+     "ours": 1.0,
+     "public": 1.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "Tanaka cavity r_0 36, k_0 0.444, theta_0 50 deg at phi 72 deg: r_1 40.9 mm",
+     "ours": 40.85938820250189,
+     "public": 40.9,
+     "deviation": -0.001,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "... i_v 0.49",
+     "ours": 0.4943267030082911,
+     "public": 0.49,
+     "deviation": 0.0088,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "spin approximately 0 at the ends of the range (phi 28 deg)",
+     "ours": 0.0013073051173086991,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 0.01]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "spin approximately 0 at the ends of the range (phi 72 deg)",
+     "ours": 0.0013073051173088102,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0, 0.01]",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "eq. 52 at 1.8 GPa, 8.4 m/s, 50 C, k 1.6, no spin = 0.109 (RP-1154 p.37; computed 0.1086)",
+     "ours": 0.10857788319999996,
+     "public": 0.109,
+     "deviation": -0.0039,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "brinell flag fires at 4 GPa",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "toroidal overload ratio psi = Q_act/Q_req at alpha* >= CAL_S16_psi_min 1.2 (illustrative cavity, cam 3 deg, constant available mu 0.06, L03-059 p.10)",
+     "ours": 1.0733468554304835,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[1.2, None]",
+     "status": "FAIL",
+     "note": "FAILS (SPEC v0.2.4 269(e)): the result, logged in ERRATA, not tuned; the cam angle and geometry are unchanged"
+    },
+    {
+     "name": "Hertz pressure p_H from Q and rho",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN: a*, b* by the ellipticity are in L03-059 Table I (printed p.23), held but not yet transcribed (BACKLOG 248); the S20.2 film waits on an Imports entry"
+    }
+   ],
+   "status": "FAIL",
+   "sheet": "S16",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

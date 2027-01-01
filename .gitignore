@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+~$*
+.~lock.*#
+_tmp*
+01_Book/RevB/build/**/*.aux
+01_Book/RevB/build/**/*.log
+01_Book/RevB/build/**/*.fls
+01_Book/RevB/build/**/*.fdb_latexmk
+01_Book/RevB/build/**/*.toc
+01_Book/RevB/build/**/*.out
+01_Book/RevB/build/**/*.pnd
+04_Benchmarks/results/.*
+site/_build/

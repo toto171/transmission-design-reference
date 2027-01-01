@@ -1,0 +1,406 @@
+{
+  "code": "B8",
+  "name": "Toyota THS II hybrid transaxles (2010 Prius reference; 4th-gen Prius; Camry A25A-FXS; RAV4 variant)",
+  "variants": [
+    "2010 Prius (ORNL reference)",
+    "4th-gen Prius multi-axis",
+    "Camry A25A-FXS",
+    "2.0 L THS II",
+    "RAV4 E-Four (P810 per brief, unverified)"
+  ],
+  "type": "power-split eCVT hybrid transaxle, transverse FWD",
+  "pack_version": "0.1",
+  "built_utc": "2026-10-31T12:00:00Z",
+  "values": {
+    "transaxle_axes_2010": {
+      "value": 3,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "2010 Prius and 2007 Camry: three gear axes; 2004 Prius had four (chain coupling)"
+    },
+    "power_split_planetary_teeth": {
+      "value": {
+        "sun": 30,
+        "ring": 78,
+        "pinion": 23,
+        "n_planets": 4
+      },
+      "unit": "teeth",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Table 2.6. Check: sun+2*pinion=76 vs ring 78, so tooth data imply profile shift or the report has a transcription slip; flag for S14"
+    },
+    "power_split_ratio_rho": {
+      "value": 2.6,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "DERIVED: rho = Zr/Zs = 78/30"
+    },
+    "power_split_torque_share_ring": {
+      "value": 0.7222,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "DERIVED: engine torque to ring = Zr/(Zs+Zr); MG1 reaction share = 1 - this = 0.2778"
+    },
+    "mg2_reduction_planetary_teeth": {
+      "value": {
+        "sun": 22,
+        "ring": 58,
+        "pinion": 18,
+        "n_planets": 5,
+        "carrier": "fixed to housing"
+      },
+      "unit": "teeth",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Table 2.6 / Fig 2.59. sun+2*pinion=58 OK. Camry column reads 23/57/18 (does not close: 23+36=59)"
+    },
+    "mg2_reduction_ratio": {
+      "value": 2.636,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Stated 2.636 = 58/22 (sun input, ring output, carrier fixed). Derived check 2.6364"
+    },
+    "counter_gear_teeth": {
+      "value": {
+        "drive_on_ring": 54,
+        "driven": 55
+      },
+      "unit": "teeth",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Ring-gear external drive gear 54 meshes with counter driven 55"
+    },
+    "final_gear_teeth": {
+      "value": {
+        "drive": 24,
+        "driven": 77
+      },
+      "unit": "teeth",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Table 2.6 (Camry column 23/80). Text gives (77/24)x(55/54)"
+    },
+    "ring_to_differential_ratio": {
+      "value": 3.268,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Table 2.6 total deceleration ratio 3.268 (text 3.27). DERIVED check 3.2677"
+    },
+    "mg2_to_differential_ratio": {
+      "value": 8.615,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "DERIVED: 2.636 x 3.268 (MG2 shaft to differential ring input side, before tyre)"
+    },
+    "engine_to_differential_ratio_mg1_locked": {
+      "value": 2.36,
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "DERIVED: ring/diff 3.268 divided by ring speed per carrier speed (1+Zs/Zr = 1.3846) at MG1 speed 0; geometric mechanical point, not an ECVT gear"
+    },
+    "final_drive_total_to_wheels_options": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "single ratio only; tyre-size-dependent overall ratio and market final-drive options not found in open sources"
+    },
+    "ecvt_ratio_range": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "continuously variable by MG1 speed; no published range"
+    },
+    "mg2_2010_rating": {
+      "value": {
+        "peak_power_kW": 60,
+        "peak_torque_Nm": 207,
+        "max_speed_rpm": 13500
+      },
+      "unit": "mixed",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Table 2.1 published specs; Table 4.1 lists torque 205 Nm (internal conflict, 207 kept). Report notes 60 kW as tested 18 s rating"
+    },
+    "mg1_2010_rating": {
+      "value": {
+        "peak_power_kW": 42
+      },
+      "unit": "kW",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Table 2.1 'Generator specifications 42 kW'; torque and speed not published"
+    },
+    "mg2_2010_dc_link_voltage_max": {
+      "value": 650,
+      "unit": "V",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Boost converter to 650 Vdc max (201.6 V battery)"
+    },
+    "mg2_2010_mass": {
+      "value": 36.7,
+      "unit": "kg",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Motor assembly incl. casing and cooling system (Table 4.1); stator 15.99 kg, rotor 6.7 kg, motor 22.69 kg active"
+    },
+    "transaxle_mass_2010": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not given in ORNL/TM-2010/253; see 2017 Prius value"
+    },
+    "transaxle_mass_2017_prius": {
+      "value": 78.4,
+      "unit": "kg",
+      "source": "B8-S02",
+      "confidence": "High",
+      "note": "'78.4 kg total transaxle mass, as received' (4th-gen Prius, ORNL slide 17); fluid and mounted components not stated"
+    },
+    "transaxle_length_change_4thgen": {
+      "value": -47,
+      "unit": "mm",
+      "source": "B8-S02",
+      "confidence": "Medium-high",
+      "note": "Toyota claim as quoted by ORNL: length shorter by 47 mm vs previous generation"
+    },
+    "mg2_2017_prius_rating": {
+      "value": {
+        "peak_power_kW": 53,
+        "max_speed_rpm": 17000,
+        "dc_link_V": 600
+      },
+      "unit": "mixed",
+      "source": "B8-S02",
+      "confidence": "High",
+      "note": "ORNL slide 19 (published ratings); torque not stated. Toyota UK also gives 53 kW (S04)"
+    },
+    "mg2_2017_prius_mechanical": {
+      "value": {
+        "stator_mass_kg": 11.4,
+        "rotor_mass_kg": 6.8,
+        "slots": 48,
+        "poles": 8,
+        "stack_mm": 59.7,
+        "hairpin_winding": true
+      },
+      "unit": "mixed",
+      "source": "B8-S02",
+      "confidence": "High",
+      "note": "Stack 2.35 in / 2.4 in lamination; hairpin conductor ~0.150 x 0.088 in"
+    },
+    "mg_layout_4thgen": {
+      "value": "MG1 and MG2 on separate axes; planetary MG2 speed reducer replaced by parallel gears; final reduction gear on MG2 axis",
+      "unit": "-",
+      "source": "B8-S03;B8-S04;B8-S02",
+      "confidence": "High",
+      "note": "Toyota press plus ORNL teardown note 'Motor and generator no longer located on same axis'"
+    },
+    "transaxle_loss_reduction_claim_4thgen": {
+      "value": 20,
+      "unit": "%",
+      "source": "B8-S03;B8-S04",
+      "confidence": "High",
+      "note": "'approximately 20 percent' mechanical-loss reduction vs previous Prius (manufacturer claim, not measured)"
+    },
+    "transaxle_loss_reduction_claim_2L_THS2": {
+      "value": 25,
+      "unit": "%",
+      "source": "B8-S05",
+      "confidence": "High",
+      "note": "'Loss reduced by more than 25%' for the 2.0 L system (manufacturer claim)"
+    },
+    "camry_a25a_motor_reduction_ratio": {
+      "value": 3.389,
+      "unit": "-",
+      "source": "B8-S06",
+      "confidence": "High",
+      "note": "Published 'Motor reduction ratio 3.389'; same figure printed for 'Differential gear ratio'. Possible duplication in the spec sheet; meaning not defined there"
+    },
+    "camry_a25a_differential_ratio": {
+      "value": 3.389,
+      "unit": "-",
+      "source": "B8-S06",
+      "confidence": "High",
+      "note": "As above"
+    },
+    "camry_a25a_mg2": {
+      "value": {
+        "peak_power_kW": 88,
+        "peak_torque_Nm": 202,
+        "max_voltage_V": 650
+      },
+      "unit": "mixed",
+      "source": "B8-S06",
+      "confidence": "High",
+      "note": "AC synchronous PM; system power 160 kW (215 bhp) with engine 131 kW"
+    },
+    "mg2_2L_THS2_rating": {
+      "value": {
+        "peak_power_kW": 80,
+        "peak_torque_Nm": 202
+      },
+      "unit": "mixed",
+      "source": "B8-S05",
+      "confidence": "High",
+      "note": "Page text 'Maximum motor output 80kw (109PS)'; vehicle not named"
+    },
+    "rear_e_four_torque_increase": {
+      "value": 30,
+      "unit": "%",
+      "source": "B8-S08",
+      "confidence": "High",
+      "note": "New E-Four rear-axle (electric) total torque +30% vs previous; rear motor data not given"
+    },
+    "patent_layout_axes": {
+      "value": "Axis 1: engine, one-way brake, power split planetary (sun to MG1, carrier input, ring with external drive gear); Axis 2: counter shaft (driven gear 13 and drive gear 16 to differential ring); Axis 3: MG2 with reduction gear 17; differential axis",
+      "unit": "-",
+      "source": "B8-S07",
+      "confidence": "Medium-high",
+      "note": "US 9,688,132 Fig. 1 description. Toyota patent in this family; not claimed to be the exact production P-series layout"
+    },
+    "oil_pump_type": {
+      "value": "Trochoid pump (label on ORNL Fig. 2.52); patent adds mechanical pump (MOP) plus an assist pump",
+      "unit": "-",
+      "source": "B8-S01;B8-S07",
+      "confidence": "Medium-high",
+      "note": "Displacement and line pressure not public"
+    },
+    "mg_cooling_2010": {
+      "value": "Oil circulation plus separate ethylene-glycol/water loop",
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Motor cooled by oil circulation and glycol; inverter on glycol loop"
+    },
+    "park_mechanism": {
+      "value": "Cycloidal gear driven by 12-8 switched-reluctance motor engages notches on ring-gear unit",
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "2010 Prius transaxle"
+    },
+    "fluid_specification": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not obtained from an open primary document (Toyota owner/service manual text not retrieved); forum copies not used"
+    },
+    "fluid_fill_quantity": {
+      "value": null,
+      "unit": "L",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources used"
+    },
+    "service_interval": {
+      "value": null,
+      "unit": "km",
+      "source": "",
+      "confidence": "",
+      "note": "not public in sources used"
+    },
+    "mg2_2010_peak_efficiency": {
+      "value": 96,
+      "unit": "%",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Measured at 650 Vdc, 4500-6500 rpm; >88% over large area; map is Fig 3.11 (figure only)"
+    },
+    "inverter_2010_efficiency": {
+      "value": 99,
+      "unit": "%",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Measured >99% above 4500 rpm and ~30 Nm at 650 V (Fig 3.12)"
+    },
+    "mg2_efficiency_map": {
+      "value": "Published as contour figures (Figs 3.11-3.18) at 230/500/650 V; numeric grid not in report text",
+      "unit": "-",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "Digitise from figures or request ORNL data; MG1 map not published"
+    },
+    "transaxle_mechanical_efficiency_measured": {
+      "value": null,
+      "unit": "%",
+      "source": "",
+      "confidence": "",
+      "note": "ORNL tested motor+inverter, not the gear train; ANL D3 page not retrievable"
+    },
+    "cost_teardown": {
+      "value": null,
+      "unit": "USD",
+      "source": "",
+      "confidence": "",
+      "note": "no EPA/FEV transaxle cost found in sources used"
+    },
+    "mg2_continuous_rating_2010": {
+      "value": {
+        "50kW_5000rpm_50C_coolant_s_to_150C_stator": 274,
+        "25kW_5000rpm_50C_coolant_min_approx_to_150C_stator": 25,
+        "25kW_3000rpm_50C_coolant_min_approx_to_150C_stator": 6,
+        "60kW_4000rpm_s_to_150C_stator": 18
+      },
+      "unit": "mixed",
+      "source": "B8-S01",
+      "confidence": "High",
+      "note": "ORNL thermal-duration tests; report states no standard exists for HEV continuous/peak ratings"
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "2010 Toyota Prius (ZVW30) - reference generation, ORNL test car",
+      "engine": "1.8 L (not stated in ORNL report)",
+      "engine_torque_Nm": null,
+      "power_kW": 60,
+      "years": "2009-2015",
+      "source": "B8-S01"
+    },
+    {
+      "vehicle": "4th-gen Toyota Prius (2015-) 'multi-axis' transaxle",
+      "engine": "1.8 L VVT-i 72 kW @5200",
+      "engine_torque_Nm": 142,
+      "power_kW": 53,
+      "years": "2015-",
+      "source": "B8-S04;B8-S02"
+    },
+    {
+      "vehicle": "Toyota Camry Hybrid XV70 (A25A-FXS), FWD",
+      "engine": "2.5 L 131 kW @5700",
+      "engine_torque_Nm": 221,
+      "power_kW": 88,
+      "years": "2017-",
+      "source": "B8-S06"
+    },
+    {
+      "vehicle": "2.0 L TNGA THS II hybrid (vehicles not named on source page)",
+      "engine": "2.0 L Dynamic Force",
+      "engine_torque_Nm": null,
+      "power_kW": 80,
+      "years": "2018-",
+      "source": "B8-S05"
+    },
+    {
+      "vehicle": "RAV4 Hybrid / E-Four (P810 per brief): only the rear-axle E-Four claim is public here",
+      "engine": "not retrieved",
+      "engine_torque_Nm": null,
+      "power_kW": null,
+      "years": "2018-",
+      "source": "B8-S08"
+    }
+  ],
+  "sources_file": "sources.csv"
+}

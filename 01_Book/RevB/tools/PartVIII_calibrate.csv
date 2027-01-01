@@ -1,0 +1,14 @@
+sheet,cal_name (empty = mark requested),page,section
+S08,CAL_S08_presize_factors,359,26.3
+S08,CAL_S08_beta_v,361,26.6
+S08,CAL_S08_hypoid_derate,361,26.6
+S08,CAL_S08_KHbe,361,26.6
+S08,CAL_S08_ZI_fit,361,26.6
+S08,CAL_S08_J_fit,361,26.6
+S08,CAL_S08_backlash,362,26.7
+S08,CAL_S08_SF_static,366,27.2
+S08,CAL_S08_diff_spectrum,366,27.2
+S08,CAL_S08_mu_LSD,367,27.4
+S12,CAL_S12_T_steel_max,377,28.5
+S12,CAL_S12_mu_d,378,28.7
+S12,CAL_S12_pf_max,380,28.8

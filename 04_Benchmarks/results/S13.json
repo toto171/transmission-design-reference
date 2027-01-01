@@ -1,0 +1,311 @@
+{
+ "sheet": "S13",
+ "runs": [
+  {
+   "benchmark": "B3/B4",
+   "application": "converter data",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "converter benchmark",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "packs hold no K, TR or diameter"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "held cases",
+   "application": "S13 §8 step 8: lock-up capacity, shudder, k_eff, pendulum against L01-013/L01-006",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "step-8 equations vs held cases",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "neither L01-013 nor L01-006 prints lock-up, damper or pendulum numbers (L01-006 models the open lock-up only); formulas unit-tested (BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "published characteristic",
+   "application": "S13 §7(c)(d): family curve L01-006 Table 2.1; L01-021 K points as cross-check",
+   "inputs": {
+    "source": "L01-006 Table 2.1/C.1; L01-021 p. 9"
+   },
+   "checks": [
+    {
+     "name": "family curve converter-phase efficiency peak in 0.85-0.90 (SPEC §7(c))",
+     "ours": 0.8500832,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.85, 0.9]",
+     "status": "PASS",
+     "note": "peak 0.8501 at SR 0.842; eta(0.8) = 0.848"
+    },
+    {
+     "name": "coupling point SR_c (TR = 1)",
+     "ours": 0.85,
+     "public": 0.85,
+     "deviation": 0.0,
+     "tolerance": "±0.1 %",
+     "status": "PASS",
+     "note": "L01-006: 'coupling point reached at SR = 0.85'"
+    },
+    {
+     "name": "§7(d) published characteristic from L01-054 / L01-006 test data within 5 % on K(SR) after fitting K_T,stall",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "NOT_RUN (BACKLOG 213, D-S13-2): the family default is L01-006 Table 2.1 itself (CAL_S13_family_curve basis), so reproducing it cannot fail and is no check (self-check max deviation 2.22e-16); L01-054's characteristic is a raster figure"
+    },
+    {
+     "name": "cross-check L01-021 K(0.874)/K(0.7) vs the family shape (INFO)",
+     "ours": 1.1321646867628863,
+     "public": 1.2272727272727273,
+     "deviation": -0.0775,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "family 1.132 vs published 1.227 (-7.7%); different converter"
+    },
+    {
+     "name": "cross-check L01-021 K(0.9)/K(0.7) vs the family shape (INFO)",
+     "ours": 1.2136126201338295,
+     "public": 1.3766233766233766,
+     "deviation": -0.1184,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "family 1.214 vs published 1.377 (-11.8%); different converter"
+    },
+    {
+     "name": "launch multiplication TR at SR 0.1 / 0.2 / 0.3 beside the stall value (SPEC §9)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "INFO",
+     "note": "TR_stall 2.14; SR 0.1: 1.99 (93%), SR 0.2: 1.84 (86%), SR 0.3: 1.70 (79%)"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "spec data",
+   "application": "S13 §6 K_T,stall band and per-case lambda (RULINGS round 6 §140, corrects round 5 §99(e))",
+   "inputs": {
+    "values": {
+     "L01-054": {
+      "KT": 0.004285273214542983,
+      "rho": 860.0,
+      "D": 276.2,
+      "lam_printed": 0.0031,
+      "src": "eq. 14 (lambda), eq. 8"
+     },
+     "L01-006": {
+      "KT": 0.003272,
+      "rho": null,
+      "D": null,
+      "lam_printed": null,
+      "src": "Table 2.1 capacity factor at SR 0"
+     }
+    },
+    "source": "L01-054 eqs. 8, 14; L01-006 Table 2.1"
+   },
+   "checks": [
+    {
+     "name": "L01-054: K_T,stall 4.285e-03 within the §140 band 3.3-4.3e-3 (to 2 significant figures)",
+     "ours": 0.0043,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0033, 0.0043]",
+     "status": "PASS",
+     "note": "K_stall 145.9 rpm/sqrt(Nm); eq. 14 (lambda), eq. 8; L01-006's 3.27e-3 rounds to the band's 3.3e-3"
+    },
+    {
+     "name": "L01-054: lambda = K_T/(rho D^5) with its rho and D round-trips to the printed 0.0031 (listed beside the case)",
+     "ours": 0.0031000000000000003,
+     "public": 0.0031,
+     "deviation": 0.0,
+     "tolerance": "±1e-07 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "L01-006: K_T,stall 3.272e-03 within the §140 band 3.3-4.3e-3 (to 2 significant figures)",
+     "ours": 0.0033,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0.0033, 0.0043]",
+     "status": "PASS",
+     "note": "K_stall 166.9 rpm/sqrt(Nm); Table 2.1 capacity factor at SR 0; L01-006's 3.27e-3 rounds to the band's 3.3e-3"
+    },
+    {
+     "name": "K_stall band from K_T = 9.549/sqrt(K_T): 146-166 rpm/sqrt(Nm) (§140)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "145.6-166.2"
+    },
+    {
+     "name": "default CAL_S13_KT_stall 4.0e-3 inside the band",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S13 step 7: idle load in Drive, L01-013 Table 5",
+   "inputs": {
+    "values": {
+     "drive": [
+      601.0,
+      15.8
+     ],
+     "neutral": [
+      654.0,
+      2.1
+     ]
+    },
+    "source": "L01-013 Table 5"
+   },
+   "checks": [
+    {
+     "name": "L01-013: converter idle load (n_idle/K)^2 within the measured Drive-minus-Neutral increment",
+     "ours": 10.542317861678285,
+     "public": null,
+     "deviation": null,
+     "tolerance": "[0, 13.700000000000001]",
+     "status": "PASS",
+     "note": "10.54 Nm of the measured 13.7 Nm (Drive 15.8 Nm at 601 rpm, Neutral 2.1 Nm); the rest is pump/spin load"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S13 §7(a): stall point L01-054 (Audi A4, 276.2 mm) and L01-013 (Camry UB80E)",
+   "inputs": {
+    "L01-054": {
+     "D_mm": 276.2,
+     "rho": 860.0,
+     "lam": 0.0031,
+     "n_stall": 2600.0,
+     "T_stall": 317.0,
+     "acc": {
+      "60": 3.1,
+      "100": 6.3
+     }
+    },
+    "L01-013": [
+     [
+      2639.0,
+      203.3,
+      185.1
+     ],
+     [
+      2622.0,
+      201.0,
+      184.9
+     ]
+    ],
+    "source": "L01-054 eqs. 8, 14; L01-013 Table 4",
+    "confidence": "High"
+   },
+   "checks": [
+    {
+     "name": "L01-054: stall speed from lambda 3.1e-3, D 276.2 mm, rho 860 at 317 Nm within 10 % of 2,600 rpm",
+     "ours": 2597.2380395350897,
+     "public": 2600.0,
+     "deviation": -0.0011,
+     "tolerance": "±10 %",
+     "status": "PASS",
+     "note": "K_T 4.285e-03 Nm/(rad/s)^2, K 145.9 rpm/sqrt(Nm); lambda recomputed from the stall point 3.0934e-03"
+    },
+    {
+     "name": "L01-013: K = n/sqrt(T) at 2639 rpm, 203.3 Nm (S13.1)",
+     "ours": 185.084777373893,
+     "public": 185.1,
+     "deviation": -0.0001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "L01-013: K = n/sqrt(T) at 2622 rpm, 201.0 Nm (S13.1)",
+     "ours": 184.94162047812446,
+     "public": 184.9,
+     "deviation": 0.0002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "stall speed from an engine full-load curve (S13.2 solver)",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held case prints an engine full-load curve in text (L01-054 Fig. 1 raster; L01-013 none); solver tested on synthetic curves"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "S13 §7(b): launch 0-100 km/h vs L01-054 Table 2 (6.3 s)",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "0-100 km/h within 10 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "L01-054's engine curve is a raster figure and its Table 1 symbols are lost in the text layer; S01 vehicle data for the A4 not in a pack (BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S13",
+   "sheet_version": "0.1.3",
+   "run_date": "2026-11-07"
+  }
+ ]
+}

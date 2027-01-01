@@ -1,0 +1,58 @@
+{
+ "about": "S24 material table (SPEC v0.4.3 §5.1, §5.4, §5.6, §5.7, §5.8). Values are the spec's transcriptions; each row names its source and confidence. CAL_S24_iso6336_5_table covers the class values, CAL_S24_class_limits the RA/IGO limits (blank until C07-001, the standard, is consulted).",
+ "classes": {
+  "Eh": {
+   "name": "case-carburised steel",
+   "source": "ISO 6336-5 as transcribed in open sources (SPEC §5.1; C07-001 cited, not held). The held KISSsoft manual (L07-014 v2602) does not print the class values (checked 2026-11-08; BACKLOG)",
+   "confidence": "Medium-high (transcription)",
+   "surface_HRC": [58, 62],
+   "surface_HRC_max_note": "(64) per SPEC §5.1",
+   "surface_HV": [680, 740],
+   "qualities": {
+    "ML": {"sigma_Hlim": 1300.0, "sigma_FE": 620.0, "core_HRC_min": null, "hertz_multiple": 3.2,
+           "requirements": "minimum, no process control (SPEC §5.1); CHD ≥ 3.2 y_τmax (L07-027 Table 2)"},
+    "MQ": {"sigma_Hlim": 1500.0, "sigma_FE": 920.0, "sigma_FE_band": [850.0, 920.0], "core_HRC_band": [25.0, 30.0], "core_HRC_min": 25.0,
+           "hertz_multiple": 2.1,
+           "requirements": "core ≥ 25 HRC at the tooth root centre; σ_FE 850–920 MPa depending on core hardness ≥ 25–30 HRC (SPEC §5.1); CHD ≥ 2.1 y_τmax"},
+    "ME": {"sigma_Hlim": 1650.0, "sigma_FE": 1050.0, "core_HRC_min": 30.0, "core_HRC_band": [30.0, 35.0], "hertz_multiple": 2.1,
+           "requirements": "core ≥ 30–35 HRC; cleanliness (bearing quality/VAR), the class's process controls (SPEC §5.1, §5.4); CHD ≥ 2.1 y_τmax"}
+   },
+   "RA_max": null,
+   "IGO_max": null,
+   "class_limits_note": "RA and IGO limits per class: blank until C07-001 is consulted (CAL_S24_class_limits)"
+  },
+  "IF": {"name": "induction- or flame-hardened", "source": "SPEC §5.1 ('with their own values'; none transcribed)", "confidence": "—", "qualities": {}},
+  "NT": {"name": "nitrided", "source": "SPEC §5.1 ('with their own values'; none transcribed)", "confidence": "—", "qualities": {}},
+  "NV": {"name": "nitrocarburised", "source": "SPEC §5.1 ('with their own values'; none transcribed)", "confidence": "—", "qualities": {}},
+  "V": {"name": "through-hardened", "source": "SPEC §5.1 ('with their own values'; none transcribed)", "confidence": "—", "qualities": {}}
+ },
+ "steels": [
+  {"steel": "16MnCr5", "family": "Cr-Mn case-hardening", "use": "gears, small sections", "equivalents": "", "source": "SPEC §3", "cost": "Cr-Mn cheapest (SPEC §5.4)"},
+  {"steel": "20MnCr5", "family": "Cr-Mn case-hardening", "use": "gears up to ~m_n 3 / Ø 60 (SPEC §5.4)", "equivalents": "SAE 8620 (US equivalent of the 20MnCr5 class, SPEC §5.4); SCr420H/SCM420H (JIS, SPEC §3); Indian equivalents (SPEC §3, not named)", "source": "SPEC §3, §5.4", "cost": "Cr-Mn cheapest"},
+  {"steel": "20MnCrS5", "family": "Cr-Mn case-hardening, S-variant", "use": "machinability (S-variant, SPEC §5.4)", "equivalents": "", "source": "SPEC §3, §5.4", "cost": "Cr-Mn cheapest"},
+  {"steel": "18CrNiMo7-6", "family": "Ni-Cr-Mo case-hardening", "use": "larger sections, higher core strength and toughness; Ni-alloyed distorts less with gas quench (SPEC §5.4)", "equivalents": "", "source": "SPEC §3, §5.4", "cost": "Ni-Cr-Mo 20–40 % more (SPEC §5.4)"},
+  {"steel": "20NiCrMo2-2", "family": "Ni-Cr-Mo case-hardening", "use": "gears", "equivalents": "SAE 8620 (SPEC §3)", "source": "SPEC §3", "cost": "Ni-Cr-Mo 20–40 % more"},
+  {"steel": "SAE 4320", "family": "Ni-Cr-Mo case-hardening", "use": "gears", "equivalents": "", "source": "SPEC §3", "cost": "Ni-Cr-Mo 20–40 % more"},
+  {"steel": "SAE 9310", "family": "Ni-Cr-Mo case-hardening", "use": "aerospace-grade toughness (SPEC §5.4); NASA test gears (L07-022)", "equivalents": "", "source": "SPEC §3, §5.4", "cost": "Ni-Cr-Mo 20–40 % more"},
+  {"steel": "SCM420H / SCr420H", "family": "Cr-Mo / Cr case-hardening (JIS)", "use": "gears", "equivalents": "20MnCr5 class (SPEC §3)", "source": "SPEC §3", "cost": ""},
+  {"steel": "42CrMo4", "family": "through-hardening / induction", "use": "shafts (through-hardened), induction-hardened parts (SPEC §3)", "equivalents": "", "source": "SPEC §3", "cost": ""},
+  {"steel": "31CrMoV9", "family": "nitriding", "use": "nitrided parts (SPEC §3)", "equivalents": "", "source": "SPEC §3", "cost": ""},
+  {"steel": "C45", "family": "induction-hardening", "use": "induction-hardened parts (SPEC §3)", "equivalents": "", "source": "SPEC §3", "cost": ""}
+ ],
+ "steels_note": "Composition ranges and Jominy bands are not held (steel-maker sheets are a follow-up gap, SPEC §3, §5.4); 'equivalents' are not identical (SPEC §9).",
+ "finishing": [
+  {"process": "hobbing", "Q": [8, 9], "Ra": [1.0, 2.0], "note": ""},
+  {"process": "shaving", "Q": [6, 7], "Ra": [0.6, 1.0], "note": "before HT"},
+  {"process": "generating grinding", "Q": [5, 6], "Ra": [0.3, 0.6], "note": "grinding-burn risk: Barkhausen/nital-etch acceptance"},
+  {"process": "profile grinding", "Q": [4, 5], "Ra": [null, null], "note": "R_a not given in SPEC §5.6"},
+  {"process": "honing after grinding", "Q": [5, 6], "Ra": [0.2, 0.4], "note": "favourable lay"},
+  {"process": "isotropic superfinishing", "Q": [null, null], "Ra": [null, 0.1], "note": "micropitting resistance, S04 Z_R, S18 μ_mz; Q not given in SPEC §5.6"}
+ ],
+ "finishing_source": "SPEC §5.6 (Gleason/Reishauer/Klingelnberg papers, collection 12, partially held; Gear Technology held); Medium-high; CAL_S24_capability until plant SPC",
+ "friction_materials": [
+  {"material": "synchroniser lining", "sheet": "S09", "pointer": "S09 §3/§6"},
+  {"material": "clutch facing", "sheet": "S11", "pointer": "S11 §3/§6"},
+  {"material": "wet-clutch paper/carbon", "sheet": "S12", "pointer": "S12 §3/§6"}
+ ],
+ "friction_note": "SPEC §5.9: pointers, not new calculation; property ranges and fluid needs live in S09/S11/S12 and S20."
+}

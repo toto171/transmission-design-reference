@@ -1,0 +1,487 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "T/03_Sheets/S09_synchronisers-and-shift-effort/schema.json",
+ "title": "S09 Synchronisers and shift effort — transmission design calculation sheet",
+ "version": "0.1.3",
+ "type": "object",
+ "properties": {
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "parts": {
+     "type": "array",
+     "description": "[J_p kg·m², ω_p/ω_sleeve] for every part on the free side (S03/S06/S07/S11)"
+    },
+    "ratios": {
+     "type": "array",
+     "description": "i_k (S01)"
+    },
+    "n_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "shift engine speed [rpm] (S02)",
+     "x-symbol": "n_s"
+    },
+    "b": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "lining width along the cone [mm] (SPEC §3; BACKLOG 223)",
+     "x-symbol": "b"
+    },
+    "d_c": {
+     "type": "array",
+     "description": "cone mean diameters d_c,i [mm]",
+     "x-symbol": "d_c,i"
+    },
+    "alpha": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cone half-angle [°]",
+     "x-symbol": "α"
+    },
+    "n_c": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "number of cones",
+     "x-symbol": "n_c"
+    },
+    "A_cone": {
+     "type": "array",
+     "description": "lining contact area per cone [mm²]",
+     "x-symbol": "A_cone,i"
+    },
+    "mu_c": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cone friction (CAL_S09_mu_c, nominal/min per lining)",
+     "x-symbol": "μ_c"
+    },
+    "mu_z": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "chamfer friction (CAL_S09_mu_z)",
+     "x-symbol": "μ_z"
+    },
+    "beta": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "chamfer roof angle, included [°] (global β_ch)",
+     "x-symbol": "β"
+    },
+    "d_z": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "chamfer mean diameter [mm]",
+     "x-symbol": "d_z"
+    },
+    "T_drag": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "drag on the synchronised member [Nm] (S18/S20, CAL_S09_T_drag)",
+     "x-symbol": "T_drag"
+    },
+    "omega_idle": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "idle speed of the inactive DCT shaft [rad/s] (CAL_S09_idle_shaft_speed; S12.5 equilibrium)",
+     "x-symbol": "ω_idle"
+    },
+    "T_clutch_drag": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "open-clutch drag at the synchroniser [Nm] (S12.5)",
+     "x-symbol": "T_d,cl"
+    },
+    "F_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "sleeve force [N]",
+     "x-symbol": "F_s"
+    },
+    "t_target": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "target synchronisation time [s]",
+     "x-symbol": "t_s,target"
+    },
+    "i_lev": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "lever ratio knob/sleeve (may vary with travel)",
+     "x-symbol": "i_lev(x)"
+    },
+    "eta_link": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "linkage efficiency",
+     "x-symbol": "η_link"
+    },
+    "F_fric": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "fixed linkage friction at the knob [N] (CAL_S09_F_fric)",
+     "x-symbol": "F_fric"
+    },
+    "F_det": {
+     "type": "array",
+     "description": "detent force vs sleeve travel, at the sleeve [N vs mm]",
+     "x-symbol": "F_det(x)"
+    },
+    "N_shift": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "shifts per life per gear (+ preselections, S02)",
+     "x-symbol": "N_shift,k"
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "properties": {
+    "J_red": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "reflected inertia at the synchroniser's shaft [kg·m²] (S02)",
+     "x-symbol": "J_red",
+     "x-source": "S09.1",
+     "x-confidence": "High"
+    },
+    "d_omega": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "speed difference (shift or preselection) [rad/s]",
+     "x-symbol": "Δω",
+     "x-source": "S09.2",
+     "x-confidence": "High"
+    },
+    "T_c": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "cone torque [Nm]",
+     "x-symbol": "T_c",
+     "x-source": "S09.3",
+     "x-confidence": "High"
+    },
+    "T_z": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "index torque [Nm]",
+     "x-symbol": "T_z",
+     "x-source": "S09.4",
+     "x-confidence": "High"
+    },
+    "S_b": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "blocking safety T_c/T_z at the lowest μ_c and μ_z",
+     "x-symbol": "S_b",
+     "x-source": "S09.4",
+     "x-confidence": "High"
+    },
+    "t_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "synchronisation time [s] up/down/preselection, hot/cold",
+     "x-symbol": "t_s",
+     "x-source": "S09.5",
+     "x-confidence": "High"
+    },
+    "E": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "energy per shift [J] (global E_s)",
+     "x-symbol": "E",
+     "x-source": "S09.5",
+     "x-confidence": "High"
+    },
+    "e": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "specific energy [J/mm²]",
+     "x-symbol": "e",
+     "x-source": "S09.5",
+     "x-confidence": "High"
+    },
+    "q": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "mean specific power [W/mm²]",
+     "x-symbol": "q",
+     "x-source": "S09.5",
+     "x-confidence": "High"
+    },
+    "p_c": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "mean cone pressure per cone F_s/(sin α A_cone,i) [N/mm²]",
+     "x-symbol": "p_c,i",
+     "x-source": "S09.5; ruling §96(a)",
+     "x-confidence": "High"
+    },
+    "v_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "peak sliding speed Δω_0 (d_c,max + b sin α)/2 at the large end of the face [m/s]",
+     "x-symbol": "v_s",
+     "x-source": "S09.5; round 7 §173(a)",
+     "x-confidence": "High"
+    },
+    "PV": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "p_c v_s with v_s in mm/s [N/(mm·s)]",
+     "x-symbol": "PV",
+     "x-source": "S09.5; ruling §96(b)",
+     "x-confidence": "High"
+    },
+    "F_s_req": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "sleeve force for the target time [N]",
+     "x-symbol": "F_s,req",
+     "x-source": "S09 step 6",
+     "x-confidence": "High"
+    },
+    "F_knob": {
+     "type": "object",
+     "description": "knob force vs travel, peak and plateau [N]",
+     "x-symbol": "F_knob(x)",
+     "x-source": "S09.6",
+     "x-confidence": "Medium-high"
+    },
+    "kinematics": {
+     "type": "object",
+     "description": "Δω_res, double-bump flag, wear reserve",
+     "x-source": "S09 step 8",
+     "x-confidence": "Medium-high"
+    },
+    "cannot_sync": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "T_c ≤ T_drag on a downshift (or opposing preselection drag)",
+     "x-source": "S09.5",
+     "x-confidence": "High"
+    },
+    "preselection": {
+     "type": "object",
+     "description": "Δω_pre, helping drag H (sign from the drag direction), t_s, E",
+     "x-source": "S09.2/S09.5; rulings §96(c), §113(d)",
+     "x-confidence": "Medium"
+    }
+   }
+  }
+ },
+ "x-calibrations": [
+  {
+   "name": "CAL_S09_mu_c",
+   "default": {
+    "brass": {
+     "nom": 0.09,
+     "min": 0.07
+    },
+    "moly": {
+     "nom": 0.1,
+     "min": 0.08
+    },
+    "carbon": {
+     "nom": 0.11,
+     "min": 0.09
+    }
+   },
+   "unit": "–",
+   "basis": "Hoerbiger/Schaeffler/FZG ranges in the guide's sources (SPEC §6)",
+   "fills_with": "synchroniser rig (SSP-180-type) friction measurement in the programme oil",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_mu_z",
+   "default": {
+    "min": 0.06,
+    "max": 0.12
+   },
+   "unit": "–",
+   "basis": "literature; min for blocking safety, max for unblocking (SPEC §6)",
+   "fills_with": "index-torque measurement on a shift rig (ruling §96(e))",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_F_fric",
+   "default": 5.0,
+   "unit": "N",
+   "basis": "practice (L11-090 gives whole-shifter targets ≤ 8 N shift / ≤ 7 N select, not a friction value)",
+   "fills_with": "shifter rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_idle_shaft_speed",
+   "default": {
+    "frac_n_e": 0.2
+   },
+   "unit": "– of n_e",
+   "basis": "drag equilibrium (S12.5 open-clutch drag vs bearing/churning drag) when given; else 0.2 n_e, Confidence Low (RULINGS round 6 §123(b), replacing §96(d); BACKLOG 172)",
+   "fills_with": "measured idle-shaft speed on a DCT rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_p_perm",
+   "default": {
+    "brass": {
+     "p": 3.0,
+     "v": 5.0,
+     "PV": 15000.0
+    },
+    "moly": {
+     "p": 3.0,
+     "v": 5.0,
+     "PV": 15000.0
+    },
+    "carbon": {
+     "p": 4.0,
+     "v": null,
+     "PV": null
+    }
+   },
+   "unit": "N/mm², m/s, N/(mm·s)",
+   "basis": "L05-001 p. 6 (ZF via Naunheimer) for brass/moly; carbon ≈ 4 N/mm² endurance (L06-080 pp. 41–42; damage tests 3–5, Table 2.1)",
+   "fills_with": "lining supplier / rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_T_drag",
+   "default": {
+    "hot": 1.0,
+    "hot_high": 2.0,
+    "cold_factor": 6.0
+   },
+   "unit": "Nm (input shaft)",
+   "basis": "S18 estimates: hot 1 Nm (low gears) … 2 Nm; cold −20 °C ×6 (SPEC §6)",
+   "fills_with": "cold-chamber shift test",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_q_perm",
+   "default": {
+    "brass": 0.8,
+    "carbon": 2.0,
+    "moly": null
+   },
+   "unit": "W/mm²",
+   "basis": "supplier papers (SPEC §6)",
+   "fills_with": "lining supplier limits",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_e_perm",
+   "default": {
+    "brass": 0.15,
+    "carbon": 0.4,
+    "moly": null
+   },
+   "unit": "J/mm²",
+   "basis": "supplier papers (SPEC §6)",
+   "fills_with": "lining supplier limits",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_eta_link",
+   "default": 0.75,
+   "unit": "–",
+   "basis": "cable, typical (SPEC §6)",
+   "fills_with": "shift-force measurement knob vs sleeve",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_wear_rate",
+   "default": null,
+   "unit": "mm per 1,000 shifts at reference e",
+   "basis": "— (unknown, SPEC §6)",
+   "fills_with": "durability rig",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_targets",
+   "default": {
+    "plateau": 50.0,
+    "peak": 80.0
+   },
+   "unit": "N at the knob, hot",
+   "basis": "premium benchmarks (SPEC §6)",
+   "fills_with": "subjective/objective shift-quality programme",
+   "added_by_builder": false
+  },
+  {
+   "name": "CAL_S09_Sb_min",
+   "default": {
+    "brass": 1.25,
+    "moly": 1.25,
+    "carbon": 1.5
+   },
+   "unit": "–",
+   "basis": "step 4 rule (blocking target of step 4 and §7(c)); brass/molybdenum 1.25, carbon 1.5 (RULINGS round 6 §149(a), round 7 §159(a))",
+   "fills_with": "shift-rig clash count",
+   "added_by_builder": false
+  }
+ ]
+}

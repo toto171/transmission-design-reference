@@ -1,0 +1,762 @@
+% Chapter 23 -- Two-speed EV transmissions
+% New in Revision B (Part VII has no Revision A text). Lane B writer, 2026-11-02.
+% Evidence: 05_Evidence/PartVII/ch23_notes.md; every \pend and \rc value is a row in
+% tools/partVII_checks/ch23_bookrows.py (rows VII-23.01 upward).
+\chapter{Two-speed EV transmissions}
+\label{ch:twospeed}
+
+Almost every battery-electric car drives through one fixed reduction, and Chapter~\ref{ch:evreducer} shows how that
+ratio is chosen. A few carry two. The Porsche Taycan and the Audi e-tron GT that shares its platform have a two-speed
+rear unit \srcs{\one{Porsche 2019a}{powertrain article}; \one{Audi 2021}{facts and figures}}, and the held literature
+shows four other light-duty two-speed drive units it describes as in production, three of them on hybrids
+\src{Robinette 2026}{Fig.~1, p.2}. The question this chapter answers is narrow: when does a second ratio pay for its gears, its shift element and
+its controls, and how is it built so that the driver does not feel the shift?
+
+The answer has three parts. The second ratio extends the speed range over which the motor delivers full power, and
+that buys launch torque or top speed (\S\ref{sec:tspwhy}). It may also save energy, but the published savings depend
+more on what they were compared with than on the gearbox (\S\ref{sec:tspstudies}). And an electric motor can
+synchronise its own shaft, which lets an EV shift with a dog clutch, but not without a hole in the wheel torque unless
+something else fills it (\S\ref{sec:tspshift} to \S\ref{sec:tspquality}). The Taycan unit, which two independent
+teardowns now document, is the worked example (\S\ref{sec:tsptaycan}).
+
+Sheet \sheet{S17} (EV reducer and two-speed) owns the ratio pair and the shift schedule. It is at v0.1: its method for
+the two-speed case is one paragraph, and several of its statements do not survive the held evidence. Each gap is a
+conflict box where it changes a decision, and \S\ref{sec:tspspec} lists them. The shift elements belong to other
+sheets and other chapters: synchronisers to \sheet{S09} and Chapter~\ref{ch:synchro}, wet clutches to \sheet{S12} and
+Chapter~\ref{ch:wetclutch}, the clutch-to-clutch shift to Chapter~\ref{ch:hydraulics}, dog engagement to \sheet{S10}
+and \partref{IX}. This chapter cites them rather than re-deriving them. Bearings, lubrication and noise at motor speed
+are Chapter~\ref{ch:evbearnvh}'s.
+
+\emph{Notation in this chapter.} The two overall ratios, motor to wheel, are $i_1$ (low) and $i_2$ (high), as
+\sheet{S17} and NOTATION write them; their step is $\varphi_{12} = i_1/i_2$ (NOTATION's $\varphi_{k,k+1}$). The
+motor's speed is $n_m$ in rpm or $\omega_m$ in rad/s, its maximum $n_{m,\max}$; its peak torque envelope is
+$T_{m,\mathrm{pk}}(n)$ and its torque at an instant $T_m$. The base speed $n_{m,b}$, where the peak-torque line meets
+the peak-power curve, is chapter-local: \sheet{S17} has no symbol for it. Inside a gearbox $i_{\mathrm{in}}$ is the
+input stage, $i_{\mathrm{fd}}$ the final drive (\sheet{S12}), and $i_0$ the signed basic ratio of a planetary set
+(\sheet{S14}, Chapter~\ref{ch:planetary}). $T_c$ is a clutch torque and $J_{\mathrm{red}}$ an inertia reflected to the
+motor shaft, as in \sheet{S09}. In \sheq{S12.9} \sheet{S12} writes the prime mover's torque during the intervention as
+$T_{e,\mathrm{red}}$; for an EV it is the motor torque $T_m$, negative when the motor regenerates.
+
+\section{Why an EV would carry a second ratio}
+\label{sec:tspwhy}
+
+\subsection{Speed range, not torque}
+
+A permanent-magnet traction motor gives its peak torque from standstill up to its base speed and roughly constant power
+above it, up to $n_{m,\max}$. A single reduction must satisfy \sheq{S17.1}:
+\[
+\frac{r_{\mathrm{dyn}}\, m g (\sin\theta_t + f_0\cos\theta_t)}{T_{m,\mathrm{pk}}\,\eta} \;\le\; i \;\le\;
+\frac{2\pi\, r_{\mathrm{dyn}}\, n_{m,\max}}{60\, v_{\max}} \sheq{S17.1}
+\]
+Chapter~\ref{ch:evreducer} works through it. What it does not show is the cost of the compromise in between. With one
+ratio the motor reaches full power at the road speed where it reaches $n_{m,b}$, and above $v_{\max}\,n_{m,b}/n_{m,\max}$
+it is power-limited for the rest of the range. The ratio $n_{m,\max}/n_{m,b}$ is the motor's constant-power speed range.
+The two motors of Ruan's study have 2.5 and 3.0 \rc{VII-23.70}\,\rc{VII-23.71} \src{Ruan 2018}{Table~3, p.271}; the
+Taycan rear motor as Robinette models it, 370\,kW and 610\,N\,m to 16\,000\,rpm \src{Robinette 2026}{Fig.~2, p.4}, has
+\pend{S17}{2.76}.
+
+A second ratio multiplies that range by $\varphi_{12}$. The low gear reaches full power at a road speed $\varphi_{12}$
+times lower, so the wheel gets $\varphi_{12}$ times the torque below the high gear's base-speed point, and above it
+nothing changes: at constant power both gears put the same torque on the wheel. That is the whole performance case.
+For the Taycan it extends the full-power range to \pend{S17}{5.27} times the lowest full-power speed. Porsche states it
+in the same terms: first gear for acceleration from standstill, the long second gear for efficiency and power reserves
+at very high speed \src{Porsche 2019a}{powertrain article}.
+
+\begin{keyidea}{What a second ratio buys}
+A second ratio does not raise the motor's torque or its power. It moves the speed at which full power arrives. Below
+the high gear's base-speed point the low gear multiplies wheel torque by $\varphi_{12}$; above it both gears give the
+same wheel torque. If the vehicle is traction-limited over most of that band, the low gear buys little.
+\end{keyidea}
+
+The same arithmetic explains the alternative. A larger motor, or two motors on the axle, raises the torque line instead
+of moving the speed range. Robinette names acceleration and motor downsizing as the main purposes of a two-speed, and
+the twin-motor rear axle as the competing route \src{Robinette 2026}{p.2}. The Rimac Nevera drives each wheel with its
+own motor to avoid a multi-speed transmission \src{Rosenberger 2025}{p.2}.
+
+\subsection{Operating point against gearbox loss}
+
+The efficiency argument runs through the motor map. A traction motor is least efficient at low torque and high speed,
+which is where a car spends motorway cruising with a ratio short enough to launch it. A long second gear lowers the
+motor's speed and raises its torque for the same wheel power. Against that stand the losses the second ratio adds: more
+meshes and bearings, an open clutch that drags, an actuator, and a few kilograms.
+
+How large those losses are is where the studies diverge. Ruan assumed component losses for ``rapid assessment'': about
+1\,\% per loaded gear pair for friction and 1\,\% per spinning pair for churning, 2--3\,\% for a wet clutch, 1--2\,\%
+for a synchroniser, so that going from one to two speeds costs up to 4--5\,\% \src{Ruan 2018}{p.270}. Its overall
+efficiencies are 0.93 for one speed and 0.86 for a two-speed DCT \src{Ruan 2018}{Table~2, p.270}, a penalty of
+\rc{VII-23.73} 0.07. Hengst computed loss maps component by component for a C-segment car in the WLTC. The single-speed
+gearbox averaged 95.64\,\% and the two two-speed concepts 94.31 and 95.39\,\%, while the motor's mean efficiency rose
+from 86.71 to 89.81 and 89.76\,\% \src{Hengst 2022}{Tables~2--3, pp.397--398}. The products are \rc{VII-23.10} 0.829,
+\rc{VII-23.12} 0.847 and \rc{VII-23.11} 0.856: the two-speed with a clutch on each layshaft gains \rc{VII-23.13}
+3.2\,\%, the one with a double clutch on the input shaft \rc{VII-23.14} 2.1\,\%. In Hengst's forward simulation, with
+the higher dynamic torques, the double-clutch concept's gain disappears (\rc{VII-23.65} $-0.06$\,\%) and the other's
+falls to \rc{VII-23.64} 2.1\,\% \src{Hengst 2022}{Tables~2--3, pp.397--398}. The double clutch on the input shaft drags
+at motor speed and needs more seals \src{Hengst 2022}{p.396}. Where the shift element sits decides whether the second
+ratio pays.
+
+The actuator matters as much. A wet clutch fed through a rotary union sealed with rectangular rings loses 0.5--1.0\,N\,m
+of seal friction, 250--500\,W at 5000\,rpm, and a pump to make up the leakage \src{Brauer 2025}{p.2}. Brauer's
+alternative locks the pressure in the rotating clutch with a shut-off valve so that the union runs unpressurised; its
+actuator draws under 20\,W \src{Brauer 2025}{p.1}. Chapter~\ref{ch:wetclutch} gives the drag of the open pack.
+
+\subsection{What the cycle studies found, and what they assumed}
+\label{sec:tspstudies}
+
+Table~\ref{tab:tspstudies} collects the held studies that put a number on the energy saving. They are simulations
+except two: Rosenberger measured a production Taycan on a chassis dynamometer, and Eaton measured a four-speed bus.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Cycle-energy studies of two-speed (and multi-speed) EV drives held in the library. Ratios are overall, motor
+to wheel; steps recomputed from them (the Taycan's from its tooth counts in \S\ref{sec:tsptaycan}). Savings against the
+study's own single-speed baseline unless stated.}
+\label{tab:tspstudies}
+\begin{tabularx}{\textwidth}{@{}p{2.0cm}p{2.4cm}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}X@{}}
+\toprule
+Study & Vehicle, basis & $i_1/i_2$ & $\varphi_{12}$\newline{\scriptsize rows VII-23.28a--i} & Result and the assumption that drives it\\
+\midrule
+Ruan 2018 & B- and E-class, simulation, DCT & 11/4; 12/5 & 2.75; 2.40 &
+16.4 and 9.6\,\% less energy on a 55/45 FTP75--HWFET mix \src{Ruan 2018}{Tables~5--6, p.273}; single-speed baseline
+at overall 8 (\S\ref{sec:tsperr})\\
+Huang 2020 & 1865\,kg, 220\,km/h, simulation, planetary with two brakes & 11.07/7.09 & 1.56 &
+4.66\,\% NEDC, 4.41\,\% WLTP, 0--100\,km/h 1.15\,s quicker \src{Huang 2020}{Table~3, p.10}; baseline ratio 9\\
+Ahssan 2020 & large car, simulation & 8.24/4.94 & 1.67 &
+about 4--7.5\,\% from optimising ratios and shift map together \src{Ahssan 2020}{p.1}; the saving is against the
+two-speed's own starting point 10.00/5.20 \src{Ahssan 2020}{Table~7, p.16}\\
+Abrahamsson 2019 & 1500\,kg SUV, dynamic programming & 14.5/7 & 2.07 &
+4.0\,\% WLTP, 4.8\,\% US06, 3.0\,\% EPA75 \src{Abrahamsson 2019}{Table~4.4, p.52}; ratios
+\src{Abrahamsson 2019}{p.34}; clutch slip and inertia modelled; single speed 12.75 \src{Abrahamsson 2019}{p.26}\\
+Hengst 2022 & 1750\,kg C-segment, loss maps & 11.6/6.8 & 1.71 &
+about 3--4\,\% better motor efficiency \src{Hengst 2022}{p.397}, net 2.1--3.2\,\% in the products above; added mass
+neglected \src{Hengst 2022}{p.394}\\
+Lacock 2023 & retrofit minibus, five-speed manual & -- & -- &
+0.67 against 0.75\,kWh/km, \rc{VII-23.15} 10.7\,\% \src{Lacock 2023}{Table~1, p.12}; perfect shifting, 1493 shifts in
+the cycle \src{Lacock 2023}{p.11}, gearbox at a fixed 0.92 \src{Lacock 2023}{p.6}\\
+Eaton 2017 & 17\,t electric bus, four-speed AMT, measured & -- & -- &
+up to 17\,\% and 13\,\% on a chassis dynamometer against one- and two-speed modes of the same box
+\src{Eaton/DOE final report}{p.14}\\
+Rosenberger 2025 & production Taycan, measured maps & 15.56/8.16 & 1.91 &
+a single compromise ratio of 11.53 would be 0.30\,\% worse in the WLTC and 3.11\,\% worse in the HWFET, 0.36--0.68\,\%
+better in city cycles \src{Rosenberger 2025}{p.22}; propulsion points only, second-gear map reused\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two things in the table decide more than the gearbox does. The first is the baseline. Ruan's single speed is an overall
+8, which at 6250\,rpm on a 0.302\,m tyre gives \rc{VII-23.03} 88.9\,km/h, while the two-speed's high gear reaches
+\rc{VII-23.04} 177.9\,km/h. Huang's baseline ratio of 9 reaches \rc{VII-23.102} 175.9\,km/h at the motor's 12\,000\,rpm,
+short of the 220\,km/h the paper sets as the target \src{Huang 2020}{Table~2, p.5}. A single-speed designer would not
+choose either ratio for that top speed, so part of each saving is the cost of a ratio nobody would build. Amine's review
+makes the same point from the other side: optimising a single ratio alone saved 2.4\,\% in one study, so a comparison
+with an unoptimised fixed ratio overstates what the second gear does \src{Amine 2026}{p.46}.
+
+Rosenberger's constant-speed tests give the one direct comparison on hardware: at 70\,km/h, the only speed measured
+in both gears, consumption fell from 15.0 to 11.1\,kWh/100\,km in second, \rc{VII-23.20} 26\,\%, which the authors say
+may partly be an artefact of the method \src{Rosenberger 2025}{p.18}. It is a point, not a cycle.
+
+The second is what is left out. Mass is neglected in Hengst and in most of the simulations, shift losses in Ruan's map,
+regeneration in Lacock's distribution. Rosenberger's measurement is the only one that weighs both sides on one car.
+
+\begin{conflict}{is the Taycan's second gear worth its mass?}
+Rosenberger weighed the Taycan's two-speed at 62.00\,kg against 24.51\,kg for the Volkswagen ID.3's single-speed
+\src{Rosenberger 2025}{Table~3, p.20}. Simulating the Taycan in the WLTC with \rc{VII-23.17} 37.49\,kg less raised its
+energy use from 17.94 to 18.17\,kWh/100\,km, a penalty of \rc{VII-23.16} 1.28\,\% (the paper prints 1.29\,\%), and the
+paper calls the mass ``neglectable'' \src{Rosenberger 2025}{pp.20--21}. Its own ratio analysis, a page later, puts the
+WLTC benefit of two ratios over a compromise ratio at 0.30\,\% \src{Rosenberger 2025}{p.22}. On the WLTC the mass costs
+about \rc{VII-23.66} 1.0\,\% more than the ratio saves; on the HWFET the ratio's 3.11\,\% exceeds a WLTC-sized mass penalty
+by \rc{VII-23.95} 1.8\,\%. The two numbers come from different calculations (a traction-force simulation and a load-point
+shift restricted to propulsion), so the comparison is this book's reading \nosrc. Two cautions limit it. Only
+\rc{VII-23.18} 13.05\,kg of the difference is planetary set and shift elements; \rc{VII-23.19} 22.70\,kg is the
+three-piece housing and a heavier locking differential \src{Rosenberger 2025}{Table~3, p.20}, which a 1050\,N\,m car
+would carry with one ratio too. And the compromise ratio is the ID.3's, run on the Taycan's second-gear map.
+\end{conflict}
+
+Heavy vehicles show larger numbers for a different reason. Eaton's bus ran a two-speed with a final drive of 9.8; the
+four-speed allowed 6.2, which alone was worth about 3\,\% in the final drive and 6\,\% over the cycles because
+regeneration passes through it twice \src{Eaton/DOE final report}{p.12}.
+
+The same report shows, for a passenger car, how much of a motor gain survives the gearbox. Its light-duty case is a
+simulated BYD e6 of 2380\,kg with a 90\,kW, 450\,N\,m motor. A motor of the same power and half the torque, 225\,N\,m,
+behind a two-speed with a final drive of 3.5 and a first gear of 2.2, cut motor losses by 45\,\% but saved 9\,\% of
+energy, because the transmission's losses took the rest \src{Eaton/DOE final report}{pp.85--86}. The car accelerated
+worse than the baseline, which the report puts down to a torque interrupt of about 0.5\,s at the shift, the larger
+equivalent mass of the motor's inertia in first gear, and a shift logic not tuned for full throttle (p.86). The study therefore fails the first of
+the three questions below, and it gives no cost for the smaller motor.
+
+\begin{keyidea}{Reading a two-speed energy claim}
+Ask three questions before using the number. Does the single-speed baseline meet the same top speed and acceleration?
+Are the shift element's drag and the actuator's power in the loss model? Is the added mass in the vehicle model? The
+held studies that answer all three put the saving for a passenger car at a few per cent at most, and the one
+measurement on a production car finds it below the mass penalty in the WLTC.
+\end{keyidea}
+
+\section{Choosing the ratio pair}
+\label{sec:tspratio}
+
+\sheet{S17} step 5 takes $i_1$ for launch and grade and $i_2$ for cruise and top speed, then picks for each point of the
+map the gear with the lower total loss. The bounds come from \sheq{S17.1} applied twice. The upper bound fixes $i_2$:
+the motor must not overspeed at $v_{\max}$. The lower bound, with \sheet{S01}'s launch and traction checks, fixes $i_1$.
+Huang writes the pair of windows explicitly, $9.13 \le i_1 \le 12.29$ from grade and adhesion and $5.81 \le i_2 \le 7.19$
+from motor speed and road load at $v_{\max}$ \src{Huang 2020}{eq.~(5), p.5}. Ahssan bounds the step at 3.4
+\src{Ahssan 2020}{p.13}.
+
+\emph{The step.} The held designs use steps from 1.56 to 2.75 (Table~\ref{tab:tspstudies}); Jeong's prototype measured
+1.61 \src{Jeong 2023}{Table~4, p.12} and Amine's screening example uses \rc{VII-23.28i} 1.85 \src{Amine 2026}{p.43}.
+Kaneko computed the WLTC range gain against the step for a simple model and found the maximum near 2.5, with the warning
+that a large step makes the shift shock harder to hide \src{Kaneko 2021}{pp.8--9}. The book's reading of the evidence
+\nosrc: the energy optimum is broad, so the step is set by the band in which the low gear must give more torque
+(\S\ref{sec:tspwhy}) and by the shift quality the element can deliver at that step (\S\ref{sec:tspfill}).
+
+\emph{The shift speed for performance.} At full demand the gear that gives more wheel torque should be engaged. With an
+ideal motor the two axle-torque curves meet where the high gear reaches base speed, at motor speed $\varphi_{12}
+n_{m,b}$ in the low gear. Upshifting later, at the motor's speed limit, gains nothing. For the Taycan the ideal point is
+\pend{S17}{11\,050\unit{rpm}}; Robinette, reading its own motor curves, finds the crossing at 10\,700\,rpm, about
+97\,km/h and 4977\,N\,m of axle torque \src{Robinette 2026}{p.21}. The 4977\,N\,m is 610\,N\,m times $i_2$,
+\pend{S17}{4977\unit{N\,m}}, so the crossing is where the high gear leaves its torque line.
+
+\emph{Where traction ends.} The low gear's extra torque is usable only above the speed at which the wheels can carry it.
+\sheet{S17} step 1 caps the useful ratio with a static traction limit, $i \le r_{\mathrm{dyn}}\mu\xi m g/(T_{m,\mathrm{pk}}
+\eta)$. For the Taycan's rear axle at \calib{S01}{CAL_S01_mu_max} 0.9 and the 51\,\% rear load Robinette uses
+\src{Robinette 2026}{Fig.~2, p.4} \calib{S01}{CAL_S01_xi}, that cap is \pend{S17}{6.68}, below even the second gear.
+
+\begin{conflict}{\sheet{S17} step 1 traction cap and the low gear}
+\sheet{S17} step 1 caps the useful ratio with the static axle load; \sheet{S01} v0.5 uses one traction form with load
+transfer, \sheq{S01.5a}, and treats the performance class's first-gear check as a reported flag, not a cap (v0.3). Applied
+as written, \sheet{S17}'s cap would reject the Taycan's first gear (15.56 against \pend{S17}{6.68}, or \rc{VII-23.78} 9.09
+at the 1.225 to which Robinette tuned his tyre model, \src{Robinette 2026}{p.13}). The low gear is not chosen for
+standstill: Robinette's tractive-effort curves put the rear-only traction limit near 6800\,N\,m
+\src{Robinette 2026}{Fig.~4c, p.5}, which the first gear's power-limited torque crosses at about \rc{VII-23.98} 72\,km/h
+(read from the figure, losses ignored), and the gear earns its keep between there and the crossing at 97\,km/h. The cap
+should use \sheq{S01.5a} and report the speed band in which $i_1$ adds wheel torque above the traction limit, rather
+than bound $i_1$. Spec item.
+\end{conflict}
+
+\section{Architectures}
+\label{sec:tsparch}
+
+Every two-speed EV gearbox is a single-speed reducer with one more ratio and an element that selects it. The families
+differ in what that element is and therefore in whether the wheel torque survives the shift. Table~\ref{tab:tsparch}
+sorts the held designs.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Two-speed EV architectures in the library.}
+\label{tab:tsparch}
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.0cm}p{2.0cm}X@{}}
+\toprule
+Layout & Shift element & Wheel torque in the shift & Held examples\\
+\midrule
+Layshaft, two pairs & dog clutch, motor synchronises & interrupted &
+Eaton four-speed bus AMT, no clutch \src{Eaton/DOE final report}{p.9}; BMW i8 front axle (GKN), electronic speed
+synchronisation \src{Eaton/DOE final report}{p.38}, torque-interrupting \src{Robinette 2026}{p.2}; AAM P3 rear axle
+(Mercedes-AMG GT), torque-interrupting \src{Robinette 2026}{p.2}\\
+Not stated in the held sources & clutch-to-clutch & continuous &
+ZF electric two-speed drive; GKN eTwinster P4 \src{Robinette 2026}{Fig.~1, p.2}\\
+Layshaft, two pairs & synchronised dog clutches, one actuator & nearly continuous (friction in the synchroniser) &
+H\"ohn patent \src{Hohn 2020}{abstract}; Volvo patent, slipping friction clutch members on both gears \src{Petrov 2021}{abstract}\\
+Layshaft, two pairs & two wet clutches (two-speed DCT) & continuous &
+Hengst's two concepts \src{Hengst 2022}{pp.393--394}; Ruan's DCTs \src{Ruan 2018}{p.270}; BorgWarner double clutch
+\src{Abrahamsson 2019}{pdf p.3}; Brauer's rig \src{Brauer 2025}{p.1}\\
+Planetary, reaction element plus lock-up clutch & one-way clutch (lockable) and wet clutch & continuous on upshift &
+Taycan/e-tron GT (\S\ref{sec:tsptaycan}); Jeong's 300\,N\,m prototype \src{Jeong 2023}{p.5}; NSK test rig
+\src{Kaneko 2021}{pp.8--9}; Huawei patent, one-way clutch in the gear hub \src{Zhong 2022}{abstract}\\
+Planetary, clutch and brake & wet clutch, spring-applied brake & continuous &
+Eaton two-speed transaxle, 1979 filing \src{Kalns 1981}{abstract}\\
+Planetary, two brakes & two wet brakes on ring gears & continuous &
+Huang's dual planetary \src{Huang 2020}{p.1}; Zhao's Simpson set with a worm-driven actuator \src{Zhao and Tang 2019}{p.1}\\
+In-wheel planetary & selectable one-way clutch and wet clutch & continuous on upshift &
+Meng's in-wheel AMT \src{Meng 2021}{p.1}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Layshaft with a dog.} The cheapest layout adds one pair and a sliding dog. Eaton's four-speed for medium-duty
+electric trucks and buses is mechanically cheaper than the six-speed diesel box it replaces because it has two fewer
+gears, no reverse and no clutch; the cost moves into the controller \src{Eaton/DOE final report}{p.9}. The price is a
+torque interruption at every shift, about half a second in Eaton's simulations \src{Eaton/DOE final report}{p.64}.
+
+\emph{Layshaft with synchronisers.} A synchroniser takes over part of the speed matching and, with H\"ohn's
+arrangement, carries friction torque through the shift so that the load is not interrupted \src{Hohn 2020}{abstract}.
+Chapter~\ref{ch:synchro} sizes the cone; \S\ref{sec:tspshift} shows why it cannot take the whole speed change when a
+motor rotor is on its shaft.
+
+\emph{Planetary with a reaction element.} One planetary set gives the low ratio with one member held and the high
+ratio, usually 1:1, with two members locked together. If the held member sits on a one-way clutch, the upshift needs
+only the lock-up clutch to apply: the one-way clutch overruns by itself at the instant the torque reverses, as in the
+automatics of Chapter~\ref{ch:planetary} (\S\ref{sec:plnowc}). Reverse and regeneration in the low gear need the
+one-way clutch locked, which is why the Taycan's has a dog that blocks it (\S\ref{sec:tsptaycan}). Kalns's 1979 Eaton
+transaxle used a clutch and a spring-applied brake so that a hydraulic failure locks the low ratio
+\src{Kalns 1981}{abstract}. This layout is coaxial and short, and it shifts without interruption with one controlled
+element.
+
+\emph{Band brakes.} The library holds no band-brake two-speed with data. Jeong cites a one-way-clutch two-speed using
+band brakes and credits it with an efficient shift and less wear, at the price of new complexity \src{Jeong 2023}{p.2};
+the cited paper is not held. A band is compact as a reaction element and self-energising in one direction, so its
+capacity depends on the direction of the reaction torque, which reverses between drive and regeneration
+\nosrc. Until a source is held the band is not a design option this book can size.
+
+\emph{Two motors instead.} Several twin-motor rear axles drive each wheel through its own fixed reducer; Robinette lists
+Tesla, the GMC Hummer and the Lucid Sapphire \src{Robinette 2026}{p.2}. That route trades the shift element for a second
+motor and inverter. Chapter~\ref{ch:evreducer} treats the fixed reducers.
+
+\section{The shift element: synchronising with the motor}
+\label{sec:tspshift}
+
+In a manual gearbox the synchroniser exists because nothing else can change the speed of the input shaft quickly.
+In an EV the motor can. Its torque can be set in milliseconds and in either direction, so the controller can bring the
+idle half of a dog clutch to the speed of the other half and then engage it with almost no slip. That is why most of
+the held EV gearboxes with a layshaft use bare dogs (Table~\ref{tab:tsparch}), and why the BMW i8's front two-speed
+shifts by ``electronically controlled speed synchronization and electromechanical actuation''
+\src{Eaton/DOE final report}{p.38}. Chapter~\ref{ch:synchro} lists the dog clutch for electric drives that can match
+speed with the motor; this section says what that costs.
+
+\emph{The inertia is the motor's.} The rotor dominates the inertia on the input side. In the Taycan unit the motor and
+its pinion are 0.13025\,kg\,m$^2$ and the planetary carrier with its input gear 0.0614\,kg\,m$^2$
+\src{Robinette 2026}{Fig.~5, p.6}; reflected to the motor shaft by \sheq{S09.1} the input side is
+\pend{S12}{0.1379\unit{kg\,m^2}}, almost all of it rotor. An upshift at 13\,900\,rpm must slow this to
+\pend{S12}{7287\unit{rpm}}, a change of \pend{S12}{692.5\unit{rad/s}}. A synchroniser that did this alone would turn
+\pend{S09}{33.1\unit{kJ}} into heat by \sheq{S09.5}, about \rc{VII-23.104} 160 times the energy of the passenger-car
+synchroniser worked in Chapter~\ref{ch:synchro} (\S\ref{sec:syncexample}). That is why a synchroniser in an EV gearbox
+only trims the last few revolutions, if it is there at all, and why Piracha's hybrid DCT uses the machine for the speed
+change and keeps the synchroniser for the cases where the battery cannot supply the power, at low temperature
+\src{Piracha 2024}{p.9}.
+
+\emph{The motor as synchroniser.} With the dog open the drive is in neutral and the motor can be driven to the target
+speed with its own torque. At $-280$\,N\,m, the regenerative torque Robinette's model applies in the Taycan's upshift
+\src{Robinette 2026}{p.19}, the same speed change takes \pend{S12}{0.34\unit{s}} by \sheq{S12.9} with no clutch
+torque. The rotor energy released, \rc{VII-23.60} 106\,kJ, goes back to the battery instead of into a friction lining.
+Two things limit it. The motor's available torque at high speed is the power-limited part of its envelope, and its
+regenerative torque is limited by what the battery will accept: Piracha shows the synchronisation time rising sharply
+at low battery temperature \src{Piracha 2024}{p.9}.
+
+\emph{Engaging the dog.} Once the speeds match, the dog must enter its gap. \sheq{S10.1} gives the engagement window and
+\sheet{S10} sizes the dogs; a speed difference left by the motor control determines the impact (\sheq{S10.2}). EV
+control papers treat this as a position problem as well as a speed problem: Piracha estimates the angular position of
+the dog teeth from the motor's angle sensor so as to aim the engagement between teeth \src{Piracha 2024}{list of appended papers}. Miroschnitschenko's
+double-sided dog puts the synchronising torque in the clutch itself, an electromagnetic reluctance actuator in the sleeve,
+because using the traction motor ``just creates another problem, which is known as torque holes''
+\src{Miroschnitschenko 2025}{p.1}.
+
+\begin{conflict}{what \sheet{S10}'s motor-synchronised case leaves open}
+When this chapter was drafted, \sheet{S10} v0.1 listed ``EV dog engagement'' in its scope but sized only the racing
+clutchless upshift, in which the engine side free-wheels and ``nothing synchronises it''. The case now exists as step~9
+(RULINGS round 8, \S183; round 10, \S202; fable-2, \S220). The residual speed difference $\Delta\omega_{\mathrm{res}}$ and
+the dog alignment $\varphi_{\mathrm{res}}$ are inputs; $J_{\mathrm{free}}$ is the rotor's; the synchronising time is
+bounded by the motor's torque and by $\tfrac12 J\Delta\omega_{\mathrm{sync}}^2/(\eta_m P_{\mathrm{batt,max}})$, with
+$\eta_m$ from \sheet{S17} (default 0.9); and the shift follows the five phases of the control papers: torque ramp down to
+zero, sleeve to neutral, speed synchronisation, sleeve into the new gear, torque ramp up \src{Piracha 2024}{pp.7--8}
+\src{Piracha 2020}{p.573}.
+
+Three things the sources do not give stay open in the sheet. The ramp durations are \calib{S10}{CAL_S10_ramp_EV} with no
+default, and the ramp up starts at a sleeve travel $x_{\mathrm{end}}$ into the new gear's dogs that \src{Piracha 2020}{p.576}
+names and does not size; so \sheet{S10} reports the total shift time only when every phase is present. The engagement rule
+is stated, that the sleeve moves only when the alignment is at its optimum \src{Piracha 2020}{eq.~17, p.576}
+\src{Miroschnitschenko 2025}{p.5}, but the optimum is formulated in a paper the library does not hold, so the test is
+NOT\_RUN. And \sheet{S10} has no lower bound on the speed difference, although \src{Boka 2010}{eqs.~16--19, pp.32--33}
+finds engagement success falling towards about 0.2 as the mismatch goes to zero; the spec owner kept the sheet as built
+(fable-2, \S234). For a two-speed design, treat a small residual speed as something to test on the rig, not as a pass.
+\end{conflict}
+
+\section{Torque interruption and torque fill}
+\label{sec:tspfill}
+
+A dog shift goes through neutral. For as long as the dog is out, the axle torque is zero or, with regeneration, negative.
+Robinette sorts the five light-duty production units by this: the i8 front axle and the AAM rear module interrupt torque;
+the Taycan unit, the ZF drive and the GKN eTwinster shift clutch to clutch, so that the axle torque changes during the
+shift but does not pass through zero \src{Robinette 2026}{p.2}. Eaton's bus study puts a number on interruption: the
+half-second torque interrupt made 0--30 acceleration with a 16.5 first gear slightly worse than the single-speed baseline
+\src{Eaton/DOE final report}{p.64}, and lengthening the shift delay from 0.5 to 0.9\,s cost energy because downshifts
+during braking lost regeneration \src{Eaton/DOE final report}{p.107}.
+
+There are three ways to fill the hole.
+
+\emph{A friction element carries the torque across.} Two clutches (a two-speed DCT) or a clutch and a one-way clutch
+shift as an automatic does. The torque phase hands the load from the offgoing to the oncoming element, the inertia phase
+changes the input speed, and Chapter~\ref{ch:hydraulics} (\S\ref{sec:hydphases}) describes both phases and their control.
+With a motor instead of an engine the inertia phase is easier: the motor's torque can be cut to zero or reversed on
+command, and the clutch then only has to carry the output torque while the motor itself brings its speed down. Kaneko
+writes the output torque in the torque phase as $T_{\mathrm{out}} = T_{cl} + i(T_{\mathrm{mot}} - T_{cl})$, so that the
+motor must raise its torque as the clutch takes over if the output is to stay constant \src{Kaneko 2021}{eq.~(1), pp.8--9}.
+That is the EV's torque fill: an engine cannot add torque at the instant it is needed; a motor can, if it has margin.
+
+\emph{A second motor carries it.} In an all-wheel-drive car the other axle can fill the hole in the shifting one. Porsche
+calls its upshift a ``shift overboost'' \src{Porsche 2019a}{powertrain article}; Robinette modelled it by letting the
+rear motor regenerate during the inertia phase, which raised the DC bus voltage and let the front motor boost its torque
+\src{Robinette 2026}{p.18}.
+
+\emph{The step itself sets the depth.} At constant motor power, when the load moves to the high gear at unchanged motor
+speed, the axle torque falls by the factor $1/\varphi_{12}$. With the Taycan's step the hole is \pend{S17}{0.476} of the
+axle torque before the shift: at a 10\,700\,rpm upshift and full power the rear axle carries \pend{S17}{5139\unit{N\,m}}
+before and \pend{S17}{2694\unit{N\,m}} once the clutch has the load, a hole of \rc{VII-23.115} 2445\,N\,m. After the
+inertia phase the motor is at \pend{S12}{5610\unit{rpm}}, below base speed, and the axle gets
+\pend{S17}{4977\unit{N\,m}}. A clutch-to-clutch shift does not remove the hole; it shapes it. The torque phase of an
+upshift loses the step's share of the torque unless the motor can raise its torque by $\varphi_{12}$, which at full
+power it cannot, and the rest of the fill must come from another axle \nosrc.
+
+\begin{keyidea}{Interrupt, fill or overlap}
+Above the motor's base speed no single-motor two-speed can keep the wheel torque constant through an upshift: the motor
+would need $\varphi_{12}$ times its power-limited torque. A dog shift interrupts the torque; a clutch-to-clutch shift
+lets it sag by up to $1 - 1/\varphi_{12}$ and recovers it after the inertia phase; only a second driven axle fills it.
+Large steps save more energy (\S\ref{sec:tspratio}) and leave deeper holes.
+\end{keyidea}
+
+\section{Shift quality, timing and the schedule}
+\label{sec:tspquality}
+
+\emph{Jerk.} The held EV studies judge shift quality by jerk against a recommended limit of 10\,m/s$^3$, given as the
+German value \src{Meng 2021}{p.18}; He gives 10\,m/s$^3$ for Germany and 17.64\,m/s$^3$ for China
+\src{He 2012}{p.3098}. \sheet{S12} bounds the torque-phase jerk with \calib{S12}{CAL_S12_jerk_max}, default 8\,m/s$^3$
+in a 5--10 band, by \sheq{S12.7}. Meng's in-wheel two-speed kept the upshift under 10\,m/s$^3$ but the downshift reached
+about 41\,m/s$^3$, reduced to about 23 by reshaping the clutch release and to 13 with cushions on the one-way-clutch
+struts \src{Meng 2021}{pp.20--21; p.1}. The downshift is the harder shift for a one-way-clutch layout: the struts must
+drop in while the clutch releases. Zhao and Tang's optimal control cut the maximum jerk of a planetary two-speed's
+downshift by 35\,\% \src{Zhao and Tang 2019}{p.12}.
+
+\emph{Vibration dose.} Robinette computes the vibration dose value of the Taycan's upshift and finds it 0.65 at a
+13\,900\,rpm shift, 0.62 at 15\,300 and 0.75 at 10\,700\,rpm \src{Robinette 2026}{Table~1, p.26}: the faster early shift
+that gives the better acceleration is the harsher one. Chapter~\ref{ch:hydraulics} (\S\ref{sec:hydvdv}) defines the
+metric.
+
+\emph{Shift time.} Measured or modelled shift times in the library differ by a factor of four: 0.43\,s on Jeong's
+prototype, against a target of 0.8\,s \src{Jeong 2023}{p.13}; about 0.8\,s for He's clutchless hybrid AMT
+\src{He 2012}{p.3104}; an overlapping shift on Brauer's rig whose phases add to \rc{VII-23.105} 1.1\,s, with the clutch fill
+taking 0.6\,s of it \src{Brauer 2025}{p.18}; 0.25--0.36\,s for the Taycan in Robinette's model, of which the torque
+phase is 0.15\,s \src{Robinette 2026}{Table~1, p.26}. \sheet{S12}'s \calib{S12}{CAL_S12_t_shift} default of 0.4\,s for the
+inertia phase is an automatic's; an EV's can be shorter because the motor reverses its own torque.
+
+\emph{The schedule.} \sheet{S17} picks the gear with the lower loss at each point, with hysteresis. Rosenberger measured
+what the Taycan actually does. In Normal mode with no load it upshifts at 8800\,rpm and 75\,km/h, in Sport at 9500\,rpm
+and 80\,km/h, and downshifts at 54\,km/h \src{Rosenberger 2025}{p.10}, a hysteresis of \rc{VII-23.61} 21\,km/h; braking
+postpones the downshift until the pedal is released \src{Rosenberger 2025}{p.10}. Above a power threshold, 150\,kW in
+Normal and 50\,kW in Sport, the upshift speed rises with power until first gear is used to the motor's 14\,000\,rpm
+\src{Rosenberger 2025}{p.10}. In Range mode the car runs in second gear except near standstill and under full throttle
+\src{Rosenberger 2025}{pp.5, 15}. The schedule is power-based, not efficiency-based, and Rosenberger suggests comfort and
+noise as the reason for the early unloaded upshift \src{Rosenberger 2025}{p.11}. It reads the late full-power shift as
+waiting until second gear has reached base speed \src{Rosenberger 2025}{p.11}; on its own figures, 335\,N\,m to 8000\,rpm
+\src{Rosenberger 2025}{p.11}, a shift at 14\,000\,rpm lands the motor at \rc{VII-23.84} 7342\,rpm, below base speed
+(\rc{VII-23.85} 7982\,rpm from 280\,kW and 335\,N\,m), where it gives \rc{VII-23.127} 258\,kW. The shift at the speed limit
+gives away power, which is Robinette's short-shift finding seen from the other side (\S\ref{sec:tspratio}). Abrahamsson found that a schedule
+using road speed alone, upshifting at 51.1\,km/h, came within 0.4\,\% of dynamic programming in the WLTP
+\src{Abrahamsson 2019}{pdf p.3}.
+
+\begin{conflict}{\sheet{S01}'s shift hysteresis and the EV's}
+\sheet{S01} v0.4 sets \calib{S01}{CAL_S01_shift_hyst} at 6\,km/h from the held 5--8\,km/h of a multi-gear AMT study. The
+Taycan's measured unloaded hysteresis is 21\,km/h \rc{VII-23.61}, and its downshift is held off during braking
+\src{Rosenberger 2025}{p.10}. With one shift between two widely spaced ratios a wide band costs little energy and prevents
+hunting; with regeneration it also keeps the downshift out of the braking event, which in Eaton's bus simulations added 0.02 to 1.91 points of saving depending on cycle and shift time
+\src{Eaton/DOE final report}{Table~49, p.107} (the text above the table says up to 0.95\,\% for the combined cycles,
+p.106). \sheet{S17} step 5 uses ``hysteresis'' with no value and no
+mark. It needs its own default for a two-speed, or a statement that it inherits \sheet{S01}'s, and a downshift-inhibit rule for
+regeneration. Spec item; \calib{S17}{} requested.
+\end{conflict}
+
+\section{The Porsche Taycan rear two-speed}
+\label{sec:tsptaycan}
+
+\subsection{What Porsche publishes}
+
+Porsche describes the rear unit as an in-house development \src{Porsche 2019b}{p.3}. It has three shafts. Two spur stages
+give second gear, and ``a shiftable planetary gear set'' adds the reduction for first. Porsche gives the ratios only in
+words: ``roughly 15 revolutions of the motor'' per wheel revolution in first and ``around 8:1'' in second, the same as
+the single-speed front axle, with ``almost 12,000 Nm'' at the wheels in first and a top speed of 260\,km/h in second
+\src{Porsche 2019a}{powertrain article}. The rear motor's active part is 210\,mm long and 245\,mm in diameter; the rear
+axle has a controllable differential lock \src{Porsche 2019a}{powertrain article}. The Turbo S gives up to 460\,kW,
+560\,kW with overboost and 1050\,N\,m with Launch Control, and weighs 2295\,kg \src{Porsche 2019c}{pp.1, 3}; the Turbo
+850\,N\,m and 2305\,kg \src{Porsche 2019d}{technical data}. Audi's e-tron GT quattro and RS e-tron GT use the same layout, one
+motor per axle and a two-speed on the rear, at 350\,kW and 630\,N\,m and 440\,kW and 830\,N\,m
+\src{Audi 2021}{facts and figures}. Benchmark pack B10 holds these values and nothing else: no tooth counts, no
+shift elements, no mass, no efficiency.
+
+Two teardowns fill the gaps. Rosenberger's team bought a rear-drive 2022 Taycan with the larger battery, measured it on a
+chassis dynamometer and dismantled its gearbox \src{Rosenberger 2025}{pp.4, 19}. Robinette's took the rear unit from a
+salvaged all-wheel-drive car, scanned its shift parts and counted its teeth \src{Robinette 2026}{pp.6--8}. Neither
+had access to Porsche; Robinette says so \src{Robinette 2026}{p.3}, and Rosenberger warns that its shift sequence was
+inferred by moving the parts by hand \src{Rosenberger 2025}{p.19}.
+
+\subsection{The gear train}
+
+Robinette's stick diagram and parts table give every tooth count \src{Robinette 2026}{Fig.~3, p.5; Fig.~5, p.6}. The
+motor pinion has 29 teeth and drives an 82-tooth gear on the compound planetary set's carrier. The set's sun has 49
+teeth, its ring 103, and each planet path has two gears, 25 teeth meshing the sun and 24 the ring. The ring drives the
+final-drive pinion, 35 teeth, into a 101-tooth differential gear. In first gear the sun is held by a one-way clutch, B1;
+in second a rotating wet clutch, C1, locks the carrier to the ring and the set turns as a block while B1 overruns
+\src{Robinette 2026}{p.6}.
+
+A planet path with two gears is \sheet{S14}'s double-star case, so the basic ratio is positive, $i_0 = +z_r/z_s$
+\sheq{S14.1}. With the sun held, the carrier driving and the ring as output, \sheq{S14.1} gives
+\begin{equation}
+\varphi_{12} = \frac{\omega_c}{\omega_r} = \frac{i_0}{i_0 - 1} = \frac{z_r}{z_r - z_s}.
+\label{eq:tspstep}
+\end{equation}
+With the sun held, a single-star set driven by its carrier overdrives the ring; the second planet of the double-star
+path reverses that, so carrier to ring is a reduction, and with $i_0 = 2.1$ a large one. The set meets \sheq{S14.3}'s
+double-star condition $(z_r - z_s)/n_p$ integer for any planet count that divides $z_r - z_s = \pend{S14}{54}$; the
+count is not printed, and the triangle closure needs centre distances that neither teardown gives.
+
+\begin{workedexample}{the Taycan rear unit's ratios, step and element torques (\sheet{S17}, \sheet{S14}, \sheet{S12})}
+\textbf{Given.} Teeth 29/82, sun 49, ring 103, final drive 35/101 \src{Robinette 2026}{Fig.~5, p.6}; rolling radius
+0.368\,m, mass 2359\,kg, rear motor 370\,kW, 610\,N\,m, 16\,000\,rpm, as Robinette's model takes them from public data
+\src{Robinette 2026}{Fig.~2, p.4}; top speed 260\,km/h \src{Porsche 2019c}{p.3}.
+
+\textbf{Ratios.} Input stage $82/29 = \pend{S17}{2.8276}$, final drive $101/35 = \pend{S17}{2.8857}$, so second gear is
+$i_2 = \pend{S17}{8.160}$. The basic ratio is $i_0 = +103/49 = \pend{S14}{2.1020}$ and the step by \eqref{eq:tspstep} is
+$\varphi_{12} = 103/54 = \pend{S14}{1.9074}$, so first gear is $i_1 = \pend{S17}{15.564}$. Robinette prints 15.56 and
+8.16 \src{Robinette 2026}{Fig.~2, p.4}, as does Rosenberger's specification table \src{Rosenberger 2025}{Table~A1,
+p.29}.
+
+\textbf{Against the pack.} Porsche's ``roughly 15'' and ``around 8'' are \rc{VII-23.36} 3.8 and \rc{VII-23.37} 2.0\,\%
+low, and the pack's derived step of 1.875 is \rc{VII-23.38} 1.7\,\% low. A third, independent check comes from
+Rosenberger's speed measurements: the motor's 14\,000\,rpm limit was reached at 120\,km/h in first and 230\,km/h in
+second \src{Rosenberger 2025}{p.10}, which on its measured 346.8\,mm tyre radius \src{Rosenberger 2025}{Table~A1, p.29}
+implies \rc{VII-23.43} 15.25 and \rc{VII-23.44} 7.96, within 2\,\% of the tooth-count ratios.
+
+\textbf{Window.} By \sheq{S17.1} the speed bound is \pend{S17}{8.54}; second gear turns the motor at
+\pend{S17}{15\,290\unit{rpm}} at 260\,km/h, and first gear runs out at \pend{S17}{142.6\unit{km/h}}. The grade bound for a
+30\,\% grade, with \calib{S01}{CAL_S01_eta_dl} 0.96 and Robinette's $F_0$ of 228\,N as rolling resistance, is only
+\pend{S17}{4.32}. A single ratio between 4.3 and 8.5 would satisfy both bounds. The motor's speed limit matters to the upper bound:
+Porsche's documentation, as Robinette cites it, gives 16\,000\,rpm for both motors \src{Robinette 2026}{p.17}, while
+Rosenberger's rear-drive car was electronically limited to 14\,000\,rpm \src{Rosenberger 2025}{p.10}. At 14\,000\,rpm
+and 260\,km/h the bound would be 7.47 \rc{VII-23.130}, still open.
+
+\textbf{Element torques at 610\,N\,m.} In first gear the carrier takes $610 \times 2.8276 = \pend{S12}{1725\unit{N\,m}}$;
+by the double-star statics of \sheq{S14.1}, $T_s : T_r : T_c = 1 : -i_0 : (i_0 - 1)$, the one-way clutch reacts
+\pend{S14}{1565\unit{N\,m}} on the sun and the ring delivers \pend{S14}{3290\unit{N\,m}}. In second the sun is unloaded, so
+C1 carries the whole carrier torque, \pend{S12}{1725\unit{N\,m}}.
+
+\textbf{Reading.} The tooth counts settle the ratios and the step that the pack could only approximate. They do not
+support the reason \sheet{S17} gives for the second gear: the single-ratio window is wide open. The case for two speeds
+is the wheel torque between the traction limit and about 97\,km/h (\S\ref{sec:tspratio}), not feasibility.
+\end{workedexample}
+
+The charter's ratios of 15.5 and 8.05, withdrawn on 31 October in favour of the pack's ``roughly 15'' and ``around 8''
+(DECISION\_LOG 2026-10-31), are close to the first-gear ratio and to Robinette's front-axle ratio; this book does not
+know their source and does not use them \nosrc.
+
+\begin{conflict}{\sheet{S17}'s B10 benchmark expects an empty window}
+\sheet{S17} \S7 says the single-speed window ``must be empty or marginal'' for B10 with the pack's motor and $v_{\max}$,
+``which is the stated reason for two speeds''. Porsche states no such reason: it names acceleration from standstill
+and efficiency and power reserve at high speed \src{Porsche 2019a}{powertrain article}. With the held motor data the
+window runs from \pend{S17}{4.32} to \pend{S17}{8.54}. The benchmark as written will fail for the right physics. It should
+instead check that $i_2$ sits at the speed bound, that $i_1$ is set by the low-speed wheel torque and not by grade,
+and the ratios against the tooth counts (15.564 and 8.160, step 1.907 by \sheq{S14.1}); \S8's acceptance test
+``step 1.875 reproduced'' divides two approximations and should go. Spec item.
+\end{conflict}
+
+\begin{conflict}{what ``almost 12,000 Nm'' measures, and the rear motor torque}
+Pack B10 divides Porsche's ``almost 12,000 Nm'' by 15 and records about 800\,N\,m as the rear motor's torque, ``not
+stated by Porsche''. With $i_1 = 15.56$ the same division gives \rc{VII-23.39} 771\,N\,m. Robinette's model, built from
+public data, gives the rear motor 610\,N\,m and the front 360\,N\,m through 8.05 \src{Robinette 2026}{Fig.~2, p.4}: the
+rear axle then gets \rc{VII-23.40} 9492\,N\,m and both axles \rc{VII-23.42} 12\,390\,N\,m, or \rc{VII-23.67} 11\,894\,N\,m
+at 0.96 efficiency. ``Almost 12,000 Nm'' fits the sum of both axles, not the rear alone. This is the book's reading of
+the arithmetic \nosrc; Porsche does not say which. The pack's derived rear torque should be withdrawn, and the rear
+motor torque recorded as not published, with Robinette's 610\,N\,m as a modelled value.
+\end{conflict}
+
+\subsection{The shift system}
+
+Both teardowns find the same elements: a one-way clutch on the sun that a dog can lock, a wet multi-plate clutch inside
+the planetary carrier, and a single electric actuator that turns a shift drum. Rosenberger reads four states from the
+drum \src{Rosenberger 2025}{pp.19--20}. In \emph{park} the dog fixes the sun and a pre-loaded disc spring clamps the
+clutch, so the set is locked and all shafts are held. In \emph{first and reverse} the ball ramp has unloaded the clutch
+and the dog still fixes the sun, so the one-way clutch cannot overrun and the motor can drive backwards or regenerate in
+first. In a \emph{transition} state the dog is out and the freewheel holds the sun in one direction only; Rosenberger
+suspects it smooths the shift. In \emph{second} the ramp lets the disc spring apply the clutch and the sun overruns.
+Robinette agrees: the B1 shift arm engages ramped splines on the freewheel so that it holds in both directions in first,
+and about 180\textdegree{} of drum rotation moves from first to second, of a 208\textdegree{} travel
+\src{Robinette 2026}{pp.7--8}.
+
+C1 has six dual-sided paper-based friction plates, 104.8\,mm outer and 97.2\,mm inner radius, against six steel
+reaction plates; its Belleville spring measured 654\,N/mm, and the clutch arm travels 6 to 7\,mm
+\src{Robinette 2026}{p.8}. With the friction coefficient Robinette assumed, 0.22, his model's capacity saturates near
+1600\,N\,m; the shift motor drives the drum through 46.6:1 and needs 3000 to 5000\,rpm during the shift, within a 12\,V
+stepper motor's range \src{Robinette 2026}{pp.12, 20}.
+
+\begin{conflict}{C1's friction coefficient and capacity}
+Twelve faces at a mean radius of \pend{S12}{101.05\unit{mm}} need a clamp of \pend{S12}{6.00\unit{kN}} for 1600\,N\,m at
+Robinette's 0.22 by \sheq{S12.1}. \sheet{S12}'s paper-facing default is \calib{S12}{CAL_S12_mu_d} 0.12, hot minimum 0.10;
+at 0.10 the same clamp gives \pend{S12}{727\unit{N\,m}}, \pend{S12}{0.42} of the \pend{S12}{1725\unit{N\,m}} that 610\,N\,m
+puts on C1 in second, and the 1600\,N\,m of the model would need \pend{S12}{13.2\unit{kN}}. Robinette chose 0.22 as lying
+between static and dynamic values of one paper-based material, and so that the static capacity matches the motor in
+second gear \src{Robinette 2026}{p.8}; yet the 1725\,N\,m demand is \rc{VII-23.47} 7.8\,\% above even his 1600\,N\,m. Neither
+teardown measured the clamp. The car may not need full motor torque through C1 at low speed: in Range mode it
+downshifts under full throttle \src{Rosenberger 2025}{p.5}, and the motor's 610\,N\,m is available in second only below
+\pend{S17}{98.5\unit{km/h}}. A design run of \sheet{S12} for this clutch should take the clamp from the spring and lever
+geometry and report the capacity at \sheet{S12}'s hot minimum with \calib{S12}{CAL_S12_S_T_rule}; it should not take
+0.22 from the model.
+\end{conflict}
+
+\subsection{The upshift, measured against the sheets}
+
+Robinette simulated full-power upshifts at three motor speeds and printed the phases, the clutch energy and the shift
+quality (Table~\ref{tab:tsprob}).
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Taycan full-power 1--2 upshifts, 96\,\% state of charge, from Robinette's model \src{Robinette 2026}{Table~1,
+p.26}, with this book's estimates by \sheq{S12.9} and the slip-energy form of \S\ref{sec:tsptaycan}.}
+\label{tab:tsprob}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Upshift at & Torque phase & Inertia phase & C1 energy & VDV & $t_{ip}$ by \sheq{S12.9} & Slip energy, both phases\\
+\midrule
+10\,700\,rpm & 0.15\,s & 0.100\,s & 21\,kJ & 0.75 & \pend{S12}{0.120\,s} & \rc{VII-23.76a} 22.0\,kJ\\
+13\,900\,rpm & 0.15\,s & 0.160\,s & 31\,kJ & 0.65 & \pend{S12}{0.179\,s} & \rc{VII-23.76b} 27.3\,kJ\\
+15\,300\,rpm & 0.15\,s & 0.210\,s & 34\,kJ & 0.62 & \pend{S12}{0.206\,s} & \rc{VII-23.76c} 31.7\,kJ\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The estimates take the reflected inertia \pend{S12}{0.1379\unit{kg\,m^2}}, the motor's peak torque at the shift speed
+from its 370\,kW envelope (\pend{S17}{330}, \pend{S17}{254} and \pend{S17}{231\unit{N\,m}}), C1 holding that torque at
+the motor during the inertia phase, and the motor regenerating at $-280$\,N\,m \src{Robinette 2026}{p.19}. The inertia
+phases then come out within 20\,\% of Robinette's. C1's slip speed at the start is the carrier's speed minus the ring's,
+\pend{S12}{188.5}, \pend{S12}{244.9} and \pend{S12}{269.6\unit{rad/s}}, and it stays there through the torque phase,
+because the input speed has not yet changed. Counting slip in both phases, with the clutch torque ramping up in the
+torque phase and the slip falling linearly in the inertia phase, gives $E = \tfrac12 T_{C1}\Delta\omega_0 (t_{tp} +
+t_{ip})$ and the last column, within 12\,\% of Robinette's figures.
+
+\begin{conflict}{\sheq{S12.8} leaves out the torque-phase slip}
+\sheet{S12} step 9 writes the slip energy per shift as $E_{\mathrm{shift}} = \tfrac12 T_c \Delta\omega_0 t_{ip}$
+\sheq{S12.8}, the inertia phase only. With the printed inertia phases it gives \pend{S12}{8.8}, \pend{S12}{14.1} and
+\pend{S12}{18.5\unit{kJ}} for the three Taycan upshifts, 46 to 58\,\% below Robinette's 21, 31 and 34\,kJ. In a
+clutch-to-clutch upshift the oncoming clutch slips at the full $\Delta\omega_0$ throughout the torque phase, so the
+torque phase adds $\tfrac12 T_c\Delta\omega_0 t_{tp}$ for a linear ramp, here 0.15\,s against inertia phases of 0.10 to
+0.21\,s. \sheet{S12} takes the same form for automatic-transmission shifts (step 9), where the torque phase is a smaller
+share of the slip. \sheq{S12.8} needs the torque-phase term. Spec item.
+\end{conflict}
+
+Per unit area the clutch is comfortable on energy and at the edge on power. The twelve faces have
+\pend{S12}{57\,900\unit{mm^2}}; Robinette's energies are \rc{VII-23.125a} 0.36 to \rc{VII-23.125c} 0.59\,J/mm$^2$ per
+shift, and spread over torque and inertia phases they average \rc{VII-23.126a} 1.45 to \rc{VII-23.126b} 1.73\,W/mm$^2$,
+against \sheet{S12}'s paper-facing limits of 1.5\,J/mm$^2$ and 1.5\,W/mm$^2$ \calib{S12}{CAL_S12_e_q_limits}.
+
+Robinette's model shows two things the sheets do not yet capture. Shifting early, at the 10\,700\,rpm torque crossing,
+reached 203.4\,km/h after 8\,s against 202.8 at 15\,300\,rpm and cut the clutch energy from 34 to 21\,kJ, but raised the
+vibration dose from 0.62 to 0.75 \src{Robinette 2026}{Table~1, p.26}. And dropping the rear motor into regeneration
+during the inertia phase cut the rear inverter's current from a 675\,A discharge to a charge of 515\,A falling to 87\,A,
+so the bus voltage recovered and the front motor could add torque \src{Robinette 2026}{p.20}. \sheet{S17} step 5
+schedules shifts for loss only; a performance schedule and the second axle's fill are outside it.
+
+\section{Production and prototype units in the library}
+\label{sec:tspunits}
+
+Beyond the Taycan, the library documents few two-speed EV units with numbers.
+
+\emph{Production.} Robinette's survey names five light-duty two-speed drive units: the Porsche/Audi rear unit, a ZF
+two-speed drive, the GKN unit on the BMW i8's front axle, GKN's eTwinster for plug-in hybrids and AAM's rear module on
+the Mercedes-AMG GT, of which the Porsche/Audi, ZF and eTwinster units shift clutch to clutch and the i8 and AAM units interrupt torque
+\src{Robinette 2026}{Fig.~1, p.2}.
+The library holds none of their own documents. Jeong quotes the GKN unit at 96\,kW and 250\,N\,m with helical gears in
+both stages \src{Jeong 2023}{pp.2--3}. Rosenberger notes the Mercedes-Benz G580's two-speed for off-road with a motor at
+each wheel \src{Rosenberger 2025}{p.2}, Abrahamsson the Volvo FL Electric truck's two-speed \src{Abrahamsson 2019}{pdf
+p.3}; both are second-hand mentions. In heavy duty, Eaton's DOE project built a four-speed EV AMT with no clutch \src{Eaton/DOE final report}{p.9}, its sliding clutches moved by two DC
+motors \src{Eaton/DOE final report}{p.127}. Three prototype units averaged 95, 96, 96 and 99\,\% in gears one to four and 97\,\% overall on the
+dynamometer \src{Eaton/DOE final report}{Table~2, p.13}; the sump stayed under 250\,\textdegree F in continuous running
+\src{Eaton/DOE final report}{p.11}.
+
+\emph{Prototypes with data.} Jeong's 300\,N\,m planetary two-speed weighs 35.8\,kg dry with 1.2\,L of ATF
+\src{Jeong 2023}{Table~2, p.9}, measured ratios of 10 and 6.2 with a step of 1.61 \src{Jeong 2023}{Table~4, p.12}, and
+shifted in 0.43\,s against a 0.8\,s target \src{Jeong 2023}{p.13}. Brauer's rig holds a closed clutch's pressure for
+over an hour with under 20\,W of actuator power and leaks under 1\,L/min at 10\,bar in overlapping shifts
+\src{Brauer 2025}{p.1}. NSK's bench shows the torque-sensor feedback of \S\ref{sec:tspfill} \src{Kaneko 2021}{pp.8--11}.
+Lewicki's two-speed (L11-077) is a rotorcraft gearbox, not an EV unit, and is left out. The patents add
+arrangements without data: H\"ohn's synchronised two-speed with one actuator \src{Hohn 2020}{abstract}, Volvo's
+clutch-ring two-speed \src{Petrov 2021}{abstract}, Huawei's one-way clutch in the gear hub \src{Zhong 2022}{abstract},
+Kalns's 1979 transaxle, whose spring-applied
+brake locks the low ratio if the hydraulics fail \src{Kalns 1981}{abstract}.
+
+Rosenberger cites a claim from InnoShiftIng, a Darmstadt spin-off, of 5 to 10\,\% saving with a dog-clutch multi-speed
+and a shift actuator 10 to 20 times faster, expected in production in 2028 \src{Rosenberger 2025}{p.2}. Brauer quotes
+the same 5--10\,\% from a Darmstadt dog-clutch test bench and gives simulated WLTP savings of about 2.4 to 7.4\,\% across
+vehicle segments from the literature \src{Brauer 2025}{p.2}. Neither is a measurement the library holds.
+
+\section{What \sheet{S17} v0.1 needs}
+\label{sec:tspspec}
+
+The conflict boxes above are the places where the evidence and the specification disagree. Collected, as items for the
+specification owner:
+\begin{enumerate}
+\item \S7 benchmark: the B10 single-speed window is not empty (\pend{S17}{4.32} to \pend{S17}{8.54}); check the ratios
+against the tooth counts and the step by \sheq{S14.1}, and drop the 1.875 acceptance test (\S\ref{sec:tsptaycan}).
+\item \S3 inputs: ``Taycan: planetary first gear with dog/brake (per pack)'' is not in the pack, which records the shift
+elements as not public. The held teardowns find a one-way clutch on the sun lockable by a dog, and a rotating wet clutch
+locking carrier to ring (\S\ref{sec:tsptaycan}).
+\item Step 1: the traction cap uses a static axle load and bounds $i$; use \sheq{S01.5a} and report the speed band
+instead (\S\ref{sec:tspratio}).
+\item Step 5: no base-speed symbol, no performance shift schedule (upshift at the axle-torque crossing $\varphi_{12}
+n_{m,b}$), no hysteresis value, no regeneration downshift inhibit; a mark is requested (\S\ref{sec:tspquality}).
+\item Step 5 sends the shift element to \sheet{S10} or \sheet{S12}; \sheet{S10}'s motor-synchronised case (step~9) leaves
+the ramp durations, $x_{\mathrm{end}}$ and the alignment test open, and no sheet sizes a one-way clutch (\S\ref{sec:tspshift}).
+\item \sheet{S12}'s \sheq{S12.8} omits torque-phase slip, and its \calib{S12}{CAL_S12_t_shift} default (0.4\,s) is an
+automatic's; the Taycan's modelled inertia phases are 0.10--0.21\,s.
+\end{enumerate}
+
+\section{Errors in the published sources}
+\label{sec:tsperr}
+
+\begin{erratum}{a two-speed prototype's stage ratios and efficiency \src{Jeong 2023}{}}
+Jeong's Table~2 prints the stage ratios as 1.64, 2.76 and 4.53 with totals of 9.98 and 6.2 \src{Jeong 2023}{Table~2, p.8};
+the three stages multiply to \rc{VII-23.90} 20.5. The tooth counts of Table~1 \src{Jeong 2023}{Table~1, p.6} give a
+planetary step of $(82 + 50)/82 = \rc{VII-23.88}$ 1.610, an output stage of $51/29 = \rc{VII-23.91}$ 1.759 and a final
+stage of $67/19 = \rc{VII-23.92}$ 3.526, whose products are the printed totals, \rc{VII-23.86} 9.98 and \rc{VII-23.87}
+6.20. The printed 2.76 and 4.53 are $1 + 51/29$ and $1 + 67/19$, the paper's eqs.~(2)--(3) for a planetary set applied
+to plain external pairs, and 1.64 is $82/50$ (eq.~1) where the step is 1.61, which the paper itself measured
+\src{Jeong 2023}{Table~4, p.12}. The efficiency table does not reproduce its result either: 625\,N\,m out at 199.5\,rpm
+for 117.64\,N\,m in at 1995.2\,rpm is \rc{VII-23.96} 53\,\%, not 94.13\,\%, and the ``second'' row's speed ratio is
+\rc{VII-23.97} 9.99, a first-gear ratio \src{Jeong 2023}{Table~9, p.16}. If the 625\,N\,m is per output motor, the sum
+exceeds the input power. The 94\,\% efficiency is not usable. The paper also states that no production car with a pure
+electric vehicle transmission had been commercialised \src{Jeong 2023}{p.3}; the Taycan's two-speed was in production
+from 2019 \src{Rosenberger 2025}{p.4}.
+\end{erratum}
+
+\begin{erratum}{a single-speed baseline that misses its own bounds \src{Ruan 2018}{}}
+Ruan derives for the B-class car $\gamma_{\max} \ge 9.5$ for grade and $\gamma_{\min,\mathrm{speed}} \le 5.1$ for top
+speed \src{Ruan 2018}{eq.~(5), p.271}, then sets the single-speed ratio at 8 to ``cover the speed limit of most
+countries'' \src{Ruan 2018}{eq.~(7), p.271}. The ratio meets neither bound. At the motor's 6250\,rpm \src{Ruan 2018}{Table~3,
+p.271} on the 0.302\,m tyre it gives \rc{VII-23.03} 88.9\,km/h; the 5.1 bound implies \rc{VII-23.83} 139.5\,km/h. The
+16.4\,\% saving of the two-speed, whose high gear reaches \rc{VII-23.04} 177.9\,km/h, is measured against a car that
+cannot reach motorway speed. Either a motor speed or a ratio in the paper is not what its simulation used; the paper
+does not say which. Use the 16.4 and 9.6\,\% only with this baseline attached.
+\end{erratum}
+
+\begin{erratum}{internal inconsistencies in the Taycan simulation \src{Robinette 2026}{}}
+The text gives the vibration dose of the 10\,700\,rpm shift as 0.7, ``an increase from the previous shift'' executed at
+13\,800\,rpm \src{Robinette 2026}{p.21}; Table~1 gives 0.75, and the previous shift was at 13\,900\,rpm
+\src{Robinette 2026}{Table~1, p.26}. The front reducer's teeth in Fig.~3, 46 and 98 on a set with a fixed carrier and
+53 and 150 on a set with a fixed ring \src{Robinette 2026}{Fig.~3, p.5}, give $(98/46)(1 + 150/53) = \rc{VII-23.93}$ 8.16,
+where Fig.~2 prints 8.05 \src{Robinette 2026}{Fig.~2, p.4}. The tooth counts were read from the figure image; which value
+is wrong is open. Porsche says ``approx.\ 8:1'' \src{Porsche 2019a}{powertrain article}.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item A second ratio multiplies the motor's constant-power speed range by the step $\varphi_{12}$. Below the high gear's
+base-speed point it multiplies wheel torque by $\varphi_{12}$; above it both gears give the same wheel torque.
+\item The Taycan rear unit's tooth counts, 29/82, sun 49, ring 103 on a double-star set, final drive 35/101, give
+$i_2 = 8.160$, $\varphi_{12} = 103/54 = 1.907$ and $i_1 = 15.564$. Porsche's ``roughly 15'' and ``around 8'' are 3.8 and
+2.0\,\% low.
+\item The Taycan's single-ratio window by \sheq{S17.1} is open, 4.32 to 8.54. The low gear is for wheel torque between
+the traction limit (near 72\,km/h) and the torque crossing at about 97\,km/h, not for feasibility.
+\item For full-power acceleration upshift where the axle torques cross, at $\varphi_{12} n_{m,b}$: about 11\,050\,rpm
+ideal and 10\,700\,rpm in Robinette's model, which reached a higher speed after 8\,s with less clutch energy than a
+shift at the speed limit, at a higher vibration dose (0.75 against 0.62).
+\item Published two-speed savings for passenger cars span 2--16\,\%. The large ones compare against single ratios that
+miss the top speed; a measured production car shows 0.30\,\% in the WLTC and 3.11\,\% in the HWFET over a compromise ratio.
+\item The Taycan two-speed weighs 62.00\,kg against 24.51\,kg for the ID.3's single-speed, a simulated 1.28\,\% WLTC
+penalty, but only 13.05\,kg of the difference is the planetary set and the shift elements.
+\item Where the shift element sits decides the net: Hengst's two-speed with a double clutch on the input shaft gains
+2.1\,\% at best and nothing in the dynamic simulation; with a clutch on each layshaft 2.1--3.2\,\%.
+\item The motor can synchronise a dog clutch; a synchroniser cannot. Matching the Taycan's motor side at a 13\,900\,rpm
+upshift would put 33\,kJ into a synchroniser, 160 times Chapter~\ref{ch:synchro}'s example.
+\item A clutch-to-clutch upshift at full power still loses $1 - 1/\varphi_{12}$ of axle torque in the torque phase,
+0.476 for the Taycan; only a second driven axle fills it.
+\item The Taycan's shift elements are a dog-lockable one-way clutch on the sun and a spring-applied wet clutch C1 (12
+faces, 104.8/97.2\,mm), moved by one electric drum. C1 carries 1725\,N\,m in second at 610\,N\,m; the modelled 1600\,N\,m
+rests on an assumed $\mu$ of 0.22.
+\item Count C1's slip in both phases: $E = \tfrac12 T_{C1}\Delta\omega_0(t_{tp} + t_{ip})$ reproduces Robinette's 21--34\,kJ
+within 12\,\%; \sheq{S12.8}, inertia phase only, is 46--58\,\% low.
+\item Jerk limit 10\,m/s$^3$; one-way-clutch layouts find the downshift harder (41\,m/s$^3$ before tuning in Meng's
+prototype). The Taycan's measured unloaded hysteresis is 21\,km/h, against \sheet{S01}'s 6\,km/h default.
+\end{enumerate}

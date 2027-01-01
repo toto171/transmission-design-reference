@@ -1,0 +1,637 @@
+{
+  "code": "B13",
+  "name": "Hewland LLS-200 (primary); Xtrac P1152/P1159/P1293/P1276 (secondary)",
+  "variants": [
+    "LLS-200",
+    "LWS-200"
+  ],
+  "type": "6-speed sequential dog-engagement rear transaxle, longitudinal cluster, manual or semi-auto",
+  "pack_version": "0.1",
+  "built_utc": "2026-10-31T00:00:00Z",
+  "values": {
+    "designation": {
+      "value": "Hewland LLS-200: 6-speed sequential dog-engagement rear transaxle (GT), manual or semi-auto sequential with 'SE' selection mechanism",
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "Developed to replace the NLT; shares most major components with Hewland's MLS used in the Ferrari 458 GT3/GTE."
+    },
+    "variants": {
+      "value": {
+        "LLS-200": "610 Nm; 58 kg Mg / 66 kg Al",
+        "LWS-200": "935 Nm; 63 kg Mg / 69 kg Al (wider gears, new pinion shaft, selector barrel, spacer plate)"
+      },
+      "unit": "-",
+      "source": "B13-S01,B13-S02",
+      "confidence": "High",
+      "note": ""
+    },
+    "supplier": {
+      "value": "Hewland Engineering",
+      "unit": "-",
+      "source": "B13-S04",
+      "confidence": "Medium",
+      "note": "Plant/location not stated on the product pages read."
+    },
+    "layout": {
+      "value": "Rear transaxle; longitudinal straight-cut cluster behind spiral-bevel final drive",
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "speeds": {
+      "value": "6 forward + reverse; sequence R-N-1-2-3-4-5-6",
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "final_drive_options": {
+      "value": [
+        [
+          "LLS-221-9:31",
+          3.444
+        ],
+        [
+          "LLS-221-10:31",
+          3.1
+        ],
+        [
+          "LLS-221-11:31",
+          2.818
+        ],
+        [
+          "LLS-221-12:31",
+          2.583
+        ],
+        [
+          "LLS-221-13:31",
+          2.385
+        ]
+      ],
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "Crownwheel and pinion pairs (pinion:crown teeth). Ratio = crown/pinion teeth (checked in Python). '*' marked on the site for -12:31 and -13:31 (meaning not stated)."
+    },
+    "layshaft_integral_1st_options": {
+      "value": [
+        [
+          "LLS-13:37-INT",
+          2.846
+        ],
+        [
+          "LLS-14:37-INT",
+          2.642
+        ],
+        [
+          "LLS-14:36-INT",
+          2.571
+        ],
+        [
+          "LLS-14:34-INT",
+          2.429
+        ]
+      ],
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "Integral 1st gear on layshaft; ratio = driven/driving teeth."
+    },
+    "gear_options_3rd_4th_low": {
+      "value": [
+        [
+          "LLS-18:39-L",
+          2.167
+        ],
+        [
+          "LLS-16:34-L",
+          2.125
+        ],
+        [
+          "LLS-16:32-L",
+          2.0
+        ],
+        [
+          "LLS-18:35-L",
+          1.944
+        ],
+        [
+          "LLS-17:32-L",
+          1.882
+        ],
+        [
+          "LLS-17:31-L",
+          1.824
+        ],
+        [
+          "LLS-17:30-L",
+          1.765
+        ],
+        [
+          "LLS-18:31-L",
+          1.722
+        ],
+        [
+          "LLS-17:29-L",
+          1.706
+        ],
+        [
+          "LLS-18:30-L",
+          1.667
+        ],
+        [
+          "LLS-19:31-L",
+          1.632
+        ],
+        [
+          "LLS-18:29-L",
+          1.611
+        ],
+        [
+          "LLS-19:30-L",
+          1.579
+        ],
+        [
+          "LLS-19:29-L",
+          1.526
+        ],
+        [
+          "LLS-19:28-L",
+          1.474
+        ],
+        [
+          "LLS-18:26-L",
+          1.444
+        ],
+        [
+          "LLS-21:30-L",
+          1.429
+        ],
+        [
+          "LLS-22:31-L",
+          1.409
+        ],
+        [
+          "LLS-21:29-L",
+          1.381
+        ],
+        [
+          "LLS-23:31-L",
+          1.348
+        ],
+        [
+          "LLS-25:33-L",
+          1.32
+        ],
+        [
+          "LLS-21:27-L",
+          1.286
+        ],
+        [
+          "LLS-23:28-L",
+          1.217
+        ]
+      ],
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "23 options labelled L; used for 3rd and 4th per heading."
+    },
+    "gear_options_5th_6th_high": {
+      "value": [
+        [
+          "LLS-19:28-H",
+          1.474
+        ],
+        [
+          "LLS-21:30-H",
+          1.429
+        ],
+        [
+          "LLS-22:31-H",
+          1.409
+        ],
+        [
+          "LLS-21:29-H",
+          1.381
+        ],
+        [
+          "LLS-23:31-H",
+          1.348
+        ],
+        [
+          "LLS-22:29-H",
+          1.32
+        ],
+        [
+          "LLS-25:33-H",
+          1.32
+        ],
+        [
+          "LLS-21:27-H",
+          1.286
+        ],
+        [
+          "LLS-23:29-H",
+          1.261
+        ],
+        [
+          "LLS-21:26-H",
+          1.238
+        ],
+        [
+          "LLS-22:27-H",
+          1.227
+        ],
+        [
+          "LLS-24:29-H",
+          1.208
+        ],
+        [
+          "LLS-22:26-H",
+          1.182
+        ],
+        [
+          "LLS-23:27-H",
+          1.174
+        ],
+        [
+          "LLS-25:29-H",
+          1.16
+        ],
+        [
+          "LLS-23:26-H",
+          1.13
+        ],
+        [
+          "LLS-25:28-H",
+          1.12
+        ],
+        [
+          "LLS-29:32-H",
+          1.103
+        ],
+        [
+          "LLS-22:24-H",
+          1.091
+        ],
+        [
+          "LLS-24:26-H",
+          1.083
+        ],
+        [
+          "LLS-28:30-H",
+          1.071
+        ],
+        [
+          "LLS-27:28-H",
+          1.037
+        ],
+        [
+          "LLS-24:24-H",
+          1.0
+        ],
+        [
+          "LLS-25:24-H",
+          0.96
+        ],
+        [
+          "LLS-26:24-H",
+          0.923
+        ],
+        [
+          "LLS-27:24-H",
+          0.889
+        ]
+      ],
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "26 options labelled H; used for 5th and 6th per heading."
+    },
+    "gear_options_2nd_hubbed_LWS": {
+      "value": [
+        [
+          "LWS-17:38-HUB",
+          2.235
+        ],
+        [
+          "LWS-16:34-HUB",
+          2.125
+        ],
+        [
+          "LWS-16:33-HUB",
+          2.063
+        ],
+        [
+          "LWS-16:32-HUB",
+          2.0
+        ],
+        [
+          "LWS-17:32-HUB",
+          1.882
+        ]
+      ],
+      "unit": "-",
+      "source": "B13-S02",
+      "confidence": "High",
+      "note": "LWS lists hubbed 2nd-gear options; the LLS page publishes no 2nd-gear list."
+    },
+    "ratio_ranges_by_position": {
+      "value": {
+        "1st": [
+          2.429,
+          2.846
+        ],
+        "2nd (LWS)": [
+          1.882,
+          2.235
+        ],
+        "3rd/4th": [
+          1.217,
+          2.167
+        ],
+        "5th/6th": [
+          0.889,
+          1.474
+        ],
+        "final drive": [
+          2.385,
+          3.444
+        ]
+      },
+      "unit": "-",
+      "source": "B13-S01,B13-S02",
+      "confidence": "High",
+      "note": "Derived: min and max of published options, computed in Python."
+    },
+    "gear_set_span_theoretical": {
+      "value": 3.201,
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "Medium",
+      "note": "Derived: max 1st (2.846) / min 6th (0.889) = 3.201; excludes final drive. Not a production set."
+    },
+    "overall_first_gear_range_incl_FD": {
+      "value": [
+        5.793,
+        9.802
+      ],
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "Medium",
+      "note": "Derived: min(1st)xmin(FD) to max(1st)xmax(FD)."
+    },
+    "max_input_torque": {
+      "value": 610,
+      "unit": "Nm",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "LLS-200 'Max. Engine Torque 610 Nm / 450 lb.ft'. LWS-200: 935 Nm (S02)."
+    },
+    "max_input_torque_LWS": {
+      "value": 935,
+      "unit": "Nm",
+      "source": "B13-S02",
+      "confidence": "High",
+      "note": "'highest torque specification of any gearbox in the standard Hewland range'."
+    },
+    "max_input_speed": {
+      "value": null,
+      "unit": "rpm",
+      "source": "",
+      "confidence": "",
+      "note": "not public for LLS (Xtrac P1159 quotes ~11,000 rpm, S06)"
+    },
+    "mass_dry": {
+      "value": {
+        "LLS Magnesium": 58,
+        "LLS Aluminium": 66
+      },
+      "unit": "kg",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "'Weight' on spec table; dry/wet and what is included (differential, oil) not stated."
+    },
+    "mass_LWS": {
+      "value": {
+        "LWS Magnesium": 63,
+        "LWS Aluminium": 69
+      },
+      "unit": "kg",
+      "source": "B13-S02",
+      "confidence": "High",
+      "note": ""
+    },
+    "mass_wet": {
+      "value": null,
+      "unit": "kg",
+      "source": "",
+      "confidence": "",
+      "note": "not stated separately"
+    },
+    "overall_length_dimensions": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public on the page (drawings on request)"
+    },
+    "centre_distance": {
+      "value": null,
+      "unit": "mm",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "housing_material": {
+      "value": "Magnesium or aluminium",
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": ""
+    },
+    "torque_density": {
+      "value": {
+        "LLS Mg 58 kg": 10.52,
+        "LLS Al 66 kg": 9.24,
+        "LWS Mg 63 kg": 14.84,
+        "LWS Al 69 kg": 13.55,
+        "Xtrac P1152 59 kg": 9.15,
+        "Xtrac P1159 64 kg": 12.81,
+        "Xtrac P1293 62 kg": 10.81
+      },
+      "unit": "Nm/kg",
+      "source": "B13-S01,B13-S02,B13-S05,B13-S06,B13-S07",
+      "confidence": "Medium-high",
+      "note": "Derived: rated torque / published mass. Includes Xtrac units for comparison (rating / mass)."
+    },
+    "dog_engagement": {
+      "value": "Non-synchronised face dogs; 'sophisticated dog and fast selection mechanism'; selector barrel on LWS",
+      "unit": "-",
+      "source": "B13-S01,B13-S02,B13-S03",
+      "confidence": "Medium",
+      "note": "The face-dog statement is from the RGT-200 page (family statement); LLS/LWS pages say 'dog' and 'fast selection mechanism' only. Dog tooth count, undercut angle and ring construction not public."
+    },
+    "dog_ring_geometry": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public (tooth count, undercut/ramp angle, dog ring dimensions)"
+    },
+    "shift_actuation": {
+      "value": "Manual sequential, or Hewland Semi-Auto 'Paddle Shift' (integrated, with 'SE' selection mechanism); built-in piston actuator implied by the piston/seal assembly tools in the tooling list",
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "Medium",
+      "note": "Pneumatic vs hydraulic is not stated on the page; the actuator inference from SK-2240/SK-2239 tools is Medium-Low."
+    },
+    "shift_times": {
+      "value": null,
+      "unit": "ms",
+      "source": "",
+      "confidence": "",
+      "note": "not public (no shift-time figure on Hewland or Xtrac pages read)"
+    },
+    "differential": {
+      "value": "TLT Powerflow plate-type limited-slip with adjustable preload (LWS also viscous option)",
+      "unit": "-",
+      "source": "B13-S01,B13-S02",
+      "confidence": "High",
+      "note": ""
+    },
+    "lubrication": {
+      "value": "Pressurised distribution system; 250 micron internal filter, 50 micron pressure-side filter, cooler pipe connections, magnetic drain plugs",
+      "unit": "-",
+      "source": "B13-S01",
+      "confidence": "High",
+      "note": "Pump type and displacement, oil spec and fill not public."
+    },
+    "fluid_service": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "efficiency": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "cost_teardown": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not public"
+    },
+    "patents_seamless_ISG": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "not read into this pack, but held in the library (BACKLOG 238): Xtrac US 8,424,405 (L08-025) and US 7,428,854 (L08-026); Zeroshift family L08-021 to L08-024, all in collection 08; no Hewland seamless-shift patent is among the held documents. Xtrac P1276 page itself claims 'overlapping gearchange barrel enabling near seamless gear shifting' (S08)"
+    },
+    "production_years": {
+      "value": null,
+      "unit": "-",
+      "source": "",
+      "confidence": "",
+      "note": "LLS 'developed to replace the NLT' - no dates on page"
+    },
+    "secondary_Xtrac": {
+      "value": {
+        "P1152 (longitudinal sportscar transaxle)": {
+          "torque_Nm": 540,
+          "mass_kg": 59,
+          "layout": "6-speed sequential + dog reverse, cassette cluster, IVA pneumatic shift, non-synchromesh dogs",
+          "source": "B13-S05"
+        },
+        "P1159 (transverse LMP)": {
+          "torque_Nm": 820,
+          "mass_kg": 64,
+          "layout": "max input up to ~11,000 rpm; integral 1st and 2nd layshaft gears; 6 or 7 speeds",
+          "source": "B13-S06"
+        },
+        "P1293 (Supercars transaxle)": {
+          "torque_Nm": 670,
+          "mass_kg": 62,
+          "layout": "6-speed sequential + slide-engagement reverse; manual, IVA or E-Shift actuation",
+          "source": "B13-S07"
+        },
+        "P1276 (GT range)": {
+          "torque_Nm": 800,
+          "mass_kg": null,
+          "layout": "overlapping gearchange barrel for near-seamless shifts; final drives 13:46, 15:50, 16:47, 17:48; Mg RZ5 or Al L169 case; compatible with P1399 ESA",
+          "source": "B13-S08"
+        },
+        "P1254 IVA actuator": {
+          "mass_kg": 1.2,
+          "layout": "pneumatic rotary; 9-position barrel; 40 deg per shift; air use down up to 80% vs conventional; CAN; IP65; <50 mA, ~0.35 A during valve actuation at 13.5 V",
+          "source": "B13-S09"
+        },
+        "P1399 ESA actuator": {
+          "layout": "ratchetless electric; 12-18 V; 30 A nominal during shifting; 9-position, 40 deg barrel rotation",
+          "source": "B13-S10"
+        }
+      },
+      "unit": "-",
+      "source": "B13-S05,B13-S06,B13-S07,B13-S08,B13-S09,B13-S10",
+      "confidence": "High",
+      "note": "Xtrac manufacturer web pages. No ratio lists, shift times or patents on these pages."
+    }
+  },
+  "applications": [
+    {
+      "vehicle": "Ferrari 458 GT3 / GTE (Michelotto, MLS variant of LLS)",
+      "engine": null,
+      "engine_torque_Nm": null,
+      "kerb_mass_kg": null,
+      "tyre_size": null,
+      "final_drive": null,
+      "drive": "mid-engine RWD transaxle",
+      "source": "B13-S01",
+      "note": "Client list only; vehicle data not part of Hewland page."
+    },
+    {
+      "vehicle": "Chevron GT3",
+      "engine": null,
+      "engine_torque_Nm": null,
+      "kerb_mass_kg": null,
+      "tyre_size": null,
+      "final_drive": null,
+      "drive": "RWD transaxle",
+      "source": "B13-S01,B13-S02",
+      "note": "Client of LLS and LWS."
+    },
+    {
+      "vehicle": "GTA GT300 mother chassis",
+      "engine": null,
+      "engine_torque_Nm": null,
+      "kerb_mass_kg": null,
+      "tyre_size": null,
+      "final_drive": null,
+      "drive": "RWD transaxle",
+      "source": "B13-S01",
+      "note": "Client of LLS."
+    },
+    {
+      "vehicle": "SCG003, Mosler, KRB Lotus Esprit",
+      "engine": null,
+      "engine_torque_Nm": null,
+      "kerb_mass_kg": null,
+      "tyre_size": null,
+      "final_drive": null,
+      "drive": "RWD transaxle",
+      "source": "B13-S02",
+      "note": "Clients of LWS."
+    }
+  ],
+  "sources_file": "sources.csv"
+}

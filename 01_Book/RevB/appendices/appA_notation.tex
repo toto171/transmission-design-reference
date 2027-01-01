@@ -1,0 +1,26 @@
+% Appendix A -- Notation. Lane B, 2026-11-07, round 11.
+% The body is generated from 03_Sheets/NOTATION.md (lane C) by tools/notation_to_tex.py; only this preamble is written by hand.
+% Evidence: 05_Evidence/PartXI/notes_partXI.md.
+\chapter{Notation}
+\label{app:notation}
+
+This appendix is lane C's \texttt{NOTATION.md}, version 0.8 of 2026-11-07, set in type without editing. It has one row per quantity: 1183 symbol rows taken from the symbol tables of \sheet{S01} to \sheet{S27}, the named quantities that have no symbol, and the calibration marks. When a chapter and this table disagree, the table and the specification it was generated from govern; when the table and a specification disagree, the specification governs and the table is regenerated. A reader looking up a symbol should go to \S2 or \S3 for its row, then to \S4 if the letter is listed there as standing for more than one quantity.
+
+\begin{keyidea}{the standard keeps the bare symbol}
+Where an ISO or DIN standard or the gear literature names a quantity with a symbol, that quantity keeps the bare symbol everywhere in the book and the sheets; any other quantity that a specification had written with the same letter takes a subscript (BACKLOG 15, 27 and 53; NOTATION \S1). So $\alpha$ is the synchroniser cone half-angle and a ramp angle is $\theta$; $\theta_g$ is the road gradient; $C$ is the bearing rating and the road-load triplet is $A_{rl}$, $B_{rl}$, $C_{rl}$. A sheet may still write the bare letter locally when a line under its symbol table says so, and \S4 lists every such local use.
+\end{keyidea}
+
+\begin{workedexample}{finding what $\mu_c$ and $\varphi$ mean in Chapter~\ref{ch:synchro}}
+\textbf{Look-up.} \S1 gives $\mu_c$ as the cone (dynamic) friction coefficient of \sheet{S09}, replacing the $\mu_D$/$\mu_b$ clash between the two synchroniser guides; the chamfer coefficient is $\mu_z$. \S1 also gives $\varphi_{k,k+1}$ as the gear step of \sheet{S01} and $\varphi_{sh}$ as the shaft slope of \sheet{S05} and \sheet{S06}.
+\textbf{Result.} A bare $\varphi$ in a shift-quality passage is a gear step; a slope in a shaft passage carries the subscript. If a chapter writes either without its subscript, the chapter is wrong and the table is right.
+\end{workedexample}
+
+\begin{conflict}{five open points in the table}
+NOTATION \S5 lists what is still open. $p_H$ is in no specification's table although the book and BACKLOG 53 use it (O1, spec owner and lane E). 209 named quantities have no symbol and need a property name in each sheet's \texttt{schema.json} (O2, lane A, BACKLOG 17). Sixty-nine letters still stand for more than one quantity; each is one row per quantity under the letter its sheet writes, and the assignment is confirmed (O3, closed in v0.8; RULINGS round 7 \S166, round 9 \S194). Some specification cells hold more than one quantity under one letter (O4), and \sheet{S04}'s $Z_R$ is read as the AGMA surface-condition factor pending lane E (O5). Until these close, a symbol that two sheets share is identified by its sheet, not by its letter alone.
+\end{conflict}
+
+\begin{erratum}{the row for $a$ merges two quantities}
+The \S2 row for $a$ reads ``centre distance'' with the unit ``m/s\textsuperscript{2} / mm'' and lists \sheet{S01} among its sheets. \sheet{S01}'s $a$ is the vehicle's longitudinal acceleration in m/s\textsuperscript{2} (\sheet{S01} SPEC \S3, the row $v$, $a$, $\theta$), not a centre distance. The unit cell shows the merge: one row now carries two quantities. Read \sheet{S01}'s $a$ as acceleration and every other sheet's as centre distance. The fix belongs in the generator, and it is logged for lane C (BACKLOG 280); the table below is printed as lane C wrote it.
+\end{erratum}
+
+\input{appendices/appA_notation_body}

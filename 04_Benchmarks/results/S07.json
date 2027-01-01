@@ -1,0 +1,393 @@
+{
+ "sheet": "S07",
+ "runs": [
+  {
+   "benchmark": "B3",
+   "application": "8HP45 input/output support bearings vs design life (SPEC §7(b))",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "L10h of the support bearings within a factor 2 of life",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "pack B3 holds no bearing list (FEV/EPA teardown not extracted) and S14 member loads do not exist yet (BACKLOG)"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S07",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "acceptance point",
+   "application": "a_ISO at kappa = 1, e_C C_u/P = 0.1 with the maker-chart check (SPEC v0.3 §8)",
+   "inputs": {
+    "chart": "L07-054 Figs. 3.3/3.4 (vector paths, digitise_aiso_chart.py)",
+    "confidence": "High"
+   },
+   "outputs": {
+    "ball": 2.4305177780348117,
+    "roller_sheet_form": 0.39864857151956246,
+    "roller_superseded_form": 2.8414810864635873,
+    "chart": {
+     "ball": 2.579,
+     "roller": 0.406
+    }
+   },
+   "checks": [
+    {
+     "name": "ball a_ISO(kappa 1, 0.1) = 2.43 (L05-048 eq. 19)",
+     "ours": 2.4305177780348117,
+     "public": 2.43,
+     "deviation": 0.0002,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "roller a_ISO(kappa 1, 0.1) = 0.399 (L07-057 eq. 5.13 as printed, ruling §116)",
+     "ours": 0.39864857151956246,
+     "public": 0.399,
+     "deviation": -0.0009,
+     "tolerance": "±0.5 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ball: chart digitised (L07-054 Fig. 3.3) within 15 %",
+     "ours": 2.4305177780348117,
+     "public": 2.579,
+     "deviation": -0.0576,
+     "tolerance": "±15 %",
+     "status": "PASS",
+     "note": "chart 2.579"
+    },
+    {
+     "name": "roller: chart digitised (L07-054 Fig. 3.4) within 5 % (ruling §116)",
+     "ours": 0.39864857151956246,
+     "public": 0.406,
+     "deviation": -0.0181,
+     "tolerance": "±5 %",
+     "status": "PASS",
+     "note": "chart 0.406; superseded round-2 form gives 2.841; other kappa = 1 points chart / sheet form / superseded form: 0.01: 0.162 / 0.169 / 0.407, 0.04: 0.253 / 0.255 / 1.039, 0.2: 0.687 / 0.651 / 8.661, 0.5: 1.787 / 1.714 / 50.000"
+    },
+    {
+     "name": "a_ISO -> 0.1 at kappa 0.1 and low load ratio",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "a_ISO capped at 50",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": ""
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S07",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "Electrical screening (SPEC v0.3.4 step 11): bearing voltage and film withstand",
+   "inputs": {},
+   "checks": [
+    {
+     "name": "U_b = BVR U_cm against 15 V/um x film",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no held document prints a bearing-voltage worked case with U_cm and the S20 film; the screening is covered by its closed-form tests; damage criterion and mitigation recorded at G3"
+    }
+   ],
+   "status": "NOT_RUN",
+   "sheet": "S07",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-053 centrifugal ball load of the 6207 at 18,100 rpm (SPEC v0.3.4 step 8)",
+   "inputs": {
+    "K_B": {
+     "value": 2.55e-07,
+     "unit": "N/rpm^2",
+     "source": "L07-053 pp. 250-251",
+     "confidence": "Medium-high"
+    },
+    "n": {
+     "value": 18100,
+     "unit": "rpm",
+     "source": "L07-053",
+     "confidence": "Medium-high"
+    }
+   },
+   "checks": [
+    {
+     "name": "F_c = K_B n^2 at 18,100 rpm, K_B(6207) 25.5e-8 N/rpm^2: 84 N printed (SPEC v0.3.4 step 8)",
+     "ours": 83.54055,
+     "public": 84.0,
+     "deviation": -0.0055,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "L07-053 pp. 250-251; 83.5 N from the printed K_B, 84 N rounded in the text"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S07",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-054 NTN CAT. 2203/E examples 1, 2, 4, 5, 6 (SPEC §7(a), L10 part)",
+   "inputs": {
+    "values": {
+     "ex1": {
+      "bearing": "6208",
+      "Fr": 3200.0,
+      "Fa": 0.0,
+      "n": 650.0,
+      "note": "read from Fig. 3.1 ('approximately')"
+     },
+     "ex2": {
+      "bearing": "6208",
+      "Fr": 3200.0,
+      "Fa": 1800.0,
+      "n": 650.0,
+      "note": "e, Y by interpolation (B-27); L10h read from Fig. 3.1"
+     },
+     "ex4": {
+      "A": "32907XU",
+      "B": "32908XU",
+      "FrA": 5980.0,
+      "FrB": 4180.0,
+      "K_a": 0.0,
+      "n": 2000.0,
+      "note": "F_r from the gear-load split (S06 reproduces 5.98/4.18 kN); L_h = 500 f_h^(10/3)"
+     },
+     "ex5": {
+      "P": [
+       18300.0,
+       31300.0,
+       48300.0,
+       57400.0,
+       78200.0
+      ],
+      "n": [
+       1200,
+       1000,
+       800,
+       600,
+       400
+      ],
+      "phi": [
+       5,
+       10,
+       60,
+       15,
+       10
+      ],
+      "Fr": [
+       10000.0,
+       12000.0,
+       20000.0,
+       25000.0,
+       30000.0
+      ],
+      "Fa": [
+       2000.0,
+       4000.0,
+       6000.0,
+       7000.0,
+       10000.0
+      ],
+      "X": 0.67,
+      "Y": 5.81
+     },
+     "ex6": {
+      "bearing": "NUP312",
+      "Fr": 10000.0,
+      "n": 2000.0
+     }
+    },
+    "catalogue": "catalogue.json",
+    "source": "L07-054 pp. A-43 to A-45",
+    "confidence": "High"
+   },
+   "checks": [
+    {
+     "name": "ex. 1 L10h (6208, 3.2 kN, 650 rpm) within 1 %",
+     "ours": 26861.826578776043,
+     "public": 27000.0,
+     "deviation": -0.0051,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "read from Fig. 3.1 ('approximately')"
+    },
+    {
+     "name": "ex. 2 e (interpolated)",
+     "ours": 0.30207132388861746,
+     "public": 0.3,
+     "deviation": 0.0069,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 2 Y",
+     "ours": 1.4427503663898387,
+     "public": 1.44,
+     "deviation": 0.0019,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 2 P",
+     "ours": 4388.95065950171,
+     "public": 4380.0,
+     "deviation": 0.002,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 2 L10h within 1 %",
+     "ours": 10411.262110831516,
+     "public": 10500.0,
+     "deviation": -0.0085,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "e, Y by interpolation (B-27); L10h read from Fig. 3.1"
+    },
+    {
+     "name": "ex. 4 F_a on the loaded bearing (induced load of the other)",
+     "ours": 1451.4563106796115,
+     "public": 1450.0,
+     "deviation": 0.001,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 4 P_A",
+     "ours": 5980.0,
+     "public": 5980.0,
+     "deviation": 0.0,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 4 P_B",
+     "ours": 4676.514563106795,
+     "public": 4670.0,
+     "deviation": 0.0014,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 4 L10h 32907XU",
+     "ours": 1903.184703498938,
+     "public": 1900.0,
+     "deviation": 0.0017,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": "F_r from the gear-load split (S06 reproduces 5.98/4.18 kN); L_h = 500 f_h^(10/3)"
+    },
+    {
+     "name": "ex. 4 L10h 32908XU",
+     "ours": 7506.188263252957,
+     "public": 7550.0,
+     "deviation": -0.0058,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 5 P_i from X, Y (max deviation over five bins)",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "ours [18320, 31280, 48260, 57420, 78200] N"
+    },
+    {
+     "name": "ex. 5 mean load F_m (S07.2)",
+     "ours": 50019.88816033041,
+     "public": 50000.0,
+     "deviation": 0.0004,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "ex. 6 L10h (NUP312, 10 kN, 2000 rpm)",
+     "ours": 51272.83261941468,
+     "public": 51000.0,
+     "deviation": 0.0053,
+     "tolerance": "±1 %",
+     "status": "PASS",
+     "note": ""
+    },
+    {
+     "name": "a_ISO and L_nm worked example to 1 %",
+     "ours": null,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "NOT_RUN",
+     "note": "no numeric a_ISO example in the held catalogues (L07-051/053/054/055); the §8 chart check stands in"
+    }
+   ],
+   "status": "PARTIAL",
+   "sheet": "S07",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  },
+  {
+   "benchmark": "worked example",
+   "application": "L07-056 Timken setting techniques, spin-right shim increment (SPEC §7(c))",
+   "inputs": {
+    "values": {
+     "range_in": 0.018,
+     "factor": 2,
+     "printed_increment_in": 0.009
+    },
+    "source": "L07-056 p. 42",
+    "confidence": "High"
+   },
+   "checks": [
+    {
+     "name": "spin-right shim increment to 5 um",
+     "ours": true,
+     "public": null,
+     "deviation": null,
+     "tolerance": null,
+     "status": "PASS",
+     "note": "0.2286 mm vs 0.009 in = 0.2286 mm; the article gives no numeric preload/deflection example"
+    }
+   ],
+   "status": "PASS",
+   "sheet": "S07",
+   "sheet_version": "0.1.2",
+   "run_date": "2026-11-08"
+  }
+ ]
+}

@@ -1,0 +1,1041 @@
+% Chapter 18 -- The pushbelt and chain variator
+% Rebuilt from Revision A Part IV chapter 11 (05_Evidence/RevA/text/Automotive_Transmissions_Part_IV_CVT.txt,
+% lines ~105--1150). Writer brief: 05_Evidence/PartVI/WRITER_BRIEF.md (2026-11-02). Recomputations in
+% tools/partVI_checks/ch18_recompute.py (rows VI-18.01--VI-18.73, Revision A numbers) and
+% tools/partVI_checks/ch18_bookrows.py (rows VI-18.90 upward, numbers new in Revision B). Notes: 05_Evidence/PartVI/ch18_notes.md.
+\chapter{The pushbelt and chain variator}
+\label{ch:beltvariator}
+
+A belt variator carries the whole engine torque through a lubricated steel-on-steel friction contact with a usable
+traction coefficient of about 0.09, at running radii as small as 30\,mm. Holding that contact on the 155\,N\,m
+Van~Doorne P811 variator at its lowest ratio takes \pend{S16}{27.9\unit{kN}} of axial clamping force, \rc{VI-18.43} ten
+times what a dry clutch of the same torque needs, and it is held for the life of the vehicle. Clamp too little and the belt slips
+and wears adhesively; clamp too much and the losses in the belt, the bearings and the pump rise at every operating
+point. Almost every design number in this chapter follows from that one trade.
+
+The variator does not switch. Two split conical pulleys carry a steel pushbelt or chain; moving one half of each
+pulley axially changes the running radii, and with them the ratio. There is no inertia phase, no clutch handover and
+no fill, so the shift vocabulary of Chapters~\ref{ch:hydraulics} and~\ref{ch:dctshift} does not apply. This chapter
+covers the device: which ratios the geometry can reach (\S\ref{sec:cvbgeom}), how a pushbelt carries load
+(\S\ref{sec:cvbbelt}), why the clamping force is large and why Low sizes it (\S\ref{sec:cvbclamp}), what slip is and
+where the contact becomes unstable (\S\ref{sec:cvbslip}), what over-clamping costs (\S\ref{sec:cvbloss}), how fast the
+ratio can change (\S\ref{sec:cvbshift}), why the sheaves' deflection defeats open-loop ratio maps (\S\ref{sec:cvbbend}),
+the rocker-pin chain (\S\ref{sec:cvbchain}) and the fluid that must make friction (\S\ref{sec:cvbfluid}).
+\S\ref{sec:cvbbench} runs the numbers on the Jatco CVT8 and the Toyota Direct Shift-CVT of pack B7.
+Chapter~\ref{ch:cvtcontrol} takes up the control problem.
+
+Sheet \sheet{S16} (CVT variator) computes the geometry, the clamping forces and the pressures. It is at version~0.1
+and thin: it has no shift-rate model, no sheave-deflection term, no loss model of its own and an open question in its
+clamping step. Each gap is a conflict box below and a spec item in the notes. \sheet{S20} supplies the fluid, and
+\sheet{S18} consumes the variator loss map.
+
+\emph{Notation in this chapter.} The running radii are $r_p$ (primary, engine side) and $r_s$ (secondary), as
+\sheet{S16} writes them; Revision~A wrote $R_p$ and $R_s$. The geometric ratio is $r_g = r_p/r_s$ and the speed ratio
+$r_\omega = \omega_s/\omega_p$; Revision~A wrote the speed ratio $r_s$, which here would collide with the radius.
+\sheet{S16} uses $i_{\mathrm{var}} = r_s/r_p = 1/r_g$ (\S\ref{sec:cvbgeom}). The sheave half-angle is bare $\beta$, as
+\sheet{S16} writes it locally; NOTATION's global symbol is $\beta_v$. $a$ is the centre distance, $L$ the belt length,
+$\varphi$ the angle between the line of centres and a straight run, and $x_p$, $x_s$ the axial sheave positions.
+$F_p$ and $F_s$ are the clamping forces (in \sheet{S09} $F_s$ is the sleeve force), $T_p$ and $T_s$ the torques on the
+primary and secondary shafts (NOTATION's $T_p$ is the pinion torque of \sheet{S08}, $T_s$ the sun torque of
+\sheet{S14}), and $\omega_p$, $\omega_s$ the pulley speeds. $\mu_{\mathrm{eff}}$ is the belt-level traction coefficient
+of \sheet{S16} and $\mu$ a local friction coefficient. $\nu$ is the relative slip, not the Poisson ratio or the
+kinematic viscosity. $\kappa = (F_p/F_s)_{\mathrm{eq}}$ is the thrust ratio that holds the ratio steady (\sheet{S16}'s
+symbol; Bonsen writes $\Psi$, and NOTATION's $\kappa$ is the bearing viscosity ratio of \sheet{S07}). $S$ is the
+ring-pack tension and $S_{\mathrm{clamp}}$ the clamping safety factor; Revision~A's $S_f$ and $\alpha_f$ are both
+$S_{\mathrm{clamp}}$ here, except where van der Meulen's relative and absolute factors $\alpha_{\mathrm{rel},f}$ and
+$\alpha_{\mathrm{abs},f}$ are quoted as he defines them.
+
+\section{Variator geometry and the belt-length constraint}
+\label{sec:cvbgeom}
+
+\subsection*{Two ratio conventions}
+
+The Eindhoven variator literature defines the geometric ratio as $r_g = r_p/r_s$ and the speed ratio as
+$r_\omega = \omega_s/\omega_p$; the two are equal when nothing slips \src{Bonsen}{eqs.~(2.5)--(2.6), pp.18--19}. A
+stepped automatic quotes the inverse, input speed over output speed, which is large in first gear. A variator in its
+lowest ratio has a small primary radius and a large secondary radius, so $r_g$ is small there, about 0.4. Read a CVT
+paper with an automatic's habits and the ratio spread comes out upside down, and every clamping trend with it.
+
+\begin{keyidea}{Low means small $r_g$}
+In this chapter and the next, Low is maximum torque multiplication: minimum primary radius, $r_g$ at its smallest.
+High or OD is overdrive: maximum primary radius, $r_g$ at its largest. Check the author's definition before believing a
+trend. The Toyota and JTEKT chain papers of \S\ref{sec:cvbchain} define their ratio as $\gamma = R_{\mathrm{out}}/R_{\mathrm{in}}$,
+which is $1/r_g$ \src{Nakazawa 2023}{Table~1, p.3}; so do Jatco's ``pulley ratios'' of 2.631 to 0.378 (pack B7).
+\end{keyidea}
+
+\begin{conflict}{\sheet{S16} states one ratio and calls it the other}
+\sheq{S16.1} defines $i_{\mathrm{var}} = r_s/r_p$ and calls it the speed ratio $\omega_p/\omega_s$. The two are equal
+only without slip, and the difference is the slip this chapter measures in \S\ref{sec:cvbslip}: Bonsen's definition of
+slip, $\nu = 1 - r_\omega/r_g$, needs both \src{Bonsen}{eq.~(3.3), p.50}. The book uses $r_g$ for geometry and clamping
+and $r_\omega$ for what the speed sensors see; $i_{\mathrm{var}} = 1/r_g$. Spec item: \sheet{S16} should carry
+$r_g$ (geometric) and $r_\omega$ (speed) as separate outputs, with $i_{\mathrm{var}}$ defined from one of them.
+\end{conflict}
+
+\subsection*{The wedge angle and the sheave stroke}
+
+Both sheave faces are cones. The angle $\beta$ between a face and the radial plane is the half-angle of the groove.
+Both Eindhoven rigs, the P811 and the Mercedes WFC280, use $\beta = 11^\circ$ \src{van der Meulen}{Tables~A.1--A.2,
+pp.224--225}, the chain of \S\ref{sec:cvbchain} runs in an $11^\circ$ pulley \src{Nakazawa 2023}{Table~1, p.3}, and
+Bosch kept $11^\circ$ when it widened the ratio coverage of its 2016 belt \src{van der Sluis 2017}{p.29}. Toyota's
+Direct Shift-CVT reduced the belt angle to $9^\circ$ (pack B7, B7-S01). Revision~A's ``$11^\circ$ in essentially every
+production metal variator'' is no longer true.
+
+Because the faces are cones, axial motion of a movable sheave is tied to radial motion of the belt
+\src{Bonsen}{eqs.~(2.3)--(2.4), p.18}:
+\begin{equation}
+x_p = 2\,(r_p - r_{p,\min})\tan\beta, \qquad x_s = 2\,(r_s - r_{s,\min})\tan\beta .
+\label{eq:cvbstroke}
+\end{equation}
+With $\beta = 11^\circ$, $2\tan\beta = \pend{S16}{0.389}$: the sheave moves 0.389\,mm axially for each millimetre the
+belt climbs. A short stroke and a large piston area suit a hydraulic actuator, and the same short stroke is why elastic
+deflection of the sheave matters to the ratio (\S\ref{sec:cvbbend}).
+
+\begin{conflict}{is Toyota's $9^\circ$ a belt or a pulley angle?}
+\sheet{S16} \S9 says ``Toyota's $9^\circ$ belt is a different belt, not a different pulley''. Toyota's page says the
+belt angle went from $11^\circ$ to $9^\circ$, with pulley inertia 40\,\% lower and shifting 20\,\% faster (pack B7,
+B7-S01). An element flank must match the sheave face it clamps against; Bosch makes the element flank angle only
+slightly larger than the pulley's, to move the contact to the upper flank \src{van der Sluis 2013}{p.6}. A $9^\circ$
+belt therefore needs a $9^\circ$ sheave. The shift-speed claim agrees: by \eqref{eq:cvbstroke} the same axial sheave
+speed moves the belt radially $\tan 11^\circ/\tan 9^\circ - 1 = $ \rc{VI-18.119} 22.7\,\% faster, close to Toyota's
+20\,\%. The matching argument is the book's reasoning \nosrc; Toyota does not print the sheave angle. The book takes
+$\beta = 9^\circ$ for the K120 sheave. Spec item: \sheet{S16} \S9 should be withdrawn or sourced.
+\end{conflict}
+
+\subsection*{The belt-length constraint}
+
+To first order the belt is inextensible and its length is fixed. With centre distance $a$ and the angle $\varphi$
+between the line of centres and a straight run, the two constraints are \src{Bonsen}{eqs.~(2.1)--(2.2), p.18}
+\begin{equation}
+r_p - r_s = a\sin\varphi, \qquad
+L = r_p(\pi + 2\varphi) + r_s(\pi - 2\varphi) + 2a\cos\varphi \sheq{S16.1}
+\label{eq:cvblength}
+\end{equation}
+The second sums the primary wrap, the secondary wrap and the two straight runs. $\varphi$ is signed: positive in
+overdrive where $r_p > r_s$, negative in Low. With $L$ and $a$ fixed by the hardware, \eqref{eq:cvblength} gives $r_p$
+and $r_s$ for any commanded $r_g$. \sheet{S16} also offers the usual approximation $L \approx \pi(r_p + r_s) + 2a +
+(r_p - r_s)^2/a$; on the P811 at Low it is \pend{S16}{0.013\,\%} short, inside the sheet's 0.3\,\% acceptance test.
+
+Differentiating \eqref{eq:cvblength} at constant $L$ and $a$, the $\mathrm{d}\varphi$ terms cancel exactly because
+$r_p - r_s = a\sin\varphi$, and what is left is algebraic:
+\begin{equation}
+\frac{\mathrm{d}r_s}{\mathrm{d}r_p} = -\,\frac{\pi + 2\varphi}{\pi - 2\varphi}.
+\label{eq:cvbdrdr}
+\end{equation}
+At $r_g = 1$ the two sheaves move equally and oppositely. Away from it they do not, which matters to any control law
+that assumes symmetric strokes.
+
+\begin{workedexample}{the P811 variator from its length and centre distance (\sheet{S16})}
+\textbf{Given.} Van Doorne (Bosch) P811 pushbelt variator: $a = 155$\,mm, belt centre-line length
+$L = 649.68$\,mm, $\beta = 11^\circ$, two packs of nine bands 0.185\,mm thick and 9.8\,mm wide, elements 1.5\,mm thick
+\src{van der Meulen}{Table~A.1, p.224}. Bonsen's rig carries the same beltbox with ``650\,mm'' and $155$\,mm
+\src{Bonsen}{p.91}. The ratio limits $r_g = 0.41$ and 2.25 are the ends of Bonsen's measured range (he tests at
+$r_g \approx 0.43$--$0.45$, 1 and 2.25, \src{Bonsen}{pp.27, 52, 72}); the radii are not printed in either thesis.
+
+\textbf{Solve \sheq{S16.1}.}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+$r_g$ & 0.41 & 1.00 & 2.00 & 2.25\\
+\midrule
+$\varphi$ [deg] & \pend{S16}{$-16.34$} & 0 & \pend{S16}{13.12} & \pend{S16}{15.07}\\
+$r_p$ [mm] & \pend{S16}{30.30} & \pend{S16}{54.06} & \pend{S16}{70.38} & \pend{S16}{72.53}\\
+$r_s$ [mm] & \pend{S16}{73.90} & \pend{S16}{54.06} & \pend{S16}{35.19} & \pend{S16}{32.24}\\
+$\mathrm{d}r_s/\mathrm{d}r_p$, \eqref{eq:cvbdrdr} & $-0.693$ & $-1.000$ & $-1.341$ & $-1.402$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The slopes are rows \rc{VI-18.05}, \rc{VI-18.13} and \rc{VI-18.17}.
+
+\textbf{Spread and stroke.} The spread is $2.25/0.41 = \pend{S16}{5.49}$. From \eqref{eq:cvbstroke} the primary stroke
+over the range is \pend{S16}{16.4\unit{mm}} and the secondary \pend{S16}{16.2\unit{mm}}.
+
+\textbf{Reading.} In Low the secondary sheave moves 0.69\,mm per millimetre of primary motion; in overdrive it moves
+1.40\,mm. Sixteen millimetres of piston travel buy a spread of 5.5. Revision~A said this ``reproduces the published
+5.4--5.55''; the 5.4 and 5.55 are not on any held page, and the computation only restates the assumed end ratios. What
+the geometry does show is that the 30\,mm primary radius at Low, the number the clamping example of
+\S\ref{sec:cvbclamp} needs, follows from $a$, $L$ and the ratio alone.
+\end{workedexample}
+
+\subsection*{The hardware}
+
+Table~\ref{tab:cvbhardware} collects the variators whose data the held sources print. Most measured results in this
+chapter and the next come from one of them.
+
+\begin{table}[h]
+\centering\small
+\caption{Variator hardware in the held sources. Radii marked $\ast$ are computed here from \sheq{S16.1}, not printed.
+The chain is the Toyota CRDL/JTEKT test chain; Revision~A labelled it ``LuK''.}
+\label{tab:cvbhardware}
+\begin{tabular}{@{}lp{2.6cm}p{2.3cm}p{2.0cm}p{2.3cm}@{}}
+\toprule
+ & P811 pushbelt & WFC280 pushbelt & Bosch 24/9 (2016) & Rocker-pin chain\\
+\midrule
+Centre distance $a$ [mm] & 155 & 180 & 147 & 156\\
+Length [mm] & 649.68 & 747.70 (elements) & -- & 90 $\times$ 7.14\\
+$\beta$ [deg] & 11 & 11 & 11 & 11\\
+$r_{p,\min}$ / $r_{s,\min}$ [mm] & 30.30$^\ast$ / 32.24$^\ast$ & 31.77 / 35.52 & -- & 30 / 30\\
+Radius at ratio 1 [mm] & 54.06$^\ast$ & -- & -- & 54\\
+Variator coverage & 5.49 (0.41--2.25) & -- & 4.8 & --\\
+Torque [N\,m] & 155 & -- & 175 & 100 (test)\\
+Sources & \multicolumn{2}{p{4.6cm}}{\src{van der Meulen}{pp.184, 224--225}} & \src{van der Sluis 2017}{Table~3, p.28} &
+\src{Nakazawa 2023}{Table~1, p.3}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If both WFC280 minima were reached, \sheq{S16.1} would give a spread of \pend{S16}{6.41} (Low $r_g = \pend{S16}{0.368}$,
+OD \pend{S16}{2.358}), more than the WFC280 is known to use; the two minima are probably not reached at the same belt length
+\nosrc. The P811 and the chain occupy the same envelope, and 90 pins of 7.14\,mm make 642.6\,mm, \rc{VI-18.22} 1.1\,\%
+shorter than the P811 belt. The chain's radii are contact radii of the pins; its pitch-line radius at ratio 1 is
+\rc{VI-18.100} 52.6\,mm.
+
+\begin{keyidea}{Variator spread is not transmission spread}
+Bosch's 2016 belt took its first application from a variator coverage of 4 to 4.8 and the transmission from 7.3 to 8.7,
+because a two-stage auxiliary gear uses the variator range twice \src{van der Sluis 2017}{Table~3, p.28; p.29}. Jatco's
+CVT8 reaches 7.0 in the pulleys alone, by a smaller pulley shaft and a belt reshaped for a small wrap radius (pack B7).
+Compare transmission spread with transmission spread when ranking against a stepped automatic; size the belt with the
+variator spread.
+\end{keyidea}
+
+\begin{conflict}{how big are the P811 cylinders?}
+Two Eindhoven theses on the same P811 beltbox print different piston areas: Bonsen $A_p = 259.8$\,cm$^2$,
+$A_s = 124.0$\,cm$^2$ \src{Bonsen}{p.91}; van der Meulen 197.92 and 97.19\,cm$^2$ \src{van der Meulen}{Table~A.1,
+p.224}. The areas differ by \rc{VI-18.23} 31.3\,\% and \rc{VI-18.24} 27.6\,\%, while the ratios $A_p/A_s$, \rc{VI-18.25}
+2.095 and \rc{VI-18.26} 2.036, agree to \rc{VI-18.27} 2.9\,\%. A clamping force of 15.6\,kN is \rc{VI-18.28} 12.6\,bar
+on Bonsen's secondary and \rc{VI-18.29} 16.1\,bar on van der Meulen's, \rc{VI-18.30} 3.5\,bar apart. The theses do not
+say why; the two rigs carried different motors and sensors around the same beltbox \srcs{\one{Bonsen}{p.91};
+\one{van der Meulen}{p.18}}. Use areas and pressures only as matched pairs from one source, and carry force between
+sources.
+\end{conflict}
+
+\section{The pushbelt}
+\label{sec:cvbbelt}
+
+\subsection*{What it is made of}
+
+A pushbelt is a stack of roughly 400 thin steel elements threaded on two packs of nested steel rings
+\srcs{\one{van Drogen 2004}{Fig.~1.1, p.1}; \one{Narita 2014}{p.12}}. On the P811 each pack is nine bands 0.185\,mm
+thick and 9.8\,mm wide, and an element is 1.5\,mm thick \src{van der Meulen}{Table~A.1, p.224}, so the 649.68\,mm loop
+holds about \rc{VI-18.111} 433 elements. Bosch's current elements are 1.5 and 1.8\,mm thick \src{van der Sluis 2013}{p.4}, and its belts are named by width and ring count: 24/6, 24/9, 28/12, 30/12 \src{van der Sluis 2013}{p.1}.
+Revision~A said the 350--400 element count ``is not stated in any of the primary sources''; Van Doorne's own paper
+states about 400.
+
+The element has named features \src{van der Sluis 2013}{Fig.~9, p.3}: the flanks, which carry all torque into and out
+of the belt at the sheave faces; the rocking edge, a line across the face below which the element tapers, so that the
+stack can wrap a curve while every element stays in flank contact; the saddle on which the ring packs sit; and the
+ears that retain the packs. Because the rings run on the saddle and the elements pivot on the rocking edge, the two run
+at slightly different radii on each pulley and slide on each other. That sliding is the belt's main internal loss
+(\S\ref{sec:cvbloss}). The rings are maraging steel; Bosch moved from Durimphy (18Ni 9Co 5Mo 0.5Ti) to the
+titanium-free Phytime (18Ni 16.5Co 5Mo) because TiN inclusions initiated fatigue cracks, and durability in an
+accelerated overload test rose by a factor of five \src{van der Sluis 2013}{pp.5--6}. Ring fatigue sets the belt life
+and the power density.
+
+\begin{keyidea}{The pushbelt pushes}
+In a rubber V-belt the tight side pulls the driven pulley round. In a pushbelt the elements are in compression along
+the straight run from primary to secondary and push the secondary round; the rings carry tension that holds the stack
+together. The compression can never exceed the ring tension, or the elements would lose contact and buckle
+\src{Bonsen}{p.6}. A compression stack restrained by the groove can wrap a small radius, about 30\,mm on the P811,
+and that small radius buys the spread. Ring fatigue under that bending is what limits how small Bosch can go: its 2016
+belt reduced the minimum OD running radius by 4\,mm only after the ring material and the element clearance angle were
+changed \src{van der Sluis 2017}{p.26}.
+\end{keyidea}
+
+\subsection*{The four path regions and the active arc}
+
+Follow an element round the loop: the primary arc, where friction loads it up; the push run, where the stack is in
+compression; the secondary arc, where it unloads; and the return run, where the rings carry it with no useful load.
+Each arc divides into an inactive part, where the tension is constant and nothing is transferred, and an active part,
+where the contact is at the friction limit and the tension changes \src{Bonsen}{Definitions~3--4, p.24}. As torque
+rises the active arc grows; when it fills the whole wrap of one pulley, the variator has reached its capacity. In a
+Coulomb model that happens on the pulley with the smaller wrap angle \src{Bonsen}{p.26}. Capacity is therefore a
+function of clamping force, radius and friction together, not a fixed number.
+
+\subsection*{The local equations and the friction budget}
+
+For a belt element on an arc, with $q_N$ the normal load per unit arc angle, $q_w = \mu q_N$ the friction load and
+$\gamma$ the angle of the friction vector from the radial direction (Bonsen's definition; $\gamma = 0$ is not purely
+tangential), Bonsen's equilibrium gives \src{Bonsen}{eqs.~(2.24)--(2.25), (2.29)--(2.31), pp.23--25}
+\begin{equation}
+\frac{\mathrm{d}S}{\mathrm{d}\theta} = -\,\frac{S\,\mu\cos\gamma}{\sin\beta - \mu\sin\gamma\cos\beta},\qquad
+F_{\mathrm{clamp}} = \int (q_N\cos\beta + q_w\sin\gamma\sin\beta)\,\mathrm{d}\theta,\qquad
+T_p = \int q_w\cos\gamma\, r_p\,\mathrm{d}\theta_p .
+\label{eq:cvblocal}
+\end{equation}
+With $\gamma = 0$ the first becomes Eytelwein's capstan law with the wedge, $\mathrm{d}S/\mathrm{d}\theta =
+-\mu S/\sin\beta$ \src{Bonsen}{eq.~(2.25), p.24}. Revision~A's text is right that one friction vector of fixed
+magnitude has to serve two purposes: its $\cos\gamma$ component makes torque and its $\sin\gamma$ component moves the
+element up or down the groove. A variator asked to shift hard and pull hard at once slips at a torque it would carry in
+steady state.
+
+Behrendt measured how much traction the combined sliding costs. On his system tribometer, multi-axial sliding (radial
+plus tangential, as in the variator) gave a friction coefficient up to 0.018, or 17\,\%, below uni-axial sliding with
+the production fluid; he calls it friction potential the system's sliding states cannot use
+\src{Behrendt 2009}{pp.121, 124}. That measured gap is the mechanical root of the ratio-rate limits Chapter~\ref{ch:cvtcontrol}
+respects. It is a tribometer number, not a variator one.
+
+\section{Why the clamping force is so large}
+\label{sec:cvbclamp}
+
+\subsection*{The wedge helps the belt, not the actuator}
+
+A V-groove amplifies friction. For an element wrapping $\mathrm{d}\theta$ under ring tension $S$, radial equilibrium
+gives a normal force per face $N' = S/(2\sin\beta)$, so the friction available on both faces is $\mu S/\sin\beta$: the
+groove multiplies $\mu$ by $1/\sin\beta = $ \rc{VI-18.31} 5.24 at $11^\circ$. With $\mu = 0.09$ the capstan exponent is
+\rc{VI-18.32} 0.472 and the tension can grow by \rc{VI-18.33} 4.40 over half a wrap, against \rc{VI-18.34} 1.33 for a
+flat belt \nosrc. Now compute what the actuator pays. The axial force on a sheave is $\int N'\cos\beta\,\mathrm{d}\theta$
+and the torque $\int 2\mu N' r\,\mathrm{d}\theta$; eliminating $N'$ gives \sheet{S16}'s clamping law:
+\begin{equation}
+F_{\mathrm{ax,req}} = \frac{T\cos\beta}{2\,\mu_{\mathrm{eff}}\,r},\qquad F_{\mathrm{clamp}} = S_{\mathrm{clamp}}\,F_{\mathrm{ax,req}} \sheq{S16.2}
+\label{eq:cvbclamp}
+\end{equation}
+Bosch writes the same law with an estimated coefficient $\mu_{\mathrm{est}}$ or torque capacity factor
+$\mathrm{TCF}_{\mathrm{est}}$ in place of $\mu_{\mathrm{eff}}$ \srcs{\one{van der Sluis 2013}{eq.~(1), p.2}; \one{van der Sluis 2017}{eq.~(3), p.24}}. The $1/\sin\beta$ has cancelled; only $\cos\beta = $ \rc{VI-18.35} 0.982 remains.
+
+\begin{keyidea}{The wedge is free grip, not free clamping}
+\eqref{eq:cvbclamp} is the plate-clutch law to within two per cent. The wedge lets a given ring tension make more
+friction, but a given axial force makes proportionally less tension. What the actuator must supply is set by torque,
+radius and $\mu_{\mathrm{eff}}$ alone, so the levers are a larger radius, which costs spread, and a higher
+$\mu_{\mathrm{eff}}$, which is why the fluid and the flank surface are first-order design variables
+(\S\ref{sec:cvbfluid}). Narrowing the angle from $11^\circ$ to $9^\circ$ changes the clamping force by
+\rc{VI-18.120} 0.6\,\%; it is a stroke and shift-speed change, not a clamping one.
+\end{keyidea}
+
+\begin{workedexample}{what it takes to pass 155\,N\,m (\sheet{S16})}
+\textbf{Given.} The P811 at its torque capacity, $T_p = 155$\,N\,m \src{van der Meulen}{p.184}; $\mu_{\mathrm{eff}} =
+0.09$ \calib{S16}{CAL_S16_mu_eff}; $\beta = 11^\circ$; radii from \S\ref{sec:cvbgeom}. Required force, no safety
+factor:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & Low, $r_g = 0.41$ & $r_g = 1$ & OD, $r_g = 2.25$\\
+\midrule
+$r_p$ [mm] & 30.30 & 54.06 & 72.53\\
+$F_{\mathrm{ax,req}}$ [kN] & \pend{S16}{27.9} & \pend{S16}{15.6} & \pend{S16}{11.7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Comparison.} A dry single-plate clutch of the same torque with $\mu = 0.30$, a 90\,mm effective radius and two
+faces needs $155/(2 \times 0.30 \times 0.09) = $ \rc{VI-18.39} 2.87\,kN \nosrc{} (an illustrative clutch). At
+$r_g = 1$ the variator needs \rc{VI-18.40} 5.4 times as much, and the factor splits exactly into friction
+$0.30/0.09$, radius $90/54.06$ and $\cos\beta$: \rc{VI-18.41} 5.45. At Low it needs \rc{VI-18.43} 9.7 times as much.
+
+\textbf{Reading.} $F$ scales with $1/r_p$, so Low needs \rc{VI-18.42} 2.39 times the clamping of OD. Low is the sizing
+case for the clamping hydraulics, and it is also where the vehicle sits in stop-start traffic. Toyota's launch gear
+(\S\ref{sec:cvbbench}) takes the belt out of exactly this case.
+\end{workedexample}
+
+\begin{conflict}{which pulley sets the capacity?}
+\sheet{S16} step~2 evaluates the required force ``at the pulley with the smaller ($T/r$) margin -- usually the
+secondary at low ratio?'', with the question mark in the specification. Two things answer it. First, the belt force is
+the same on both pulleys, $T_s/r_s = T_p/r_p$ \src{Bonsen}{p.50}, so \eqref{eq:cvbclamp} gives the same required force
+at either pulley. Second, the pulley that slips is the one with the smaller clamping force, which is why Bonsen defines
+the traction coefficient with $\min(F_s, F_p)$ \src{Bonsen}{eq.~(3.1), p.50}; for $r_g < 1$ slip occurs at the primary
+\src{Bonsen}{p.51}. Van der Meulen's rig confirms the force split: at Low the primary ran at 0\,bar against 25\,bar on
+the secondary \src{van der Meulen}{Table~2.4, p.67}. \sheet{S16}'s own pitfalls (\S9) say the pushbelt is limited at Low
+by the primary. Spec item: step~2 should state that $F_{\mathrm{ax,req}}$ is one number and that the check is
+$\min(F_p, F_s) \ge S_{\mathrm{clamp}} F_{\mathrm{ax,req}}$, with $F_p/F_s$ from the thrust ratio of step~3.
+\end{conflict}
+
+\subsection*{Safety factors: how the clamping demand is computed}
+
+Nobody commands \eqref{eq:cvbclamp} bare. Bonsen states two forms of the minimum torque the variator must hold
+\src{Bonsen}{eqs.~(5.1)--(5.5), p.81}: an absolute margin, $T_{\min} = T_{sf} + |T_{\mathrm{input}}|$, with a minimum
+safety torque of 30 to 50\,N\,m against shocks at near-zero load, and a relative one, $T_{\min} = S_f|T_{\mathrm{input}}|$.
+The minimum force follows from \eqref{eq:cvbclamp} with the maximum attainable friction, and the two sheaves are set
+through the thrust ratio, $F_p = \max(F_{\min}, \kappa F_{\min})$ and $F_s = \max(F_{\min}, F_{\min}/\kappa)$. Van der
+Meulen writes the same two ideas as \src{van der Meulen}{eqs.~(5.7)--(5.8), p.141}
+\begin{equation}
+F_{\mathrm{rel},s} = \alpha_{\mathrm{rel},f}\,\frac{|T_p|\cos\beta}{2\mu r_p},\qquad
+F_{\mathrm{abs},s} = \Bigl[1 + (\alpha_{\mathrm{abs},f} - 1)\frac{T_{p,\max}}{|T_p|}\Bigr]\frac{|T_p|\cos\beta}{2\mu r_p}.
+\label{eq:cvbsafety}
+\end{equation}
+The relative form scales the margin with torque; the absolute form holds a fixed margin, so its multiplier grows without
+bound as torque falls, and light load is where a car spends its life. Production practice is a factor of 1.2 to 1.3
+\src{van der Meulen}{p.11}: 1.2 on the secondary of the Subaru ECVT, a minimum of 1.3 on the Suzuki SCVT chain CVT
+\src{van der Meulen}{pp.171--172}. Clamping in production CVTs is at least 30\,\% above what normal operation needs
+\src{Bonsen}{p.7}, and the Jatco CK2 controller adds a 30\,N\,m minimum to a 30\,\% factor
+\src{de Metsenaere 2004}{p.17}.
+
+\begin{conflict}{$\alpha_{\mathrm{abs},f}$: 1.3 or 0.3? (settled)}
+Van der Meulen gives $\alpha_{\mathrm{abs},f} = 1.3$ with \eqref{eq:cvbsafety} \src{van der Meulen}{p.142} and 0.3 in
+his chapter~6, which Revision~A read as the same role and resolved by inference. The page settles it. Chapter~6 uses a
+different expression, $F_{\mathrm{torque}} = (|\hat T_p| + \alpha_{\mathrm{abs},f}\hat T_{p,\max})\cos\beta/(2\mu r_p)$,
+with $\hat T_{p,\max} = 155$\,N\,m \src{van der Meulen}{eq.~(6.13), p.184}. Expanding \eqref{eq:cvbsafety} gives
+$|T_p| + (\alpha_{\mathrm{abs},f} - 1)T_{p,\max}$, so 1.3 in the first and 0.3 in the second are the same margin, 30\,\%
+of maximum torque, \rc{VI-18.112} 46.5\,N\,m on the P811. Do not put 0.3 into \eqref{eq:cvbsafety}: the bracket
+becomes $1 - 0.7\,T_{p,\max}/|T_p|$ \rc{VI-18.44}, negative below 70\,\% torque.
+\end{conflict}
+
+\begin{erratum}{Bonsen's equation (5.3) has $r_p$ on the wrong side}
+As printed, Bonsen's minimum clamping force multiplies by the radius, $F_{\min} = T_{\min} R_p\cos\beta/(2\mu_{\max})$
+\src{Bonsen}{eq.~(5.3), p.81}. The units are N\,m$^2$ and it would make the clamping demand fall in Low. It must divide,
+as in his eq.~(3.1) on p.50 and in \eqref{eq:cvbclamp}. When you meet a clamping expression in this literature, check
+that $F$ rises as $r$ falls.
+\end{erratum}
+
+\begin{conflict}{\sheet{S16}'s safety factors}
+\sheet{S16} carries one relative factor, \calib{S16}{CAL_S16_S_clamp} with defaults 1.25 conventional and 1.08 under
+slip control, and step~2 says slip-controlled CVTs run 1.05 to 1.15. The held sources give 1.2 to 1.3 for production
+\src{van der Meulen}{p.11}, an absolute minimum of 30 to 50\,N\,m on top \srcs{\one{Bonsen}{p.81}; \one{de Metsenaere 2004}{p.17}}, and Bosch's slip-control result of $S_f$ from 1.3 to 1 \src{van der Sluis 2013}{p.5}. Van der Meulen's
+slip-optimal clamping sits 30\,\% (Low) and 5\,\% (High) above the efficiency optimum \src{van der Meulen}{p.144}. No
+held page gives 1.08 or 1.05--1.15. Spec items: (a) add the absolute form of \eqref{eq:cvbsafety} with a minimum safety
+torque, because at light load it, not the factor, sets the force; (b) source the slip-control default or replace it with
+the van der Meulen ratios by ratio.
+\end{conflict}
+
+\subsection*{Raising $\mu_{\mathrm{eff}}$ and cutting the margin}
+
+Every point of $\mu_{\mathrm{eff}}$ is worth about 10\,\% of clamping force: Bosch's advised coefficient for released
+belts was $\mu_{\mathrm{est}} = 0.09$ for many years and rose to 0.10 for the 28/12 belt, ``a 10\,\% clamping force
+reduction'' \src{van der Sluis 2013}{p.2} (\rc{VI-18.113} $-10$\,\%), and the 2016 24/9 belt carries a
+$\mathrm{TCF}_{\mathrm{est}}$ above 0.10 \src{van der Sluis 2017}{Table~3, p.28}. Bosch stresses that the variator-level
+TCF is below the coefficient of any single element, because load and slip vary along the arc \src{van der Sluis 2017}{p.27}; this is \sheet{S16}'s warning not to substitute a fluid supplier's $\mu$ (\S9). On an experimental variator
+with pulley surfaces raised to $\mu = 0.16$ and $S_f = 1$, OD efficiency reached 96.2\,\%, but wear was not yet
+acceptable \src{van der Sluis 2013}{p.3}. Honda took the other route: it detects the torque ratio (transmitted over
+transmittable torque) from the phase of the engine's firing-frequency speed ripple between input and output shafts, and
+raised it at OD cruise from 0.45 to 0.70, cutting axial thrust by about 40\,\% \src{Ichijo 2014}{p.35}. That is a
+safety factor going from \rc{VI-18.114} 2.2 to \rc{VI-18.115} 1.4.
+
+\section{Microslip, the traction curve, and where it goes unstable}
+\label{sec:cvbslip}
+
+\subsection*{Three definitions}
+
+The variator always slips a little. Bonsen defines \src{Bonsen}{eqs.~(3.1)--(3.3), p.50}
+\begin{equation}
+\mu_{\mathrm{eff}} = \frac{T_s\cos\beta}{2\min(F_s, F_p)\,r_s}, \qquad
+v_s = \omega_p r_p - \omega_s r_s, \qquad
+\nu = \frac{v_s}{\omega_p r_p} = 1 - \frac{r_\omega}{r_g}.
+\label{eq:cvbslipdef}
+\end{equation}
+The traction coefficient uses the smaller clamping force, because that pulley slips first; the other pulley's extra
+clamping adds nothing to torque and everything to loss. The relative slip $\nu$ is the useful one. Measuring it needs
+$r_g$, which the speed sensors do not give: it comes from a sheave position sensor, which production CVTs lack, or from
+an estimate (Chapter~\ref{ch:cvtcontrol}).
+
+\subsection*{What the slip is made of}
+
+Three mechanisms make up the slip of a healthy variator. The first is play: the elements are not packed solid, and the
+total gap $\delta_t$ between elements, initial gap plus the stretch of the rings, is taken up over the inactive arc of
+the driving pulley, giving $\nu = \delta_t/(\alpha_p r_p)$ with $\alpha_p$ the inactive arc \src{Bonsen}{eq.~(3.7),
+p.54}. Removing one 1.8\,mm element from a belt changed the traction curve as that model predicts \src{Bonsen}{Fig.~3.6,
+p.54}. The second is ring stretch. On the P811 the band modulus is 173\,GPa \src{van der Meulen}{Table~A.1, p.224}; at
+5\,kN per pack the strain is \rc{VI-18.108} 0.177\,\%, or \rc{VI-18.109} 1.15\,mm over the loop, and at 8\,kN
+\rc{VI-18.110} 0.283\,\%. Revision~A assumed 200\,GPa because ``the sources do not state it''; they do. The third is
+pulley deformation. Okuda and colleagues made a primary pulley that could not tilt on its shaft and found that about
+33\,\% of the observed slip of a production variator came from the tilt of the pulley, which lets the belt penetrate
+radially \src{Okuda 2017}{p.1}.
+
+\subsection*{The traction curve}
+
+Measured at fixed clamping, $\mu_{\mathrm{eff}}$ rises steeply from zero slip, reaches a maximum and then stays flat
+or falls slightly \src{Bonsen}{p.50}. Figure~\ref{fig:cvbtraction} is Revision~A's sketch of the shape. Bonsen's
+measurements on the P811 at $F_s = 8$\,kN and $\omega_p = 225$\,rad/s put the numbers on it, read from his figures
+\src{Bonsen}{Fig.~3.1, p.52; Fig.~4.5, p.73}: at OD the curve reaches about 0.105 near 1.5\,\% slip, at $r_g = 1$
+about 0.096 near 2.5\,\%, and at Low about 0.09 only near 3\,\%. In the micro-slip region the curve does not depend on
+speed; beyond the peak higher slip speeds lower it, the Stribeck effect \src{Bonsen}{p.51}. Raising the clamping force
+from 5 to 8\,kN moves the micro-slip region slightly to the right, because the belt stretches more \src{Bonsen}{p.51}.
+
+\begin{figure}[h]
+\centering
+\revAfig{RevA-IV_fig11-1_p014}{0.7}
+\caption{Shape of the variator traction curve, Revision~A's schematic (not a fit). The peak value and its slip depend
+on the ratio: on the P811 about 0.105 at 1.5\,\% in OD but about 0.09 at 3\,\% in Low
+\src{Bonsen}{Fig.~3.1, p.52}. The design value 0.09 is drawn for OD.}
+\label{fig:cvbtraction}
+\end{figure}
+
+\begin{keyidea}{The peak is a stability boundary}
+Write the slope $M_\nu = \partial\mu_{\mathrm{eff}}/\partial\nu$. Left of the peak $M_\nu > 0$: a torque disturbance
+that raises slip raises the available traction, and the contact absorbs it with no control action. This is micro-slip.
+At and beyond the peak $M_\nu \le 0$: more slip means less traction, and slip runs away. This is macro-slip
+\src{Bonsen}{Definitions~7--8, p.41}. The efficiency optimum lies near the peak (\S\ref{sec:cvbloss}), and where the
+peak is depends on ratio, temperature, fluid age and surface condition. Chapter~\ref{ch:cvtcontrol} is largely about
+operating near it.
+\end{keyidea}
+
+Revision~A said gross sliding destroys the belt ``almost immediately''. Van Doorne's own tests say otherwise. The
+failure mode is adhesive wear, set by the combination of element normal force and slip speed; below a failure line in
+that force--speed plane macro-slip does no damage, and the allowed slip depends on ratio and speed. At TOP ratio,
+6000\,rpm primary and 9.9\,bar secondary, 13\,\% slip was allowed; in OD at 1000\,rpm and 3.3\,bar, 386\,\%. Low is
+more critical than OD, and lower primary speed more critical than higher \srcs{\one{van Drogen 2004}{pp.13--14};
+\one{van der Laan 2004}{p.15}}. Designing at $\mu = 0.09$ when the contact can deliver 0.105 in OD keeps a stand-off
+from the boundary that costs \rc{VI-18.51} 17\,\% extra clamping force there; in Low, where the measured peak is about
+0.09, there is almost no stand-off at all.
+
+\begin{conflict}{\sheet{S16} step~5: where the peak is and what lies beyond it}
+\sheet{S16} step~5 places the traction maximum ``at 1--2\,\% slip'' and says it then falls into ``macro-slip,
+damage''. Bonsen's P811 curves peak near 1.5\,\% in OD and near 3\,\% in Low \src{Bonsen}{Fig.~3.1, p.52}, and are
+``constant or slightly decreasing'' beyond \src{Bonsen}{p.50}. Van Doorne bounds damage with a force--slip-speed
+failure line, not with the peak \src{van Drogen 2004}{p.14}. The default \calib{S16}{CAL_S16_mu_eff} of 0.09 is above
+the measured Low peak at $F_s = 8$\,kN. Spec items: the peak location as a function of ratio, and a calibration mark for
+the adhesive-wear failure line (element normal force against slip speed) to replace ``damage''.
+\end{conflict}
+
+\section{Over-clamping: the dominant loss}
+\label{sec:cvbloss}
+
+\subsection*{A factorisation of efficiency}
+
+Variator efficiency is $\eta = T_s\omega_s/(T_p\omega_p)$. Write the output torque as the ideal value less a loss
+torque, $T_s = T_p/r_g - T_{\mathrm{loss}}$, and the output speed with slip, $\omega_s = r_g\omega_p(1 - \nu)$
+\src{Bonsen}{eqs.~(4.1)--(4.4), p.70}:
+\begin{equation}
+\eta = \Bigl(1 - \frac{r_g T_{\mathrm{loss}}}{T_p}\Bigr)(1 - \nu).
+\label{eq:cvbeta}
+\end{equation}
+The right factor is the slip loss: at $\nu = 2\,\%$ it costs two points regardless of anything else. The left factor is
+everything mechanical expressed as a torque: flank friction, element--ring sliding, bearings, oil drag. Bonsen fitted
+\eqref{eq:cvbeta} to his P811 measurements with a $T_{\mathrm{loss}}$ that is constant in slip for a given ratio, speed
+and clamping force \src{Bonsen}{pp.74, 76}. Two consequences follow. Slip loss is bounded and small: going from 2 to
+1\,\% slip is worth one point. And the loss torque is weighted by $r_g$, so the same drag costs \rc{VI-18.54} 5.5 times
+as much efficiency in OD as in Low; with $T_{\mathrm{loss}} = 4$\,N\,m at 100\,N\,m, \eqref{eq:cvbeta} gives
+\rc{VI-18.52} 0.984 in Low and \rc{VI-18.53} 0.910 in OD before slip. In Bonsen's measurement at $F_s = 8$\,kN the loss
+torque was in fact about 1.6\,N\,m in Low, 1.9 at $r_g = 1$ and 5 in OD \src{Bonsen}{Fig.~4.4, p.73}, and the peak
+efficiencies were about 0.97 at $r_g = 1$ and 0.93 to 0.94 at Low and OD \src{Bonsen}{Fig.~4.1, p.72}. Efficiency at
+$r_g = 1$ is highest because the rings and elements run at the same radius there \src{Bonsen}{p.71}.
+
+\begin{caution}{Rig efficiency is pessimistic by about 0.8 points}
+Torque sensors on a variator rig usually sit outside the variator's own bearings, so bearing losses are charged to the
+variator. Stuffer's compensation method showed the measured efficiency about 0.8\,\% below the true variator efficiency
+\src{Behrendt 2009}{p.19}, a secondary citation of Stuffer 2007, which is not held. Bosch says its rig efficiencies
+include belt-box and rig losses and ``can therefore not be compared with values from other sources''
+\src{van der Sluis 2017}{p.25}. Compare efficiencies drawn at the same boundary.
+\end{caution}
+
+\subsection*{The size of the over-clamping penalty}
+
+Bonsen's plot of efficiency against safety factor for three ratios runs from about 0.85 (best ratio) and 0.80 to 0.83
+(the others) at $S_f = 1$ down to about 0.68 and 0.62 at $S_f = 2.5$ \src{Bonsen}{Fig.~5.1, p.82}, values read from the
+figure. The loss roughly doubles: \rc{VI-18.136} 2.1 for the best ratio, \rc{VI-18.137} 1.9 for the others. Revision~A
+printed 0.60--0.65 and a factor of 2.5. Van der Meulen measured the same thing as efficiency at the conventional safety
+clamping relative to the optimum: 95.2\,\% of the optimum in Low and 98.7\,\% in High \src{van der Meulen}{p.145}, a cost
+of \rc{VI-18.138} 4.8 and \rc{VI-18.139} 1.3 points at a factor of 1.3.
+
+\begin{keyidea}{Where a CVT's losses go}
+Bosch's loss distribution of a CVT: pump and actuation 42\,\%, variator 29\,\%, final drive 15\,\%, torque converter
+8\,\%, drive--reverse unit 6\,\% \src{van der Sluis 2013}{Fig.~4, p.2}. Inside the variator: element--pulley 45\,\%,
+element--ring 32\,\%, element--element 11\,\%, bearings 10\,\%, ring--ring 2\,\% \src{van der Sluis 2013}{Fig.~8, p.3}.
+Sladek's model puts hydraulics and variator at 70\,\% of the losses on the NEDC in equal parts, and the variator alone at
+up to 50\,\% in OD at 3000\,rpm \src{Behrendt 2009}{p.13}. The two big terms come from one decision: the variator loss is
+friction in an over-clamped contact, and the hydraulic loss is the pump work of generating that clamping. Bosch says
+clamping force reduction cuts both \src{van der Sluis 2013}{p.2}. Revision~A's NEDC split of 40 and 36\,\% has no held
+source.
+\end{keyidea}
+
+\subsection*{What a better clamping policy is worth}
+
+Bonsen's part-load example shows a production CVT at 69\,\% efficiency, 82\,\% with the clamping force at its optimum
+and 87\,\% with an efficient actuation system as well \src{Bonsen}{Figs.~1.8--1.10, pp.9--10}. As losses that is 31,
+18 and 13\,\%, a loss reduction of \rc{VI-18.55} 58\,\%. His summary: slip control permits 50\,\% less clamping force than
+the Jatco CK2's controller, over 30\,\% better efficiency at low ratios and low torques, and around 5\,\% at higher
+ratios and torques \src{Bonsen}{p.121}. On the CK2 itself the pump and the variator torque loss are the major losses,
+and the whole transmission loss reaches 3.5\,kW at 200\,N\,m \src{Bonsen}{Fig.~4.7, p.74}; that is the total with pump
+and final drive, not the variator alone as Revision~A had it.
+
+Van der Meulen compared, at Low and High, the clamping force that maximises efficiency, the force that maximises the
+speed ratio, and the conventional safety force \src{van der Meulen}{pp.144--145}:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & Low & High\\
+\midrule
+Force at maximum speed ratio, \% of the efficiency-optimal force & 130 & 105\\
+Safety force ($\alpha_f = 1.3$), \% of the efficiency-optimal force & 145 & 143\\
+Efficiency at maximum speed ratio, \% of the maximum & 96.6 & 99.7\\
+Efficiency at the safety force, \% of the maximum & 95.2 & 98.7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Revision~A's version labelled the safety force ``efficiency-optimal'' and merged the two efficiency rows.
+
+\begin{keyidea}{The near-coincidence that makes extremum seeking work}
+The speed-ratio optimum is observable from the two shaft speeds a CVT already measures, and choosing it costs only
+\rc{VI-18.72} 3.4 points of the maximum efficiency in Low and \rc{VI-18.73} 0.3 in High
+\src{van der Meulen}{p.145}. Hunting for it improves on the conventional safety strategy without a slip or efficiency
+sensor \src{van der Meulen}{Proposition~5.3.7, p.142}. Bonsen found the same from the other side: with pump losses
+included, maximum efficiency falls near the slip of maximum traction \src{Bonsen}{p.77}.
+\end{keyidea}
+
+\subsection*{Belt design levers}
+
+The belt itself offers smaller levers. Shortening the rocking-edge-to-saddle distance from 1.0 to 0.2\,mm removed
+almost all element--ring loss and raised OD efficiency by almost 1.8\,\%; 0.2\,mm is not producible, and Bosch targets
+0.5 to 1\,\% \src{van der Sluis 2013}{p.4}. Fewer rings of a more durable material gave up to 0.45\,\%
+\src{van der Sluis 2013}{p.4}. The 2016 24/9 belt raised OD efficiency by 1\,\% and torque capacity by 4 to 9\,\%
+\src{van der Sluis 2017}{p.23}. Bosch fits its measurements with a five-term loss model,
+$P_{\mathrm{loss}} = c_{m1}T_p\omega_p + c_{m2}T_p^2\omega_p + c_{s1}\omega_p + c_{s2}\omega_p^2 + c_{s3}\omega_p^3$, two
+mechanical terms and three spin terms \src{van der Sluis 2017}{eq.~(1), Table~1, p.24}. Honda raised belt efficiency by
+3.2\,\% with three measures together: thrust control, a pulley that tilts less, and a fluid with higher friction
+\src{Ichijo 2014}{p.38}.
+
+\begin{erratum}[Revision A]{two efficiency numbers}
+Two survey errors Revision~A caught stand. A slip-control study reported 79.01 and 82.71\,\% cycle drivetrain efficiency
+as a ``5 percentage relative increase'' \src{de Metsenaere 2004}{p.17}; the change is \rc{VI-18.56} 3.70 points or
+\rc{VI-18.57} 4.68\,\% relative. Revision~A's second erratum, that a comparison quoted 16.4 and 9.6\,\% as CVT figures, cannot
+be checked: Ruan's own Tables~5 and~6 put 16.4 and 9.6\,\% in the two-speed column and 31 and 24\,\% in the CVT column, and
+his text uses them correctly \src{Ruan 2018}{Tables~5--6, p.273}. Whichever survey misquoted them is not identified.
+\end{erratum}
+
+\begin{conflict}{the efficiency model belongs to no sheet}
+\sheet{S16} step~6 proposes $\eta_{\mathrm{var}} = 1 - [a_0 + a_1(F_{\mathrm{clamp}}/F_{\mathrm{req}}) + a_2 f(i) +
+\dots]$ fitted to a published map, \calib{S16}{CAL_S16_eta_map}, and its benchmark~(c) uses Argonne whole-unit data
+for B7. The Argonne data were not retrieved (pack B7, B7-S09). \sheet{S18} takes the variator as an input map and adds
+nothing of its own (\sheet{S18} step~5). Neither sheet carries the factorised form \eqref{eq:cvbeta}, which separates
+slip from loss torque and has been validated on the P811 \src{Bonsen}{p.74}, nor Bosch's five-term loss law. Spec items:
+\sheet{S16} should compute $\eta$ from \eqref{eq:cvbeta} with $T_{\mathrm{loss}}(r_g, \omega_p, F_s)$ as the
+calibration map; \sheet{S18} should take the pump power from \sheet{S15} at the clamping pressure \sheet{S16} demands, so
+the over-clamping cost appears in both places.
+\end{conflict}
+
+\section{How fast can it shift?}
+\label{sec:cvbshift}
+
+Ratio change is not a kinematic command. It results from an imbalance between the two clamping forces, and its rate
+is dynamic. Two modes exist \src{Bonsen}{pp.41--42}. In creep mode, the normal one for a pushbelt, the ratio changes
+through elastic deformation of belt and pulleys with no macro-slip; its speed depends on the actuation forces, the
+pulley speed and the deformation, and more flexible pulleys shift faster. In slip mode the belt slides on the sheaves;
+it is much faster, depends only on the actuators, and risks damage.
+
+\subsection*{Three models, one of which contains the others}
+
+The Ide model is empirical and the one most often implemented \src{van der Meulen}{eq.~(2.89), p.72}:
+\begin{equation}
+\dot r_g = \omega_p\,\sigma_{\mathrm{Ide}}(r_g)\,F_s\Bigl[\frac{F_p}{F_s} - \Bigl(\frac{F_p}{F_s}\Bigr)_{\mathrm{eq}}\Bigr].
+\label{eq:cvbide}
+\end{equation}
+Shift rate is proportional to the departure of the thrust ratio from the value that holds the ratio, to the secondary
+force, to a measured ratio-dependent gain and to the primary speed. Aladagli tabulates piecewise-linear fits of
+$\sigma_{\mathrm{Ide}}(r_\omega)$ \src{Aladagli 2016}{Table~2.1, p.33}. The CMM model (Carbone, Mangialardi and
+Mantriota) is derived physically and validated on a pushbelt \src{van der Meulen}{eqs.~(2.85)--(2.86), p.71}:
+\begin{equation}
+\dot r_g = \omega_p\,\Delta\,\frac{1 + \cos^2\beta}{\sin 2\beta}\,\sigma_{\mathrm{CMM}}(r_g)
+\Bigl[\ln\frac{F_p}{F_s} - \ln\Bigl(\frac{F_p}{F_s}\Bigr)_{\mathrm{eq}}\Bigr], \qquad
+\Delta = \bigl(1 + 0.02\,(F_s - 20)\bigr)\cdot 10^{-3}\ \mathrm{rad},
+\label{eq:cvbcmm}
+\end{equation}
+with $F_s$ in kN and $\Delta$ the amplitude of the sheave deformation. The first-order Taylor term of the logarithm is
+the Ide bracket, so Ide is the linearisation of CMM about equilibrium \srcs{\one{van der Meulen}{eq.~(2.88), p.72};
+\one{Bonsen}{eq.~(2.55), p.47}}. The higher-order terms matter when the equilibrium thrust ratio is below one, that is
+for $r_g < 1$, and carrying them improves the prediction there \src{van der Meulen}{p.72}. Bonsen's measurements found
+the shift speed linear in input speed but much less than linear in clamping force, and judged CMM, with $\Delta$ tied
+to clamping force, the most accurate \src{Bonsen}{pp.44, 47}. The Shafai model treats the movable sheave as a mass and
+a damper, $m\ddot x_p + d\dot x_p = F_s[\,\cdot\,]$, with orders of magnitude 3.5\,kg and $10^6$\,N\,s/m, so the mass
+term is negligible \src{van der Meulen}{eqs.~(2.91)--(2.93), p.73}. It has no speed dependence, which measurements
+contradict \src{Bonsen}{p.44}, but it is convenient in driveline simulation.
+
+\begin{erratum}{a factor of one thousand goes missing}
+Aladagli states $\Delta$ with its $10^{-3}$ where the CMM model is introduced \src{Aladagli 2016}{eq.~(3.20), p.63}
+and re-uses it without the factor later \src{Aladagli 2016}{eq.~(4.18), p.105}. Taken literally the second form gives a
+sheave deformation of about one radian, and a simulation copied from it shifts three orders of magnitude too fast. Use
+the first form, which matches van der Meulen's \eqref{eq:cvbcmm}.
+\end{erratum}
+
+\subsection*{Standstill, and the absence of a rate limit}
+
+Ide and CMM carry $\dot r_g \propto \omega_p$, so in creep mode a stationary variator cannot change ratio: ratio
+change happens as elements migrate radially through the arc, and nothing passes through a stationary arc. Shafai's model
+lacks this term and Aladagli notes it can model a shift at standstill \src{Aladagli 2016}{p.102}; slip-mode shifting
+also does not depend on rotation \src{Bonsen}{p.41}. A spring-loaded secondary can shift an unloaded industrial chain
+variator to Low at rest \src{Aladagli 2016}{p.25}. For a car the consequence stands: the variator must return to Low
+during the deceleration, before the vehicle stops, or the next launch begins in a high ratio. That production rule is
+the book's reasoning \nosrc.
+
+The held sources give no design rule of the form ``do not command more than so many ratio units per second''.
+Revision~A cited Aladagli's ``$\pm$0.1 to $\pm$0.5/s saturation''; the page says something else: the Ide model
+systematically underestimates moderate shift speeds of 0.1 to 0.5\,s$^{-1}$ at $r_\omega > 1$, citing Vroemen
+\src{Aladagli 2016}{p.105}. The numbers that are printed are a requirement of 10\,mm/s axial sheave speed for
+Aladagli's truck power take-off \src{Aladagli 2016}{p.25} and Toyota's 20\,\% faster shifting from the $9^\circ$ belt
+(pack B7). Given the friction budget of \S\ref{sec:cvbbelt}, a real limit must exist and depend on torque.
+
+\begin{conflict}{\sheet{S16} has no shift-rate model}
+\sheet{S16} step~3 takes the ratio-change rate as an input and returns the flow,
+$Q_{\mathrm{shift}} = A_{\mathrm{pri}}(2\tan\beta)\,\mathrm{d}r_p/\mathrm{d}t$ \sheq{S16.3}, with the thrust ratio as a
+measured map \calib{S16}{CAL_S16_kappa_map}. It has no Ide or CMM relation, so it cannot say what force imbalance a
+given rate needs, nor that the rate vanishes with $\omega_p$. Spec item: add \eqref{eq:cvbide} and \eqref{eq:cvbcmm} with
+$\sigma_{\mathrm{Ide}}(r_g)$ as a calibration map (Aladagli Table~2.1 as a default) and $\Delta(F_s)$ from
+\eqref{eq:cvbcmm}.
+\end{conflict}
+
+\section{Sheave bending, and why open-loop ratio maps fail}
+\label{sec:cvbbend}
+
+A sheave is a cone on a shaft loaded by tens of kilonewtons round an arc. It bends, the running surface tilts, the belt
+moves, and the ratio changes at constant piston position. Van der Meulen held the primary sheave position fixed and
+lowered the secondary pressure slowly. The geometric ratio rose as the clamping force fell, approximately linearly at
+high force \src{van der Meulen}{eq.~(2.84), Fig.~2.20, pp.67--68}:
+\begin{equation}
+\frac{\mathrm{d}r_g}{\mathrm{d}F_s} \approx -7\cdot 10^{-7}\ \mathrm{N^{-1}}\ \text{(Low)},\qquad
+-7\cdot 10^{-6}\ \mathrm{N^{-1}}\ \text{(High)}.
+\label{eq:cvbbend}
+\end{equation}
+The tenfold difference he attributes, possibly, to the operating point and leaves as future research.
+
+\begin{erratum}[Revision A]{a twenty per cent ratio error from bending}
+Revision~A applied the High sensitivity to a 30\,kN clamping swing and found $\Delta r_g = $ \rc{VI-18.59} $-0.21$, a
+20\,\% ratio error. Van der Meulen measured High only from about 6\,kN down to 1\,kN and Low from about 20\,kN down
+\src{van der Meulen}{Fig.~2.20, p.68}; at High the variator does not see 30\,kN. Over the measured ranges the ratio
+moves by \rc{VI-18.142} 0.035 at High, \rc{VI-18.143} 1.6\,\% of $r_g = 2.25$, and by \rc{VI-18.144} 0.0105 at Low,
+\rc{VI-18.145} 2.5\,\% of $r_g = 0.415$. The two ends are about equally affected, because the stiffer Low sees the larger
+forces. The design conclusion survives at its true size: a few per cent of ratio depends on clamping force at constant
+piston position.
+\end{erratum}
+
+A few per cent is enough to defeat an open-loop map from piston position to ratio, because the clamping force depends
+on torque and torque on the driver. Production CVTs measure the two pulley speeds and the secondary pressure and nothing else
+\src{van der Meulen}{p.141}, and close the ratio loop on the measured speed ratio \src{van der Meulen}{p.171}. The same deformation drives a loss: pulley and element deformation make the
+element follow a spiral rather than a circle on the arc, and stiffer pulley shafts and sheaves give the most benefit
+\src{van der Sluis 2017}{p.27}. Honda measured the belt trajectory round the arc, largest radius at entry and smallest
+near the middle; a movable-sheave structure that resists tilting cut the radius deviation by 0.1\,mm and raised
+efficiency by 0.4\,\% \src{Ichijo 2014}{p.38}.
+
+\begin{conflict}{\sheet{S16} has no deflection term}
+\sheet{S16} treats the radius as a rigid function of sheave position (step~1) and reports bearing loads (step~8) but
+has no sheave or shaft stiffness and no $\partial r_g/\partial F_s$. Spec item: a calibration input for
+$\partial r_g/\partial F_s$ by ratio, default \eqref{eq:cvbbend} over the measured force ranges, so the ratio error at the
+clamping schedule is reported. The CMM $\Delta(F_s)$ of \eqref{eq:cvbcmm} is the same physics in the shift model.
+\end{conflict}
+
+\section{The rocker-pin chain}
+\label{sec:cvbchain}
+
+\subsection*{The opposite load path}
+
+The chain variator occupies the pushbelt's envelope and carries load the opposite way: in tension between link plates,
+with torque entering and leaving through the ends of pins that bear on the sheave cones. LuK's and GCI's chains are
+both built of links and pins \src{van der Meulen}{p.3}. In the LuK chain the pins are grouped in pairs that roll on each
+other, so tension passes through rolling and static contacts and no joint slides; the pins must still rotate as the
+chain articulates, and under clamping that rotation causes friction against the pulley. GCI shortens one pin of each
+pair so it does not touch the pulley, at the cost of halving the pins that carry load \src{Bonsen}{p.5}. Chains have
+little internal friction and are generally more efficient than pushbelts, especially at low torque \src{Bonsen}{p.5}.
+
+The held chain with full data is the Toyota CRDL and JTEKT test chain: width 24\,mm, 90 pin units, pitch 7.14\,mm,
+pulley angle $11^\circ$, centre distance 156\,mm, pin~A an involute of base radius 52\,mm and pin~B straight, contact
+radii 30 to 72\,mm with 54\,mm at ratio~1 \srcs{\one{Nakazawa 2023}{Table~1, p.3}; \one{Nakazawa 2018}{Table~1, p.4}}.
+Each unit's pins are press-fitted into its links, pin~A of one unit bears on pin~B of the next, and in their type~1
+chain only pin~A touches the pulley, in type~2 both \src{Nakazawa 2023}{p.2}. This is the chain Revision~A labelled
+``LuK chain''. Two of its entries were wrong: the 156\,mm it listed as ``link length'' is the centre distance, and the
+500\,N\,m it quoted as the chain's capacity belongs to a GCI chain in an SUV \src{Aladagli 2016}{p.90}.
+
+\subsection*{Polygonal excitation}
+
+A chain on a pulley is a polygon. As each pin engages, the effective radius and the chain velocity change. Bosch
+writes the speed variation for a pitch $p$ on a radius $r$ as \src{van der Sluis 2013}{eq.~(3), p.4}
+\begin{equation}
+\Delta v = \frac{v_{\max} - v_{\min}}{v_{\max}} \approx \frac{r - \sqrt{r^2 - (p/2)^2}}{r}.
+\label{eq:cvbpolygon}
+\end{equation}
+Bosch counts values above 0.07\,\% unacceptable, the level of the first production pushbelt of 1986
+\src{van der Sluis 2013}{p.4}. At $r = 30$\,mm a 1.5\,mm element gives \rc{VI-18.104} 0.031\,\% and a 1.8\,mm element
+\rc{VI-18.105} 0.045\,\%; the chain's 7.14\,mm pitch gives \rc{VI-18.106} 0.71\,\%, ten times the limit. That is why
+chains are noisier than belts. The excitation frequency is the pin-engagement rate,
+$f_{1\mathrm{st}} = 2\pi R_{\mathrm{in}} N_{\mathrm{in}}/(60\, l_p)$ \src{Nakazawa 2018}{eq.~(1), p.5}: on the test
+chain the loudest order was at 1150\,Hz at 1450\,rpm input and ratio~1 \src{Nakazawa 2018}{p.5}, which the formula
+reproduces as \rc{VI-18.102} 1148\,Hz. About 48 pins engage per revolution at 54\,mm (\rc{VI-18.101}).
+
+\begin{erratum}[Revision A]{six pins per revolution}
+Revision~A computed the excitation as six pins per revolution at 210\,rpm, 21\,Hz, ``squarely where a driveline is
+compliant''. Neither number belongs to a chain: 210\,rpm is the speed of Behrendt's tribometer \src{Behrendt 2009}{p.97},
+and at a 30\,mm radius a 7.14\,mm pitch engages about \rc{VI-18.150} 26 pins per revolution, not six. The excitation of a real chain is
+in the hundreds of hertz to kilohertz: \rc{VI-18.103} 440\,Hz at 30\,mm and 1000\,rpm.
+\end{erratum}
+
+The countermeasures are named and partly quantified. LuK varies the link length so the noise spreads over a wider band
+at lower amplitude \srcs{\one{Bonsen}{p.6}; \one{van der Meulen}{p.3}}; GCI claims less noise because its pins do not
+rotate under load \src{Bonsen}{p.6}. No held source gives a pitch scheme or a noise reduction in decibels for pitch
+randomisation; the pitch-sequence optimisation papers Nakazawa cites are not held. The fluid is a quantified lever: an
+additive set of oleylamine, tricresyl phosphate and calcium sulfonate cut chain-box noise by 6\,dB \src{Iwai 2023}{p.313}.
+Nakazawa also shows the output pulley's speed fluctuation is smallest when the free-span length is close to a whole
+number of pitches \src{Nakazawa 2018}{p.16}.
+
+\subsection*{Where the chain's losses come from}
+
+Nakazawa and colleagues built a geometric loss model. As a unit leaves a pulley (pin~A) or enters it (pin~B in a type~2
+chain), the changing angle between neighbouring units forces the pin's contact point to slide on the cone; the sum over
+one revolution is the unit slip length, and the loss is $2n\mu_p N_c\sum F\,\mathrm{slip}$ over the inlet and outlet
+loads \src{Nakazawa 2023}{eqs.~(21)--(24), pp.8, 10}. The computed slip length per unit lies between about 0.4 and
+1.0\,mm for a type~1 chain and 0.6 to 1.8\,mm for type~2 across ratios \src{Nakazawa 2023}{Figs.~6--7, p.9}, nearly
+double because twice as many pins touch \src{Nakazawa 2023}{p.8}. Loss falls as the contact point moves toward the
+pin's axis, $t = 0$, and the measured minimum was at $t = 0.26$\,mm \src{Nakazawa 2023}{p.13}. The test: 100\,N\,m at
+1000\,rpm, ten ratios $\gamma$ from 0.45 to 2.0, 16 chain variants, 30 cases, three repeats each
+\src{Nakazawa 2023}{pp.3, 10}.
+
+\begin{erratum}[Revision A]{the chain loss model}
+Revision~A read the ratio axis of the slip-length plots (0.4 to 2.4) as the slip per event; called the two chain
+types ``entry and exit events''; called $t$ the ``pin thickness'' and added a mechanism (``thinner pins slip more per
+event, thicker pins produce more events'') that is on no page. $t$ is the offset of the pin's contact point from its
+axis, and the types are pin~A only versus pins~A and~B in contact. The chain's ratio is $\gamma = R_{\mathrm{out}}/R_{\mathrm{in}}$,
+the inverse of $r_g$ \src{Nakazawa 2023}{Table~1, p.3}.
+\end{erratum}
+
+\begin{keyidea}{The geometric model explains the variation, not the level}
+Measured test-box losses ran from about 300 to 700\,W; the model's slip loss from about 50 to 250\,W. A straight line
+$\varepsilon_{\mathrm{exp}} = a(\gamma)\varepsilon_{\mathrm{cal}} + b(\gamma)$ fits with a slope near 1, an intercept of
+about 300 to 440\,W, and a scatter of about $\pm$5\,\% \src{Nakazawa 2023}{Figs.~9--12, pp.11--13}. The intercept is all
+loss the model does not contain, including the bearings of the test box, and it is largest at $\gamma < 1$ where chain
+speed is high and at $\gamma > 1$ where clamping is high \src{Nakazawa 2023}{p.11}. Trends in variator loss can be
+modelled well and the level badly, which is why the clamping strategies of Chapter~\ref{ch:cvtcontrol} adapt rather than
+trust a physical model.
+\end{keyidea}
+
+\begin{caution}{The JSME chain rig, and a font fault}
+The 2018 paper runs the chain at 50\,N\,m and 700 to 2500\,rpm \src{Nakazawa 2018}{Table~1, p.4}; the 2023 paper at
+100\,N\,m and 1000\,rpm \src{Nakazawa 2023}{Table~1, p.3}. Revision~A called this a conflict. It is two tests, noise in
+2018 and loss in 2023, on the same hardware. The trap is in the 2023 PDF: its font maps ``='' to ``1'', so
+$T_{\mathrm{in}} = 100$\,N\,m extracts as ``1100\,Nm'' and $N_{\mathrm{in}} = 1000$\,rpm as ``11000\,rpm''
+\src{Nakazawa 2023}{p.10}. If an extracted torque reads as a leading 1 before a round number, suspect the font.
+\end{caution}
+
+\begin{conflict}{``The chain is about five per cent more efficient''}
+Iwai and colleagues give chain CVTs a transmission efficiency ``about 5\,\% higher than that of push belt CVTs'', citing a
+Schaeffler symposium paper that is not held \src{Iwai 2017}{p.147}; Bonsen says only ``generally higher, especially for
+low input torques'' \src{Bonsen}{p.5}. Revision~A called the claim unreferenced; it is referenced, to a supplier. No held
+source compares a chain and a pushbelt on one rig at one clamping policy. The chain's rolling joints and its tension
+load path avoid the element--ring sliding that is a third of the pushbelt variator's loss (\S\ref{sec:cvbloss}), so the
+direction is plausible \nosrc. If a programme decision depends on the size, measure it.
+\end{conflict}
+
+\begin{conflict}{\sheet{S16}'s chain and order outputs}
+\sheet{S16} lists ``element/pin passing frequencies'' for \sheet{S21} and ``chain link tension, pin--rocker contact
+stress'' (steps~4 and~8) but gives no formula for either. Spec items: the order frequency
+$f_{1\mathrm{st}} = 2\pi r N/(60\,p)$ with its harmonics, the polygon variation \eqref{eq:cvbpolygon} with Bosch's 0.07\,\%
+criterion, and a statement that the chain's ratio input must be converted from the $\gamma$ convention.
+\end{conflict}
+
+\section{Tribology: the fluid that has to make friction}
+\label{sec:cvbfluid}
+
+\subsection*{CVT fluid is not automatic transmission fluid}
+
+The wet-clutch fluid of Chapter~\ref{ch:wetclutch} is built for a friction coefficient that rises gently with sliding
+speed and stays modest. A CVT fluid has the opposite brief. The belt--pulley contact is steel on steel in the mixed to
+boundary regime \src{Narita 2014}{p.12}, and Honda's thin-film pressure sensors on a running pulley showed a film thinner
+than the surface roughness \src{Ono 2019}{p.18}. Torque capacity is set by the shear strength of the boundary film the
+additives form \src{Ichijo 2014}{p.35}. The fluid's job is to make that film carry as much shear as possible while it
+protects the surfaces. Narita's additive work found that a phosphorus anti-wear additive, a calcium detergent and a
+dispersant together raise metal-to-metal friction, with calcium species forming fine deposits on the rubbed surface
+\src{Narita 2012}{p.152}; Omura's AIST and Jatco study found pad-like tribofilms from tricresyl phosphate and calcium
+sulfonate that form, desorb and re-form during sliding, with the pad area controlling the friction coefficient
+\src{Omura 2019}{p.208}. The base stock matters too: a synthetic naphthene gave 10\,\% more belt torque capacity than a
+polyalphaolefin \src{Narita 2014}{p.11}, and a developed chain CVTF 10\,\% more than a market fluid \src{Iwai 2017}{p.150}.
+Honda's optimised additives raised the friction coefficient by 18.1\,\% at Low and 10.8\,\% at OD \src{Ichijo 2014}{p.36}.
+
+\begin{keyidea}{A CVT fluid is a high-friction fluid that must still serve a clutch}
+The same oil lubricates the bearings and gears and feeds the lock-up clutch and the forward--reverse clutches, which
+need a positive $\mu$--$v$ slope. Friction modifiers are added for that clutch's anti-shudder property, and the skill is
+to choose one that does not cut the steel--steel friction \src{Narita 2012}{p.152}. Revision~A said friction modifiers
+are ``tuned upward'' to raise steel friction; the sources use them for the clutch. The screening tests pull in opposite
+directions: the LFW-1 block-on-ring test to JASO M358 for metal friction \src{Narita 2014}{p.13}, the low-velocity friction
+apparatus to JASO M349 for anti-shudder, and the FALEX pin-on-V-block for seizure \src{Iwai 2017}{p.148}. CVT fluid and
+ATF are not interchangeable.
+\end{keyidea}
+
+\subsection*{Behrendt's system tribometer}
+
+The most complete open traction data for variator contacts come from Behrendt's system tribometer, which reproduces
+the load history of the real contact instead of sliding a pin on a disc at constant load. Its envelope defines where
+the numbers below hold: contact pressure 400 to 560\,N/mm$^2$, radial sliding 26 and 60\,mm/s, total sliding 54 to
+147\,mm/s, oil at 30 and 90\,$^\circ$C, contact time 20 to 50\,ms, 64 operating points \src{Behrendt 2009}{p.82}; up to
+2.5\,kN per contact element \src{Behrendt 2009}{p.93}; clamping cycled at over 50\,Hz with up to 100\,bar
+\src{Behrendt 2009}{p.91}. The specimens are a chain-type pair (WDK: 15CrMo5 disc and 100Cr6 pin crowned R120, both
+62\,HRC and $R_a$ 0.3\,\textmu m) and a pushbelt-type pair (SGB: 18CrNiMo7 disc, pin crowned R2000)
+\src{Behrendt 2009}{Table~1, p.72}. The pins are catalogue cylindrical rollers 8\,mm by 12\,mm, about forty times
+cheaper than one-off parts \src{Behrendt 2009}{p.70}.
+
+\begin{table}[h]
+\centering\small
+\caption{Traction coefficient on the system tribometer, from Behrendt's text \src{Behrendt 2009}{pp.106--107}.
+Changes computed here.}
+\label{tab:cvbtrib}
+\begin{tabular}{@{}llllp{3.6cm}@{}}
+\toprule
+Pair & Surface & Start & Later & Change\\
+\midrule
+Chain type (WDK) & steel/steel & 0.106 & 0.102 after 30\,h & \rc{VI-18.63} $-3.8$\,\% (``ca.\ 5\,\%'')\\
+Chain type (WDK) & CrC--NiCr coated & 0.12 & 0.098 after 8\,h & \rc{VI-18.64} $-18.3$\,\%\\
+Pushbelt type (SGB) & steel/steel & 0.104 & 0.10 after 30\,h & \rc{VI-18.65} $-3.8$\,\%\\
+Pushbelt type (SGB) & WC--C coated & 0.088 & -- & \rc{VI-18.146} $-15$\,\% vs steel at start (printed 20\,\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CrC--NiCr coating starts \rc{VI-18.67} 13\,\% above plain steel, the kind of number that gets a programme funded,
+and is below steel's 30-hour value within eight hours. It is also less stable at the start; the required clamping on the
+variator rig fell with it, then rose again \src{Behrendt 2009}{p.106}. The WC--C coating starts below steel and the
+variator needed more clamping force to match \src{Behrendt 2009}{p.107}. Screen coatings on aged traction, never on fresh.
+
+\begin{erratum}[Revision A]{coated traction values}
+Revision~A put the CrC--NiCr value 0.098 at 30\,h; Behrendt reaches it ``nach insgesamt 8 Stunden''
+\src{Behrendt 2009}{p.106}. It listed WC--C as ``-- / 0.088 after 30\,h, about $-20$\,\%''; 0.088 is the start value,
+lower than steel's. So ``coatings start higher and end lower'' holds for CrC--NiCr only, and ``coatings lose five times
+faster'' has no basis for WC--C. Behrendt's ``20\,\%'' for WC--C against 0.104 is \rc{VI-18.146} 15\,\% on his own
+numbers.
+\end{erratum}
+
+\subsection*{Transient loading raises $\mu$}
+
+Under intermittent impact loading, as an element sees entering and leaving the pulley, the traction coefficient was
+higher than under steady sliding on the same materials and fluid: by 0.01 or 9\,\% at 30\,$^\circ$C and 0.007 or 6\,\% at
+90\,$^\circ$C. Rohde's earlier work predicted the opposite \src{Behrendt 2009}{p.128}. Behrendt's explanation is the
+macroscopic elastic deformation energy of the contact, and a crown-radius sweep supports it: R20 instead of R120 raised
+the deformation energy by 80\,\% and $\mu$ by 0.012 (10\,\%); R2000 lowered the energy by 60\,\% and $\mu$ by 0.014
+(12\,\%) \src{Behrendt 2009}{pp.130--131}. Shortening the contact time from 50 to 20\,ms cost 0.006, 4.4\,\% at 30\,$^\circ$C
+and 4.7\,\% at 90\,$^\circ$C \src{Behrendt 2009}{p.125}. Superposed bore slip above 20\,\% of the tangential speed cut
+$\mu$ by up to 0.03, but that is far outside the system's range \src{Behrendt 2009}{p.134}.
+
+\begin{caution}{Do not screen variator materials on a pin-on-disc}
+On identical materials and fluids, Behrendt's system tribometer and a classical pin-on-disc test differ by about
+20\,\% in friction coefficient, with significant differences in wear too \src{Behrendt 2009}{p.140}. The rig's own error
+budget is 3.5\,\% maximum and 1.7\,\% most probable \src{Behrendt 2009}{pp.95--96}, and repeat runs differed by 1.8\,\%
+\src{Behrendt 2009}{p.115}. The 20\,\% is the load history, not noise. The JASO M358 block-on-ring test that fluid makers
+use is a constant-load test of the same family; Narita reports it ranks fluids as the belt CVT does
+\src{Narita 2014}{p.13}, which is a ranking, not a value.
+\end{caution}
+
+\subsection*{What the wear data do and do not say}
+
+Wear is reported as mass only \src{Behrendt 2009}{pp.106--108}: the WDK steel pin lost 0.01\,mg/h, and scaled to the
+variator predicted 1.82\,mg against 2.00\,mg measured on a rocker pin (9\,\% low); the CrC--NiCr pin lost 10.6\,mg,
+scaled to 64\,mg against 68\,mg on the variator (6\,\% low); the SGB steel pin 0.0025\,mg/h, scaled to 0.7\,mg against
+0.9\,mg; the WC--C pin 0.008\,mg, scaled to 0.25\,mg, with no mass change measurable on the variator. There is no wear
+coefficient, no wear depth, no film parameter $\Lambda$ and no scuffing limit in this material, and the mass figures
+cannot be converted without the scar area, which is not reported. If a life calculation needs a wear depth, measure it.
+The pulley surface is specified as an areal texture, and Uchidate links contact-summit density and mean summit area to
+the measured belt-CVT friction coefficient \src{Uchidate 2024}{p.130}, but the held sources state no tolerance.
+
+\begin{conflict}{internal inconsistencies in the tribology sources}
+Behrendt's correlation point is ``26\,mm/s radial, 68\,mm/s total, 440\,N/mm$^2$, 50\,ms'' in one chapter
+\src{Behrendt 2009}{p.82} and 70\,mm/s total at about 400\,N/mm$^2$ in another \src{Behrendt 2009}{pp.97--98}. Narita's
+belt-CVT additive paper gives the LVFA friction after 30\,minutes as 0.182 and 0.105 in one paragraph \src{Narita 2012}{p.155}
+and 0.183 and 0.107 in the figure labels and a later paragraph \src{Narita 2012}{pp.156--157}; Revision~A called it a chain-CVTF paper. The test
+oils in Behrendt's traction work are anonymised as S, V, V($\eta$), A and B, so no traction result can be tied to a
+product \src{Behrendt 2009}{p.77}. Revision~A's third case, the element saddle arc height in Kr\"amer's thesis, cannot be
+checked: that thesis (L03-094) is not on disk.
+\end{conflict}
+
+\begin{conflict}{\sheet{S20} has no CVT fluid friction record}
+\sheet{S20} classes CVTF as needing ``high steel--steel traction ($\mu \approx 0.1+$)'' (step~5) and passes ``$\mu$ tables
+(pointers)'' to \sheet{S16} (step~7), but defines no CVTF record. Its traction calibration, \calib{S20}{CAL_S20_gamma_lim},
+is the limiting shear-stress coefficient of an EHL traction fluid, which is the toroidal drive's physics
+(Chapter~\ref{ch:toroidal}), not the boundary-film friction of a belt. Spec items: a CVTF record with the JASO M358
+metal friction, the aged value after a stated run-in, the anti-shudder LVFA result to JASO M349 and the base-stock
+class; and a rule that \sheet{S16}'s \calib{S16}{CAL_S16_mu_eff} is a belt-level value (Bosch's TCF), never the
+\sheet{S20} number.
+\end{conflict}
+
+\section{The benchmark pair: Jatco CVT8 and Toyota Direct Shift-CVT}
+\label{sec:cvbbench}
+
+Pack B7 holds the two largest current belt programmes. Jatco publishes the CVT8 (JF016E) in enough detail to size a
+variator: pulley ratios 2.631 to 0.378, coverage 7.0, 250\,N\,m, a 173\,mm pulley-shaft distance, final drives of
+5.385 to 6.386 by application and a wet mass of 93 to 96\,kg (pack B7, B7-S05 to S08). The pulley ratios are speed
+ratios in the $i_{\mathrm{var}}$ sense, $r_g = 0.380$ to 2.646. Jatco does not publish the belt, its length, the minimum
+radius, the sheave angle or the cylinder areas.
+
+\begin{workedexample}{sizing a CVT8-class variator (\sheet{S16})}
+\textbf{Given.} $a = 173$\,mm, $T_p = 250$\,N\,m, ratios 2.631 and 0.378 (pack B7). Assumed: $\beta = 11^\circ$ and a
+P811-class minimum primary radius of 30.3\,mm, \calib{S16}{}; $\mu_{\mathrm{eff}} = 0.09$
+\calib{S16}{CAL_S16_mu_eff}; $S_{\mathrm{clamp}} = 1.25$ \calib{S16}{CAL_S16_S_clamp}.
+
+\textbf{Geometry, \sheq{S16.1}.} At Low $r_p = 30.3$\,mm and $r_s = 2.631 \times 30.3 = \pend{S16}{79.7\unit{mm}}$,
+which fixes the belt at $L = \pend{S16}{705.9\unit{mm}}$. At OD the same belt runs at $r_p = \pend{S16}{79.8\unit{mm}}$
+and $r_s = \pend{S16}{30.2\unit{mm}}$; at ratio 1 at \pend{S16}{57.3\unit{mm}}. The strokes are
+\pend{S16}{19.2\unit{mm}} on each sheave.
+
+\textbf{Clamping, \sheq{S16.2}.} At Low $F_{\mathrm{ax,req}} = 250\cos 11^\circ/(2 \times 0.09 \times 0.0303) =
+\pend{S16}{45.0\unit{kN}}$ and $F_{\mathrm{clamp}} = \pend{S16}{56.2\unit{kN}}$; at OD $F_{\mathrm{ax,req}} =
+\pend{S16}{17.1\unit{kN}}$.
+
+\textbf{Pressure.} No CVT8 area is public. On the WFC280's secondary, 87.04\,cm$^2$
+\src{van der Meulen}{Table~A.2, p.225}, the Low clamping needs \pend{S16}{64.6\unit{bar}}; with $\mu_{\mathrm{eff}} = 0.10$,
+Bosch's current belt value, \pend{S16}{58.2\unit{bar}}. Holding 60\,bar at $\mu_{\mathrm{eff}} = 0.09$ would need a
+\pend{S16}{93.7\unit{cm^2}} secondary.
+
+\textbf{Reading.} With a 173\,mm centre distance, coverage 6.96 closes with both minimum radii near 30\,mm and both
+maxima near 80\,mm, so the published ratios are consistent with a P811-class belt in a wider box. The clamping at
+250\,N\,m is \rc{VI-18.149} 1.6 times the P811's at its rating, entirely because of torque; Low is still the sizing case, needing
+\pend{S16}{2.6} times the OD force (\rc{VI-18.148}). The result depends on the assumed 30.3\,mm, and Jatco says the coverage was won
+by a smaller minimum wrap (pack B7).
+\end{workedexample}
+
+\begin{conflict}{\sheet{S16}'s B7 benchmark (b)}
+\sheet{S16} \S7(b) asks that the Low secondary clamping at the published torque with $\mu_{\mathrm{eff}} = 0.09$ and
+$S = 1.25$ correspond to a pressure at or below 60\,bar ``on a typical cylinder area'', on the plausibility that
+production CVTs run 20 to 60\,bar. No held page gives that range or a typical area, and the CVT8 publishes neither the
+area nor the minimum radius. The worked example lands at 64.6\,bar on the one held area, so the check passes or fails
+on assumptions. Spec items: source the pressure range (the P811 rig ran 1 to 50\,bar, \src{Bonsen}{p.91}), state the
+area and radius assumed, and add a calibration mark for $r_{p,\min}$, which \sheet{S16} lists as a user input with a
+25--30\,mm typical range.
+\end{conflict}
+
+Toyota publishes less: a ratio spread of 7.5, a launch gear that raises the spread by 15\,\%, a belt angle reduced from
+$11^\circ$ to $9^\circ$, pulley inertia 40\,\% lower, shifting 20\,\% faster and fuel economy 6\,\% better than its
+previous CVT (pack B7, B7-S01, S02). The launch gear drives the car from rest through gears, and the belt takes over at
+higher ratios. Read the 15\,\% as the gear adding to the belt's range, and the belt covers about \rc{VI-18.122} 6.5
+\nosrc. The clamping law says why the layout pays. Low is the sizing case of \eqref{eq:cvbclamp} by a factor of about
+\rc{VI-18.42} 2.4 over OD; a launch gear takes the belt out of Low at the highest torque, so the belt can run larger minimum radii, the
+pulleys and the belt can be smaller, and the clamping hydraulics are sized for a gentler case. Toyota says the gear
+improves belt efficiency at low ratios but prints no figure (pack B7). The narrower angle does not reduce clamping
+(\rc{VI-18.120} 0.6\,\% the other way); it shortens the stroke per millimetre of radius by \rc{VI-18.118} 18.5\,\%,
+which buys the faster shift of \S\ref{sec:cvbgeom}, and raises the wedge amplification to \rc{VI-18.121} 6.39. None of
+the K120's radii, torque or areas is public, so \sheet{S16} can check only its spread.
+
+\begin{erratum}[Revision A]{citations and unsourced statements carried in}
+\emph{Labels.} Revision~A cited ``Van Doorne P811'', ``LuK chain'' and ``GCI'' with no library entry. The P811 data are in
+\src{van der Meulen}{Table~A.1, p.224} and \src{Bonsen}{p.91}; the chain data are the Toyota CRDL/JTEKT chain of
+\src{Nakazawa 2023}{Table~1, p.3}; the 500\,N\,m figure is GCI's SUV chain \src{Aladagli 2016}{p.90}. LuK's chain is
+described only qualitatively in the held sources.
+
+\emph{Corrected here.} The $11^\circ$ universality (\S\ref{sec:cvbgeom}); the element count and the band modulus
+(\S\ref{sec:cvbbelt}, \S\ref{sec:cvbslip}); the traction peak at ``1--2\,\%'' for all ratios and the instant destruction
+beyond it (\S\ref{sec:cvbslip}); the P811 efficiencies of ``0.85--0.88 at both ends'' and the 3.5\,kW ``variator'' loss,
+both the CK2 or rig totals (\S\ref{sec:cvbloss}); the $S_f$ table; Bonsen's 69--82--87\,\% placed ``on the chain
+variator'', which is a pushbelt CVT \src{Bonsen}{p.9}; the van der Meulen table labels; ``every one of these models''
+shifting in proportion to $\omega_p$ and the $\pm$0.1--0.5/s ``saturation'' (\S\ref{sec:cvbshift}); the 30\,kN bending
+example (\S\ref{sec:cvbbend}); the chain's link length, capacity, excitation and loss-model reading (\S\ref{sec:cvbchain});
+the coated traction values and the role of friction modifiers (\S\ref{sec:cvbfluid}). ``One point of $\mu$ is worth eleven
+per cent of clamping'' is ten per cent off, eleven per cent on; Bosch prints ten.
+
+\emph{Dropped for want of a source.} The ``5.4--5.55'' spread band for the P811; the NEDC split of 40 and 36\,\%; van
+der Meulen's ``0.93--0.97 at high ratio''; the claim that a tribofilm needs ``hours'' to stabilise; Kr\"amer's saddle
+arc heights (thesis not on disk); and the second survey erratum, whose subject is unidentified.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item The CVT literature's geometric ratio is $r_g = r_p/r_s$, small in Low; \sheet{S16}'s $i_{\mathrm{var}} = 1/r_g$, and
+chain and Jatco papers use the inverse too. Check the convention before believing a trend.
+\item Two equations, $r_p - r_s = a\sin\varphi$ and the length sum \sheq{S16.1}, fix the radii. On the P811
+($a = 155$\,mm, $L = 649.68$\,mm) Low at $r_g = 0.41$ sits at a 30.3\,mm primary radius, and 16.4\,mm of sheave stroke
+covers a spread of 5.5. $\mathrm{d}r_s/\mathrm{d}r_p$ runs from $-0.69$ to $-1.40$.
+\item $\beta = 11^\circ$ on every held rig; Toyota's K120 runs $9^\circ$. $2\tan\beta = 0.389$ at $11^\circ$; the $9^\circ$
+angle shortens the stroke per millimetre by 18.5\,\% and is consistent with Toyota's 20\,\% faster shift.
+\item A pushbelt is about 400 elements on two packs of 9 to 12 rings; the elements push. Ring fatigue sets life and the
+minimum radius; Phytime rings lasted five times longer than Durimphy.
+\item Clamping is \sheq{S16.2}, $F = T\cos\beta/(2\mu_{\mathrm{eff}} r)$: the wedge cancels. 155\,N\,m needs 27.9\,kN at
+Low and 11.7\,kN in OD. Low is always the sizing case.
+\item Production clamping runs a factor of 1.2 to 1.3 plus a 30 to 50\,N\,m minimum. Van der Meulen's
+$\alpha_{\mathrm{abs},f} = 1.3$ and 0.3 are the same 30\,\% margin in two equations.
+\item Slip $\nu = 1 - r_\omega/r_g$ comes from element play, ring stretch (0.18\,\% at 5\,kN per pack) and pulley tilt
+(about a third). The traction curve peaks near 0.105 at 1.5\,\% slip in OD but near 0.09 at 3\,\% in Low.
+\item Beyond the peak slip runs away, but damage is adhesive wear bounded by a force--slip-speed line; Van Doorne allowed
+13\,\% macro-slip at TOP and 6000\,rpm.
+\item Efficiency factorises as $\eta = (1 - r_g T_{\mathrm{loss}}/T_p)(1 - \nu)$. On the P811 at 8\,kN the loss torque is
+about 1.6\,N\,m in Low and 5 in OD, and peak efficiency 0.93 to 0.97.
+\item Over-clamping doubles the loss from $S_f = 1$ to 2.5. Pump and actuation are 42\,\% and the variator 29\,\% of a
+CVT's losses, and both follow the clamping decision. The speed-ratio optimum costs 3.4 points in Low and 0.3 in High
+against the efficiency optimum.
+\item Shift rate follows Ide or CMM, $\dot r_g \propto \omega_p$; Ide is CMM's first-order term. CMM's
+$\Delta = (1 + 0.02(F_s - 20))\cdot 10^{-3}$\,rad needs its $10^{-3}$. No ratio-rate limit is published.
+\item Sheave bending moves $r_g$ by about 2 to 3\,\% over the measured clamping ranges at constant piston position, so the
+ratio must be closed on measured speeds.
+\item A 7.14\,mm chain pitch gives a polygon variation of 0.71\,\% at 30\,mm, ten times Bosch's 0.07\,\% limit, and an
+excitation of hundreds of hertz to kilohertz (1150\,Hz measured). The geometric chain-loss model fits the variation with a
+slope near 1 but leaves 300 to 440\,W unexplained.
+\item CVT fluid makes boundary friction from phosphorus and calcium tribofilms while keeping the clutches shudder-free.
+Coated surfaces can lose 18\,\% of their traction in 8\,hours; a system tribometer and a pin-on-disc differ by 20\,\%.
+\item On a CVT8-class geometry ($a = 173$\,mm, 250\,N\,m, $r_{p,\min}$ assumed 30.3\,mm) Low needs 56\,kN of clamping, 65\,bar
+on the one held cylinder area. Toyota's launch gear removes that Low case from the belt.
+\end{enumerate}

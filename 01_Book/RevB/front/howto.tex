@@ -1,0 +1,121 @@
+\chapter*{How to use this book}
+\markboth{How to use this book}{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+
+This is a transmission design reference written as a course. It assumes you are a competent engineer
+who knows thermodynamics, mechanics of materials, control theory and how to read a datasheet, but it does
+not assume you have worked on a drivetrain. The basics move fast. The trade-offs, the calculations a
+design has to pass, the control problems and the failure modes get the space.
+
+Revision B rebuilds the July Revision A, which covered torque-converter automatics, wet dual-clutch
+transmissions and continuously variable drives in five volumes. It keeps those chapters, merges three
+standalone guides (synchronisers, AWD torque couplings, the torque converter), and adds the parts a design
+office needs that Revision A did not have: component rating for life, manual and automated manual
+gearboxes, electrified drives, the driveline, racing transmissions, and the development process from duty
+cycle to validation. It also writes the synthesis chapter that Revision A promised and never delivered.
+
+\section*{The eleven parts}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Part I & \textbf{Foundations.} Why a ratio changer exists; how road load and the engine map set the end
+ratios and the gear count; how a lubricated contact carries load and transmits force; how gears,
+bearings and synchronisers turn those contacts into hardware. Every later part leans on this one.\\
+Part II & \textbf{Component design for life.} Gear rating and micro-geometry; shafts, splines and
+bearings; housings, fits and tolerance stacks; materials and heat treatment.\\
+Part III & \textbf{Manual and automated manual gearboxes.} Layouts and the shift system;
+synchronisers; dry clutch, dual-mass flywheel and AMT.\\
+Part IV & \textbf{Torque-converter automatics.} Converter, lock-up and dampers, planetary sets,
+hydraulic control.\\
+Part V & \textbf{Dual-clutch transmissions.} Architecture, the wet clutch, shift control.\\
+Part VI & \textbf{Continuously variable transmissions.} Belt and chain, control, toroidal, power split.\\
+Part VII & \textbf{Electrified drives.} EV reducers and two-speeds, e-axles, dedicated hybrid
+transmissions, high-speed bearings and NVH.\\
+Part VIII & \textbf{Driveline.} Final drives and differentials, limited-slip devices, transfer cases, AWD
+couplings, portal axles.\\
+Part IX & \textbf{Racing and drag transmissions.} Dog clutches and sequentials, seamless shift, racing
+clutches, drag automatics and stackable planetaries.\\
+Part X & \textbf{Development and synthesis.} Duty cycle to DVP, reliability, testing, cost and weight
+benchmarks; the architectures compared, and what electrification does to each.\\
+Part XI & \textbf{Reference.} Notation, formula reference, errata and conflicts, the library, verified
+numbers, the sheet index, and Indian regulation.\\
+\bottomrule
+\end{tabularx}
+
+\section*{The calculation sheets, the library and the benchmarks}
+
+The book is one of six deliverables, and it leans on three of the others by stable identifier.
+
+\textbf{Sheets.} Twenty-seven calculation sheets, \sheet{S01} to \sheet{S27}, carry the design
+calculations in the order a programme runs them, from vehicle targets to release. Each exists as a
+Python module, an Excel workbook generated from it, and a specification. Equations that a sheet
+implements carry its equation identifier in grey beside the equation number, for example
+\textcolor{srcGrey}{\footnotesize[S01.2]}; the sheet's specification gives the source, the units and the
+calibration status of every term.
+
+\textbf{Library.} Citations appear in small grey brackets as a short name, a library identifier and a
+locator: \textcolor{srcGrey}{\footnotesize[Ngo PhD, L04-064, p.41]}. The identifier is the document's row
+in \texttt{02\_Library/manifest\_all.csv}, which gives the file, its source and its openness class.
+Statements marked \std{} are standard engineering practice for which the open literature behind this
+book prints no source. The mark never carries a number: a number in this book cites a library document,
+names a sheet equation, or carries a calibration mark.
+
+\textbf{Benchmarks.} B1 to B13 are production gearboxes, one or two leaders per architecture, whose public
+data the sheets are run against.
+
+\section*{Numbers that are waiting for a sheet}
+
+A number that a calculation sheet will produce, but which no built sheet has yet produced, carries an
+orange marker naming the sheet: 1.16\,{\color{pendOrange}\scriptsize[S01: pending]}. The value shown
+beside the marker in this draft is the Revision A value, recomputed independently for Revision B;
+where the recomputation changed it, the chapter says so. When the sheet is built, its result replaces
+the value and the marker disappears. A build with \verb|\revbstricttrue| prints the markers alone.
+
+Two further marks complete the set. A value that is a calibration input of a sheet, a default that a
+programme replaces with its own test or supplier data, carries a violet mark naming the sheet and, where
+the sheet has one, its calibration name:
+0.9\,{\color{calViolet}\scriptsize[CALIBRATE: S01, \texttt{CAL\_S01\_mu\_max}]}. A mark without a name
+is one the sheet does not yet carry and has been asked to add. A grey mark names the row of the part's
+recomputation table under which a number was recomputed: 1.238\,{\color{srcGrey}\scriptsize[recomputed, I-1.25]}.
+The row says which of two kinds the number is. Arithmetic on numbers that a source prints, such as a ratio of two
+published values, is not a sheet result and will never be replaced. A number that a sheet's equation gives on this
+book's own inputs, a worked example's for instance, carries the same mark on a row that names the sheet: the
+equation was evaluated by the book's recomputation scripts, and the sheet module itself was not run on those
+inputs, except where a chapter or the release notes say so. In this release Parts I to V and X carry such marks
+where earlier drafts carried orange ones; the orange marks are left only in Parts VI to IX.
+
+\section*{The boxes}
+
+\begin{keyidea}{Key idea boxes}
+Blue boxes hold the one sentence you should remember from a section. If you read nothing else in a
+chapter, read these.
+\end{keyidea}
+
+\begin{workedexample}{green boxes}
+These carry a calculation through end to end with real numbers and units. They are worth doing on paper
+once. Each names the sheet that automates it.
+\end{workedexample}
+
+\begin{conflict}{grey boxes}
+Wherever two credible sources give materially different numbers or equations for the same quantity,
+both readings are given, with the reason one is preferred where there is one. A course that hides
+disagreement leaves you unable to referee one in a design review.
+\end{conflict}
+
+\begin{erratum}{red boxes}
+An outright error found in a published source, with the correction. In every case, using the printed
+value gives a wrong answer. Errors found in Revision A of this book are boxed the same way, headed
+``Erratum in Revision A''.
+\end{erratum}
+
+\section*{Units}
+
+SI throughout. Torque in N\,m, speed in rad/s inside equations and rpm in the prose, pressure in bar for
+hydraulics and GPa for contact stress, film thickness in \textmu m, temperature in \textdegree C. Where a
+source used imperial units, the conversion is given once and then dropped.
+
+\section*{Notation}
+
+One notation table serves the whole set (Appendix A in Part XI, generated from the sheet specifications).
+A few letters do several jobs in the transmission literature; $\alpha$ is the worst offender. Each chapter
+states the local meaning where a letter is reused, and follows the sheets where they define it.

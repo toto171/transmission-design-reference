@@ -1,0 +1,853 @@
+% Chapter 19 -- Controlling the variator
+% Rebuilt from Revision A Part IV chapter 12 (text lines 1150--2085).
+% Evidence: 05_Evidence/PartVI/ch19_notes.md; recomputations in tools/partVI_checks/ch19_recompute.py (rows
+% VI-19.01--VI-19.71, Revision A's numbers) and tools/partVI_checks/ch19_bookrows.py (rows VI-19.90 upward).
+\chapter{Controlling the variator}
+\label{ch:cvtcontrol}
+
+A belt CVT has no gears to select and no shift to schedule. It has two cylinder pressures, and the controller's whole
+job is to decide what they should be at each instant. The secondary pressure sets how hard the belt is clamped, and so
+how much torque it can carry and how much of the transmission's power is lost doing so. The difference between the two
+sets where the belt runs, and so the ratio. Both act through one belt, so neither can be moved without disturbing the
+other. Chapter~\ref{ch:beltvariator} gave the mechanics: the belt-length constraint, the clamping law \sheq{S16.2}, the
+traction curve and the sheave deflection. This chapter is about what a controller can make of them.
+
+It is organised around five numbers. A production-type hydraulic circuit lets the pressure loop reach a few hertz and
+the ratio loop about one (\S\ref{sec:cvchyd}, \S\ref{sec:cvcratio}). The efficiency optimum lies near the peak of the
+traction curve, about 1.5 to 3\,\% slip, where the contact loses its natural stability (\S\ref{sec:cvcslip}). Slip
+cannot be measured on a production unit, which is why extremum seeking exists (\S\ref{sec:cvcsensor},
+\S\ref{sec:cvcesc}). An engine torque step reaches the belt in less time than any loop can react, so the engine
+torque estimate has to be fed forward (\S\ref{sec:cvcfuse}). And the prize for all of it is a few per cent of fuel
+(\S\ref{sec:cvcworth}).
+
+Two sheets carry the numbers. \sheet{S16} (CVT variator, v0.1) computes clamping, ratio geometry and the shift flow.
+Its control content is thin: it has a thrust-ratio map and a flow equation, but no ratio-rate model, no centrifugal or
+spring term in the cylinder pressure, no minimum pressure and no torque feedforward. Each gap is marked where it
+matters and listed for the specification owner. \sheet{S15} (hydraulic system, v0.3.1) sizes the pump and carries the
+effective bulk modulus, whose header ruling makes it a function of air content and pressure. The hydraulics themselves
+are Chapter~\ref{ch:hydraulics}; this chapter cites them and does not derive them again.
+
+\emph{Notation in this chapter.} The sources for CVT control (the Eindhoven theses) write ratios the other way up from
+\sheet{S16}, and this chapter follows the sources because every control number in it comes from them. The
+\emph{geometric ratio} is $r_g = r_p/r_s$, the primary over the secondary running radius, and the \emph{speed ratio} is
+$r_\omega = \omega_s/\omega_p$; Low is $r_g \approx 0.4$ and overdrive (High) $r_g \approx 2.2$. \sheet{S16}'s
+$i_{\mathrm{var}} = r_s/r_p$ is $1/r_g$. Revision~A wrote $r_s$ for the speed ratio, which collides with the secondary
+running radius; it is $r_\omega$ here. The running radii $r_p$, $r_s$ are \sheet{S16}'s (NOTATION's $r_p$ is a clutch
+piston radius in \sheet{S12}). The sheave half-angle is $\beta$, as \sheet{S16} writes it locally (NOTATION's global
+symbol is $\beta_v$). Clamping forces are $F_p$ and $F_s$, cylinder areas $A_{\mathrm{pri}}$ and $A_{\mathrm{sec}}$,
+cylinder pressures $p_{\mathrm{pri}}$ and $p_{\mathrm{sec}}$. The thrust ratio is $\kappa = F_p/F_s$ as in \sheq{S16.3}
+(Revision~A's $\Psi$; NOTATION's $\kappa$ is a viscosity ratio in \sheet{S07}, which does not appear here). Slip is
+$\nu$, as in every source; kinematic viscosity, NOTATION's $\nu$, is not used in this chapter. $\mu_{\mathrm{eff}}$ is
+\sheet{S16}'s effective traction coefficient and $M_\nu = \partial\mu_{\mathrm{eff}}/\partial\nu$ the slope of the
+traction curve. $\sigma$ is the gain of the Ide shift model, $J$ an inertia and $\beta_{\mathrm{eff}}$ the effective
+bulk modulus of \sheet{S15}.
+
+\section{Three decisions, two pressures}
+\label{sec:cvcthree}
+
+A CVT controller decides three things. It decides the engine speed, which gives a target ratio. It decides how to
+reach that ratio, through the thrust ratio. And it decides how hard to clamp, through the secondary force, which sets
+the efficiency.
+
+\emph{Engine speed.} For each power demand one engine speed burns the least fuel; joining those points gives the
+optimal operation line (OOL), and following it is the CVT's thermodynamic case. Bonsen gives the catch in one
+paragraph: on the OOL ``the torque reserve \ldots{} is low'', more power needs engine speed, which needs a ratio change
+and an engine to accelerate, and that ``time lag compromises the cars sporty feel''. So ``the CVT is usually operated in
+a lower transmission ratio, letting the engine run below the OOL'' \src{Bonsen}{p.8}. His own ratio strategy smooths
+the OOL with a polynomial, adds a torque-reserve factor and an engine-speed rise with vehicle speed, and is also
+quantised into fixed steps as an option \src{Bonsen}{pp.138--140}. Every one of those moves trades fuel for
+driveability. Published CVT economy and published CVT driveability are therefore seldom measured on the same
+calibration; that is the book's reading, not a source's \nosrc.
+
+\emph{Ratio.} A belt holds a ratio when the two clamping forces stand in a particular proportion, the thrust ratio
+\[
+F_p = \kappa(r, \tau)\, F_s \sheq{S16.3}
+\]
+and it moves when the proportion is broken. $\kappa$ depends on the ratio and on how heavily the belt is loaded,
+measured by the torque ratio $\tau = T\cos\beta/(2\mu_{\mathrm{eff}} r F)$, the share of the clamping's capacity in use
+\src{van der Meulen}{p.180}. On the P811 variator the measured map spans $\ln\kappa$ from about $-0.57$ to $+0.56$, a
+thrust ratio of 0.57 \rc{VI-19.185} to 1.75 \rc{VI-19.186}, over speed ratios from 0.45 to 2.2 and torque ratios from
+0.1 to 0.9 \src{van der Meulen}{Fig.~6.3, p.181}. Below about $r_\omega = 1$ the curves fan out with load; above it they
+gather. \sheet{S16} carries the map as \calib{S16}{CAL_S16_kappa_map} and states the range as 0.6 to 2.0.
+
+\emph{Clamping.} Production practice clamps the secondary and steers the ratio with the primary \src{Bonsen}{pp.80--81}.
+The required force is \sheq{S16.2} with a safety margin. Two forms are in use: relative, $F_s = \alpha_f
+|T_p|\cos\beta/(2\mu r_p)$, and absolute, where a fixed share of the maximum engine torque is added to the estimate
+\src{van der Meulen}{eqs.~5.7--5.8, p.141}. Bonsen's absolute version adds 30 to 50\,N\,m ``to prevent slip in near
+zero-load conditions in the event of sudden shocks'' \src{Bonsen}{p.81}. The absolute form is the one that over-clamps
+at part load, where a car spends most of its time; Chapter~\ref{ch:beltvariator} has the arithmetic. The traction
+coefficient behind the margin is a design value: Bosch advised $\mu_{\mathrm{est}} = 0.09$ for many years and 0.10 for
+the 28/12 belt, which ``means a 10\,\% clamping force reduction'' \src{JSAE-Key-Technologies}{p.2}
+(\rc{VI-19.127}).
+
+\begin{keyidea}{The pulleys are decoupled by area and by plumbing}
+The primary cylinder is about twice the secondary: 190.97 against 87.04\,cm$^2$ on the Mercedes-Benz WFC280
+\src{van der Meulen}{Table~A.2, p.225}, a ratio of 2.19 \rc{VI-19.97}; 197.92 against 97.19\,cm$^2$ on van der
+Meulen's P811 (2.04 \rc{VI-19.187}); 259.8 against 124.0\,cm$^2$ on Bonsen's P811 beltbox (2.10 \rc{VI-19.188})
+\srcs{\one{van der Meulen}{Table~A.1, p.224}; \one{Bonsen}{p.91}}. With $\kappa$ between 0.57 and 1.75 the primary can
+make more or less force than the secondary at a primary pressure below the secondary one. That matters because in the
+WFC280 circuit the primary is fed \emph{from} the secondary: the primary valve ``controls the primary pressure \ldots{}
+that is reduced from the secondary pressure'' \src{van der Meulen}{p.80}. The primary pressure can never exceed the
+secondary, so without the area ratio the primary could not hold overdrive. The two loops are separable because of a
+geometric choice and a valve topology, not because of the control algorithm.
+\end{keyidea}
+
+The supply topology also couples the loops in a direction Revision~A did not mention. To move the belt towards
+overdrive the primary must take in oil, and that oil has to cross the primary valve from the secondary circuit. Vroemen
+therefore gives the secondary pressure a feedforward that keeps it a valve pressure drop above the primary whenever the
+ratio command asks for an upshift \src{TUe-Vroemen}{eqs.~7.5--7.6, p.105}. His strategy is the production one made
+explicit. The secondary is set by the clamping requirement, the primary does the ratio control, and when the primary
+reaches its own slip-critical pressure the secondary takes over the ratio control until the error changes sign
+\src{TUe-Vroemen}{pp.104--105}.
+
+\begin{conflict}{the thrust-ratio range and the missing rate model in \sheet{S16}}
+\sheet{S16} step~3 says the pushbelt's $\kappa$ ``varies $\approx$\,0.6--2.0 from low to overdrive and with torque
+load'' and takes its default map from ``the Eindhoven thesis curves''. The one measured map held, on the P811, runs from
+0.57 to 1.75 \src{van der Meulen}{Fig.~6.3, p.181}; the upper bound of 2.0 is not on it. The larger gap is that the
+specification has no model of how fast the ratio moves for a given force imbalance. \sheq{S16.3} turns a ratio rate
+into a flow, but nothing in \sheet{S16} turns a pressure into a ratio rate, so the sheet cannot check that the
+pressures it hands to \sheet{S15} actually produce the shift rate it asks for. The held sources use Ide's model,
+\eqref{eq:cvcide} below, with a measured gain. Until \sheet{S16} carries it, take $\kappa$ and $\sigma$ from the P811
+maps and treat the 2.0 as unsupported. Logged for the specification owner.
+\end{conflict}
+
+\section{The hydraulic circuit and the bandwidth it allows}
+\label{sec:cvchyd}
+
+\subsection{What the circuit contains}
+\label{sec:cvccircuit}
+
+A variator circuit has no shift valves and no fills to schedule, but it must hold two large forces continuously and
+accurately. The circuit modelled in the open literature is the Mercedes-Benz WFC280 of the A- and B-Class. It has an
+engine-driven pump of 12\,cm$^3$ per revolution \src{van der Meulen}{Table~A.2, p.225}, five spool valves (secondary,
+primary, solenoid feed, auxiliary and lubrication) and two proportional solenoid valves that set the pilot pressures of
+the primary and secondary valves \src{van der Meulen}{pp.79--80}. The secondary valve controls the secondary pressure.
+Its surplus feeds the auxiliary circuit (converter, lubrication), and the primary valve reduces the secondary pressure
+to the primary pressure. A first-principles model of it needs 24 states \src{van der Meulen}{pp.97--98} to deliver two
+pressures. It matched measurements well below 2\,Hz and drifted above, and the rig could validate it only to 10\,Hz
+\src{van der Meulen}{p.104}. Between a solenoid current command and the current itself the model has a dead time of
+30\,ms \src{van der Meulen}{p.82}, the same order as the command-to-pressure lag of Chapter~\ref{ch:hydraulics}'s
+four-speed (\S\ref{sec:hydsol}).
+
+Production designs since then have attacked the circuit's losses directly. Jatco's CVT8 (pack B7) uses a two-tier valve
+body with eight spool valves instead of twelve; the lower leakage allows a ``small-discharge'' pump (pack B7, sources
+B7-S04, B7-S05). The pack holds no displacement and no pressures, and Jatco does not publish the clamping logic. Bosch
+lists the pump measures in order of ambition. A balanced vane pump can switch one half off; a passive switch driven by
+the lowest pressure in the CVT cuts actuation losses by 10 to 20\,\%; an electric booster pump supplying the variator on
+demand cuts the engine power spent on actuation over a typical cycle by about 35\,\% \src{JSAE-Key-Technologies}{pp.2--3}.
+Vroemen's P920 used a binary roller-vane pump, double-sided at low speed or high demand and single-sided otherwise
+\src{TUe-Vroemen}{p.78}.
+
+\subsection{The pump, and what it costs}
+\label{sec:cvcpump}
+
+A fixed-displacement pump delivers flow in proportion to engine speed whatever the variator needs, and the regulator
+spills the surplus at line pressure (\S\ref{sec:hydpump}). For the WFC280 pump, \sheq{S15.2} gives:
+
+\begin{table}[htbp]
+\centering
+\caption{WFC280 pump (12\,cm$^3$/rev, \src{van der Meulen}{p.225}) by \sheq{S15.2}. Theoretical flow, then delivered
+flow and shaft power with $\eta_{\mathrm{vol}}$ and $\eta_{\mathrm{mech}}$ from \calib{S15}{CAL_S15_eta_vol},
+\calib{S15}{CAL_S15_eta_mech}. The 10 and 30\,bar line pressures are illustrative.}
+\label{tab:cvcpump}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Engine speed (rpm) & 700 & 2000 & 4000\\
+\midrule
+Swept flow (L/min) & \pend{S15}{8.4} & \pend{S15}{24} & \pend{S15}{48}\\
+Delivered flow (L/min) & \pend{S15}{7.56} ($\eta_{\mathrm{vol}}$ 0.90) & \pend{S15}{22.8} (0.95) & --\\
+Shaft power at 10\,bar (kW) & -- & \pend{S15}{0.45} & --\\
+Shaft power at 30\,bar (kW) & -- & \pend{S15}{1.34} & \pend{S15}{2.68}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Revision~A tabulated the same flows against 20 and 38\,bar, which are the primary and secondary limits of van der
+Meulen's P811 test rig \src{van der Meulen}{p.19}, not of the WFC280. Its arithmetic holds (rows VI-19.01 to
+VI-19.09); the pairing of one machine's pump with another rig's pressures does not. A measured split for a Jatco CK2
+puts the pump at about 1\,kW of a 2\,kW loss at low torque, rising to about 1.3 of 3.5\,kW at 200\,N\,m
+\src{Bonsen}{Fig.~4.7, p.74} (read off the plot). Bosch attributes 42\,\% of a CVT's loss to pump and actuation, 29\,\%
+to the variator, 15\,\% to the final drive, 8\,\% to the torque converter and 6\,\% to the drive--reverse unit
+\src{JSAE-Key-Technologies}{Fig.~4, p.2}.
+
+\begin{workedexample}{how much flow is left to shift the belt (\sheet{S15}, \sheet{S16})}
+\textbf{Given.} The WFC280 \src{van der Meulen}{Table~A.2, pp.225--226}: centre distance 180\,mm, belt length
+747.70\,mm, $\beta = 11^\circ$, minimum radii $r_{p,\min} = 31.77$\,mm and $r_{s,\min} = 35.52$\,mm, areas 190.97 and
+87.04\,cm$^2$, pump 12\,cm$^3$/rev. Laminar leakage coefficients $3.63\times10^{-12}$ (primary cylinder),
+$1.04\times10^{-12}$ (secondary cylinder) and $2.54\times10^{-11}$\,m$^5$/(N\,s) (auxiliary circuit). The auxiliary
+pressure in the measured run is about 20\,bar \src{van der Meulen}{Fig.~3.18, p.104} (read). Hot idle at 700\,rpm.
+
+\textbf{Ratio range by \sheq{S16.1}.} At $r_{p,\min}$ the belt runs at $r_s =$ \pend{S16}{86.3\,mm}, $r_g =$
+\pend{S16}{0.368}; at $r_{s,\min}$ it runs at $r_p =$ \pend{S16}{83.8\,mm}, $r_g =$ \pend{S16}{2.36}. Coverage
+\pend{S16}{6.4}.
+
+\textbf{Oil to traverse the range.} With $x = 2r\tan\beta$, integrating \sheq{S16.3} over the range, the primary
+cylinder swallows \pend{S16}{386\,cm$^3$} from Low to High and the secondary \pend{S16}{172\,cm$^3$} from High to Low.
+
+\textbf{Flow budget by \sheq{S15.1}.} Leakage at 10\,bar primary and 20\,bar secondary is 0.22 \rc{VI-19.100} and 0.12
+\rc{VI-19.101}\,L/min; the auxiliary circuit takes 3.0\,L/min \rc{VI-19.102}. That is \pend{S15}{3.39\,L/min} of steady
+outflow against \pend{S15}{7.56\,L/min} of pump delivery at idle, leaving \pend{S15}{4.17\,L/min} to move the belt; at
+2000\,rpm, \pend{S15}{19.4\,L/min}.
+
+\textbf{Time for a full traverse.} A full downshift to Low takes 2.5\,s \rc{VI-19.106} at idle and 0.53\,s
+\rc{VI-19.107} at 2000\,rpm; a full upshift 5.6\,s \rc{VI-19.109} at idle and 1.2\,s \rc{VI-19.108} at 2000\,rpm.
+
+\textbf{Reading.} At idle the pump, not the controller, limits how fast the ratio can move, and it limits the upshift
+twice as hard because the primary is larger. That is the case for a pump sized for flow at idle, or for a booster that
+supplies the variator on demand, and it is part of why the ratio must be returned to Low before the car stops
+(\S\ref{sec:cvclaunch}). The auxiliary draw dominates the steady budget; the cylinder leakage is small.
+\end{workedexample}
+
+\subsection{The bulk modulus and the cylinder's own compliance}
+\label{sec:cvcbulk}
+
+The pressure dynamics of a pulley cylinder follow the compliance law of \sheet{S15} (\eqref{eq:hydcompliance}),
+extended by van der Meulen with a deformation capacitance for the cylinder itself
+\src{van der Meulen}{eq.~3.31, p.92}:
+\[
+\dot p_j = \frac{\beta_{\mathrm{eff}}}{V_{0,j} + A_j x_j + C_{\mathrm{def},j}\,\beta_{\mathrm{eff}}}
+\left(Q_j - Q_{l,j} - A_j \dot x_j\right)
+\]
+On the WFC280 primary, $C_{\mathrm{def},p} = 1.97\times10^{-12}$\,m$^5$/N against a dead volume of 118\,cm$^3$
+\src{van der Meulen}{p.225}. At 30\,bar the oil's compliance $V_0/\beta_{\mathrm{eff}}$ is
+$0.13\times10^{-12}$\,m$^5$/N \rc{VI-19.123}, so the cylinder is fifteen times more compliant than the oil in it
+\rc{VI-19.124}. Raising the primary by 10\,bar takes 2.1\,cm$^3$ \rc{VI-19.125}, 0.5\,\% \rc{VI-19.126} of a full stroke
+volume. While the belt is moving, the stroke flow governs; once it stops, the structure, not the oil, sets how fast the
+pressure rises. \sheet{S15}'s \sheq{S15.3} has no deformation term.
+
+\begin{conflict}{two forms of $\beta_{\mathrm{eff}}(p, x_{\mathrm{air}})$}
+\sheet{S15}'s v0.3 header makes the bulk modulus a function, $1/\beta_{\mathrm{eff}} = 1/\beta_{\mathrm{oil}} +
+x_{\mathrm{air}}/(p\, n_{\mathrm{poly}})$ \calib{S15}{CAL_S15_beta_eff}, checked at near-atmospheric pressure against
+Olivi \src{Olivi 2013}{p.57}. Van der Meulen uses the Jelali--Kroll form \src{van der Meulen}{eq.~3.1, p.81}, in which
+the entrained air also shrinks as it is compressed: the air term carries a further factor $(p_0/p)^{1/n}$. Both agree
+at atmospheric pressure, and they diverge as the pressure rises. With van der Meulen's 0.5\,\% air, $\kappa = n = 1.4$
+and $E = 10^4$\,bar \src{van der Meulen}{pp.81--82}, his form gives 1560\,bar \rc{VI-19.118} at 2\,bar gauge and
+9140\,bar \rc{VI-19.120} at 30\,bar. \sheet{S15}'s form with $\beta_{\mathrm{oil}} = 15\,000$\,bar gives
+\pend{S15}{795\,bar} and \pend{S15}{5500\,bar}. At clamping pressures the \sheet{S15} form overstates the air term by
+$(p/p_0)^{1/n}$, a factor of 11.6 \rc{VI-19.122} at 30\,bar gauge, and so predicts a slower pressure rise than the
+first-principles source. The specification also leaves open whether $p$ is gauge or absolute. For a variator, which
+runs at 5 to 40\,bar, use the Jelali--Kroll form and add the cylinder compliance. Logged for the specification owner.
+\end{conflict}
+
+\subsection{How fast the pressures can move}
+\label{sec:cvcbandwidth}
+
+Four numbers bound the hydraulic bandwidth, and they come from three pieces of hardware, which Revision~A merged into
+one.
+
+\begin{itemize}
+\item \emph{Production actuation, Jatco CK2.} The measured frequency response of the CK2's hydraulic actuation starts
+to fall at 5\,Hz and reaches 180$^\circ$ of phase lag at 8\,Hz \src{Bonsen}{p.84}. Bonsen's conclusion is that a
+torque peak faster than that ``cannot be suppressed''.
+\item \emph{Test-rig actuation, P811 with servo valves.} Van der Meulen's rig uses two Rexroth 4WS2EE10 servo valves fed
+from a 50\,bar accumulator, with limits of 20\,bar primary and 38\,bar secondary \src{van der Meulen}{pp.18--19}. The
+robust pressure controller was shaped for a closed-loop bandwidth of 6\,Hz \src{van der Meulen}{p.121}. That is a
+design target on research hardware, not a production figure.
+\item \emph{What the disturbances need.} Engine-side torque disturbances reach about 15\,Hz and road-side ones about
+25\,Hz; a ratio reference has content up to about 1\,Hz. An electromechanically actuated variator reached an outer-loop
+bandwidth of about 10\,Hz, and hydraulic actuation ``typically'' lowers both loops \src{van der Meulen}{pp.80--81}.
+\item \emph{The low-pressure floor.} On Bonsen's beltbox, below 3\,bar ``the bandwidth was too low for stable control''
+\src{Bonsen}{p.96}. The CK2 has a minimum line pressure of 0.66\,MPa (6.6\,bar \rc{VI-19.189}), which gives almost
+10\,kN of clamping in overdrive and leaves slip control little to gain there \src{Bonsen}{p.109}. Bosch's pressure
+plot assumes a 2\,bar floor and warns that ``the minimum pressure of the hydraulic system does not restrict'' the low
+pressures a better $\mu$ allows \src{JSAE-Key-Technologies}{Fig.~5, p.2}. Vroemen ran his P920 with a pump floor of
+6\,bar and judged 4\,bar feasible \src{TUe-Vroemen}{p.85}.
+\end{itemize}
+
+\begin{keyidea}{The pressure floor is a design parameter, not a calibration detail}
+The floor exists for three reasons: the valves lose gain near their null, the auxiliary circuit needs pressure, and the
+belt must stay clamped if the electronics fail. Each bar of floor is clamping that no strategy can remove, and it falls
+hardest at overdrive and light load, where the car spends most of its time. \sheet{S15} carries a floor of 4.5\,bar
+\calib{S15}{CAL_S15_p_min}, whose basis the specification gives only as ``practice''; \sheet{S16} carries none. A variator floor needs its own
+calibration mark, set from the valve's response near null on the actual circuit.
+\end{keyidea}
+
+\begin{conflict}{is the secondary limit 38 or 40\,bar?}
+Van der Meulen gives the P811 rig's secondary limit as 38\,bar where the rig is described \src{van der Meulen}{p.19}
+and where the ratio controller's constraints are set, from the relief valve \src{van der Meulen}{p.183}, and as
+40\,bar among the constraints of the pressure-loop identification \src{van der Meulen}{p.119}. On his 97.19\,cm$^2$
+secondary the 2\,bar is 1.9\,kN \rc{VI-19.10}, about 19\,N\,m \rc{VI-19.11} or 12\,\% \rc{VI-19.12} of the 155\,N\,m
+rating at mid ratio. The relief valve is the physical limit; use 38\,bar. Neither value is a production pressure. The
+B7 pack holds no clamping pressures for either benchmark unit.
+\end{conflict}
+
+\section{The ratio loop}
+\label{sec:cvcratio}
+
+\subsection{The plant}
+
+Every held source models ratio change with Ide's empirical law in some form. Van der Meulen's version is
+\begin{equation}
+\dot r_\omega = \sigma(r_\omega)\, |\omega_p|\, \bigl(F_p - \kappa(r_\omega, \tau)\, F_s\bigr)
+\label{eq:cvcide}
+\end{equation}
+with a gain $\sigma$ measured on the P811 between about $0.2\times10^{-7}$ at the lowest ratio and
+$4.7\times10^{-7}$\,1/(N\,rad) near overdrive \src{van der Meulen}{eq.~6.10, Fig.~6.5, pp.181--183}. Three properties of
+\eqref{eq:cvcide} shape the controller. It is an integrator: force imbalance sets the rate of ratio change, not the
+ratio. Its gain is proportional to primary speed, so it varies by an order of magnitude between idle and high speed and
+vanishes at standstill. And it is coupled to the clamping, because any change in $F_s$ moves the equilibrium $\kappa
+F_s$. Chapter~\ref{ch:beltvariator} shows that sheave deflection adds a ratio change with clamping force at constant
+sheave position.
+
+The designs answer these properties directly. Vroemen feeds back the logarithmic error $\ln r_d - \ln r$, symmetric
+about $r = 1$, through a PI controller with conditional anti-windup, and adds a primary-pressure feedforward from the
+inverted Ide model \src{TUe-Vroemen}{pp.102, 105}. Van der Meulen cancels the nonlinearity with a feedback
+linearisation built on \eqref{eq:cvcide} and closes a linear loop on measured frequency responses
+\src{van der Meulen}{pp.196--199}. Bonsen limits the rate of the ratio reference so the driveline does not turn
+``nervous'' \src{Bonsen}{p.142}. Aladagli's model gives ``moderate shift speeds'' of $\pm$0.1 to 0.5\,s$^{-1}$ at speed
+ratios above one \src{Aladagli 2016}{p.105}. Revision~A's companion chapter said no ratio-rate limit is published. That
+is still true of a design rule; these are operating values.
+
+\begin{workedexample}{what a shift rate of 0.5\,s$^{-1}$ asks of force and flow}
+\textbf{Force (P811).} At $r = 1$ the measured Ide gain is about $2.5\times10^{-7}$\,1/(N\,rad)
+\src{van der Meulen}{Fig.~6.5, p.183} (read). By \eqref{eq:cvcide}, a rate of 0.5\,s$^{-1}$ needs a shift force of
+9.5\,kN \rc{VI-19.174} at 2000\,rpm and 4.8\,kN \rc{VI-19.175} at 4000\,rpm. The force is the same order as the
+clamping itself, and it halves with each doubling of engine speed.
+
+\textbf{Flow (WFC280).} At $r_g = 1$ the belt runs at \pend{S16}{61.7\,mm}. Near $r = 1$ each radius moves at half the
+ratio rate times that radius \src{van der Meulen}{eq.~3.37, p.94}, \pend{S16}{15.4\,mm/s}, so \sheq{S16.3} gives
+$Q_{\mathrm{shift}} =$ \pend{S16}{6.87\,L/min} into the primary.
+
+\textbf{Against the budget.} The worked example of \S\ref{sec:cvccircuit} left 4.17\,L/min at hot idle and 19.4\,L/min at
+2000\,rpm. At idle the pump can feed only 0.30\,s$^{-1}$ \rc{VI-19.180}, 1.6 times short \rc{VI-19.179}; at 2000\,rpm,
+1.4\,s$^{-1}$ \rc{VI-19.181}.
+
+\textbf{Reading.} At low engine speed a fast kickdown is short of both force (the gain falls with $\omega_p$) and flow
+(the pump slows with it). The two machines are different, so treat the comparison as an order of magnitude. A sheet
+that checks one without the other will pass a shift the hardware cannot make.
+\end{workedexample}
+
+\subsection{What a designed loop achieves}
+
+Van der Meulen's linearising ratio controller, on the P811 rig with the servo-valve pressure loop, gives the best
+openly published figures (Table~\ref{tab:cvcratio}).
+
+\begin{table}[htbp]
+\centering
+\caption{Ratio-loop properties across the 20 identification points of van der Meulen's Table~6.1
+\src{van der Meulen}{pp.193, 200--201}. Test rig with servo valves, not a production circuit.}
+\label{tab:cvcratio}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Property & Value & Remark\\
+\midrule
+Closed-loop bandwidth & 0.6 to 1.8\,Hz & $|S|$ crossing $1/\sqrt2$\\
+Gain margin & about 2.2 & 6.8\,dB \rc{VI-19.19}; worst case\\
+Phase margin & about 45$^\circ$ & worst case\\
+Peak sensitivity $\|S\|_\infty$ & $<$\,5\,dB & a factor 1.8 \rc{VI-19.20}\\
+Tracking error on the cycle & $|e| < 0.03$ & 0.02 for the conventional design \src{van der Meulen}{p.209}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Read as time, a first-order loop of 0.6, 1.0 and 1.8\,Hz has time constants of 265 \rc{VI-19.13}, 159 \rc{VI-19.14}
+and 88\,ms \rc{VI-19.15}, and 10--90\,\% rise times of 584 \rc{VI-19.16}, 350 \rc{VI-19.17} and 195\,ms
+\rc{VI-19.18}.
+
+\begin{keyidea}{About one hertz, and what it means}
+Van der Meulen judges 0.6 to 1.8\,Hz ``satisfactorily high'' for the ratio references a driveline produces
+\src{van der Meulen}{p.200}, and he set the reference bandwidth at about 1\,Hz \src{van der Meulen}{p.81}. The
+driveability reading is this book's own \nosrc. A rise time of 200 to 600\,ms is the same order as a stepped
+automatic's whole downshift (\S\ref{sec:hydshifttime}), so the ``no shift needed'' argument for kickdown is weaker than
+it sounds. A pre-planned ratio ramp launched early feels better than a closed loop the plant cannot follow. The limit is
+robustness, not tuning. A fixed controller must be stable at every operating point, the plant gain moves with $\omega_p$
+and with clamping-dependent deflection, and the margins in Table~\ref{tab:cvcratio} are worst-case values.
+\end{keyidea}
+
+\subsection{Interaction, and a gap the literature leaves}
+
+The coupling between the two pressures is described, not measured. Van der Meulen calls the interaction ``that is
+introduced by the pushbelt \ldots{} quite severe'' \src{van der Meulen}{pp.108, 134}. His remedy for the pressure loop
+is a robust multivariable controller. Against his diagonal experimental controller it cut the nominal criterion from
+6.14 to 3.57 and the worst-case criterion over the validated model set from 7.98 to 4.09
+\src{van der Meulen}{Table~4.2, p.129}, reductions of 42 \rc{VI-19.130} and 49\,\% \rc{VI-19.24}. For the ratio loop
+the coupling is cancelled through the Ide model. None of the held documents computes a relative gain array or any
+other interaction measure for the pair (ratio, clamping) against (primary, secondary pressure). The industry pairing,
+secondary with clamping and primary with ratio, rests on the plumbing of \S\ref{sec:cvcthree} and on the evidence that
+production units work. Computing the RGA across the operating map is the cheapest analysis in this chapter, and it
+would show how close a given design comes to the point where decentralised control fails \nosrc.
+
+\subsection{Switching, and the chattering it causes}
+\label{sec:cvcswitch}
+
+A linear controller does not cover the envelope, so the designs switch. Van der Meulen's has two levels. A conventional
+safety controller runs until the ratio error is below $\tilde e = 0.03$ and the primary is not at its clamping floor;
+then the low-level controller, with extremum seeking, takes over \src{van der Meulen}{eqs.~6.21--6.22, p.188}. On his
+modified extra-urban cycle the hand-over happened once, at 29.262\,s, and never reversed \src{van der Meulen}{pp.211--212}.
+
+The chattering he reports comes from a different switch. Under the scheme of \S\ref{sec:cvcthree} either the primary
+or the secondary is at its minimum clamping force and the other does the ratio control; which one is decided by
+comparing two noisy estimates, $F_{p,\mathrm{ratio}}$ and $F_{p,\min}$. Around the crossover the decision toggled
+between 112 and 132\,s and between 358 and 361\,s \src{van der Meulen}{p.211}. That is 23\,s \rc{VI-19.21}, or 5.8\,\%
+\rc{VI-19.129} of a test of about 400\,s \src{van der Meulen}{pp.206--208}. The two tracking oscillations visible in the
+cycle, near 118 and 359\,s, sit in those windows \src{van der Meulen}{p.209}. Van der Meulen suggests hysteresis or a
+relay. A minimum dwell after each change, set from the loop's own rise time, is the standard remedy in switched control
+\std.
+
+\section{Slip control: next to the peak}
+\label{sec:cvcslip}
+
+\subsection{The prize}
+
+Bonsen's part-load power flow puts a production CVT at 69\,\% efficiency, 82\,\% with optimal clamping and 87\,\% with an
+efficient actuation system as well \src{Bonsen}{pp.9--10}. Clamping alone removes 42\,\% \rc{VI-19.166} of the loss, and
+clamping with actuation 58\,\% \rc{VI-19.25}. His safety-factor sweep shows the cost of margin on the variator
+alone: at $S_f = 1$ the efficiency is about 0.85 at the best ratio, and at $S_f = 2.5$ about 0.62 to 0.67
+\src{Bonsen}{Fig.~5.1, p.82} (read). On the CK2, clamping at the loss-optimal point would gain from 5\,\% at high torque to
+more than 20\,\% at low torque \src{Bonsen}{Fig.~4.8, p.75}. The slip controller he then ran on the CK2 measured up to
+30\,\% at low torque in underdrive and about 4\,\% at higher torque \src{Bonsen}{p.109}. In overdrive the gain was small,
+because the CK2's 6.6\,bar floor already clamps at almost 10\,kN (\S\ref{sec:cvcbandwidth}).
+
+\subsection{The hazard, measured}
+
+The efficiency optimum sits near the traction peak. On the hydraulically actuated CVT, once pump losses are counted,
+``maximum efficiency is reached near the same slip level where the maximum of the traction coefficient occurs''
+\src{Bonsen}{p.77}. The peak is a stability boundary, and Bonsen's linearisation gives the eigenvalue of the slip
+dynamics directly \src{Bonsen}{eq.~5.7, p.83}:
+\begin{equation}
+\lambda = \frac{1}{\omega_{p0}}\,\frac{-2 r_{s0} F_0 M_\nu}{J_{t0}\cos\beta},
+\qquad J_{t0} = \left(\frac{r_{g0}}{J_e} + \frac{1}{J_s r_{g0}}\right)^{-1}
+\label{eq:cvclambda}
+\end{equation}
+with $F_0$ the secondary clamping force and $J_e$, $J_s$ the inertias at the primary and secondary. Every factor is
+positive except $M_\nu$. A rising traction curve gives a stable pole, a falling one an unstable pole.
+
+\begin{figure}[htbp]
+\centering
+\revAfig{RevA-IV_fig11-1_p014}{0.7}
+\caption{Revision~A's sketch of a variator traction curve: rising to a peak of about 0.105 near 1.5\,\% slip, then
+falling. The shape is representative, not a fit. Bonsen's measured curves at $F_s = 8$\,kN peak at about 0.108
+(medium ratio) and 0.102 (overdrive) near 1.5\,\%, and at Low reach a plateau of about 0.09 from 2.7\,\%; beyond the
+peak they fall far more gently than the sketch, by about 0.003 over the next 4.5\,\% of slip
+\src{Bonsen}{Fig.~4.5, p.73}.}
+\label{fig:cvctraction}
+\end{figure}
+
+\begin{workedexample}{how fast the contact recovers, and how fast it runs away}
+\textbf{Inertias.} The P811 rig's motors have 0.503\,kg\,m$^2$ each; van der Meulen notes that the rig's primary is
+about 3 times and its secondary about 16 times smaller than a passenger car's equivalent \src{van der Meulen}{p.166}.
+Take a car-like $J_e = 0.168$ \rc{VI-19.133} and $J_s = 8.05$\,kg\,m$^2$ \rc{VI-19.134}. Then $J_{t0} = 0.164$
+\rc{VI-19.135} at $r_g = 1$ and 0.350\,kg\,m$^2$ \rc{VI-19.136} at $r_g = 0.43$.
+
+\textbf{Traction slopes, read from Bonsen's Fig.~4.5} ($F_s = 8$\,kN, $\omega_p = 225$\,rad/s, \src{Bonsen}{p.73}). At
+medium ratio the curve rises to about 0.105 at 1.2\,\% slip, $M_\nu \approx 8.8$ \rc{VI-19.139}, then falls from about
+0.108 at 1.5\,\% to 0.105 at 6\,\%, $M_\nu \approx -0.067$ \rc{VI-19.140}. At Low it rises linearly to 0.09 at 2.7\,\%,
+$M_\nu \approx 3.3$ \rc{VI-19.141}.
+
+\textbf{Radii.} By \sheq{S16.1} on the P811 (155\,mm, 649.68\,mm, \src{van der Meulen}{p.224}), $r_s =$
+\pend{S16}{54.1\,mm} at $r_g = 1$ and \pend{S16}{73.1\,mm} at $r_g = 0.43$.
+
+\textbf{Eigenvalues by \eqref{eq:cvclambda}.} Medium ratio, rising branch: $\lambda = -209$\,s$^{-1}$
+\rc{VI-19.142}, a 4.8\,ms \rc{VI-19.143} time constant. Low, rising branch: $-50$\,s$^{-1}$ \rc{VI-19.146}, 20\,ms
+\rc{VI-19.147}. Medium ratio, falling branch: $+1.6$\,s$^{-1}$ \rc{VI-19.144}, a divergence time constant of 630\,ms
+\rc{VI-19.145}.
+
+\textbf{Reading.} On the safe side the contact corrects its own slip in milliseconds, faster than any hydraulic loop.
+That is what over-clamping buys. Past the peak, the measured curve is so flat that the runaway is slow, hundreds of
+milliseconds. Revision~A's 46 to 66\,ms (rows VI-19.31 to VI-19.36) came from slopes it read off its own sketch. The
+point is not that slipping past the peak is harmless: what destroys a belt is the energy dissipated at high normal force
+and sliding speed (below), and a slow runaway still ends there. The point is that a loop of a few hertz can catch a
+measured falling branch near the peak, which the sketched one would not allow.
+\end{workedexample}
+
+\subsection{What the feedback has to do}
+
+With a proportional controller $K$ on slip, the closed-loop pole is stable when \src{Bonsen}{eq.~5.9, p.83}
+\begin{equation}
+K M_0 > -F_0 M_\nu
+\label{eq:cvcgain}
+\end{equation}
+where $M_0$ is the intercept of Bonsen's piecewise-linear traction model $\mu = M_\nu \nu + M_r r_g + M_0$
+\src{Bonsen}{eq.~3.40, p.64}, a traction level of about 0.1, not a sensitivity to clamping as Revision~A defined it. On
+the rising branch the right side is negative and any $K \ge 0$ will do. On the measured falling branch at medium ratio,
+$-F_0 M_\nu/M_0$ is about 4.9\,kN per unit slip \rc{VI-19.148}, or 49\,N per per cent \rc{VI-19.149}. Bonsen's beltbox
+controller had $P = 5000$\,N and $I = 8000$\,N/s \src{Bonsen}{p.94}. The slip unit of those gains is not stated, so
+whether $P$ sits at, above or a hundred times above the bound cannot be decided from the thesis. Revision~A's reading
+that it was ``chosen to sit at the boundary'' compared $P$ with $-F_0M_\nu$ and dropped $M_0$. The identified plant at
+0.5\,\% slip near overdrive and 50\,rad/s had an eigenfrequency of 1.5\,Hz, which ``strongly depends on the inertia on
+the driveshaft'' \src{Bonsen}{p.94}. On the CK2 Bonsen used a gain-scheduled PI controller designed for a maximum
+sensitivity of 4\,dB in micro-slip and 12\,dB in macro-slip \src{Bonsen}{pp.106--107}.
+
+\subsection{Where the setpoint goes, and how much slip a belt survives}
+
+The CK2 slip controller held 1.5\,\% at ratio 2.25 (overdrive) and 3\,\% at 0.43 (Low) and reports that ``at these slip
+values the maximum efficiency of the CK2 is reached'' \src{Bonsen}{p.108}. Revision~A said slip setpoints are quoted
+without sources; this is the source. The direction matches Fig.~\ref{fig:cvctraction}: at Low the curve rises slowly
+and its plateau starts later, so the efficiency optimum moves to higher slip.
+
+How far past the peak can a belt go? Van Doorne's tests found macro slip ``acceptable to a certain extent''. The limit
+is adhesive wear, set by the combination of element normal force and slip speed in an $F$--$v$ diagram, and Low is more
+critical than overdrive and low primary speed more critical than high \src{van Drogen 2004}{pp.1, 13--14}. Bonsen's beltbox
+saw slip peaks of 2 to 6\,\% from torque peaks of up to 50\,N\,m and steps of 30\,N\,m, ``in the safe area of the
+$F$--$v$ diagram'' \src{Bonsen}{p.96}. On the CK2 bench, driveshaft peaks of up to 1000\,N\,m drove slip above 5\,\%
+briefly and the belt was undamaged \src{Bonsen}{p.108}. In the Nissan Primera test car, aggressive drivers on the Bosch
+handling course pushed the slip controller beyond acceptable levels, which ``resulted eventually in wear of the belt
+and pulleys'' \src{Bonsen}{p.115}.
+
+\begin{conflict}{does any production CVT run slip control?}
+\sheet{S16} step~2 says ``modern slip-controlled CVTs run $S_{\mathrm{clamp}} \approx 1.05$--1.15 using slip
+detection'' and carries 1.08 for slip control in \calib{S16}{CAL_S16_S_clamp}. The held evidence says slip control
+``has not been adapted in the industry yet, because it still lacks robustness'', the reason being slip estimation
+\src{Aladagli 2016}{p.56}. Bosch reports slip control as an option and a measurement \src{JSAE-Key-Technologies}{pp.2--3}.
+The Primera test car was a research vehicle \src{Bonsen}{p.111}. The B7 pack has no clamping logic for either
+benchmark. Treat 1.08 as a research value and 1.25 to 1.3 as production. Van der Meulen calls 1.3
+``representative for modern production CVTs'' \src{van der Meulen}{p.142}. Logged for the specification owner.
+\end{conflict}
+
+\section{The sensor that does not exist}
+\label{sec:cvcsensor}
+
+Slip is defined against the geometric ratio, $\nu = 1 - r_\omega/r_g$ \src{van der Meulen}{eq.~5.5, p.140}. The speed
+ratio $r_\omega$ comes from the two shaft-speed sensors every CVT has. The geometric ratio does not: it is where the belt
+runs, and the only production signal related to it is the speed ratio itself, which already contains the slip.
+
+Every method for getting $r_g$ another way has a flaw. A production CVT measures only the two pulley speeds and the
+secondary pressure, so neither efficiency nor torque is known \src{van der Meulen}{pp.139, 141}. Torque sensors are not
+fitted ``due to the cost issues and difficulty of packaging'', and engine torque estimates ``might become very
+inaccurate'' under shocks \src{Aladagli 2016}{p.56}. Measuring belt speed works on a rig only. Belt-radius sensors are of
+``doubtful'' accuracy because the belt runs a spiral path on deflected pulleys, and sheave-position sensing is
+``inaccurate due to pulley deflections'' \src{Aladagli 2016}{p.57}. Van der Meulen puts it in one line: slip
+reconstruction from such a measurement ``is extremely sensitive to deformations in the variator, which are unknown''
+\src{van der Meulen}{p.138}.
+
+The size of the problem follows from the deflection data of Chapter~\ref{ch:beltvariator}. At High the measured
+sensitivity is $\mathrm{d}r_g/\mathrm{d}F_s \approx -7\times10^{-6}$ per newton \src{van der Meulen}{eq.~2.84b, p.68}.
+Over the 0 to 6\,kN clamping range of that test it moves $r_g$ by 0.042 \rc{VI-19.131}, 1.9\,\% \rc{VI-19.132} of 2.25.
+That error is larger than the 1.5\,\% overdrive setpoint it would have to resolve, and it is a load- and wear-dependent
+bias, not noise that averaging could remove. Revision~A's ``twenty per cent'' came from a 30\,kN clamping swing at
+High, which is outside the measured range.
+
+Three ways round the missing sensor are published. Faust modulates the primary clamping at 20 to 70\,Hz and maps the
+amplitude of the speed-difference response to a slip number; van der Noll uses 3\,Hz, ``considering the capabilities
+of hydraulic actuators'', and the phase of the speed-ratio response \src{Aladagli 2016}{pp.57--58}. Aladagli builds on
+the observation that in micro-slip the speed ratio lags a primary-force perturbation by 90$^\circ$, and that the phase
+changes in macro-slip \src{Aladagli 2016}{pp.58, 64}. None had been reported working in a vehicle \src{Aladagli 2016}{p.58}.
+The third, extremum seeking, needs no slip estimate at all.
+
+\section{Extremum seeking}
+\label{sec:cvcesc}
+
+Van der Meulen's idea is to optimise a quantity the production sensors do measure. As the secondary clamping falls,
+the speed ratio first rises, because the deflected sheaves let the belt move outward, and then falls as slip grows. It
+has a maximum. The maximum lies between the efficiency optimum and the safety-factor setting
+\src{van der Meulen}{pp.141--144}. On the P811, averaged over torques, the clamping at the speed-ratio maximum was 130\,\%
+(Low) and 105\,\% (High) of the clamping at the efficiency maximum; the safety strategy with $\alpha_f = 1.3$ used 145\,\%
+and 143\,\%. The efficiencies, relative to the maximum, were 96.6 against 95.2\,\% at Low and 99.7 against 98.7\,\% at
+High \src{van der Meulen}{pp.144--145}, gains of 1.4 \rc{VI-19.150} and 1.0 points \rc{VI-19.151}. Finding the speed-ratio
+peak takes most of the way to the efficiency peak with sensors already fitted.
+
+The scheme adds a sinusoidal perturbation $\alpha_m \sin(2\pi f_m t)$ to the secondary pressure reference, band-pass
+filters both the measured pressure and the speed ratio, multiplies them, low-pass filters the product and integrates
+it into the pressure estimate \src{van der Meulen}{eqs.~5.22--5.27, pp.149--150}. The first tuning was
+$\alpha_m = 0.7$\,bar, $f_m = 3$\,Hz, integrator gain 250; the loop was closed at 50\,s and reached the optimum at about
+100\,s \src{van der Meulen}{pp.150, 152}. The final design raised the frequency to 9\,Hz and the gain to 1250 for faster
+convergence \src{van der Meulen}{eqs.~6.25--6.29, p.189}.
+
+Revision~A warned that a 9\,Hz dither through actuation that is 180$^\circ$ lagged at 8\,Hz would flip the sign of the
+correlation. Two facts change that. The 8\,Hz figure is the CK2's production actuation (\S\ref{sec:cvcbandwidth}), not
+the servo-valve rig the scheme ran on. And the demodulating signal is the \emph{measured} pressure, $\xi_2 =
+H_b(s)\,u$ with $u = p_{\mathrm{sec}}$ \src{van der Meulen}{eqs.~5.20, 5.24, p.149}, so the actuator's lag is in both
+signals and drops out. What remains is the phase from pressure to speed ratio through the variator, and van der Meulen
+also notes the option of a deliberate phase shift between modulation and demodulation \src{van der Meulen}{p.152}. The
+caution survives in a narrower form: on a production circuit, check that the dither frequency lies inside the actuation
+bandwidth, and measure the variator's phase at that frequency.
+
+The dither is not free. On the rig the perturbation amplitude must stay below the 1\,bar pressure floor, $\alpha_m <
+p_{\mathrm{low}}$ \src{van der Meulen}{p.183}; 0.7\,bar on the 6\,bar secondary of the High test is a 12\,\%
+\rc{VI-19.184} oscillation in clamping \src{van der Meulen}{Table~5.1, p.143}. On the WFC280's 87.04\,cm$^2$ secondary
+it is 610\,N \rc{VI-19.152} peak.
+
+\begin{keyidea}{Extremum seeking is a cruise feature, wrapped in a conventional controller}
+In van der Meulen's final design the clamping force is the sum of a model-based feedforward and the extremum-seeking
+correction \src{van der Meulen}{eq.~6.23, pp.188--189}. The design ``relies on'' the feedforward in transients and on the
+optimiser in stationary running \src{van der Meulen}{p.213}. A detection mechanism hands control back to the
+conventional system if the optimiser destabilises \src{van der Meulen}{p.185}, and the integrator is frozen when a
+pressure reaches its floor. An optimiser that needs tens of seconds to converge cannot follow a drive cycle. It can
+hold the optimum on a motorway, where the operating point stands still for minutes, and that is the use the
+convergence time supports \nosrc.
+\end{keyidea}
+
+\section{The torque fuse, and why feedforward is required}
+\label{sec:cvcfuse}
+
+The two ends of the variator see different disturbances, and the evidence says they need different protection.
+
+\emph{From the engine.} A driver can raise engine torque from no load to maximum ``in half a crankshaft rotation''
+\src{Bonsen}{p.7}. In Bonsen's simulation of a step from 50 to 200\,N\,m in 0.1\,s, slip control with 7\,Hz actuation
+let slip climb to about 9\,\%, and the same controller with a feedforward of the engine torque at a safety factor of
+one kept it near zero \src{Bonsen}{Fig.~5.9, pp.86--89}. On the P811 rig, without feedforward an accelerator step
+accelerated mainly the primary, ``since the variator is unable to transfer the additional torque''. With the feedforward
+$\Delta p_{\mathrm{sec}} = \Delta T_p\cos\beta/(2\mu r_p A_{\mathrm{sec}})$ both pulleys accelerated together
+\src{van der Meulen}{eq.~5.33, pp.156--157}.
+
+\emph{From the road.} A step bump on the secondary of the same rig raised slip to about 1.3\,\%, below the peak, and the
+optimiser did not react at all. ``The variator operates in terms of a torque fuse'': it slips briefly and passes the
+disturbance without the control system suppressing it \src{van der Meulen}{p.166}. Van der Meulen notes the rig's
+primary inertia is three times a car's and its secondary inertia sixteen times smaller, so the rig overstates such
+peaks. Disturbances lasting less than a few seconds, ``a curb, a pot-hole, or a manhole cover'', are not seen by the
+optimiser; longer ones are, and can destabilise it, which is why the supervisor exists \src{van der Meulen}{p.167}.
+
+\emph{The severe road cases.} Bonsen's simulation of a 15\,cm obstacle under a safety-factor strategy gave slip peaks of
+about 13\,\% at $S_f = 1.3$ and 1.5, and ``the slip is only limited using high safety factor, i.e.\ around 2.0''. With
+slip control the peak depended on actuation bandwidth, 7 against 20\,Hz \src{Bonsen}{Figs.~5.7--5.8, pp.86, 89}. The most
+severe case he names is a driven wheel that leaves the ground, spins up and lands \src{Bonsen}{p.88}. Revision~A merged
+three separate results into one pothole: a simulated 15\,cm obstacle, a bench test in which a disc brake applied
+driveshaft peaks of up to 1000\,N\,m (about 185\,N\,m at the secondary pulley) \src{Bonsen}{pp.108--109}, and the
+``reaction torque of up to 2500\,N\,m'' that is the driveshaft torque from normal driving \src{Bonsen}{p.7}.
+
+\begin{conflict}{the step bump and the obstacle are not a controlled comparison}
+The 1.3\,\% bump result is a rig experiment of unstated amplitude at High with optimised clamping
+\src{van der Meulen}{p.166}. The 13\,\% obstacle result is a vehicle simulation at fixed safety factors
+\src{Bonsen}{p.86}. They differ in hardware, amplitude, ratio and clamping, so their ratio says nothing. What both
+support is the mechanism. Seen from the secondary, the vehicle's inertia absorbs a road pulse; seen from the primary, the
+engine's small inertia does not. A real pothole also excites the driveline in both directions, so it is not a clean
+secondary-side event.
+\end{conflict}
+
+\begin{keyidea}{Feed the engine torque forward; let the belt fuse the road}
+Engine torque is known to the engine controller before it reaches the belt; road torque is not. So the engine torque
+estimate goes into the clamping command with no loop in between, and the feedback loops of
+\S\ref{sec:cvcslip} and \S\ref{sec:cvcesc} trim on top of it. The corollary is that clamping accuracy is limited by the
+torque estimate. An error in the estimate is an error in clamping until the safety factor covers it, and that is one
+more component of the over-clamping Bonsen measured at ``at least 30\,\% or more'' \src{Bonsen}{p.7}.
+\end{keyidea}
+
+The mechanical alternative is the hydro-mechanical torque sensor. A cam on one pulley turns transmitted torque directly
+into clamping pressure, with no estimate and no delay. Aladagli describes such systems as ``robust against torque
+shocks, but inefficient'' \src{Aladagli 2016}{p.10}, with ``constant high power demand due to high flow rates within the
+torque sensors'' \src{Aladagli 2016}{p.63}. JTEKT names a loading cam or a model-based estimate as the only ways a
+ratio-controlled CVT learns its torque \src{JTEKT}{p.27}. None of the held documents gives the cam's gain (newtons of
+clamping per newton-metre), its hysteresis or its flow demand. Anyone trading it against an electronic estimate has to
+measure those three numbers.
+
+\section{What the variator cannot do}
+\label{sec:cvclimits}
+
+\emph{It cannot control torque.} JTEKT's classification puts the belt variator among ratio-controlled CVTs: the clamping
+sets ``an upper bound for the torque that can be transmitted'', the ratio is held by feedback on the speed ratio, and
+there is ``no straightforward relation between the actuation force and the transmitted torques''
+\src{JTEKT}{pp.25, 27}. A torque-controlled toroidal variator is the contrast (Chapter~\ref{ch:toroidal}).
+
+\emph{It has no neutral and no reverse.} Every belt CVT adds a drive--neutral--reverse set. The CK2 carries a converter, a
+DNR set, an intermediate shaft and the differential \src{Bonsen}{p.99}. The Jatco CVT8 uses a forward/reverse clutch
+with a planetary reduction and a reverse ratio of 0.745 (pack B7, sources B7-S04, B7-S05).
+
+\emph{It cannot move at standstill.} \eqref{eq:cvcide} has $|\omega_p|$ in it: no belt motion, no ratio change. A
+launch device is required, and the ratio has to be back at Low before the car stops.
+
+\emph{Its spread is limited.} The P811 runs 0.41 to 2.25, a spread of 5.49 \rc{VI-19.58} \src{van der Meulen}{p.119};
+the WFC280 geometry gives 6.4 (\S\ref{sec:cvccircuit}); the Jatco JF016E prints 2.631 to 0.378, 6.96 \rc{VI-19.165}
+against a stated 7.0 (pack B7, B7-S05). Toyota reaches 7.5 by putting a launch gear ahead of the belt, which raises the
+spread by 15\,\% and lets the belt work only at the higher ratios (pack B7, B7-S01, B7-S02).
+
+\subsection{The launch device sizes the variator}
+\label{sec:cvclaunch}
+
+At launch the variator sits at Low, where the primary radius is smallest and the clamping demand highest. A torque
+converter multiplies engine torque upstream of it, and the converter's pump is at stall, so the oil in the variator's
+cylinders is hardly turning.
+
+\begin{workedexample}{the engine a P811 can take behind a converter (\sheet{S16})}
+\textbf{Given.} P811: rating 155\,N\,m \src{van der Meulen}{p.184}; $a = 155$\,mm, $L = 649.68$\,mm,
+$A_{\mathrm{sec}} = 97.19$\,cm$^2$, secondary spring preload 536\,N \src{van der Meulen}{Table~A.1, p.224}; relief valve
+38\,bar \src{van der Meulen}{p.183}. $\mu_{\mathrm{eff}} = 0.09$ \calib{S16}{CAL_S16_mu_eff}, $S_{\mathrm{clamp}} = 1.25$
+\calib{S16}{CAL_S16_S_clamp}. Thrust ratio at Low under heavy load about $e^{-0.1} = 0.90$ \rc{VI-19.158}
+\src{van der Meulen}{Fig.~6.3, p.181} (read). Converter stall torque ratio about 2 \src{Li and Sunden 2016}{p.18}.
+
+\textbf{Required clamping.} At $r_g = 0.41$, \sheq{S16.1} gives $r_p =$ \pend{S16}{30.3\,mm}. At 155\,N\,m,
+\sheq{S16.2} gives \pend{S16}{27.9\,kN} and $S_{\mathrm{clamp}}$ raises it to \pend{S16}{34.9\,kN}. At Low the primary is
+the critical pulley, and holding the ratio with $\kappa = 0.90$ needs $F_s =$ \pend{S16}{38.5\,kN}.
+
+\textbf{Available clamping.} At standstill there is no centrifugal contribution. 38\,bar on 97.19\,cm$^2$ plus the spring
+gives 37.5\,kN \rc{VI-19.161}, against the 39.1\,bar \rc{VI-19.160} the requirement needs. The reachable safety
+factor is 1.22 \rc{VI-19.162}, and at $S_{\mathrm{clamp}} = 1.25$ the variator carries 151\,N\,m \rc{VI-19.163}.
+
+\textbf{The engine.} Behind a converter with a stall ratio of 2, that is 75\,N\,m \rc{VI-19.164} of engine torque at
+stall.
+
+\textbf{Reading.} The pressure ceiling, not the belt, sets the engine size at launch: a 155\,N\,m belt behind a
+converter takes an engine of half that torque unless the converter locks early or the launch is taken by a gear.
+Revision~A got 108 and 138\,N\,m (rows VI-19.51, VI-19.54) by ignoring the thrust ratio and the safety factor and using a
+stall ratio of 1.9. Its second cylinder area, 124.0\,cm$^2$, is Bonsen's P811 beltbox \src{Bonsen}{p.91}, a different
+cylinder from van der Meulen's (Chapter~\ref{ch:beltvariator} treats the two P811 data sets). Toyota's launch gear
+removes the converter multiplication from the belt altogether; with a lower belt load the pulleys were made smaller,
+with 40\,\% less inertia, and the narrower 9$^\circ$ belt angle shifts 20\,\% faster (pack B7, B7-S01). At a given swept
+oil volume a 9$^\circ$ sheave moves the running radius 23\,\% \rc{VI-19.128} further than an 11$^\circ$ one, which is
+consistent with that claim; the pack gives no mechanism \nosrc.
+\end{workedexample}
+
+The centrifugal head in the cylinders is large at speed and absent at launch. Van der Meulen's P811 coefficients are
+$c_p = 345.2\times10^{-6}$ and $c_s = 45.72\times10^{-6}$\,N/rpm$^2$, with $F = A p + c\,\omega^2$ (+ spring on the
+secondary) \src{van der Meulen}{eq.~6.11, Table~A.1, pp.184, 224}. At 6000\,rpm the primary gains 12.4\,kN
+\rc{VI-19.114} (6.3\,bar equivalent \rc{VI-19.116}) and the secondary 1.65\,kN \rc{VI-19.113} (1.7\,bar
+\rc{VI-19.115}); at 2000\,rpm the secondary gains 183\,N \rc{VI-19.117}. Revision~A's 12\,bar at 6000\,rpm came from an
+assumed 30 to 90\,mm chamber (row VI-19.57); the measured secondary head is a seventh of that. The primary head is what
+matters for control. It adds to the primary at high speed and pushes the thrust ratio towards overdrive, so the ratio
+controller must subtract it. Bonsen does exactly that, commanding $p = F/A - c\,\omega^2$ \src{Bonsen}{p.93}. The rule
+for sizing is unchanged: size the secondary at zero speed and treat the head as margin found at speed. \sheet{S16}
+outputs cylinder pressures to \sheet{S15} but has no centrifugal or spring term to compute them with.
+
+\emph{Ratio return.} Because the belt cannot move at standstill, the controller returns the ratio to Low as the car slows.
+A stop too abrupt for the loop leaves the belt in a higher ratio, and the next launch, with less multiplication, is weak.
+The worked example of \S\ref{sec:cvccircuit} shows the limit: at idle the pump needs 2.5\,s to fill the secondary from
+High to Low. The countermeasures are to start the return earlier (an engine-speed flare on every stop), to hold a creep
+torque so the belt never fully stops (fuel and heat), or to accept the occasional poor launch. That is the book's
+reading of the mechanism; the held sources give no field data on hill-start complaints \nosrc.
+
+\section{What it is worth}
+\label{sec:cvcworth}
+
+\subsection{An accounting that is close to zero}
+
+Bonsen's energy flows put 40\,\% of the fuel energy into the CVT's input against 35\,\% for a manual gearbox in the same
+car, and 32 against 33.25\,\% at the wheels: transmission losses of 8\,\% against 1.75\,\% \src{Bonsen}{Fig.~1.7, p.8}.
+The engine gains 14.3\,\% \rc{VI-19.59}, the transmission loses 15.8\,\% \rc{VI-19.60}, and the CVT car delivers 3.76\,\%
+less to the wheels \rc{VI-19.61}. Bonsen himself reads the same figure as ``about the same'' output and assumes ``an
+average efficiency of around 80\,\%'' \src{Bonsen}{pp.7--8}.
+
+\begin{table}[htbp]
+\centering
+\caption{Wheel energy of the CVT car against the manual's 33.25\,\%, holding Bonsen's engine figures fixed
+\src{Bonsen}{Fig.~1.7, p.8}.}
+\label{tab:cvcbreakeven}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Transmission efficiency & Against the manual & \\
+\midrule
+0.80 & $-3.8$\,\% & \rc{VI-19.61}\\
+0.831 & 0 & \rc{VI-19.62}\\
+0.85 & $+2.3$\,\% & \rc{VI-19.63}\\
+0.88 & $+5.9$\,\% & \rc{VI-19.64}\\
+0.90 & $+8.3$\,\% & \rc{VI-19.65}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keyidea}{The business case is decided by transmission efficiency}
+With the engine figures fixed, the CVT breaks even at 83.1\,\% transmission efficiency, and each point above that is
+worth about 1.2 points at the wheels \rc{VI-19.71}. Kluger and Long's estimates, as Vroemen quotes them, put a belt CVT at
+84.6\,\% overall and 88.4\,\% with lower pump losses \src{TUe-Vroemen}{p.15}, a 3.8-point \rc{VI-19.171} margin that lies
+almost entirely in the hydraulics. Clamping and pump losses are the difference between a CVT that saves fuel and one
+that does not.
+\end{keyidea}
+
+Where the losses sit on a cycle: over the NEDC the variator accounts for about 40\,\% and the hydraulic actuation for
+36\,\% of the CVT's losses, according to van der Sluis et al.\ (2006) as van der Meulen quotes them
+\src{van der Meulen}{p.77}; that paper is not in the library.
+
+\subsection{The cycle numbers}
+
+The published benefits of better clamping control are modest and mostly simulated or projected:
+
+\begin{itemize}
+\item van der Noll et al.\ (2009), with an extremum-seeking design, a 3.7\,\% fuel reduction on the NEDC, as quoted by
+van der Meulen \src{van der Meulen}{p.214}; the paper is not in the library;
+\item Van Doorne's wear-based strategies, a ``potential fuel consumption decrease up to 5\,\%''
+\src{van Drogen 2004}{pp.13--14};
+\item Bosch's higher design $\mu$, a variator efficiency gain of 0.3 to 0.6\,\% in overdrive
+\src{JSAE-Key-Technologies}{p.3};
+\item a slip-based fuzzy clamping strategy for a CVT in an electric car, simulated: 3.07 points \rc{VI-19.167} of CVT
+efficiency on the NEDC and 4.5 to 6.2\,\% less energy on four cycles \src{Fu 2022}{Tables~6--8, pp.16--17};
+\item Bonsen's slip-controlled Primera, simulated on the NEDC: 516.5\,g of fuel, 6.6\,L/100\,km, compared with Nissan's
+7.0\,L/100\,km highway and 8.8\,L/100\,km combined figures, with the caution that ``the total gain will be less''
+\src{Bonsen}{p.76};
+\item at product level, Toyota's +6\,\% fuel economy for the Direct Shift-CVT and Jatco's about 40\,\% lower friction for
+the CVT8, both against the makers' previous CVTs (pack B7, B7-S01, B7-S03). Neither isolates control.
+\end{itemize}
+
+Bonsen's 6.6 against 7.0 and 8.8 compares an NEDC simulation with other cycles' type-approval figures, so the $-5.7$
+\rc{VI-19.67} and $-25$\,\% \rc{VI-19.66} Revision~A drew from them are not like for like.
+
+\begin{conflict}{Fu 2022's headline numbers do not close}
+The abstract gives a CVT efficiency gain of 3.71\,\% and the text 3.41\,\% \src{Fu 2022}{pp.1, 15}. The table behind
+both, 79.77 to 82.84\,\% \src{Fu 2022}{Table~6, p.16}, is 3.07 points \rc{VI-19.167} or 3.85\,\% relative
+\rc{VI-19.168}: neither printed value. The same table's energy saving, printed 6.67\,\%, is 6.11\,\% \rc{VI-19.169} of the
+baseline or 6.51\,\% \rc{VI-19.182} of the new value; its drive-efficiency gain, printed 6.40\,\%, is 3.16 points
+\rc{VI-19.183} or 6.84\,\% relative \rc{VI-19.170}. Take ``about 3 points of CVT efficiency, about 6\,\% of energy'', and
+note that it is a simulation of an electric car with a CVT, not an engine car.
+\end{conflict}
+
+\begin{erratum}[Revision A]{what changed from Revision A's chapter 12}
+\emph{Hardware.} The WFC280 is a Mercedes-Benz transmission, not a Jatco one \src{van der Meulen}{pp.95, 225}. Revision~A's
+Table~12.1 gave it the 20/38\,bar limits, the Rexroth servo valves and the 50\,bar accumulator, which belong to the P811
+test rig \src{van der Meulen}{pp.18--19}. The 5\,Hz rolloff and 180$^\circ$ at 8\,Hz are the Jatco CK2's actuation
+\src{Bonsen}{p.84}, and the 3\,bar limit is Bonsen's beltbox \src{Bonsen}{p.96}. The 6\,Hz is a pressure-loop design
+target on the rig \src{van der Meulen}{p.121}. The ratio controller was not ``synthesised against the twenty-four-state
+model''. That model is of the WFC280; the controller was shaped on measured responses of the P811 rig
+\src{van der Meulen}{pp.193--201}.
+
+\emph{Robust design.} The 7.98 to 4.09 reduction is for the pressure loop, not the ratio loop, and the study does report
+the nominal side, 6.14 to 3.57, which also improved \src{van der Meulen}{Table~4.2, p.129}.
+
+\emph{Supervisor.} There was no release threshold of 0.02; 0.02 is the conventional design's tracking error
+\src{van der Meulen}{p.209}. The switch at 29.262\,s happened once. The chattering came from the pulley-allocation switch,
+not the supervisor, and the run was a modified extra-urban cycle of about 400\,s, not an 1180\,s NEDC (rows VI-19.22,
+VI-19.129).
+
+\emph{Slip control.} The 69\,\% to 87\,\% figures are Bonsen's whole-CVT part-load ladder \src{Bonsen}{pp.9--10}, not a
+safety-factor sweep from 2.5 to 1.0; that sweep runs from about 0.85 to 0.62--0.67 \src{Bonsen}{Fig.~5.1, p.82}. $M_0$
+in \eqref{eq:cvcgain} is a traction level \src{Bonsen}{eq.~3.40, p.64}; dropping it made the gain comparison invalid. The
+divergence times of 46 to 66\,ms rested on slopes read off Revision~A's own sketch; the measured falling branch gives
+hundreds of milliseconds (rows VI-19.31 to VI-19.36, VI-19.145). The slip setpoints of 1.5 and 3\,\% are sourced
+\src{Bonsen}{p.108}.
+
+\emph{Disturbances.} The 15\,cm pothole, the 1000\,N\,m driveshaft peaks and the 2500\,N\,m reaction torque are three
+separate statements (\S\ref{sec:cvcfuse}). The ``robustness margins'' of 30\,\% at Low and 5\,\% at High are the distance
+between the clamping at the speed-ratio maximum and at the efficiency maximum \src{van der Meulen}{pp.144, 156}, not
+margins against a torque disturbance, so the ``factor of six'' explanation and the comparison with a 29\,\% overload are
+withdrawn.
+
+\emph{Extremum seeking.} The demodulation uses the measured pressure (\S\ref{sec:cvcesc}).
+
+\emph{Launch and centrifugal head.} The launch sizing ignored the thrust ratio and the safety factor; the head used assumed
+chamber radii (\S\ref{sec:cvclaunch}).
+
+\emph{Accounting.} The ``erratum in the literature'' on 516.5\,g was itself wrong. Bonsen's plot is labelled ``Total fuel
+consumption [g]'' and the text says the total ``means that on the NEDC the fuel consumption was 6.6\,l/100km''
+\src{Bonsen}{Fig.~4.9, p.76}. Nowhere does he call it CO$_2$. The arithmetic Revision~A did (row VI-19.69) shows that 516.5\,g
+is 6.6\,L/100\,km at 0.71\,kg/L (\rc{VI-19.172}), so the source is self-consistent. Van der Noll's 3.7\,\% is against
+conventional clamping control, not ``against a conventional automatic''.
+\end{erratum}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{enumerate}
+\item Two pressures set three things: the secondary sets clamping and efficiency, the difference sets ratio through the
+thrust ratio $F_p = \kappa F_s$ \sheq{S16.3}. On the P811, $\kappa$ runs from 0.57 to 1.75; \sheet{S16}'s upper bound of
+2.0 is unsupported.
+\item The loops are separable because the primary cylinder is about twice the secondary (2.04 to 2.19 on three data sets)
+and because the primary is fed from the secondary circuit, so $p_{\mathrm{pri}} \le p_{\mathrm{sec}}$.
+\item The WFC280 circuit (12\,cm$^3$/rev pump, five spools, two solenoids) has about 4.2\,L/min left to move the belt at
+hot idle once leakage and the auxiliary circuit are fed. A full upshift then takes 5.6\,s and a full downshift 2.5\,s;
+the pump, not the controller, limits ratio rate at idle.
+\item The pulley cylinder's structural compliance is fifteen times its oil's at 30\,bar. \sheet{S15}'s air-content
+formula overstates the air term by $(p/p_0)^{1/n}$, a factor of about 12 at 30\,bar; use the Jelali--Kroll form and add
+the cylinder compliance.
+\item Production actuation (Jatco CK2) rolls off from 5\,Hz with 180$^\circ$ lag at 8\,Hz; valves become too slow below
+about 3\,bar; production floors are 2 to 6.6\,bar, and the floor caps what any strategy can save in overdrive.
+\item A designed ratio loop reaches 0.6 to 1.8\,Hz with a gain margin of 2.2, a phase margin of 45$^\circ$ and
+$\|S\|_\infty < 5$\,dB (rise times 195 to 584\,ms). The plant gain is proportional to $\omega_p$: schedule it, use a
+logarithmic error and conditional anti-windup.
+\item A ratio rate of 0.5\,s$^{-1}$ needs about 10\,kN of shift force at 2000\,rpm on the P811 and about 7\,L/min into
+the WFC280 primary; at idle the pump supports only 0.3\,s$^{-1}$.
+\item Better clamping removes 42\,\% of a part-load CVT's loss, 58\,\% with efficient actuation; measured slip control gave
+up to 30\,\% efficiency at low torque in underdrive and about 4\,\% at higher torque.
+\item Slip setpoints of 1.5\,\% (overdrive) and 3\,\% (Low) put the CK2 at its efficiency maximum. On the rising branch
+the contact recovers in 5 to 20\,ms; past the measured peak the curve is so flat that runaway takes hundreds of
+milliseconds, catchable by a loop of a few hertz.
+\item The stability condition is $K M_0 > -F_0 M_\nu$ with $M_0$ the traction level (about 0.1); on the measured falling
+branch that is about 4.9\,kN per unit slip.
+\item Slip cannot be measured in production: sheave deflection moves $r_g$ by about 2\,\% over 6\,kN at High, more than
+the 1.5\,\% setpoint. No production CVT is documented running slip control; treat $S_{\mathrm{clamp}} = 1.08$ as
+research and 1.25--1.3 as production.
+\item Extremum seeking maximises the measured speed ratio, which sits between the efficiency optimum and the safety
+setting, and gains 1.0 to 1.4 points over a 1.3 safety factor. With a 0.7\,bar dither it converges in about 50\,s:
+a cruise feature inside a conventional supervisor.
+\item Feed engine torque forward: a 50 to 200\,N\,m step in 0.1\,s drove slip to about 9\,\% under feedback alone and near
+zero with feedforward. Short road pulses are fused by the belt, at about 1.3\,\% slip on the rig.
+\item At launch the pressure ceiling sets the engine: a 155\,N\,m P811 at 38\,bar, with thrust ratio and $S_{\mathrm{clamp}}
+= 1.25$, takes about 75\,N\,m of engine behind a converter of stall ratio 2. Size the secondary at zero speed.
+\item The CVT breaks even with a manual at 83.1\,\% transmission efficiency on Bonsen's figures; published clamping-control
+gains are about 3 to 5\,\% of fuel, mostly simulated.
+\end{enumerate}

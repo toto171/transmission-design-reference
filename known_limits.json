@@ -63,7 +63,7 @@
    ],
    "status": "Under review",
    "title": "Differential gear teeth: the sheet does not say which module to enter",
-   "text": "It does not say whether the module of the differential gears is the outer or the mean one. Entering the outer module overstates the safety factor: in one example 1.98 against 1.22.",
+   "text": "It does not say whether the module of the differential gears is the outer or the mean one. Entering the outer module overstates the safety factor: in one example the static root safety reads 1.98 against 1.22.",
    "until": "Enter the mean module."
   },
   {
@@ -72,7 +72,7 @@
    ],
    "status": "Under review",
    "title": "Repeated wet-clutch launches leave out the surface peak",
-   "text": "For repeated launches the sheet compares only the bulk plate temperature with the limit. The short peak at the friction surface comes on top of it.",
+   "text": "For repeated launches the sheet compares only the bulk plate temperature with the limit. The short peak at the friction surface comes on top of it. In one example the bulk reads 210 °C and passes a 250 °C limit, while the surface peak is 266 °C.",
    "until": "Add the surface rise of a single launch before comparing with the limit."
   },
   {
@@ -81,8 +81,26 @@
    ],
    "status": "Under review",
    "title": "No check of pressure under the bolt head",
-   "text": "The bolted-joint calculation does not check whether the housing surface under the head can carry the bolt load.",
+   "text": "The bolted-joint calculation does not check whether the housing surface under the head can carry the bolt load. In the sheet's own example that pressure is 622 MPa.",
    "until": "Check the pressure under the head separately, above all on aluminium and magnesium."
+  },
+  {
+   "sheets": [
+    "S14"
+   ],
+   "status": "Under review",
+   "title": "Planet load may read too low with four or more planets",
+   "text": "The sheet's load-sharing factor is 1.15 for four planets and 1.25 for five or more. For gears of moderate quality the published values found are higher, which would make the planet load read 7 to 15 % low. For high-quality gears the sheet's values look sufficient up to six planets.",
+   "until": "With four or more planets of moderate quality, enter a load-sharing factor from your own standard or test."
+  },
+  {
+   "sheets": [
+    "S16"
+   ],
+   "status": "Under review",
+   "title": "Traction-drive life may read too long",
+   "text": "The sheet uses an approximate life factor at every contact shape ratio. Below a ratio of about 5 the full solution in the source gives a shorter life. At a ratio of 1.6 the sheet's life reads about 1.8 times too long. In the sheet's own example it reads about 3.3 times too long, because two of its inputs do not belong together. This concerns the toroidal drive, not belts or chains.",
+   "until": "Treat traction-drive life at contact shape ratios below 5 as unverified."
   }
  ]
 }

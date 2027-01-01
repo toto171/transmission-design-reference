@@ -45,7 +45,7 @@ This is version 1.0.
 
 | You want | Look in |
 | --- | --- |
-| The book | [`01_Book/RevB/build/main.pdf`](01_Book/RevB/build/main.pdf), with one PDF per part beside it; LaTeX source in `01_Book/RevB/` |
+| The book | [Read and search it online](https://toto171.github.io/transmission-design-reference/book.html), or [`01_Book/RevB/build/main.pdf`](01_Book/RevB/build/main.pdf), with one PDF per part beside it; LaTeX source in `01_Book/RevB/` |
 | A calculation sheet | `03_Sheets/S<nn>_<name>/`: `SPEC.md` is the method, then the Python module, the Excel workbook with live formulas, and the tests |
 | Symbols | [`03_Sheets/NOTATION.md`](03_Sheets/NOTATION.md) |
 | Benchmark gearboxes and results | `04_Benchmarks/B<n>_<name>/` and `04_Benchmarks/results/` |

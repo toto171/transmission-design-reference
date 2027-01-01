@@ -85,7 +85,7 @@ Outputs to: S18 and S20 (oil temperature per operating point), S07 (bearing ΔT,
 
 ## 7 Benchmark case
 
-Argonne D3 vehicle tests log transmission oil temperature on the standard cycles for many vehicles (B7 Jatco/Toyota, B8, B9 when fetched — the D3 site was blocked for agents; a hand download on the user's machine is queued): check (a) steady-state oil temperature on the HWFET at 25 °C ambient within 10 K of measured, (b) the warm-up curve on a cold-start UDDS within 20 % of the measured time to 60 °C. Until those are fetched: (c) a published thesis/rig warm-up curve from collection 11/05 reproduced within 20 % with fitted conductances; (d) sanity: a manual gearbox at 100 km/h steady at 25 °C reaches 70–90 °C; an AT without cooler at towing would exceed 140 °C (so coolers exist) — plausibility bands logged.
+Argonne D3 vehicle tests log transmission oil temperature on the standard cycles for many vehicles (B7 Jatco/Toyota, B8, B9 when fetched): check (a) steady-state oil temperature on the HWFET at 25 °C ambient within 10 K of measured, (b) the warm-up curve on a cold-start UDDS within 20 % of the measured time to 60 °C. Until those are fetched: (c) a published thesis/rig warm-up curve from collection 11/05 reproduced within 20 % with fitted conductances; (d) sanity: a manual gearbox at 100 km/h steady at 25 °C reaches 70–90 °C; an AT without cooler at towing would exceed 140 °C (so coolers exist) — plausibility bands logged.
 
 ## 8 Acceptance tests
 

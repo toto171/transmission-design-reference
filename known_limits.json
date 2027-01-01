@@ -101,6 +101,33 @@
    "title": "Traction-drive life may read too long",
    "text": "The sheet uses an approximate life factor at every contact shape ratio. Below a ratio of about 5 the full solution in the source gives a shorter life. At a ratio of 1.6 the sheet's life reads about 1.8 times too long. In the sheet's own example it reads about 3.3 times too long, because two of its inputs do not belong together. This concerns the toroidal drive, not belts or chains.",
    "until": "Treat traction-drive life at contact shape ratios below 5 as unverified."
+  },
+  {
+   "sheets": [
+    "S23"
+   ],
+   "status": "Under review",
+   "title": "The backlash row called cold is the 20 °C value",
+   "text": "The sheet prints no backlash for a real cold extreme. An aluminium housing shrinks more than the steel gears, so backlash falls as the gearbox gets colder and the teeth could bind. In the sheet's own example the cold row shows a minimum of +12.8 µm, while the same calculation at −30 °C gives −17.3 µm with every tolerance at its worst.",
+   "until": "Run the backlash check again at your lowest temperature."
+  },
+  {
+   "sheets": [
+    "S03"
+   ],
+   "status": "Under review",
+   "title": "Axial force may read 2 to 3 % low for gears with positive profile shift",
+   "text": "The sheet divides by the working diameter where a work balance gives the reference diameter. The low thrust is passed on to the shaft, bearing and bolt sheets. Gears whose profile shifts add up to zero are not affected. The corrected form is a derivation and no source page is held for it.",
+   "until": "Allow about 3 % more axial force for these gears."
+  },
+  {
+   "sheets": [
+    "S19"
+   ],
+   "status": "Under review",
+   "title": "Oil cooler: the heat removed may read too high",
+   "text": "The formula assumes that the coolant does not warm up as it takes the heat, and the sheet has no input for coolant flow. In the examples worked it reads 7 to 26 % too high, and more as the coolant flow gets closer to the oil flow.",
+   "until": "Treat the cooler result as an upper limit, above all for an oil-to-coolant plate cooler."
   }
  ]
 }

@@ -284,7 +284,8 @@ svg = hero.draw(b1, parts, lambda s: f"sheets/{s[0].lower()}.html")
 bom = "".join(f'<li data-p="{n}"><a href="sheets/{s[0].lower()}.html"><span class="num">{n}</span>{e(t)}</a></li>' for n, t, s, c in parts)
 gb = "".join(f'<button value="{i+1}" aria-pressed="{str(i == 0).lower()}">{i+1}</button>' for i in range(len(b1)))
 def route(t, s, c): s, c = s.split(), c.split(); return f'<li><a href="sheets/{s[0].lower()}.html">{e(t)}</a><span><a href="book/{chapter[c[0]]["url"]}">chapter {c[0]}</a></span></li>'
-routes = "".join(f'<section><h3>{h}</h3><ul>{"".join(route(*x) for x in L)}</ul></section>' for h, L in guides.TASKS)
+HOMEWARN = lambda x: f'<p class="fault">Known fault: <a href="limits.html#{x["id"]}">{e(x["title"])}</a>.</p>'      # limits with a "home" field also show under that route
+routes = "".join(f'<section><h3>{h}</h3><ul>{"".join(route(*x) for x in L)}</ul>{"".join(HOMEWARN(x) for x in limits["items"] if x.get("home") == h)}</section>' for h, L in guides.TASKS)
 fs = sorted({s for x in limits["items"] for s in x["sheets"]}); cf = sum("Confirmed" in x["status"] for x in limits["items"])
 home = f'''<section class="wrap hero"><div class="lead"><h1>Design a vehicle transmission, with every step shown</h1><div><p>A free, open book and {len(cat)} calculation sheets, checked against real gearboxes.</p><form class="sf" role="search" action="search.html"><input name="q" type="search" aria-label="Search the book and sheets" placeholder="Try: synchroniser cone angle"><button>Search</button></form></div></div>
 <div class="dwg"><div data-box="{e(json.dumps({"ratios": b1, "torque": tq}))}">{svg}

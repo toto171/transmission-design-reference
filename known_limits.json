@@ -4,6 +4,29 @@
   {
    "sheets": [
     "S04",
+    "S02",
+    "S17"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "Overrun and regenerative braking are left out of the gear rating",
+   "text": "S04 skips every load with a negative torque and prints no warning. S02 and S17 pass overrun and regenerative braking to it as negative torque, so these loads were never rated. The side of the tooth they press on is not checked, and the bending they add in the other direction is ignored. In one worked example, an EV reducer with strong regeneration may carry only 0.54 to 0.77 of the torque that S04 allows, and a car gear with 20 to 30 % overrun 0.67 to 0.93. The range is wide because the sources do not settle how to count loads that change direction.",
+   "until": "Do not use S04 ratings from v1.0 for EV reducers or for any gear that sees regenerative braking. For other gears with overrun, treat the allowed torque as too high.",
+   "equations": [
+    "S04.3"
+   ],
+   "chapters": [
+    "4",
+    "22",
+    "23"
+   ],
+   "home": "Automatic, CVT and electric",
+   "book": {
+    "22": "This chapter tells you to rate the gears in S04 on a spectrum with regeneration. Version 1.0 of S04 does not rate that part."
+   }
+  },
+  {
+   "sheets": [
+    "S04",
     "S08"
    ],
    "status": "Confirmed in v1.0, fix coming in v1.1",
@@ -213,6 +236,21 @@
    "book": {
     "13": "This chapter gives load-sharing factors of 1.0 to 1.25 by planet count. The corrected range is 1.00 to 1.61, by planet count and gear quality."
    }
+  },
+  {
+   "sheets": [
+    "S14",
+    "S07"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "Tilting of stepped planets is not checked",
+   "text": "On a stepped planet, or a long pinion shared by two gear sets, the meshes lie in different planes along the pin. Their forces then tilt the planet, and its bearing carries more load at one end. S14 does not ask where the meshes lie, and S07 rates the bearing as if there were no tilt. In one example with assumed distances of 4 to 12 mm, the bearing life falls to between 0.90 and 0.48 of the value without tilt.",
+   "until": "Do not accept a planet bearing life from S07 for a stepped planet or a shared long pinion. Have the bearing maker calculate it with the tilting load.",
+   "equations": [],
+   "chapters": [
+    "13"
+   ],
+   "book": {}
   },
   {
    "sheets": [

@@ -41,3 +41,5 @@ TASKS = [
 PARTS = [("1", "Clutch and flywheel", "S11", "10"), ("2", "Gears", "S03 S04 S05", "4"), ("3", "Synchronisers", "S09", "9"), ("4", "Shafts", "S06", "5"),
          ("5", "Bearings", "S07", "5"), ("6", "Housing and fits", "S22 S23", "6"), ("7", "Oil and heat", "S20 S18 S19", "2"), ("8", "Final drive and differential", "S08", "26 27")]
 LEARN = [("1", "Why a vehicle needs gears at all"), ("3", "How gears, bearings and synchronisers work"), ("8", "How a manual gearbox is laid out"), ("13", "How planetary sets give many ratios"), ("22", "Why most electric cars need only one"), ("36", "How the types compare")]
+# No example while a known fault touches the result it would show. Empty this when a release fixes them.
+NO_EXAMPLE = {"S04", "S23"}

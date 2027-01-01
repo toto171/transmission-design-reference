@@ -215,12 +215,13 @@ for s in cat:
     I, O = spectable(body, 3), spectable(body, 4)
     if I and sid != "S27": b += f'<section><h2>What you put in</h2>{iotable(I, ("Symbol", "Name", "Unit", "Typical"))}</section>'
     if O and sid != "S27": b += f'<section><h2>What you get</h2>{iotable(O, ("Symbol", "Name", "Unit"))}</section>'
-    if g[3]:
+    shown = False
+    if g[3] and sid not in guides.NO_EXAMPLE:
         x = [x for x in B.examples if g[3] in plain(x["title"])]
         if len(x) != 1: sys.exit(f"{sid}: worked example '{g[3]}' matches {len(x)}")
         x = x[0]; loc = lambda h: re.sub(r' id="[^"]*"', "", re.sub(r'href="(?!https?:|\.\./|#)', 'href="../book/', re.sub(r'href="#', f'href="../book/{x["url"][5:].split("#")[0]}#', h))); fx = loc(x["body"])
-        b += f'<section><h2>A worked example</h2><aside class="box workedexample prose" style="max-width:none"><p class="boxh"><span>From <a href="../{x["url"]}">chapter {x["ch"]}</a></span>{loc(x["title"])}</p>{fx}</aside></section>'
-    else: b += runcase(sid)
+        if not x["ids"] & faults.keys(): shown = True; b += f'<section><h2>A worked example</h2><aside class="box workedexample prose" style="max-width:none"><p class="boxh"><span>From <a href="../{x["url"]}">chapter {x["ch"]}</a></span>{loc(x["title"])}</p>{fx}</aside></section>'
+    if not shown and sid not in guides.NO_EXAMPLE: b += runcase(sid)      # never an example that uses an equation with a known fault
     b += '<section><h2>How it has been checked</h2>' + (f'{bar(count(cs))}<p style="margin-top:12px">' + ", ".join(f"{count(cs)[k]} {t}" for k, _, t in ST if count(cs)[k]) + f'. {sum(c["status"] == "PASS" and c.get("public") is not None for c in cs)} of the passes compare with a published value.</p><details><summary>Show all {len(cs)} checks</summary>{checktable(cs)}</details>' if cs else "<p>This is a register, so it has no calculation to check.</p>") + "</section></div>"
     link = lambda ids: "<ul>" + "".join(f'<li><a href="{i.lower()}.html">{i} {e(S[i]["name"])}</a></li>' for i in ids if i in S) + "</ul>" if ids else "<p>Nothing.</p>"
     rd = [c for c in CH if c["n"].isdigit() and sid in c["sheets"]]; rd = sorted(rd, key=lambda c: (-(int(c["n"]) == g[2]), -c["sheets"][sid]))[:4]

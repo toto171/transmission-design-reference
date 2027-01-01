@@ -1,14 +1,88 @@
 {
-  "state": "Found after version 1.0 was released. Fixes are being made for version 1.1.",
-  "items": [
-    {"sheets": ["S04", "S08"], "status": "Confirmed in v1.0, fix coming in v1.1", "title": "Contact stress reads too low for helical gears",
-     "text": "S04 leaves out a factor that ISO 6336:2019 adds for helical gears. For an overlap ratio of 1 or more, its contact stress is about 9.5 % too low with no flank modification and about 3.4 % too low where the modification comes from experience. This is the unsafe direction: a pair that passes in the sheet can fail. S08 uses the same calculation for its final-drive pair, and is assumed to be affected in the same way; no source held confirms the factor for bevel and hypoid gears. Bending stress is not affected in the unsafe direction: a second factor is left out there, which keeps the result on the higher, safe side.",
-     "until": "Do not rely on version 1.0 of S04 for the contact rating of helical gears."},
-    {"sheets": ["S08"], "status": "Confirmed in v1.0, fix coming in v1.1", "title": "Shear and bending in the differential pin read too low",
-     "text": "The sheet loads the cross pin as if it were held at both ends and pushed in the middle, which is not how a differential loads it. Shear reads low, and so does bending for most real designs. This is the unsafe direction. In the example in chapter 27, shear rises from 74 to 111 MPa, assuming a case-bore radius of 40 mm. The corrected form comes from a force balance. It has no published source, and its independent check is still to come.",
-     "until": "Do not rely on version 1.0 of S08 for the strength of the differential pin."},
-    {"sheets": ["S04", "S05"], "status": "Being fixed", "title": "Changing a tooth count in the workbook does not update the gear diameters",
-     "text": "In the S04 workbook the diameters, contact ratios and centre distance are typed values carried over from S03. If you change a tooth count, module or helix angle, they stay as they were and nothing warns you. The S05 workbook is laid out the same way and probably behaves the same. The Python modules are not affected.",
-     "until": "Work out the new geometry in S03 and type all of it into the workbook, or run the Python module instead."}
-  ]
+ "state": "Found after version 1.0 was released by checking sheets against their sources. Confirmed faults are being fixed for version 1.1. The ones marked under review are not yet settled.",
+ "items": [
+  {
+   "sheets": [
+    "S04",
+    "S08"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "Contact stress reads too low for helical gears",
+   "text": "S04 leaves out a factor that ISO 6336:2019 adds for helical gears. For an overlap ratio of 1 or more, its contact stress is about 9.5 % too low with no flank modification and about 3.4 % too low where the modification comes from experience. This is the unsafe direction: a pair that passes in the sheet can fail. S08 uses the same calculation for its final-drive pair, and is assumed to be affected in the same way; no source held confirms the factor for bevel and hypoid gears. Bending stress is not affected in the unsafe direction: a second factor is left out there, which keeps the result on the higher, safe side.",
+   "until": "Do not rely on version 1.0 of S04 for the contact rating of helical gears."
+  },
+  {
+   "sheets": [
+    "S08"
+   ],
+   "status": "Confirmed in v1.0, fix coming in v1.1",
+   "title": "Shear and bending in the differential pin read too low",
+   "text": "The sheet loads the cross pin as if it were held at both ends and pushed in the middle, which is not how a differential loads it. Shear reads low, and so does bending for most real designs. This is the unsafe direction. In the example in chapter 27, shear rises from 74 to 111 MPa, assuming a case-bore radius of 40 mm. The corrected form comes from a force balance. It has no published source, and its independent check is still to come.",
+   "until": "Do not rely on version 1.0 of S08 for the strength of the differential pin."
+  },
+  {
+   "sheets": [
+    "S04",
+    "S05"
+   ],
+   "status": "Being fixed",
+   "title": "Changing a tooth count in the workbook does not update the gear diameters",
+   "text": "In the S04 workbook the diameters, contact ratios and centre distance are typed values carried over from S03. If you change a tooth count, module or helix angle, they stay as they were and nothing warns you. The S05 workbook is laid out the same way and probably behaves the same. The Python modules are not affected.",
+   "until": "Work out the new geometry in S03 and type all of it into the workbook, or run the Python module instead."
+  },
+  {
+   "sheets": [
+    "S06"
+   ],
+   "status": "Under review",
+   "title": "Press-fit check may pass a hub whose bore would yield",
+   "text": "The hub check compares hoop stress alone with the yield strength and leaves out the contact pressure acting with it. In one example the sheet gives a safety of 1.25 where the source's own methods give 0.94 or lower.",
+   "until": "Check the hub with a combined stress at the bore."
+  },
+  {
+   "sheets": [
+    "S06"
+   ],
+   "status": "Under review",
+   "title": "Shaft yield strength may read 5 to 10 % high",
+   "text": "This concerns quenched and tempered steel at diameters of 50 to 120 mm. The static safety factor would then read high as well.",
+   "until": "Treat a narrow pass on static safety at these sizes as unverified."
+  },
+  {
+   "sheets": [
+    "S06"
+   ],
+   "status": "Under review",
+   "title": "Shaft fatigue safety may read 6 to 12 % high",
+   "text": "The sheet assumes that mean stress stays constant as load rises. Where torque raises the mean and the amplitude together, the safety factor can read high.",
+   "until": "Treat a narrow pass on fatigue as unverified where torque drives both stresses."
+  },
+  {
+   "sheets": [
+    "S08"
+   ],
+   "status": "Under review",
+   "title": "Differential gear teeth: the sheet does not say which module to enter",
+   "text": "It does not say whether the module of the differential gears is the outer or the mean one. Entering the outer module overstates the safety factor: in one example 1.98 against 1.22.",
+   "until": "Enter the mean module."
+  },
+  {
+   "sheets": [
+    "S12"
+   ],
+   "status": "Under review",
+   "title": "Repeated wet-clutch launches leave out the surface peak",
+   "text": "For repeated launches the sheet compares only the bulk plate temperature with the limit. The short peak at the friction surface comes on top of it.",
+   "until": "Add the surface rise of a single launch before comparing with the limit."
+  },
+  {
+   "sheets": [
+    "S22"
+   ],
+   "status": "Under review",
+   "title": "No check of pressure under the bolt head",
+   "text": "The bolted-joint calculation does not check whether the housing surface under the head can carry the bolt load.",
+   "until": "Check the pressure under the head separately, above all on aluminium and magnesium."
+  }
+ ]
 }

@@ -57,12 +57,6 @@ class Rules(unittest.TestCase):
     def test_wall_rules_mark(self):
         self.assertEqual(M.CALS["CAL_S22_wall_rules"].default, {"wall_fail": 3.0, "wall_warn": 3.5, "fillet_fail": 2.0, "fillet_warn": 3.0})
 
-    def test_nadca_rows_are_info(self):
-        info = [r for r in M.wall_rib_check(self.G) if r["status"] == "INFO"]
-        self.assertEqual(len(info), 2)
-        self.assertTrue(any("L07-094 pdf p. 6" in r["rule"] and "1.0–5.1" in r["rule"] for r in info))
-        self.assertTrue(any("L07-094 pdf p. 25" in r["rule"] and "1.5 mm" in r["rule"] for r in info))
-
     def test_engagement_and_panel_flags(self):
         self.assertEqual(self.status(dict(self.G, engagement=12.0), "thread engagement"), "FAIL")
         self.assertEqual(self.status(dict(self.G, panel_max=120.0), "unsupported"), "FAIL")

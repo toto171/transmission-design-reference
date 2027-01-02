@@ -1822,7 +1822,7 @@ Every `CAL_` placeholder in the §6 tables of the specifications, with the defau
 | CAL_S22_fZ | S22 | 3 µm per interface (R_z ≤ 16) | VDI 2230 table |
 | CAL_S22_p_seal | S22 | 1.0 MPa (liquid sealant) | sealant supplier |
 | CAL_S22_S_slip | S22 | 1.5 (ring-gear bolt slip safety; band 1.3–1.5, upper end) | spec band, upper end; no page |
-| CAL_S22_wall_rules | S22 | wall FAIL < 3.0 mm, WARN 3.0–3.5 mm, PASS > 3.5 mm; fillet FAIL < 2 mm, WARN 2–3 mm, PASS > 3 mm; NADCA L07-094 pdf pp. 6, 25 printed as INFO | spec practice values |
+| CAL_S22_wall_rules | S22 | wall FAIL < 3.0 mm, WARN 3.0–3.5 mm, PASS > 3.5 mm; fillet FAIL < 2 mm, WARN 2–3 mm, PASS > 3 mm | spec practice values |
 | CAL_S22_alloy | S22 | AlSi9Cu3: R_p 160 MPa, fatigue 60 MPa at 10⁷ | typical data sheet |
 | CAL_S23_Cp_process | S23 | grinding 1.67, machining 1.33, casting 1.0 at the stated tolerances | typical |
 | CAL_S23_fit_reduction | S23 | 0.8 inner, 0.7 outer | catalogue guidance |

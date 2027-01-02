@@ -18,8 +18,15 @@ Third-party material is NOT covered by either licence:
   secondary sources, are used in the calculations. The standards themselves
   are not reproduced; obtain them from their publishers.
 - Bearing and tyre values quoted from maker catalogues belong to their makers.
-- The WLTC trace comes from a UN regulation, the MIDC trace from AIS-137, and
-  the EPA cycles and test-car data from the US EPA.
+- The WLTC trace comes from UN Global Technical Regulation No. 15, a United
+  Nations document issued under a document symbol; UN administrative
+  instruction ST/AI/189/Add.9/Rev.2 leaves such documents in the public domain
+  unless the UN decides otherwise. The EPA cycles and test-car data are public
+  files of the US EPA.
+- The Indian cycle (MIDC) is not included, because the publisher of AIS-137
+  reserves its reproduction. Take it from AIS-137 Part 3.
+- Chapter 32 cites a published thesis (library id L08-050). Values that the
+  thesis took from a confidential report are left out.
 - Product and company names are trademarks of their owners and are used only
   to identify the products described.
 

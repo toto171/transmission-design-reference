@@ -1,5 +1,5 @@
 {
- "pages": 560,
+ "pages": 558,
  "parts": [
   {
    "part": "I",
@@ -164,7 +164,7 @@
     {
      "n": "25",
      "title": "High-speed bearings, lubrication and NVH of electric drives",
-     "page": 373
+     "page": 371
     }
    ]
   },
@@ -175,22 +175,22 @@
     {
      "n": "26",
      "title": "Final drives",
-     "page": 391
+     "page": 389
     },
     {
      "n": "27",
      "title": "Differentials and limited-slip devices",
-     "page": 399
+     "page": 397
     },
     {
      "n": "28",
      "title": "AWD couplings",
-     "page": 407
+     "page": 405
     },
     {
      "n": "29",
      "title": "Transfer cases and portal axles",
-     "page": 417
+     "page": 415
     }
    ]
   },
@@ -201,22 +201,22 @@
     {
      "n": "30",
      "title": "Dog clutches and sequential gearboxes",
-     "page": 423
+     "page": 421
     },
     {
      "n": "31",
      "title": "Seamless shift",
-     "page": 431
+     "page": 429
     },
     {
      "n": "32",
      "title": "Racing clutches",
-     "page": 437
+     "page": 435
     },
     {
      "n": "33",
      "title": "Drag automatics and stackable planetaries",
-     "page": 443
+     "page": 441
     }
    ]
   },
@@ -227,17 +227,17 @@
     {
      "n": "34",
      "title": "From duty cycle to validation plan",
-     "page": 449
+     "page": 447
     },
     {
      "n": "35",
      "title": "Weight, cost and the benchmark band",
-     "page": 455
+     "page": 453
     },
     {
      "n": "36",
      "title": "The architectures compared, and what electrification does to each",
-     "page": 459
+     "page": 457
     }
    ]
   },
@@ -248,37 +248,37 @@
     {
      "n": "A",
      "title": "Notation",
-     "page": 467
+     "page": 465
     },
     {
      "n": "B",
      "title": "Formula reference",
-     "page": 527
+     "page": 525
     },
     {
      "n": "C",
      "title": "Errata and conflicts",
-     "page": 531
+     "page": 529
     },
     {
      "n": "D",
      "title": "The library",
-     "page": 537
+     "page": 535
     },
     {
      "n": "E",
      "title": "Verified numbers",
-     "page": 553
+     "page": 551
     },
     {
      "n": "F",
      "title": "Sheet index",
-     "page": 555
+     "page": 553
     },
     {
      "n": "G",
      "title": "Indian regulation",
-     "page": 557
+     "page": 555
     }
    ]
   }

@@ -69,25 +69,10 @@ IX-31.14,31.4 WE,"same, share of 600 N m [%]",,45.9379,,rc,
 IX-31.15,31.4,engine kinetic energy given up [J],,12547.7,,rc,J 0.15 stand-in
 IX-31.16,31.4,new input speed [rad/s],,608.311,,rc,
 IX-31.17,31.4,new input speed [rpm],,5808.94,,rc,
-IX-32.01,32.4 WE,r_m = (D_o + D_i)/4 [mm],,40.5,,S11,S11.1; L08-050 Fig. 1.5
-IX-32.02,32.4 WE,friction area of one interface [mm2],,4071.5,,rc,
 IX-32.03,32.4 WE,E = 1/2 J w2 at 7000 rpm [kJ],6.74,6.7375,-0.0004,rc,"L08-050 Tables 3.1, 4.1, 6.4"
 IX-32.04,32.4 WE,E = 1/2 J w2 at 8000 rpm [kJ],8.8,8.8,+0.0000,rc,"L08-050 Tables 3.1, 4.1, 6.4"
-IX-32.05,32.4 WE,E = 1/2 J w2 at 10000 rpm [kJ],13.75,13.75,+0.0000,rc,"L08-050 Tables 3.1, 4.1, 6.4"
-IX-32.06,32.4 WE,8 x 13.75 [kJ],110,110,+0.0000,rc,printed 110
-IX-32.07,32.4 WE,"torque of one interface, 1400 N, mu 0.35 [N m]",,19.845,,S11,"S11.1, n_f = 1"
-IX-32.08,32.4 WE,"torque of the pack, 8 interfaces [N m]",,158.76,,S11,S11.1
-IX-32.09,32.4 WE,"stop time J w/T at 0.0344 kg m2, 8000 rpm [s]",1.4,1.4522,+0.0373,rc,L08-050 Table 6.2; printed about 1.4
-IX-32.10,32.4 WE,mean pressure at 1400 N [MPa],,0.343853,,rc,
-IX-32.11,32.4 WE,"sliding speed at r_m, 10000 rpm [m/s]",,42.4115,,rc,
-IX-32.12,32.4 WE,"specific energy, 13.75 kJ [J/mm2]",,3.37713,,rc,
-IX-32.13,32.5,specific energy on 12.5 % of the area [J/mm2],,27.017,,rc,L08-050 p.241
-IX-32.14,32.5,pressure on 12.5 % of the area [MPa],,2.75083,,rc,
-IX-32.15,32.4 WE,mass of one plate's friction annulus [kg],,0.0244799,,rc,"3.25 mm, 1850 kg/m3, L08-050 Table 6.2"
-IX-32.16,32.4 WE,"lumped rise, 13.75 kJ into two plates [K]",,280.842,,S11,S11.4 with no loss; c 1000 J/kg K
 IX-32.17,32.5,friction radius at the inner edge / r_m,,0.802469,,rc,
 IX-32.18,32.5,friction radius at the outer edge / r_m,,1.19753,,rc,
-IX-32.19,32.5,580 K in deg C,,306.85,,rc,L08-050 Fig. 6.8 text
 IX-32.20,32.2,"140 mm sintered, per driven plate, CRV [N m]",,210,,rc,L08-051 p.103 table
 IX-32.21,32.2,CP6914/CP6913 torque ratio,,1.33363,,rc,"4 against 3 plates, L08-052 p.93"
 IX-32.22,32.2,CP8293/CP8292 torque ratio,,1.50122,,rc,"3 against 2 plates, L08-052 p.92"

@@ -27,7 +27,7 @@ S12|CAL_S12_mu_d|200|16.8
 S12|CAL_S12_mu_d|200|16.8
 S12|CAL_S12_dmu_dv_min|209|17.4
 S12|CAL_S12_mu_v_table|209|17.4
-S12|CAL_S12_e_q_limits|213|17.7
+S12|CAL_S12_e_q_limits|212|17.7
 S13|CAL_S13_lockup_slip|214|17.8
-S12|CAL_S12_t_shift|215|17.8
-S12|CAL_S12_jerk_max|215|17.8
+S12|CAL_S12_t_shift|214|17.8
+S12|CAL_S12_jerk_max|214|17.8

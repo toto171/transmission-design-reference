@@ -97,7 +97,7 @@ Symbols used in the method text and not listed in the tables above:
 
    (S22.1) f_housing = |δ_bore,1 − δ_bore,2|_plane-of-action · b / L_span, δ = F/k_bore (relative bore displacement over the bore span L_span, projected onto the face width b)
 
-2. **Wall and rib rules (die-cast).** Minimum wall 3.0–3.5 mm (Al HPDC), typical 4–5 mm at bores; uniform thickness ±25 %; ribs t_rib ≈ 0.6–0.8 t_wall, height ≤ 5 t_rib, draft 1–2°, fillets ≥ 2–3 mm (`CAL_S22_wall_rules`: wall FAIL below 3.0 mm, WARN 3.0–3.5 mm, PASS above 3.5 mm; fillet FAIL below 2 mm, WARN 2–3 mm, PASS above 3 mm); bosses for bolts with ≥ 1.5 d_bolt wall; avoid flat unsupported panels > 100 mm (noise, S21). The sheet checks the user's geometry table against the rules and prints the NADCA/Al-association guidance references as INFO (collection 12 for the cost side; casting design guides cited); the held NADCA guide, L07-094, is a looser general floor: typical average die-cast walls 1.0–5.1 mm (pdf p. 6) and a 1.5 mm minimum radius at metal savers (pdf p. 25). *Confidence High (design guides).*
+2. **Wall and rib rules (die-cast).** Minimum wall 3.0–3.5 mm (Al HPDC), typical 4–5 mm at bores; uniform thickness ±25 %; ribs t_rib ≈ 0.6–0.8 t_wall, height ≤ 5 t_rib, draft 1–2°, fillets ≥ 2–3 mm (`CAL_S22_wall_rules`: wall FAIL below 3.0 mm, WARN 3.0–3.5 mm, PASS above 3.5 mm; fillet FAIL below 2 mm, WARN 2–3 mm, PASS above 3 mm); bosses for bolts with ≥ 1.5 d_bolt wall; avoid flat unsupported panels > 100 mm (noise, S21). The sheet checks the user's geometry table against the rules (collection 12 for the cost side; casting design guides, L07-094 among them, cited). 25). *Confidence High (design guides).*
 
 3. **FEA load cases.** The standard set for a passenger-car housing: (a) max torque per gear (bearing loads from S06, bolted to the engine/mounts), (b) overload events (S02: clutch dump 1.8×, curb strike), (c) misuse/burst: 2–2.5 × max torque without fracture (`CALIBRATE` programme rule), (d) mount loads (vehicle inertial loads 3–5 g on the gearbox mass, torque reaction), (e) thermal: −40 °C assembly stress and +140 °C with the steel bearings' differential expansion, (f) bolt preload case for the split-line sealing, (g) modal: free-free and installed, first 10 modes, (h) stiffness: bore deflection under (a) ≤ target. Acceptance: von Mises ≤ R_p0.2/1.2 (static), fatigue safety ≥ 1.5 on the alloy's S-N at (a) with the spectrum (S02), bore ovalisation ≤ 20 µm, flange opening ≤ 0 at sealing pressure. *Confidence High (practice).*
 
@@ -129,7 +129,7 @@ Symbols used in the method text and not listed in the tables above:
 | `CAL_S22_fZ` | 3 µm per interface (R_z ≤ 16) | VDI 2230 table | — |
 | `CAL_S22_p_seal` | 1.0 MPa (liquid sealant) | sealant supplier | — |
 | `CAL_S22_S_slip` | 1.5 (ring-gear bolt slip safety; band 1.3–1.5, upper end) | spec band, upper end; no page | ring-gear bolt test |
-| `CAL_S22_wall_rules` | wall FAIL < 3.0 mm, WARN 3.0–3.5 mm, PASS > 3.5 mm; fillet FAIL < 2 mm, WARN 2–3 mm, PASS > 3 mm; NADCA L07-094 pdf pp. 6, 25 printed as INFO | spec practice values | casting supplier rules |
+| `CAL_S22_wall_rules` | wall FAIL < 3.0 mm, WARN 3.0–3.5 mm, PASS > 3.5 mm; fillet FAIL < 2 mm, WARN 2–3 mm, PASS > 3 mm | spec practice values | casting supplier rules |
 | `CAL_S22_alloy` | AlSi9Cu3: R_p 160 MPa, fatigue 60 MPa at 10⁷ | typical data sheet | supplier |
 
 ## 7 Benchmark case

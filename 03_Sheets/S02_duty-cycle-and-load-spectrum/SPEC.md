@@ -120,7 +120,7 @@ A second check uses B9 (Model 3): ANL/ORNL published efficiency-map time weighti
 
 ## 8 Acceptance tests
 
-- WLTC class 3 trace integrates to 23.27 km ± 0.5 %; MIDC to 10.65 km ± 0.5 % (checks the cycle files and the integrator).
+- WLTC class 3 trace integrates to 23.27 km ± 0.5 %; MIDC to 10.65 km ± 0.5 % when the user adds that trace (checks the cycle files and the integrator).
 - T_eq equals a hand calculation for a 3-bin toy spectrum.
 - Rainflow of the ASTM E1049 example history reproduces the standard's cycle table.
 - Shift counts on a WLTC run match a manual tally of gear changes in the simulated gear trace.
@@ -135,4 +135,4 @@ A second check uses B9 (Model 3): ANL/ORNL published efficiency-map time weighti
 
 ## 10 Build notes
 
-Module `s02_duty_cycle_load_spectrum.py`: `load_cycle(name)` reads `cycles/*.csv` (WLTC, MIDC, FTP-75, HWFET, US06 shipped with the sheet, from their public definitions); `simulate(vehicle, ratioset, shiftmap, cycle, mass)`; `bin_spectrum()`, `equivalent_torque(p)`, `rainflow()`, `count_shifts()`, `overload_events()`, `thermal_worst_case()`, `compress_for_test()`; `run()` returns a `Spectrum` object serialisable to `spectrum.csv` with the shared column format `(gear, torque_bin_Nm, speed_bin_rpm, time_s, cycles)`. Workbook: `Cover`, `Inputs`, `UsageMix`, `Sim`, `Summary`, one `LDD_gear<k>` sheet per gear with a chart, `Shifts`, `Overloads`, `Thermal`, `TestSpectrum`, `Benchmark`, `Calibrations`.
+Module `s02_duty_cycle_load_spectrum.py`: `load_cycle(name)` reads `cycles/*.csv` (WLTC, FTP-75, HWFET, US06 shipped with the sheet, from their public definitions; the MIDC trace is not shipped, take it from AIS-137 Part 3); `simulate(vehicle, ratioset, shiftmap, cycle, mass)`; `bin_spectrum()`, `equivalent_torque(p)`, `rainflow()`, `count_shifts()`, `overload_events()`, `thermal_worst_case()`, `compress_for_test()`; `run()` returns a `Spectrum` object serialisable to `spectrum.csv` with the shared column format `(gear, torque_bin_Nm, speed_bin_rpm, time_s, cycles)`. Workbook: `Cover`, `Inputs`, `UsageMix`, `Sim`, `Summary`, one `LDD_gear<k>` sheet per gear with a chart, `Shifts`, `Overloads`, `Thermal`, `TestSpectrum`, `Benchmark`, `Calibrations`.

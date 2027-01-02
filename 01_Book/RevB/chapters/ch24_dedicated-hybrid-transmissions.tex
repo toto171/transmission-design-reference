@@ -11,11 +11,9 @@ result organises this chapter. A dedicated hybrid transmission (DHT) is a gearbo
 electric machines. How many of its operating states are fixed gear ratios decides how large those machines must be, and
 the machines, with their inverters, are most of what a hybrid transmission costs (\S\ref{sec:dhtcost}).
 
-ICCT's definition is the working one: DHTs ``use at least two sources of propulsion, an ICE and at least one electric
-motor. Without either of these sources, they are not fully functional. Because DHTs have the electric motor fully
-integrated into the transmission, they are different from parallel hybrids where the electric motor is an add-on
-component to the drive train. DHTs maintain a simple architecture and do not require an additional launch element to
-switch between modes'' \src{Yang 2018}{p.8}. Chapter~\ref{ch:powersplit} treated the best-known DHT, Toyota's power
+ICCT's definition is the working one: a DHT needs both an engine and at least one electric
+motor to work fully, and the motor is built into the transmission. In a parallel hybrid the motor is ``an add-on component''. A DHT also stays simple
+and needs no extra launch element to change modes \src{Yang 2018}{p.8}. Chapter~\ref{ch:powersplit} treated the best-known DHT, Toyota's power
 split, in depth: the torque split fixed by the tooth counts, the mechanical point, the electrical fraction and
 recirculation, the compound split and the GM two-mode. This chapter covers the class around it. It places the DHT among
 the hybrid architectures (\S\ref{sec:dhtclass}), states the machine-power result and its limits (\S\ref{sec:dhtpower}),
@@ -174,10 +172,9 @@ the engine's power in machines and keep that ratio as the car grows. The concept
 The four-speed behind the power split cuts the E-segment requirement by \rc{VII-24.65} 61\,\%; the third planetary set of the
 multi-mode DHT cuts it by \rc{VII-24.66} 33\,\% in the C segment and \rc{VII-24.67} 44\,\% in the E segment.
 
-The authors give the mechanism in their summary: ``a reduction in the number of mechanical components requires
-comparatively high EM power. Responsible for this is a constant gear ratio between the EM, which in most situations operates
-as a motor. This EM must, on the one hand, reach the maximum speed of the vehicle in hybrid operation and, on the other hand,
-enable reaching the traction force limit both in hybrid operation and electric driving'' \src{MDPI-Vehicles-DHT}{p.124}. It
+The authors give the mechanism in their summary: fewer mechanical parts call for a
+stronger electric machine. The traction machine has one fixed ratio, and with it must reach both the vehicle's top speed and the
+traction limit, in hybrid and in electric driving \src{MDPI-Vehicles-DHT}{p.124}. It
 is the single-speed ratio window of \sheq{S17.1} seen from the other side. A traction machine with one ratio must turn no
 faster than its limit at top speed, which caps the ratio, and must reach the traction limit at launch, which then demands
 torque; torque and speed together are power \nosrc. In the plain power-split DHT, MG2 takes 130\,kW of the 190\,kW because
@@ -188,8 +185,7 @@ The series path adds a second rule. In a series mode the generator takes the eng
 is directly dependent on the power of the ICE'' \src{MDPI-Vehicles-DHT}{p.113}, and the traction machine must be at least
 as large again. The series--parallel DHT's selected generator is 110\,kW against a 100\,kW engine
 \src{MDPI-Vehicles-DHT}{Table~7, p.116}, a ratio of \rc{VII-24.16} 1.1. Chen et al. say the same of Honda's system: its
-``traction motor has to be sized to provide full traction torque and power requirements. Moreover, its generator motor must
-be sized to match completely with its engine rating'' \src{Chen 2020}{p.2}. The power split avoids part of this because a
+traction motor must supply the full traction torque and power, and its generator must match the engine's rating \src{Chen 2020}{p.2}. The power split avoids part of this because a
 share of the engine power reaches the wheels mechanically even while it charges \src{MDPI-Vehicles-DHT}{p.113}.
 
 \begin{keyidea}{Every fixed ratio is a machine you do not have to buy}
@@ -267,11 +263,10 @@ Engine to generator (speed-up) & $66/34$ & 1.941 & 1.94\\
 \end{tabular}
 \end{table}
 
-``During normal operation, the Accord hybrid system operates as a series hybrid, in which power from the engine is absorbed
-by the generator and passed to the battery and the electric motor for vehicle propulsion. However, at high speeds, the
-overdrive clutch engages the engine to the drive wheels through a fixed gear ratio'' \src{Burress 2015}{p.17}. The report's
-conclusions widen the window: ``In some low to medium road load conditions and at high speeds, a clutch locks the engine
-into the drivetrain with a fixed gear ratio'' \src{Burress 2015}{p.21}.
+The Accord normally runs as a series hybrid: the generator takes the engine's power and passes it to the battery and the traction motor. At
+high speed the overdrive clutch ties the engine to the wheels through a fixed ratio \src{Burress 2015}{p.17}. The report's
+conclusions widen the window: the clutch also locks the engine in at some low to
+medium road loads \src{Burress 2015}{p.21}.
 
 Three design facts follow from the table. The motor reaches the wheels through 8.38 and nothing else, so it carries the
 whole of launch and gradeability; at 14\,000\,rpm it corresponds to about 128\,mph (\rc{VII-24.28} 206\,km/h)
@@ -325,9 +320,8 @@ close, the two sides must be at the same speed. The P1 machine does it by brakin
 is ``much more controllable'' than cutting fuel and letting friction slow it \src{Piracha 2024}{pp.21--22}. While it does so
 the P3 machine carries the whole demand, and after the dog closes the P1 braking torque is ramped out so the wheel torque stays
 smooth \src{Piracha 2024}{pp.22--23}. The thesis draws the consequence for design: ``the first phase in the mode switch (speed
-synchronization) is not time-critical'', so ``unlike transmissions in conventional powertrains, in which speed
-synchronization during mode switch is a time-critical problem (in terms of meeting the torque request), the controller design
-\ldots{} will focus on speed synchronization and dog clutch engagement without noise and wear'' \src{Piracha 2024}{p.23}.
+synchronization) is not time-critical'', as it is in a
+conventional powertrain that has a torque request to meet. The controller can therefore aim at matching speeds and closing the dog ``without noise and wear'' \src{Piracha 2024}{p.23}.
 
 The engagement tests give the window. Engaged on a rig at different measured relative speeds, the dog made no clonk between
 about $+5$ and $-20$\,rpm \src{Piracha 2024}{Fig.~32, p.23; p.24}. The centre is offset because the speed was measured before
@@ -455,8 +449,7 @@ P_{MG1,\max} \approx \frac{k_1 + k_2 + 1}{(k_2 + 1)(k_1 + 1)}\,P_{w,\max}
 \label{eq:dhtmg1}
 \end{equation}
 \src{Chen 2020}{eqs.~42, 45, p.13}. The first term of \eqref{eq:dhtmg2} is what a machine alone would need; the second is
-what the engine's mechanical path takes off it. ``Due to the support of ICE torque through its mechanical path with the
-first-gear ratio, the maximum torque and power demand by MG2 can be dramatically reduced'' \src{Chen 2020}{p.13}. For a
+what the engine's mechanical path takes off it. Because the engine's torque reaches the output mechanically through first gear, MG2 needs far less peak torque and power \src{Chen 2020}{p.13}. For a
 series--parallel DHT the corresponding rules are the two of \S\ref{sec:dhtpower}: the traction machine meets the traction
 limit and top speed at its single ratio, and the generator matches the engine \srcs{\one{Chen 2020}{p.2};
 \one{MDPI-Vehicles-DHT}{p.113}}. For the single-set input split, Chapter~\ref{ch:powersplit} gave MG1's power limit in terms

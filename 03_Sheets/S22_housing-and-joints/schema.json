@@ -80,9 +80,9 @@
     },
     "wall_rib_rules": {
      "type": "array",
-     "description": "rule, value, limit, PASS/WARN/FAIL (CAL_S22_wall_rules band edges); NADCA L07-094 rows INFO",
+     "description": "rule, value, limit, PASS/WARN/FAIL (CAL_S22_wall_rules band edges)",
      "x-symbol": "—",
-     "x-source": "SPEC step 2, §9; L07-094 pdf pp. 6, 25",
+     "x-source": "SPEC step 2, §9",
      "x-confidence": "High"
     },
     "F_Kreq": {
@@ -333,7 +333,7 @@
     "fillet_warn": 3.0
    },
    "unit": "mm",
-   "basis": "spec practice values (SPEC step 2, §6; R12 §276(k)): FAIL below the lower edge, WARN inside the band, PASS above; NADCA L07-094 pdf pp. 6, 25 printed as INFO",
+   "basis": "spec practice values (SPEC step 2, §6; R12 §276(k)): FAIL below the lower edge, WARN inside the band, PASS above",
    "fills_with": "casting supplier rules",
    "added_by_builder": false
   },

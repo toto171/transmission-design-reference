@@ -1,6 +1,6 @@
 # Transmission design reference
 
-An open reference for designing vehicle transmissions: a 560-page book, 27 calculation sheets that run, 13 benchmark packs on real transmissions and couplings, and a list of 1,122 source documents with links. It covers manual, automated manual, torque-converter automatic, dual-clutch, continuously variable, electric, driveline and racing transmissions.
+An open reference for designing vehicle transmissions: a 558-page book, 27 calculation sheets that run, 13 benchmark packs on real transmissions and couplings, and a list of 1,122 source documents with links. It covers manual, automated manual, torque-converter automatic, dual-clutch, continuously variable, electric, driveline and racing transmissions.
 
 **Website:** https://toto171.github.io/transmission-design-reference/
 
@@ -9,7 +9,7 @@ Every number should carry a source ID, a sheet equation ID or a `CALIBRATE` mark
 ## Read this before you use a number
 
 - **No engineer has independently signed off any sheet.** The reviews so far were done by an AI reviewer, and much of the writing and code was produced with AI. Check anything you intend to build on.
-- The sheets and Parts I to V of the book have had that AI review. **Parts VI to XI are drafts whose review is not finished**: only Part VI and chapters 35 and 36 have had a first pass. Parts VI to IX still carry 355 pending values, marked in orange.
+- The sheets and Parts I to V of the book have had that AI review. **Parts VI to XI are drafts whose review is not finished**: only Part VI and chapters 35 and 36 have had a first pass. Parts VI to IX still carry 351 pending values, marked in orange.
 - Of the benchmark checks, **700 pass, 14 miss their tolerance, 95 have not been run** and 101 are for information only. The misses are listed with their suspected causes in the release notes at the front of the book.
 - Values marked `CALIBRATE` are defaults, to be replaced with your own test or supplier data.
 

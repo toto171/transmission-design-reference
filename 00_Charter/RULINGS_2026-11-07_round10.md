@@ -8,7 +8,7 @@ Spec owner's seat: the reasoning agent, with the PDFs on the page. One entry per
 
 ### (g), last sentence: does the 1.5–2.5 band bind new only?
 
-L06-096 p. 98 prints: "A clutch must be able to safely transfer the engine torque even in the worst case and must thus have sufficient additional reserves. In practice, a fully closed clutch can transfer 1.5 to 2.5 times the maximum possible engine torque." 'Fully closed' is set against torque tracking on the same page (the clutch held just above engine torque). The page names no wear or temperature state.
+L06-096 p. 98 says that a clutch needs a reserve to carry the engine torque in the worst case, and that a fully closed clutch carries 1.5 to 2.5 times the highest engine torque. 'Fully closed' is set against torque tracking on the same page (the clutch held just above engine torque). The page names no wear or temperature state.
 
 Ruling: the band is a statement of practice for a clutch at full clamp and is not tied to new, hot or worn. S11 carries it as the §3 typical for S_T and compares S_T,new with it as INFO (new is the state the clamp-load curve and μ_nom define). It is a pass/fail gate at no state. The worn capacity gate stays S_T,worn ≥ `CAL_S11_S_T_worn_min` 1.1 (Fable 200(g)); S_T,hot is reported. The module's `S_T_new_in_band` flag stands as an INFO flag.
 

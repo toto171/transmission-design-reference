@@ -77,8 +77,7 @@ def digitise(x=0.1, extra=(0.01, 0.04, 0.2, 0.5)):
                     lo2, hi2 = (m2, hi2) if _bez(P, m2)[0] > xc2 else (lo2, m2)
                 yv = _bez(P, (lo2 + hi2) / 2)[1]
                 more[str(xe)] = round(_to_value(min(max(yv, c["ygrid"][0][1]), c["ygrid"][-1][1]), c["ygrid"]), 3)
-            out["charts"][name] = {"figure": c["fig"], "pdf_page": c["page"], "a_ISO_chart": round(a, 3), "kappa1_other_points": more,
-                                   "kappa1_curve_bezier": [[round(u, 2) for u in q] for q in P]}
+            out["charts"][name] = {"figure": c["fig"], "pdf_page": c["page"], "a_ISO_chart": round(a, 3), "kappa1_other_points": more}
     return out
 
 

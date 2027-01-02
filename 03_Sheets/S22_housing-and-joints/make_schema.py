@@ -39,7 +39,7 @@ outputs = {
     "f_housing": o("bore misalignment under load per mesh [µm] (S05)", "f_housing", "S22.1", "Medium"),
     "fea_load_cases": {"type": "object", "description": "cases (a)–(h) with loads and the acceptance criteria", "x-symbol": "—",
                        "x-source": "SPEC step 3", "x-confidence": "High"},
-    "wall_rib_rules": {"type": "array", "description": "rule, value, limit, PASS/WARN/FAIL (CAL_S22_wall_rules band edges); NADCA L07-094 rows INFO", "x-symbol": "—", "x-source": "SPEC step 2, §9; L07-094 pdf pp. 6, 25",
+    "wall_rib_rules": {"type": "array", "description": "rule, value, limit, PASS/WARN/FAIL (CAL_S22_wall_rules band edges)", "x-symbol": "—", "x-source": "SPEC step 2, §9",
                        "x-confidence": "High"},
     "F_Kreq": o("required clamp load max(F_K,Q, F_K,P, F_K,A) [N], F_K,A the eccentric-opening clamp only", "F_K,req", "SPEC step 4; RULINGS_2026-11-07_fable-4.md §276"),
     "F_Kreq_2015": o("INFO: VDI 2230:2015 form max(F_K,A + F_K,P, F_K,Q) [N] (BACKLOG 291, escalated)", "F_K,req", "L07-014 p. 785 eq. 42.4", "Medium"),

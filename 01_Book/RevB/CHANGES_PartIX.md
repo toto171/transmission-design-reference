@@ -31,7 +31,7 @@ The charter names 'the Phase 1 planetary research' as the base for this part. It
 - Read on the page: L08-001, 003, 015, 021, 022, 025, 026, 033, 034, 049, 050, 051, 052, 054, 056, 058, 060; packs B12, B13. Locators in `05_Evidence/PartIX/ch30–ch33_notes.md`.
 - No text layer, cited by title for the mechanism only, no numbers: L08-020, 023, 027, 028, 029, 061–071.
 - Cited, not held: C08-001 (SAE 2007-01-1307), C08-006, C08-007–010 (Powerglide, TH400, NHRA).
-- L08-050's Table 3.1 and 6.2 values come from a team report the thesis cites as confidential; used as the open thesis prints them.
+- L08-050's Table 3.1 and 6.2 values come from a team report the thesis cites as confidential; left out of this copy.
 
 ## Stand-ins
 

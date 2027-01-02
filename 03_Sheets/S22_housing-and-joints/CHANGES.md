@@ -29,7 +29,7 @@
 - **M_A** at F_M,zul with μ_G,min, μ_K,min, and at F_M,max; the three S22.3 terms are separate outputs and rows (pitch, thread friction, head friction), so lane D can name the term behind the +3.9 % (fable-4 §276).
 - **R7** (L07-081 pdf p. 15, 1986): Φ_n F_A ≤ 0.1 R_p0.2 A_S added when R_p0.2 and A_S are given (benchmark rows).
 - **σ_a** on A_d3; σ_ASG only with F_Sm/F_0.2min (as built). The L07-068 vs printed 51 N/mm² comparison is INFO (R12 §276(e)).
-- **CAL_S22_S_slip** 1.5 is now a spec mark (basis 'spec band, upper end'); **CAL_S22_wall_rules** added (band edges as named cells on Calibrations, used by the Rules formulas); NADCA L07-094 pdf pp. 6, 25 rows INFO.
+- **CAL_S22_S_slip** 1.5 is now a spec mark (basis 'spec band, upper end'); **CAL_S22_wall_rules** added (band edges as named cells on Calibrations, used by the Rules formulas); the two die-casting guide rows are left out of this copy.
 - **Mass** has its own tab after Modes; Modes cites Leissa, NASA SP-160 (cited, not held) and states that the bore-to-bore beam mode is FE (R12 §276(j)).
 - **Joint_SplitLine**: an illustrative Al split-line M8 10.9 joint (user values, labelled; M8 thread data ISO 724) with the −40/+120 °C cases; it exercises the cold governing case and a joint where the two F_K,req forms differ (2,500 vs 3,500 N).
 - **Benchmark**: L07-081 R-step rows at 1 % (SPEC §7(a), fable-4 §276), two-figure printed values (Φ_n 0.035, R7 872 N, σ_a) at 2 %; new rows δ_S, δ_P, Φ_K, R7; the v0.1.0 equation-check row (S22.2 at the source's F_Kerf) is dropped, since F_M,max itself now reproduces the source. Deviation and status cells on the Benchmark tab are live formulas.

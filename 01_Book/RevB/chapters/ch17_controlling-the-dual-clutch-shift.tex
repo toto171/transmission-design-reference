@@ -49,9 +49,8 @@ A DCT driveline cannot be written as one set of differential equations. With a c
 share a speed and the clutch carries whatever torque the kinematics demand: its torque is a constraint force, not an
 input. With a clutch slipping, the two sides have their own speeds and the clutch torque is set by the friction law.
 The number of degrees of freedom changes with the mode, and the controller has to know which equations are live. The
-models used for control are simple on purpose: ``the implemented dynamic equations consider shafts with infinite
-stiffness; being a control-oriented real-time model, there is no need (and probably no possibility) to simulate
-vibrations and shocks'' \src{Olivi 2013}{p.45}.
+models used for control are simple on purpose: Olivi's equations treat the shafts as rigid, because a real-time control model has no need to simulate
+vibrations and shocks, and probably could not \src{Olivi 2013}{p.45}.
 
 \emph{Locked: one degree of freedom.} With one clutch locked and gear $k$ engaged, everything from crankshaft to tyre
 turns together. Reflecting the inertias to the engine,
@@ -168,13 +167,11 @@ seven-speed wet DCT that Olivi models (Chapter~\ref{ch:dctarch}) \src{Olivi 2013
 \item \emph{Before the shift.} Third is engaged on the odd shaft and K1 is locked. Fourth is pre-selected on the even
 shaft and K2 is open.
 \item \emph{From 160.7\,s, fill and the start of the handover together.} The K1 pressure is reduced while current is
-sent to K2. ``In this transient the clutch pressure is not proportional to the current supplied to the proportional
-valve, because the oil is filling the clutch, which is moving forward towards the kiss point'' \src{Olivi 2013}{p.91}.
-\item \emph{At 161.1\,s, the kiss point.} The current is cut back and ``the two pressure signals are crossing themselves,
-in a way that some torque is always transmitted during all the gear shift and the wheels are never left without
-torque'' \src{Olivi 2013}{p.91}. That crossing, capacities that overlap with no gap, is the powershift.
-\item \emph{Inertia phase.} The engine is pulled down to the new synchronous speed. ``During the gear shift the TCU is
-master and the engine ECU is slave; this means that the target engine speed and torque are set by the TCU''
+sent to K2. While the oil fills the clutch and moves it towards the kiss point, its pressure does not follow the valve current \src{Olivi 2013}{p.91}.
+\item \emph{At 161.1\,s, the kiss point.} The current is cut back and the two pressures cross, so that
+some torque is passed through the whole shift and ``the wheels are never left without torque'' \src{Olivi 2013}{p.91}. That crossing, capacities that overlap with no gap, is the powershift.
+\item \emph{Inertia phase.} The engine is pulled down to the new synchronous speed. During the shift ``the TCU is
+master and the engine ECU is slave'': the transmission controller sets the engine's target speed and torque
 \src{Olivi 2013}{p.92}.
 \item \emph{End of shift.} ``The pressure in the odd clutch is discharged as fast as possible by connecting the
 relative redundant valve to the sump''; K1 is then re-pressurised to about 1.5\,bar, ready for the next shift
@@ -344,11 +341,9 @@ Proposed, adaptive & launch & acceleration, peak to peak & $-21.72$\,\% \rc{V-17
 
 Three readings. The size: on its worst event strategy A's peak-to-peak driveshaft acceleration grows 3.07 times
 \rc{V-17.39} and its jerk 2.20 times \rc{V-17.40}. The asymmetry: A fails worst on the upshift and B on the downshift, so a
-controller judged on upshifts alone, the easy test on a dynamometer, can be the wrong choice. The mechanism, in the
-author's words: ``Both controllers are unable to maintain the shift quality demonstrated by the ideal case because of
-their reliance on calibrated clutch pressure commands. As the slope of the [$\mu$--$v$] curve becomes more negative, and
-the calibrated portion of the pressure command remains unchanged, small variations in error input to the closed loop
-clutch slip controller cause the clutch to experience stick-slip and shudder'' \src{Barr 2014}{p.165}.
+controller judged on upshifts alone, the easy test on a dynamometer, can be the wrong choice. The
+author puts it down to the calibrated pressure commands. As the $\mu$--$v$ slope turns more negative the calibrated part stays
+the same, and small errors into the slip controller then bring on ``stick-slip and shudder'' \src{Barr 2014}{p.165}.
 
 \begin{keyidea}{A fixed map fails when the slope changes sign}
 A feedforward pressure map assumes a fixed relation between pressure and torque, and $\mu$ is part of it. When $\mu$
@@ -378,9 +373,8 @@ current, and feedback corrects what the model got wrong. Barr's controller, the 
 rotational model to generate clutch pressures and closes loops on clutch slip and engine speed through three inputs,
 clutch pressure, throttle and spark advance; its feedforward path takes the measured speeds and estimated
 accelerations and adapts to the identified friction \src{Barr 2014}{p.146}. A production transmission controller does the
-same on the hydraulic side: ``the TCU controls the actuation current on the system pressure control valve according to
-the target pressure value and considering in the feed forward calculation only the flow to the clutches\ldots\ All the
-other actuations are not considered and their influences\ldots\ are corrected through a closed loop control''
+same on the hydraulic side: its feedforward sets the pressure valve's current from the target
+pressure and the flow to the clutches alone, and a closed loop corrects for every other actuation
 \src{Olivi 2013}{p.77}. The feedforward is deliberately incomplete, and the loop takes the rest.
 
 The reasons are those of \S\ref{sec:hydloops}. The plant has a command-to-pressure lag of tens of milliseconds, whose
@@ -434,9 +428,8 @@ piston at 85\,\% of its maximum displacement, a full film is assumed and the rem
 \src{Barr 2014}{p.131}; the displacement condition is how the method knows it is in the hydrodynamic regime without
 measuring the film. Offline the three parameters came out within 0.03, 0.46 and $-0.68$\,\%
 \src{Barr 2014}{Table~5.5, p.133}. Online, over eleven shifts \rc{V-17.69}, six up and five down, the worst error across
-the friction cases was 4.32\,\% \src{Barr 2014}{Table~5.7, p.134}, \rc{V-17.68}. The author's caveat: ``in reality these
-parameters vary over thousands of shifts rather than 11, [so] the data should be sampled at a lower frequency and the
-vector lengths should be orders of magnitude larger'' \src{Barr 2014}{p.135}. Friction that drifts over a fluid-change
+the friction cases was 4.32\,\% \src{Barr 2014}{Table~5.7, p.134}, \rc{V-17.68}. The author's caveat: in service these
+parameters drift over thousands of shifts and not 11, so the data should be sampled more slowly and the vectors should be ``orders of magnitude larger'' \src{Barr 2014}{p.135}. Friction that drifts over a fluid-change
 interval needs an estimator with a long memory, not a fast one, and in a transmission controller that is a
 non-volatile-memory problem as much as a control problem.
 
@@ -460,9 +453,8 @@ without a control loop; the DCT does it with a friction surface and software. Th
 becomes master, as in a shift. During the fill, engine torque is held above what the clutch is expected to transmit,
 ``in order to raise the engine speed for a better feeling''. After the fill, ``the clutch torque profile follows a linear
 ramp, in order to maintain constant the acceleration derivative (called jerk)''. During engagement the engine is held
-at constant speed while the clutch closes the remaining slip. At lock-up, closing the clutch ``is going to change the
-vehicle dynamics adding the engine inertia to the vehicle inertia, causing a decrease of acceleration; to avoid this,
-the engine torque is set higher to compensate the increase of inertia''.
+at constant speed while the clutch closes the remaining slip. At lock-up, closing the clutch adds the
+engine's inertia to the vehicle's, which would lower the acceleration, so the engine torque is raised to make up for it.
 
 The last step follows from \eqref{eq:dcsnoslip} and \eqref{eq:dcsslip}. In the last part of the slip the engine is
 held at constant speed, so by \eqref{eq:dcsslip} the clutch carries the engine torque and the car accelerates under
@@ -555,8 +547,8 @@ component fails, and when that has been shown repeatably. Olivi names the drift 
 parts, augmented leakage in the hydraulic circuit, and change in oil properties'' \src{Olivi 2013}{p.103}.
 
 \emph{Rod calibration.} The synchroniser actuator is driven into both of its gears and five steady-state positions are
-recorded: idle, and each gear engaged with and without pressure applied. ``The procedure is performed three times per
-gear and the mean values of the 3 trials are memorized in the TCU as the adapted positions'' \src{Olivi 2013}{p.103}; a
+recorded: idle, and each gear engaged with and without pressure applied. Each gear is done three times and the controller stores
+the means as the ``adapted positions'' \src{Olivi 2013}{p.103}; a
 later mismatch between measured and adapted position is treated as a synchroniser failure. The pair with and without
 pressure differs by the compliance of the actuation train under load, so one sequence calibrates the position sensor,
 measures the compliance and sets the diagnostic threshold, and the three-trial mean rejects a single bad engagement

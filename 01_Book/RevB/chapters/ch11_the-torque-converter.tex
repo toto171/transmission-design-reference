@@ -32,9 +32,7 @@ the oil crosses to the other wheel, gives up its angular momentum, and returns i
 energy but no material, which is the property a launch element needs: the car can stand at a traffic light in gear,
 at 100\,\% slip, until the fuel runs out.
 
-Two more properties come with it. The first is torsional isolation: ``the main advantage of a torque converter is its
-damping characteristic, which enables engine torque pulsations to be attenuated before being transmitted to the
-driveline'' \src{Watechagit 2004}{p.38}. The damping is the slope of the converter's own steady map: the partial
+Two more properties come with it. The first is torsional isolation: Watechagit calls damping the converter's main advantage, because it weakens the engine's torque pulsations before they reach the driveline \src{Watechagit 2004}{p.38}. The damping is the slope of the converter's own steady map: the partial
 derivatives of pump and turbine torque with respect to the two speeds form the damping matrix of the driveline
 model. At one operating point of an analytical study (pump torque about 30\,N\,m, turbine torque 55.85\,N\,m, pump
 speed 104.3\,rad/s, so a speed ratio of 0.54 and a torque ratio of 1.86 \rc{IV-11.01}), a 5\,Hz driveline oscillation
@@ -233,9 +231,8 @@ down the curve, and the slip that comes with it is lost. That is the case for th
 \end{keyidea}
 
 \emph{Stall torque ratio} is the one number on most specification sheets. ``A modern torque converter for passenger
-car applications typically has a stall torque ratio of about 2'', most manufacturers choosing 1.8 to 2.2; ``the
-higher the stall torque ratio is, the more efficient the converter will typically be at low speed ratios. However,
-this also leads to lower peak efficiency and lower efficiency at high speed ratios'' \src{Li and Sunden 2016}{p.18}.
+car applications typically has a stall torque ratio of about 2'', most manufacturers choosing 1.8 to 2.2; a higher ratio
+usually makes the converter more efficient at low speed ratios, at the price of a lower peak and less efficiency at high speed ratios \src{Li and Sunden 2016}{p.18}.
 The EXEDY flow-visualisation model has 1.7 with a coupling point at SR 0.75 \src{Kunisaki 2020}{p.2}. The reason for
 the trade is \eqref{eq:shock}: a high stall torque ratio needs stator angles matched to the low-speed-ratio flow, and
 those are badly mismatched at high speed ratio. The designer chooses where to put the one point of zero incidence.

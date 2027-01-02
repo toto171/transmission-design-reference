@@ -10,9 +10,6 @@ class TestS02(unittest.TestCase):
     def test_wltc_distance(self):          # GTR 15 class 3b: 23.27 km +/- 0.5 %
         self.assertAlmostEqual(M.cycle_distance_km(M.load_cycle("WLTC_class3b")) / 23.27, 1, delta=0.005)
 
-    def test_midc_distance(self):          # AIS-137 MIDC: 10.65 km +/- 0.5 %
-        self.assertAlmostEqual(M.cycle_distance_km(M.load_cycle("MIDC")) / 10.65, 1, delta=0.005)
-
     def test_teq_toy(self):                # 3 bins by hand: (100^3*1 + 200^3*2 + 300^3*1)/4 = 11.0e6 -> 222.40
         rows = [{"gear": 1, "torque_bin_Nm": T, "cycles": N} for T, N in ((100, 1), (200, 2), (300, 1))]
         self.assertAlmostEqual(M.equivalent_torque(rows, 3.0, 1), 11.0e6 ** (1 / 3), places=9)

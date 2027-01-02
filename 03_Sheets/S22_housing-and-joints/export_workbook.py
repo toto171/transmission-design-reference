@@ -330,8 +330,6 @@ def build(path=OUT, case=None, entries=None):
         (f"={bwr}/{dbr}", '=IF(B{r}>=1.5,"PASS","FAIL")'),
         (f"={pr}", '=IF(B{r}<=100,"PASS","FAIL")'),
         (f"={er}/{dbr}", '=IF(B{r}>=2,"PASS","FAIL")'),
-        (f"=MIN({wr_})", None),
-        (f"={fr}", None),
     ]
     for k, (row, (fv, fs)) in enumerate(zip(R["rules"], forms)):
         r = rr + 1 + k
@@ -342,7 +340,7 @@ def build(path=OUT, case=None, entries=None):
             B.put(wr, r, 4, "INFO")
         else:
             B.f(wr, r, 4, fs.format(r=r), row["status"])
-    B.put(wr, rr + len(forms) + 2, 1, "Guidance: NADCA L07-094 (held; a looser general floor, INFO rows above); aluminium-association casting "
+    B.put(wr, rr + len(forms) + 2, 1, "Guidance: NADCA die-casting guide (L07-094, cited); aluminium-association casting "
                                       "design guides (cited); collection 12 for the cost side.")
 
     # ---------------------------------------------------------------- FEA_Cases

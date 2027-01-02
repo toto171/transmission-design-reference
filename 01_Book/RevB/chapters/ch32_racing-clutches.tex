@@ -1,11 +1,11 @@
 % Chapter 32 -- Racing clutches
 % New in Revision B (Part IX has no Revision A text). Lane B, 2026-11-07, round 9 stage 3.
-% Evidence: 05_Evidence/PartIX/ch32_notes.md; rows in tools/partIX_checks/ch32_bookrows.py (IX-32.01 upward).
+% Evidence: 05_Evidence/PartIX/ch32_notes.md; rows in tools/partIX_checks/ch32_bookrows.py (IX-32.03 upward).
 % S11 SPEC v0.3.4 forms. S11 has no carbon class (BACKLOG row raised): carbon values carry library IDs and \rc rows, not \pend.
 \chapter{Racing clutches}
 \label{ch:raceclutch}
 
-During a Formula One race start the friction surfaces of the clutch reach 1650\,$^\circ$C in bands, on a pack whose average surface sits near 450\,$^\circ$C and whose one-dimensional thermal model predicts about 300\,$^\circ$C. As little as 12.5\,\% of the surface is in contact \src{Kalare 2015}{abstract, pp.95, 146, 241}. That is the central fact about a racing clutch: it is a small, light device doing one violent job, and the averages a road clutch is designed on do not describe it. Sheet \sheet{S11} carries the road form of the clutch and two metallic friction marks. It has no carbon class. So this chapter uses \sheq{S11.1} and \sheq{S11.4} for what they can do, sizing and a first energy, and says where they stop.
+During a Formula One race start the friction surfaces of the clutch reach 1650\,$^\circ$C in bands, while most of the surface sits near 450\,$^\circ$C. As little as 12.5\,\% of the surface is in contact \src{Kalare 2015}{abstract, pp.95, 241}. That is the central fact about a racing clutch: it is a small, light device doing one violent job, and the averages a road clutch is designed on do not describe it. Sheet \sheet{S11} carries the road form of the clutch and two metallic friction marks. It has no carbon class. So this chapter uses \sheq{S11.1} and \sheq{S11.4} for what they can do, sizing and a first energy, and says where they stop.
 
 A clutch in a dog-engaged sequential does little else but launch: Chapter~\ref{ch:dogs}'s shifts need none. That changes the design brief from a road clutch's. Drive-away comfort and pedal effort drop out. Inertia, diameter and the energy of a few violent engagements take their place. Chapter~\ref{ch:clutch} gives the road clutch's forms, and notation here follows it: $n_f$ friction interfaces, $F_n$ clamp load, $r_m = (D_o + D_i)/4$ the uniform-wear mean radius, $S_T$ the ratio of capacity to engine torque.
 
@@ -50,24 +50,14 @@ Read as $S_T$, only the CP6913 passes. Read as AP Racing's words, all four are a
 
 AP Racing sorts its metallic clutches by driven plate. Sintered plates are for race use: compact, low inertia, light. Cerametallic ``paddle'' plates are for rally and off-road: resistant to high energy input such as long slip, smoother, less prone to judder \src{AP Racing metallic 2018}{p.102}. \sheet{S11} carries one sintered value, $\mu = 0.40$ for new, hot and worn \calib{S11}{CAL_S11_mu_sintered}, a 600\,$^\circ$C surface limit \calib{S11}{CAL_S11_T_limit}, and the pitfall that sintered and ceramic facings have a negative $\mu$--$v$ slope and a harsh take-up. That slope is the shudder condition of Chapter~\ref{ch:lockup}. A racing clutch accepts it because comfort does not count \src{Boka 2011}{p.18}.
 
-Carbon/carbon arrived in Formula One in 1982 and was dropped for its low friction when cold. A modified hub came in 1984, the first race win in 1987, and by 1988 most teams used it \src{Kalare 2015}{p.9}. Its attractions are a high friction coefficient, quoted at 0.2--0.5, and low density \src{Kalare 2015}{p.10}, and tolerance of over 2000\,$^\circ$C \src{Kalare 2015}{p.240}. The catalogue shows what that buys. At 140\,mm and three plates, the carbon CP6913 is rated \rc{IX-32.27} 1.9 times the sintered CP6013 at \rc{IX-32.28} 0.62 of the mass, 1142\,N\,m and 2.25\,kg against 603\,N\,m and 3.63\,kg \srcs{\one{AP Racing carbon 2018}{p.93}; \one{AP Racing metallic 2018}{p.109}}. With care, life can be ten times a sintered clutch's \src{AP Racing carbon 2018}{p.88}. An early patent for the material pair is \src{Tilton 1989}{}, held without a text layer.
+Carbon/carbon arrived in Formula One in 1982 and was dropped for its low friction when cold. A modified hub came in 1984, the first race win in 1987, and by 1988 most teams used it \src{Kalare 2015}{p.9}. Its attractions are a high friction coefficient and low density \src{Kalare 2015}{p.10}, and tolerance of over 2000\,$^\circ$C \src{Kalare 2015}{p.240}. The catalogue shows what that buys. At 140\,mm and three plates, the carbon CP6913 is rated \rc{IX-32.27} 1.9 times the sintered CP6013 at \rc{IX-32.28} 0.62 of the mass, 1142\,N\,m and 2.25\,kg against 603\,N\,m and 3.63\,kg \srcs{\one{AP Racing carbon 2018}{p.93}; \one{AP Racing metallic 2018}{p.109}}. With care, life can be ten times a sintered clutch's \src{AP Racing carbon 2018}{p.88}. An early patent for the material pair is \src{Tilton 1989}{}, held without a text layer.
 
 \section{The race start}
 \label{sec:rcstart}
 
-Kalare's thesis, on a Formula One clutch, is the one open measurement of a racing clutch under load. The pack has eight interfaces on plates of 97\,mm outer and 65\,mm inner diameter \src{Kalare 2015}{pp.10, 46}. A race start runs at 8000--10\,000\,rpm with a clamp load of 1000--1400\,N and about 13.75\,kJ per interface at 10\,000\,rpm \src{Kalare 2015}{Table~3.1, p.46}. He built a dynamometer with a single interface to repeat that.
+Kalare's thesis, on a Formula One clutch, is the one open measurement of a racing clutch under load. The pack has eight interfaces on plates of 97\,mm outer and 65\,mm inner diameter \src{Kalare 2015}{pp.10, 46}. He built a dynamometer with a single interface to reproduce a race start. The rig stops an inertia, so \sheq{S11.4} reduces to $E = \tfrac12 J\omega^2$. With the rig's 0.025077\,kg\,m$^2$ this gives \rc{IX-32.03} 6.74 and \rc{IX-32.04} 8.80\,kJ at 7000 and 8000\,rpm, which are his printed values \src{Kalare 2015}{Table~4.1, p.67; Table~6.4}.
 
-\begin{workedexample}{the energy and temperature of a race start, by the road method}
-\emph{Energy.} The rig stops an inertia, so \sheq{S11.4} reduces to $E = \tfrac12 J\omega^2$. With the rig's 0.025077\,kg\,m$^2$ this gives \rc{IX-32.03} 6.74, \rc{IX-32.04} 8.80 and \rc{IX-32.05} 13.75\,kJ at 7000, 8000 and 10\,000\,rpm, which are his printed values \src{Kalare 2015}{Tables~3.1, 4.1, 6.4}. Eight interfaces at 13.75\,kJ make \rc{IX-32.06} 110\,kJ.
-
-\emph{Torque.} $r_m =$ \pend{S11}{40.5\,mm}. At 1400\,N and $\mu = 0.35$, the value in his model \src{Kalare 2015}{Table~6.2, p.143}, one interface carries \pend{S11}{19.8\,N\,m} and the pack \pend{S11}{159\,N\,m}. Stopping his model's 0.0344\,kg\,m$^2$ from 8000\,rpm then takes \rc{IX-32.09} 1.45\,s, and he reports about 1.4\,s \src{Kalare 2015}{p.146}, so \sheq{S11.1} with the geometric radius closes on the average.
-
-\emph{Loading.} The area of one interface is \rc{IX-32.02} 4070\,mm$^2$, so the mean pressure is \rc{IX-32.10} 0.34\,MPa, the sliding speed at $r_m$ at 10\,000\,rpm is \rc{IX-32.11} 42\,m/s, and the specific energy is \rc{IX-32.12} 3.4\,J/mm$^2$.
-
-\emph{Bulk temperature.} Share 13.75\,kJ between the two \rc{IX-32.15} 0.024\,kg plates of 3.25\,mm at $c = 1000$\,J/kg\,K \src{Kalare 2015}{Table~6.2, p.143} and \sheq{S11.4} with no loss gives \pend{S11}{281\,K}.
-
-\emph{Reading.} Every average here is ordinary. The pressure would pass a road clutch's check. The next section shows what the averages hide.
-\end{workedexample}
+\emph{Left out.} The thesis takes its race-start loads and energies, and the inputs of its one-dimensional thermal model, from a report that it marks as confidential. They are not repeated here, and the worked example that used them has been removed from this copy.
 
 \section{Hot bands}
 \label{sec:rcbands}
@@ -78,7 +68,7 @@ Kalare's camera showed the friction surface running in bands. The torque output 
 All the frictional work happens in the band, so the band's radius is the friction radius. It stays put during one engagement, because the time is too short for wear to overtake thermal expansion. Between engagements it moves, because the hot contact wears itself into a recess and the next engagement bears elsewhere \src{Kalare 2015}{pp.240--241}. On plates of 65 and 97\,mm that radius can be anywhere from \rc{IX-32.17} 0.80 to \rc{IX-32.18} 1.20 of $r_m$, which is $\pm$20\,\% in torque at one clamp load and one friction coefficient.
 \end{keyidea}
 
-On 12.5\,\% of the area the worked example's pressure becomes \rc{IX-32.14} 2.8\,MPa and its specific energy \rc{IX-32.13} 27\,J/mm$^2$. His model with wear goes on to predict a peak of about 2150\,$^\circ$C \src{Kalare 2015}{p.224}. A friction coefficient backed out of a torque trace using the geometric radius is therefore suspect \src{Kalare 2015}{p.242}.
+On 12.5\,\% of the area the contact pressure and the specific energy are eight times their averages.  A friction coefficient backed out of a torque trace using the geometric radius is therefore suspect \src{Kalare 2015}{p.242}.
 
 \begin{conflict}{which temperature, and which friction coefficient?}
 \begin{center}\small
@@ -86,18 +76,17 @@ On 12.5\,\% of the area the worked example's pressure becomes \rc{IX-32.14} 2.8\
 \toprule
 Figure & Source \\
 \midrule
-\rc{IX-32.16} 281\,K bulk rise & \sheq{S11.4}, no loss, worked example \\
-About 580\,K, \rc{IX-32.19} 307\,$^\circ$C, peak surface & His 1D model, uniform contact, 8000\,rpm, 1400\,N \src{Kalare 2015}{p.146} \\
+
 About 450\,$^\circ$C, most of the surface & Thermal camera \src{Kalare 2015}{p.95} \\
 Over 1200, up to 1650\,$^\circ$C in the bands & Thermal camera \src{Kalare 2015}{abstract; p.95} \\
-About 1700 and 2150\,$^\circ$C & His coupled FE model without and with wear \src{Kalare 2015}{p.224} \\
+
 \bottomrule
 \end{tabular}
 \end{center}
 
-These do not contradict each other. Each describes an averaging scale, and only the last two rows see the contact that does the work.
+These do not contradict each other. Each describes an averaging scale, and only the second sees the contact that does the work.
 
-The friction coefficient has the same trouble: 0.2--0.5 from the literature \src{Kalare 2015}{p.10}, 0.35 in his model, and 0.40 for a sintered plate in \sheet{S11}. A single $\mu$ cannot describe a pack whose friction depends on surface temperature and morphology, and water desorbing from the surface changes the first engagement \src{Kalare 2015}{p.82}. He names an accurate temperature--friction relationship as further work \src{Kalare 2015}{p.244}, so no held source gives one.
+The friction coefficient has the same trouble. \sheet{S11} carries 0.40 for a sintered plate and nothing for carbon. A single $\mu$ cannot describe a pack whose friction depends on surface temperature and morphology, and water desorbing from the surface changes the first engagement \src{Kalare 2015}{p.82}. He names an accurate temperature--friction relationship as further work \src{Kalare 2015}{p.244}, so no held source gives one.
 
 \emph{What to do.} Use \sheq{S11.1} and \sheq{S11.4} to size the pack and to compare options. Do not use a bulk temperature as a limit for carbon, and do not design a launch control on a fixed $\mu$. \sheet{S11} has no carbon mark and its 600\,$^\circ$C limit does not apply; the row for it is BACKLOG~245.
 \end{conflict}
@@ -132,7 +121,7 @@ Wear management is a stack calculation. Carbon clutches are bedded for about the
 \item A racing clutch launches and little else. It is small for inertia and recovers torque with plates; capacity goes with plate count, as \sheq{S11.1} says.
 \item A catalogue capacity may be a recommended engine torque with the margin inside. Do not apply \sheet{S11}'s 1.5--2.5 band to it unchecked.
 \item Sintered plates are for race use and cerametallic for long slip. Carbon/carbon rated about twice the torque of sintered at 0.6 of the mass in the catalogue's 140\,mm three-plate pair.
-\item An F1 start puts about 13.75\,kJ into each of eight interfaces. $E = \tfrac12 J\omega^2$ and \sheq{S11.1} close on the rig's averages.
+\item $E = \tfrac12 J\omega^2$ gives the energies printed for a single-interface rig, 8.80\,kJ at 8000\,rpm. The race-start data behind the rig are confidential and are not repeated here.
 \item The averages hide the mechanism. Contact localises to as little as 12.5\,\% of the surface, bands reach 1650\,$^\circ$C, and the friction radius moves between engagements, $\pm$20\,\% on this geometry.
 \item The practical heat limit is the aluminium and the spring, not the carbon. \sheet{S11} has no carbon class yet.
 \end{enumerate}

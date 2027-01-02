@@ -39,7 +39,7 @@ CALS = {
                                   "ring-gear bolt test"),
     "CAL_S22_wall_rules": Calibration("CAL_S22_wall_rules", {"wall_fail": 3.0, "wall_warn": 3.5, "fillet_fail": 2.0, "fillet_warn": 3.0}, "mm",
                                       "spec practice values (SPEC step 2, §6; R12 §276(k)): FAIL below the lower edge, WARN inside the band, "
-                                      "PASS above; NADCA L07-094 pdf pp. 6, 25 printed as INFO", "casting supplier rules"),
+                                      "PASS above", "casting supplier rules"),
     "CAL_S22_alloy": Calibration("CAL_S22_alloy", {"alloy": "AlSi9Cu3", "R_p02": 160.0, "fatigue_1e7": 60.0}, "MPa",
                                  "typical data sheet (SPEC §6)", "supplier"),
 }
@@ -71,14 +71,13 @@ WALL_RULES = {          # SPEC step 2 (and §9 for thread engagement); limits in
     "uniformity": 0.25, "rib_ratio": (0.6, 0.8), "rib_height_per_t": 5.0,
     "draft_deg": (1.0, 2.0), "boss_wall_per_d": 1.5, "panel_max": 100.0, "engagement_per_d": 2.0,
 }
-NADCA = {"wall_typ": (1.0, 5.1), "radius_min": 1.5}      # L07-094 pdf p. 6 (typical average walls), pdf p. 25 (minimum radius, metal savers)
 
 
 def wall_rib_check(g, rules=None):
     """Check a geometry dict against SPEC step 2 (Al HPDC) and §9 (thread engagement ≥ 2 d, 10.9 in Al).
     g: walls [mm list], t_rib, h_rib, draft_deg, fillet [mm], boss_wall, d_bolt, panel_max [mm], engagement [mm].
     rules: CAL_S22_wall_rules band edges (wall_fail, wall_warn, fillet_fail, fillet_warn [mm]); FAIL below the lower edge, WARN inside the
-    band, PASS above (R12 §276(k)). Returns rows (rule, value, limit, status) with status PASS / WARN / FAIL, plus the NADCA L07-094 rows INFO."""
+    band, PASS above (R12 §276(k)). Returns rows (rule, value, limit, status) with status PASS / WARN / FAIL."""
     R = WALL_RULES
     W = CALS["CAL_S22_wall_rules"].default if rules is None else rules
     rows = []
@@ -105,8 +104,6 @@ def wall_rib_check(g, rules=None):
     add("unsupported flat panel ≤ 100 mm", g["panel_max"], "≤ 100", "PASS" if g["panel_max"] <= R["panel_max"] else "FAIL")
     er = g["engagement"] / g["d_bolt"]
     add("thread engagement ≥ 2 d (10.9 in Al, §9)", er, "≥ 2", "PASS" if er >= R["engagement_per_d"] else "FAIL")
-    add("INFO NADCA L07-094 pdf p. 6: typical average die-cast walls 1.0–5.1 mm", t_min, "1.0–5.1", "INFO")
-    add("INFO NADCA L07-094 pdf p. 25: minimum radius 1.5 mm (metal savers)", g["fillet"], "≥ 1.5", "INFO")
     return rows
 
 

@@ -48,7 +48,7 @@ No held page gives the formula or its boundary conditions. Ruling: not built in 
 
 ### (k) Wall and fillet flags
 
-Ruling: as built. FAIL below the lower end of the spec band, WARN inside it (wall 3.0/3.5 mm, fillet 2/3 mm), PASS above. The band edges stay the spec's practice values under `CAL_S22_wall_rules` (lane E adds the mark). The held NADCA guide is a looser, general floor: typical average die-cast walls 1.0–5.1 mm (L07-094 pdf p. 6) and a 1.5 mm minimum radius (pdf p. 25, at metal savers). The sheet prints these as INFO references.
+Ruling: as built. FAIL below the lower end of the spec band, WARN inside it (wall 3.0/3.5 mm, fillet 2/3 mm), PASS above. The band edges stay the spec's practice values under `CAL_S22_wall_rules` (lane E adds the mark). The NADCA guide (L07-094) sets a looser, general floor; its values are left out of this copy.
 
 ## 290 S22 (a), S16/S14 (b), housekeeping (c)
 

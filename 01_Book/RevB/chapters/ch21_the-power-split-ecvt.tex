@@ -154,12 +154,9 @@ it collapses to the mechanical point of \S\ref{sec:pspmp}.
 \label{sec:pspmp}
 
 If the electrical path loses a quarter of what it carries, the designer wants as little power in it as possible, and
-there is one operating condition where it carries none. Ho and Hwang put it this way: ``the optimum point of performance
-for hybrid transmissions occurs when the vehicle (working in either the input-split mode or the compound-split mode)
-operates around the mechanical points (MPs), i.e., the points at which the electric motor speed is equal to zero. In
-other words, the entire EN power is transmitted through the mechanical path to drive the vehicle directly, and hence no
-energy loss occurs in the electrical path. (It is noted that the input-split mode has one MP, while the compound-split
-mode has two MPs.)'' \src{MDPI-Ravigneaux-Synthesis}{p.13}. A machine at zero speed carries no power whatever torque it
+there is one operating condition where it carries none. Ho and Hwang call it a \emph{mechanical point}: a point where an electric
+machine stands still, so that all the engine power takes the mechanical path and the electrical path loses nothing. They place the best operation of
+a hybrid transmission around these points, and count one in the input-split mode and two in the compound-split mode \src{MDPI-Ravigneaux-Synthesis}{p.13}. A machine at zero speed carries no power whatever torque it
 holds; at that instant the transmission is a gear train.
 
 Set $\omega_s = 0$ in \eqref{eq:pspwillis}:
@@ -223,9 +220,8 @@ efficiencies \calib{S14}{CAL_S14_eta_mesh}, \pend{S14}{0.989} with 0.97 external
 counter and final gears, the MG2 reduction, the bearings, the pump and MG2's spin losses come on top (\sheet{S18}).
 
 \begin{keyidea}{The input split is a low-speed device with a high-speed cliff}
-``A large power loss is incurred under high vehicle speeds (due to the high energy conversion on the electrical path).
-Consequently, the input-split mode functions well only at low speeds,'' while ``the compound-split mode works well at
-high speeds since the power conversion on the electrical path is low'' \src{MDPI-Ravigneaux-Synthesis}{p.13}. Every
+At high vehicle speed the input split converts much of its power electrically and loses a lot of it, so it ``functions well
+only at low speeds''. The compound split converts little at high speed and works well there \src{MDPI-Ravigneaux-Synthesis}{p.13}. Every
 elaboration in \S\ref{sec:psparch} and \S\ref{sec:pspdht}, from the second planetary set to the fixed gears, exists to
 put more of the driving range near a mechanical point.
 \end{keyidea}
@@ -389,8 +385,8 @@ input power splits twice before it reaches the branch, so the branch never carri
 through \rc{VI-21.128} 0.71 of the input at $\tau_{gl} = 1.0$ and equals the input at \rc{VI-21.129} 0.929; at the bottom of
 the range, 0.7, it is \rc{VI-21.127} 2.63 times the input. With the paper's efficiency formula for that flow and a 0.90
 branch, the whole transmission is \rc{VI-21.131} 0.818 efficient at 0.7 and \rc{VI-21.130} 0.900 at 0.88. Table~\ref{tab:pspcps} collects the values. That
-is the paper's boundary: ``the efficiency of the whole system \ldots\ is much higher than the efficiency of the eCVT for
-most of the range of the global transmission ratio ($0.88 < \tau_{gl} < 1.5$)'', and below 0.88 ``a significant fraction
+is the paper's boundary: for most of the range, $0.88 < \tau_{gl} < 1.5$, the whole system is much more
+efficient than its eCVT, and below 0.88 ``a significant fraction
 of the input power recirculates through the eCVT, making the overall efficiency drop'' \src{MDPI-CPS}{p.10}.
 
 \begin{table}[htbp]
@@ -541,9 +537,8 @@ Power-split DHT & 115.7--117.5 & about 97\,\%\\
 \end{tabular}
 \end{table}
 
-The mechanism is the one this chapter has been building. With the four-speed gearbox, ``less power of the ICE must be
-transmitted via the electrical branch by adjusting the speed of the ring gear. This increases the transmission efficiency
-and reduces CO$_2$ emissions'' \src{MDPI-Vehicles-DHT}{p.118}.
+The mechanism is the one this chapter has been building. With the four-speed gearbox, adjusting the ring gear's speed sends less engine
+power through the electrical branch, which raises the efficiency and lowers the CO$_2$ emissions \src{MDPI-Vehicles-DHT}{p.118}.
 
 \begin{keyidea}{Fixed ratios buy back electrical hardware}
 To meet the same driving requirements in the C segment, the power-split DHT needs 190\,kW of installed machine power,
